@@ -1,0 +1,432 @@
+[
+ {
+  "id": "established-retailer",
+  "label": "legitimate",
+  "category": "benign-established",
+  "provenance": "synthetic-mocked",
+  "domain": "target.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "1997-03-26T05:00:00Z"
+    }
+   },
+   "site_html": "<p>Target Corporation. Founded in 1962. Minneapolis, MN.</p>"
+  }
+ },
+ {
+  "id": "issuer-verified-giftcard",
+  "label": "legitimate",
+  "category": "benign-issuer-verified",
+  "provenance": "synthetic-mocked",
+  "domain": "perfectgift.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2020-05-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Issued by Sutton Bank, Member FDIC. Established 2019. Operated by PerfectGift LLC.</p>",
+   "fdic": {
+    "query": "Sutton Bank",
+    "found": true,
+    "matches": [
+     {
+      "name": "Sutton Bank",
+      "cert": "5962",
+      "state": "Ohio",
+      "active": "1"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "impossible-founding",
+  "label": "suspicious",
+  "category": "incoherent-impossible-claim",
+  "provenance": "synthetic-mocked",
+  "domain": "shady-shop.com",
+  "expected_verdict": "INCOHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2020-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded in 2027. Premium goods.</p>"
+  },
+  "observation_year": 2026
+ },
+ {
+  "id": "older-domain-newer-company",
+  "label": "legitimate",
+  "category": "benign-domain-acquisition",
+  "provenance": "synthetic-mocked",
+  "domain": "inherited-brand.com",
+  "expected_verdict": "COHERENT",
+  "observation_year": 2026,
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "1997-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded in 2024. Premium goods.</p>"
+  }
+ },
+ {
+  "id": "issuer-not-in-fdic",
+  "label": "suspicious",
+  "category": "incoherent-issuer-contradicted",
+  "provenance": "synthetic-mocked",
+  "domain": "fake-issuer.com",
+  "expected_verdict": "INCOHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2020-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Cards issued by Totally Real Bank. Founded 2019.</p>",
+   "fdic": {
+    "query": "Totally Real Bank",
+    "found": false,
+    "matches": []
+   }
+  }
+ },
+ {
+  "id": "recent-bare-no-records",
+  "label": "insufficient",
+  "category": "abstain-incomplete",
+  "provenance": "synthetic-mocked",
+  "domain": "brandnew.io",
+  "expected_verdict": "INSUFFICIENT COSTLY EVIDENCE",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2026-11-20T00:00:00Z"
+    }
+   },
+   "site_html": "<p>coming soon</p>"
+  }
+ },
+ {
+  "id": "bare-domain-no-claims",
+  "label": "insufficient",
+  "category": "abstain-incomplete",
+  "provenance": "synthetic-mocked",
+  "domain": "example.com",
+  "expected_verdict": "INSUFFICIENT COSTLY EVIDENCE",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "1995-11-14T00:00:00Z"
+    }
+   },
+   "site_html": "<p>IANA example.</p>"
+  }
+ },
+ {
+  "id": "total-source-outage",
+  "label": "insufficient",
+  "category": "abstain-provider-failure",
+  "provenance": "synthetic-mocked",
+  "domain": "outage.com",
+  "expected_verdict": "INSUFFICIENT COSTLY EVIDENCE",
+  "sources": {
+   "rdap_ok": false,
+   "crtsh_ok": false,
+   "site_ok": false,
+   "cfpb_ok": false,
+   "rdap": {
+    "events": {}
+   },
+   "site_html": ""
+  }
+ },
+ {
+  "id": "crtsh-flap-no-false-churn",
+  "label": "legitimate",
+  "category": "benign-provider-flap",
+  "provenance": "synthetic-mocked",
+  "domain": "stable.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2015-01-01T00:00:00Z"
+    }
+   },
+   "crtsh_ok": false,
+   "site_html": "<p>Established 2014. Operated by Stable Co.</p>"
+  }
+ },
+ {
+  "id": "recent-domain-not-flagged",
+  "label": "legitimate",
+  "category": "benign-recent-domain",
+  "provenance": "synthetic-mocked",
+  "domain": "newco.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2026-11-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded 2026. New Co.</p>"
+  }
+ },
+ {
+  "id": "long-established",
+  "label": "legitimate",
+  "category": "benign-established",
+  "provenance": "synthetic-mocked",
+  "domain": "oldco.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "1995-06-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded 1995. Old Co.</p>"
+  }
+ },
+ {
+  "id": "co-occurring-churn",
+  "label": "suspicious",
+  "category": "incoherent-multi-signal",
+  "provenance": "synthetic-mocked",
+  "domain": "churnco.com",
+  "expected_verdict": "INCOHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2020-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Issued by Ghost Bank. Founded 2030.</p>",
+   "fdic": {
+    "query": "Ghost Bank",
+    "found": false,
+    "matches": []
+   }
+  },
+  "observation_year": 2026
+ },
+ {
+  "id": "conflicting-records",
+  "label": "suspicious",
+  "category": "incoherent-multi-signal",
+  "provenance": "synthetic-mocked",
+  "domain": "conflict.com",
+  "expected_verdict": "INCOHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2001-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded 2025. Issued by Nowhere Bank.</p>",
+   "fdic": {
+    "query": "Nowhere Bank",
+    "found": false,
+    "matches": []
+   }
+  }
+ },
+ {
+  "id": "contradictory-domain-vs-claim",
+  "label": "suspicious",
+  "category": "incoherent-contradictory-sources",
+  "provenance": "synthetic-mocked",
+  "domain": "futureco.com",
+  "expected_verdict": "INCOHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2026-11-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded 2028. Future Co.</p>"
+  }
+ },
+ {
+  "id": "company-predates-new-domain-ok",
+  "label": "legitimate",
+  "category": "benign-recent-domain",
+  "provenance": "synthetic-mocked",
+  "domain": "rebranded.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2026-11-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded 2019. Rebranded Co.</p>"
+  }
+ },
+ {
+  "id": "conflicting-founding-and-copyright",
+  "label": "suspicious",
+  "category": "incoherent-contradictory-sources",
+  "provenance": "synthetic-mocked",
+  "domain": "twofaced.com",
+  "expected_verdict": "INCOHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2000-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded 2030. &copy; 1990 Two Faced Inc.</p>"
+  }
+ },
+ {
+  "id": "malformed-site-html",
+  "label": "insufficient",
+  "category": "abstain-malformed-input",
+  "provenance": "synthetic-mocked",
+  "domain": "garbage.com",
+  "expected_verdict": "INSUFFICIENT COSTLY EVIDENCE",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2020-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<html><body><div unclosed"
+  }
+ },
+ {
+  "id": "partial-evidence-issuer-only",
+  "label": "legitimate",
+  "category": "benign-partial-evidence",
+  "provenance": "synthetic-mocked",
+  "domain": "partialco.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2020-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Cards issued by Sutton Bank.</p>",
+   "fdic": {
+    "query": "Sutton Bank",
+    "found": true,
+    "matches": [
+     {
+      "name": "Sutton Bank",
+      "cert": "5962",
+      "state": "Ohio",
+      "active": "1"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "partial-outage-crtsh-cfpb",
+  "label": "legitimate",
+  "category": "benign-provider-flap",
+  "provenance": "synthetic-mocked",
+  "domain": "flapco.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2018-01-01T00:00:00Z"
+    }
+   },
+   "crtsh_ok": false,
+   "cfpb_ok": false,
+   "site_html": "<p>Founded 2017. Operated by Flap Co.</p>"
+  }
+ },
+ {
+  "id": "recent-domain-issuer-verified",
+  "label": "legitimate",
+  "category": "benign-recent-domain",
+  "provenance": "synthetic-mocked",
+  "domain": "freshco.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2026-10-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded 2026. Issued by Sutton Bank.</p>",
+   "fdic": {
+    "query": "Sutton Bank",
+    "found": true,
+    "matches": [
+     {
+      "name": "Sutton Bank",
+      "cert": "5962",
+      "state": "Ohio",
+      "active": "1"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "fees-only-no-identity",
+  "label": "insufficient",
+  "category": "abstain-incomplete",
+  "provenance": "synthetic-mocked",
+  "domain": "feesonly.com",
+  "expected_verdict": "INSUFFICIENT COSTLY EVIDENCE",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2021-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>3% service fee on all orders.</p>"
+  }
+ },
+ {
+  "id": "stale-but-consistent",
+  "label": "legitimate",
+  "category": "benign-stale-evidence",
+  "provenance": "synthetic-mocked",
+  "domain": "staleco.com",
+  "expected_verdict": "COHERENT",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2005-01-01T00:00:00Z"
+    }
+   },
+   "site_html": "<p>Founded 2004. Operated by Stale Co.</p>"
+  }
+ },
+ {
+  "id": "borderline-single-weak-signal",
+  "label": "insufficient",
+  "category": "abstain-borderline",
+  "provenance": "synthetic-mocked",
+  "domain": "borderline.com",
+  "expected_verdict": "INSUFFICIENT COSTLY EVIDENCE",
+  "sources": {
+   "rdap": {
+    "events": {
+     "registration": "2026-11-25T00:00:00Z"
+    }
+   },
+   "crtsh_ok": false,
+   "cfpb_ok": false,
+   "site_ok": false,
+   "site_html": ""
+  }
+ }
+]

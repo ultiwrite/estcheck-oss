@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispute a Fact — EstCheck</title>
+  <meta name="description" content="Submit an append-only factual correction to a self-hosted EstCheck ledger.">
+  <link rel="canonical" href="https://estcheck.com/dispute.html">
+  <meta property="og:title" content="Dispute a Fact — EstCheck">
+  <meta property="og:description" content="Submit an append-only factual correction to a self-hosted EstCheck ledger.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/dispute.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.4.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/developers.html" class="">Developers</a></li>
+          <li><a href="/protocol.html" class="">Protocol</a></li>
+          <li><a href="/verify.html" class="">Verify</a></li>
+          <li><a href="/agents.html" class="">AI Agents</a></li>
+          <li><a href="/use-cases.html" class="">Use Cases</a></li>
+          <li><a href="/security.html" class="active">Security</a></li>
+          <li><a href="/docs.html" class="">Docs</a></li>
+          <li><a href="/open-source.html" class="">Open Source</a></li>
+          <li><a href="/commercial.html" class="">Commercial</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/developers.html" class="">Developers</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/verify.html" class="">Verify</a></li>
+        <li><a href="/agents.html" class="">AI Agents</a></li>
+        <li><a href="/use-cases.html" class="">Use Cases</a></li>
+        <li><a href="/security.html" class="active">Security</a></li>
+        <li><a href="/docs.html" class="">Docs</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/commercial.html" class="">Commercial</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.4.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="ec-page-head">
+      <div class="ec-wrap">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Append-Only Corrections</div>
+        <h1>Dispute a recorded fact</h1>
+        <p class="lead">EstCheck never performs silent edits. On a self-hosted EstCheck node, submitting a dispute appends a signed correction entry to the ledger via <code>POST /v1/dispute</code>.</p>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap" style="max-width:740px">
+        <form class="ec-panel" id="ec-dispute-form" style="display:grid;gap:16px">
+          <div>
+            <label for="d-domain" class="mono" style="display:block;font-size:12px;margin-bottom:6px">Domain</label>
+            <input id="d-domain" name="domain" required placeholder="acme-payments.example" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:3px;font-family:var(--font-mono)">
+          </div>
+          <div>
+            <label for="d-claimant" class="mono" style="display:block;font-size:12px;margin-bottom:6px">Claimant</label>
+            <input id="d-claimant" name="claimant" required placeholder="organization or contact identifier" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:3px">
+          </div>
+          <div>
+            <label for="d-subject" class="mono" style="display:block;font-size:12px;margin-bottom:6px">Subject</label>
+            <input id="d-subject" name="subject" required placeholder="refund_window / issuer / registration_date" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:3px">
+          </div>
+          <div>
+            <label for="d-detail" class="mono" style="display:block;font-size:12px;margin-bottom:6px">Factual detail &amp; primary-source URL</label>
+            <textarea id="d-detail" name="detail" required rows="4" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:3px;font-family:var(--font-sans)"></textarea>
+          </div>
+          <div>
+            <button type="submit" class="ec-btn ec-btn-primary">Submit append-only dispute</button>
+          </div>
+          <pre id="ec-dispute-out" style="display:none;padding:14px;background:var(--console-bg);color:var(--console-ink);border-radius:3px"></pre>
+        </form>
+      </div>
+    </section>
+    <script>
+      document.getElementById('ec-dispute-form').addEventListener('submit', async function(ev) {
+        ev.preventDefault();
+        const out = document.getElementById('ec-dispute-out');
+        out.style.display = 'block';
+        out.textContent = 'Submitting to /v1/dispute...';
+        const payload = {
+          domain: document.getElementById('d-domain').value.trim(),
+          claimant: document.getElementById('d-claimant').value.trim(),
+          subject: document.getElementById('d-subject').value.trim(),
+          detail: document.getElementById('d-detail').value.trim()
+        };
+        try {
+          const r = await fetch('/v1/dispute', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const txt = await r.text();
+          try { out.textContent = JSON.stringify(JSON.parse(txt), null, 2); }
+          catch (_) { out.textContent = 'HTTP ' + r.status + ' — POST /v1/dispute is active on self-hosted `estcheck serve` instances.'; }
+        } catch (e) {
+          out.textContent = 'Could not reach /v1/dispute: ' + e.message;
+        }
+      });
+    </script>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg><span>EstCheck</span></a>
+          <p style="margin-top:12px;max-width:36ch;font-size:13.5px;color:var(--ink-3)">Open-source evidence integrity and independent verification infrastructure. Evidence should outlive the system that created it.</p>
+          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Apache-2.0 · Copyright 2026 DWS Offshore Fund</p>
+        </div>
+        <div>
+          <h4>Infrastructure</h4>
+          <ul>
+            <li><a href="/protocol.html">Protocol &amp; Lifecycle</a></li>
+            <li><a href="/verify.html">Interactive Verifier</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/use-cases.html">Use Cases</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="/developers.html">5-Minute Quickstart</a></li>
+            <li><a href="/docs.html">Documentation Hub</a></li>
+            <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+            <li><a href="/llms.txt">llms.txt Discovery</a></li>
+            <li><a href="/.well-known/agent.json">Agent Card JSON</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/commercial.html">Commercial Pathways</a></li>
+            <li><a href="/methodology.html">Methodology &amp; Semantics</a></li>
+            <li><a href="/pricing-history-pack.html">Evidence Pack Format</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (v0.4.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>No endpoint, receipt, or verification result authorizes a transaction (<code>action_authorised: false</code>). Published terms cited, not legal advice.</span>
+        <span>Best-effort open-source maintenance · No implied commercial SLA</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

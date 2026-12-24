@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agents & MCP Integration — EstCheck</title>
+  <meta name="description" content="Portable, independently verifiable evidence infrastructure and 16 native MCP tools for autonomous AI agents and agentic workflows.">
+  <link rel="canonical" href="https://estcheck.com/agents">
+  <meta property="og:title" content="AI Agents & MCP Integration — EstCheck">
+  <meta property="og:description" content="Portable, independently verifiable evidence infrastructure and 16 native MCP tools for autonomous AI agents and agentic workflows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/agents">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.4.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/developers.html" class="">Developers</a></li>
+          <li><a href="/protocol.html" class="">Protocol</a></li>
+          <li><a href="/verify.html" class="">Verify</a></li>
+          <li><a href="/agents.html" class="active">AI Agents</a></li>
+          <li><a href="/use-cases.html" class="">Use Cases</a></li>
+          <li><a href="/security.html" class="">Security</a></li>
+          <li><a href="/docs.html" class="">Docs</a></li>
+          <li><a href="/open-source.html" class="">Open Source</a></li>
+          <li><a href="/commercial.html" class="">Commercial</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/developers.html" class="">Developers</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/verify.html" class="">Verify</a></li>
+        <li><a href="/agents.html" class="active">AI Agents</a></li>
+        <li><a href="/use-cases.html" class="">Use Cases</a></li>
+        <li><a href="/security.html" class="">Security</a></li>
+        <li><a href="/docs.html" class="">Docs</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/commercial.html" class="">Commercial</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.4.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="ec-page-head">
+      <div class="ec-wrap">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>AI Agents &amp; Autonomous Systems</div>
+        <h1>Machine-verifiable evidence for autonomous workflows</h1>
+        <p class="lead">Autonomous agents make decisions against volatile external surfaces. EstCheck equips agents with signed point-in-time observations, explicit abstention signals, portable receipts, and native MCP tools — without requiring agents to trust a shared central database.</p>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Concrete Agent Workflows</div>
+            <h2 style="margin-top:8px">Seven ways autonomous systems use EstCheck primitives</h2>
+          </div>
+        </div>
+        <div class="ec-steps">
+          <div class="ec-step-row">
+            <span class="ec-step-idx">01</span>
+            <strong>Decision provenance</strong>
+            <span>An agent records every observation supporting a decision via <code>Ledger.append_observation</code> and binds the hash chain to its execution log.</span>
+          </div>
+          <div class="ec-step-row">
+            <span class="ec-step-idx">02</span>
+            <strong>Procurement preflight</strong>
+            <span>A procurement agent calls <code>estcheck_propositions</code> and <code>estcheck_comparison</code> to preserve dated refund, auto-renewal, and pricing conditions before commitment.</span>
+          </div>
+          <div class="ec-step-row">
+            <span class="ec-step-idx">03</span>
+            <strong>Verifiable research findings</strong>
+            <span>A research agent exports a signed <code>estcheck_evidence_bundle</code> or stdlib-verifiable Evidence Pack so reviewers can check exact captured sources offline.</span>
+          </div>
+          <div class="ec-step-row">
+            <span class="ec-step-idx">04</span>
+            <strong>Signed execution receipts</strong>
+            <span>An automated workflow invokes <code>estcheck receipt</code> / <code>POST /v1/receipts</code> to emit an idempotent, Ed25519-signed receipt capturing inputs, policy version, and unverified gaps.</span>
+          </div>
+          <div class="ec-step-row">
+            <span class="ec-step-idx">05</span>
+            <strong>Autonomous commerce evidence</strong>
+            <span>An agentic commerce pipeline runs <code>estcheck_policy</code> with caller-supplied rules; missing signals trigger explicit abstention and <code>action_authorised</code> remains strictly <code>false</code>.</span>
+          </div>
+          <div class="ec-step-row">
+            <span class="ec-step-idx">06</span>
+            <strong>Cross-system evidence exchange</strong>
+            <span>Two organizations exchange portable signed receipts and RFC 6962 inclusion proofs over JSON without granting database access or relying on a shared SaaS intermediary.</span>
+          </div>
+          <div class="ec-step-row">
+            <span class="ec-step-idx">07</span>
+            <strong>Third-party offline verification</strong>
+            <span>An auditor or downstream agent verifies an artifact using <code>estcheck-verify</code> and a pinned public key — even after the producing agent or server is decommissioned.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ec-section ec-section-alt">
+      <div class="ec-wrap">
+        <div class="ec-split">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Model Context Protocol (MCP)</div>
+            <h2 style="margin-top:8px">Connect any MCP-compatible host in 30 seconds</h2>
+            <p style="margin-top:12px">Install with <code>pip install ".[mcp]"</code> and point your MCP host at the <code>estcheck-mcp</code> stdio entry point. Every tool operates locally against your self-hosted <code>ESTCHECK_HOME</code> ledger.</p>
+            <div class="ec-callout caution" style="margin-top:18px">
+              <strong>Machine-Readable Discovery Surfaces</strong>
+              <p style="margin-top:6px;font-size:13.75px">External agents can inspect capabilities automatically via <a href="/llms.txt"><code>/llms.txt</code></a>, <a href="/openapi.json"><code>/openapi.json</code></a>, and <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code></a>.</p>
+            </div>
+          </div>
+
+          <div class="ec-codebox" data-codebox>
+            <div class="ec-codebar">
+              <div class="ec-tabs">
+                <button type="button" class="ec-tab active" data-tab="mcp-json">MCP Client Config</button>
+                <button type="button" class="ec-tab" data-tab="mcp-cmd">Local Smoke Command</button>
+              </div>
+              <button type="button" class="ec-copy-btn" data-copy-active>Copy</button>
+            </div>
+            <div class="ec-code-pane active" data-pane="mcp-json"><pre><code>{
+  "mcpServers": {
+    "estcheck": {
+      "command": "estcheck-mcp",
+      "env": {
+        "ESTCHECK_HOME": "/path/to/your-estcheck-home"
+      }
+    }
+  }
+}</code></pre></div>
+            <div class="ec-code-pane" data-pane="mcp-cmd"><pre><code>pip install ".[mcp]"
+export ESTCHECK_HOME="$PWD/my-estcheck-home"
+estcheck-mcp   # starts stdio MCP server exposing EstCheck tools</code></pre></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:36px;margin-bottom:14px">Registered MCP Tools (<code>estcheck/mcp_server.py</code>)</h3>
+        <div class="ec-table-wrap">
+          <table class="ec-table">
+            <thead>
+              <tr><th>Tool Name</th><th>Key Arguments</th><th>Returned Evidence / Contract</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>estcheck_counterparty</code></td><td><code>domain</code></td><td>Verdict, tenure summary, churn events, provenance classes, explicit unverified list</td></tr>
+              <tr><td><code>estcheck_history</code></td><td><code>domain, at, mode</code></td><td>Point-in-time observations (<code>as_observed</code> or <code>retrospective</code>) and coverage gaps</td></tr>
+              <tr><td><code>estcheck_propositions</code></td><td><code>domain, predicate, as_of</code></td><td>Structured commercial propositions with conditions, exceptions, and temporal bounds</td></tr>
+              <tr><td><code>estcheck_comparison</code></td><td><code>domain[]</code></td><td>Cross-counterparty condition snapshot with explicit unknown rates (silence preserved)</td></tr>
+              <tr><td><code>estcheck_changes</code></td><td><code>domain, since</code></td><td>Material commercial change history separated from cosmetic or failed fetches</td></tr>
+              <tr><td><code>estcheck_evidence_bundle</code></td><td><code>domain, at, limit</code></td><td>Signed evidence bundle including observations, authentication, changes, and uncertainty</td></tr>
+              <tr><td><code>estcheck_commitments</code></td><td><code>commitment_id</code></td><td>Published chain-head commitments and independent RFC 3161 timestamp verification</td></tr>
+              <tr><td><code>estcheck_attestation</code> / <code>estcheck_attestations</code></td><td><code>attestation_id</code> / <code>subject</code></td><td>Signature, issuer vs signer, scope, expiry, and revocation checks</td></tr>
+              <tr><td><code>estcheck_profiles</code> / <code>estcheck_assess</code></td><td><code>domain, profile, at</code></td><td>Decision-context evaluation with explicit abstention (<code>action_authorised: false</code>)</td></tr>
+              <tr><td><code>estcheck_policy</code></td><td><code>domain, policy_document</code></td><td>Caller-supplied policy evaluation over recorded evidence (non-authorizing)</td></tr>
+              <tr><td><code>estcheck_outcomes</code> / <code>estcheck_monitors</code></td><td><code>subject</code> / <code>domain</code></td><td>Confirmed public outcomes with provenance separation and monitor event logs</td></tr>
+              <tr><td><code>estcheck_product</code></td><td>—</td><td>Machine-readable Evidence Pack descriptor and offline verification contract</td></tr>
+              <tr><td><code>estcheck_receipt</code> <span class="ec-tag">optional</span></td><td><code>receipt_id</code></td><td>Retrieves previously issued signed receipt JSON when <code>ESTCHECK_MCP_RECEIPT_API_KEY</code> is set</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg><span>EstCheck</span></a>
+          <p style="margin-top:12px;max-width:36ch;font-size:13.5px;color:var(--ink-3)">Open-source evidence integrity and independent verification infrastructure. Evidence should outlive the system that created it.</p>
+          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Apache-2.0 · Copyright 2026 DWS Offshore Fund</p>
+        </div>
+        <div>
+          <h4>Infrastructure</h4>
+          <ul>
+            <li><a href="/protocol.html">Protocol &amp; Lifecycle</a></li>
+            <li><a href="/verify.html">Interactive Verifier</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/use-cases.html">Use Cases</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="/developers.html">5-Minute Quickstart</a></li>
+            <li><a href="/docs.html">Documentation Hub</a></li>
+            <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+            <li><a href="/llms.txt">llms.txt Discovery</a></li>
+            <li><a href="/.well-known/agent.json">Agent Card JSON</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/commercial.html">Commercial Pathways</a></li>
+            <li><a href="/methodology.html">Methodology &amp; Semantics</a></li>
+            <li><a href="/pricing-history-pack.html">Evidence Pack Format</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (v0.4.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>No endpoint, receipt, or verification result authorizes a transaction (<code>action_authorised: false</code>). Published terms cited, not legal advice.</span>
+        <span>Best-effort open-source maintenance · No implied commercial SLA</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

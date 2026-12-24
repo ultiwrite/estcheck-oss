@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+services:
+  estcheck:
+    build: .
+    image: estcheck:0.4.0
+    container_name: estcheck
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ESTCHECK_HOME: /data
+      # Comma-separated reverse-proxy CIDRs allowed to set X-Forwarded-For (empty = trust none)
+      ESTCHECK_TRUSTED_PROXIES: ${ESTCHECK_TRUSTED_PROXIES:-}
+      # Optional affiliate consumer IDs that receive anti-circular-trust warnings
+      ESTCHECK_AFFILIATE_CONSUMERS: ${ESTCHECK_AFFILIATE_CONSUMERS:-}
+      # Optional CA bundle override for RFC 3161 TSA verification
+      ESTCHECK_TSA_CAFILE: ${ESTCHECK_TSA_CAFILE:-/etc/ssl/certs/ca-certificates.crt}
+    volumes:
+      - estcheck-data:/data
+
+volumes:
+  estcheck-data:

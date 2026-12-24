@@ -1,0 +1,287 @@
+{
+ "note": "Labelled change patterns. The first block is drawn from changes actually observed in the live corpus; the rest are controlled patterns for behaviour that had not yet occurred. Synthetic entries are labelled controlled and are not counted as commercial activity.",
+ "patterns": [
+  {
+   "name": "live: rotating homepage capability toggles off then on",
+   "provenance": "observed_live",
+   "surface_type": "homepage",
+   "previous": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "capability_declaration",
+      "value": {
+       "capability": "api"
+      }
+     },
+     {
+      "assertion_type": "capability_declaration",
+      "value": {
+       "capability": "sdk"
+      }
+     }
+    ]
+   },
+   "current": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "capability_declaration",
+      "value": {
+       "capability": "api"
+      }
+     }
+    ]
+   },
+   "expected_class": "capability",
+   "expected_consequential": false,
+   "expected_uncertain": true
+  },
+  {
+   "name": "live: raw bytes differ, normalized content identical",
+   "provenance": "observed_live",
+   "surface_type": "terms",
+   "previous": {
+    "status": 200,
+    "assertions": []
+   },
+   "current": {
+    "status": 200,
+    "assertions": []
+   },
+   "raw_only": true,
+   "expected_class": "terms",
+   "expected_consequential": false,
+   "expected_uncertain": false
+  },
+  {
+   "name": "live: pricing page content rotates with nothing extractable from either reading",
+   "provenance": "observed_live",
+   "surface_type": "pricing",
+   "previous": {
+    "status": 200,
+    "assertions": []
+   },
+   "current": {
+    "status": 200,
+    "assertions": []
+   },
+   "normalized_change": true,
+   "expected_class": "uncertain",
+   "expected_consequential": false,
+   "expected_uncertain": true
+  },
+  {
+   "name": "live: bot wall on a previously readable surface",
+   "provenance": "observed_live",
+   "surface_type": "terms",
+   "previous": {
+    "status": 200,
+    "assertions": []
+   },
+   "current": {
+    "status": 403,
+    "assertions": []
+   },
+   "expected_class": "uncertain",
+   "expected_consequential": false,
+   "expected_uncertain": true
+  },
+  {
+   "name": "live: surface returns 404 after being readable",
+   "provenance": "observed_live",
+   "surface_type": "terms",
+   "previous": {
+    "status": 200,
+    "assertions": []
+   },
+   "current": {
+    "status": 404,
+    "assertions": []
+   },
+   "expected_class": "availability",
+   "expected_consequential": false,
+   "expected_uncertain": true
+  },
+  {
+   "name": "controlled: refund window narrows",
+   "provenance": "controlled",
+   "surface_type": "refund",
+   "previous": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "refund_window",
+      "value": {
+       "days": 30
+      }
+     }
+    ]
+   },
+   "current": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "refund_window",
+      "value": {
+       "days": 14
+      }
+     }
+    ]
+   },
+   "expected_class": "refund",
+   "expected_consequential": true,
+   "expected_direction": "narrower"
+  },
+  {
+   "name": "controlled: cancellation notice period shortens",
+   "provenance": "controlled",
+   "surface_type": "cancellation",
+   "previous": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "cancellation_terms",
+      "value": {
+       "notice_days": 30
+      }
+     }
+    ]
+   },
+   "current": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "cancellation_terms",
+      "value": {
+       "notice_days": 7
+      }
+     }
+    ]
+   },
+   "expected_class": "cancellation",
+   "expected_consequential": true,
+   "expected_direction": "narrower"
+  },
+  {
+   "name": "controlled: price rises on a stable pricing surface",
+   "provenance": "controlled",
+   "surface_type": "pricing",
+   "previous": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "price",
+      "value": {
+       "amount": 29.0
+      }
+     }
+    ]
+   },
+   "current": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "price",
+      "value": {
+       "amount": 39.0
+      }
+     }
+    ]
+   },
+   "expected_class": "pricing",
+   "expected_consequential": true,
+   "expected_direction": "higher"
+  },
+  {
+   "name": "controlled: advertised capability disappears from a product surface",
+   "provenance": "controlled",
+   "surface_type": "service",
+   "previous": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "capability_declaration",
+      "value": {
+       "capability": "webhook"
+      }
+     }
+    ]
+   },
+   "current": {
+    "status": 200,
+    "assertions": []
+   },
+   "expected_class": "capability",
+   "expected_consequential": true,
+   "expected_direction": "withdrawn"
+  },
+  {
+   "name": "controlled: represented operator changes",
+   "provenance": "controlled",
+   "surface_type": "terms",
+   "previous": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "operator_disclosure",
+      "value": {
+       "name": "First Company LLC"
+      }
+     }
+    ]
+   },
+   "current": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "operator_disclosure",
+      "value": {
+       "name": "Second Company LLC"
+      }
+     }
+    ]
+   },
+   "expected_class": "operator",
+   "expected_consequential": true
+  },
+  {
+   "name": "controlled: licence claim withdrawn",
+   "provenance": "controlled",
+   "surface_type": "terms",
+   "previous": {
+    "status": 200,
+    "assertions": [
+     {
+      "assertion_type": "license_claim",
+      "value": {
+       "authority": "FinCEN"
+      }
+     }
+    ]
+   },
+   "current": {
+    "status": 200,
+    "assertions": []
+   },
+   "expected_class": "identity",
+   "expected_consequential": true,
+   "expected_direction": "withdrawn"
+  },
+  {
+   "name": "controlled: identical content",
+   "provenance": "controlled",
+   "surface_type": "terms",
+   "previous": {
+    "status": 200,
+    "assertions": []
+   },
+   "current": {
+    "status": 200,
+    "assertions": []
+   },
+   "identical": true,
+   "expected_none": true
+  }
+ ]
+}

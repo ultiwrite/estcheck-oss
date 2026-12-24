@@ -1,0 +1,64 @@
+{
+ "answers": [
+  "what a counterparty published about prices, refunds, renewals and licensing at the recorded observation times",
+  "which conditions, exceptions and geographies accompany a published claim",
+  "whether a stated corpus state existed at a provable time"
+ ],
+ "capability": "structured, independently committed observations of vendor pricing and commercial conditions, with per-record observation ids and a verifiable corpus commitment",
+ "commercial": {
+  "listing_status": "not listed",
+  "note": "no storefront is connected in the producing environment; this pack is distributed directly",
+  "purchase_path": null
+ },
+ "datasets": [
+  {
+   "media_type": "application/json",
+   "path": "evidence.json",
+   "schema": "schema/evidence.schema.json"
+  },
+  {
+   "media_type": "text/csv",
+   "path": "evidence.csv"
+  },
+  {
+   "media_type": "text/csv",
+   "path": "coverage.csv"
+  },
+  {
+   "media_type": "application/json",
+   "path": "machine.json"
+  }
+ ],
+ "does_not_answer": [
+  "whether a claim was true or honoured",
+  "what happened during unobserved intervals",
+  "coverage outside the listed domains"
+ ],
+ "freshness": {
+  "acquisition_is_periodic": true,
+  "depth_hours": 4.167,
+  "first_observed_at": "2026-12-01T09:50:00Z",
+  "last_observed_at": "2026-12-01T14:00:00Z",
+  "stability_between_observations_is_not_claimed": true
+ },
+ "identifiers": {
+  "chain_head": 8,
+  "head_hash": "704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8",
+  "ledger_id": "075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5",
+  "pack_id": "estcheck-704aae0d3dea-20261224T061831Z"
+ },
+ "machine_format_version": 1,
+ "pack_id": "estcheck-704aae0d3dea-20261224T061831Z",
+ "product": "commercial-conditions-pack",
+ "verification": {
+  "command": "python3 verify.py --json",
+  "dependencies": [
+   "python3 (standard library for Ed25519 and digests)",
+   "openssl for the RFC 3161 token (optional, disclosed)"
+  ],
+  "requires_network": false,
+  "requires_operator_access": false,
+  "requires_repository_access": false,
+  "trust_anchor": "trust/TRUST-ANCHOR.md"
+ }
+}

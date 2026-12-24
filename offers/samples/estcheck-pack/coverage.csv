@@ -1,0 +1,5 @@
+domain,observations,surfaces_observed,first_observed_at,last_observed_at,propositions,price_propositions
+acme-payments.example,5,"crtsh,rdap,site,surface:pricing",2026-12-01T09:50:00Z,2026-12-01T14:00:00Z,10,2
+aurora-commerce.example,1,surface:refund,2026-12-01T12:00:00Z,2026-12-01T12:00:00Z,3,1
+meridian-api.example,1,surface:pricing,2026-12-01T13:00:00Z,2026-12-01T13:00:00Z,3,1
+northstar-cloud.example,1,surface:terms,2026-12-01T11:00:00Z,2026-12-01T11:00:00Z,3,1

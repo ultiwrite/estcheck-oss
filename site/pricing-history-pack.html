@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verifiable Evidence Pack — EstCheck</title>
+  <meta name="description" content="Self-contained, cryptographically signed, RFC 3161-timestamped evidence packs verifiable offline with Python stdlib alone.">
+  <link rel="canonical" href="https://estcheck.com/pricing-history-pack.html">
+  <meta property="og:title" content="Verifiable Evidence Pack — EstCheck">
+  <meta property="og:description" content="Self-contained, cryptographically signed, RFC 3161-timestamped evidence packs verifiable offline with Python stdlib alone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/pricing-history-pack.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.4.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/developers.html" class="">Developers</a></li>
+          <li><a href="/protocol.html" class="active">Protocol</a></li>
+          <li><a href="/verify.html" class="">Verify</a></li>
+          <li><a href="/agents.html" class="">AI Agents</a></li>
+          <li><a href="/use-cases.html" class="">Use Cases</a></li>
+          <li><a href="/security.html" class="">Security</a></li>
+          <li><a href="/docs.html" class="">Docs</a></li>
+          <li><a href="/open-source.html" class="">Open Source</a></li>
+          <li><a href="/commercial.html" class="">Commercial</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/developers.html" class="">Developers</a></li>
+        <li><a href="/protocol.html" class="active">Protocol</a></li>
+        <li><a href="/verify.html" class="">Verify</a></li>
+        <li><a href="/agents.html" class="">AI Agents</a></li>
+        <li><a href="/use-cases.html" class="">Use Cases</a></li>
+        <li><a href="/security.html" class="">Security</a></li>
+        <li><a href="/docs.html" class="">Docs</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/commercial.html" class="">Commercial</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.4.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="ec-page-head">
+      <div class="ec-wrap">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Portable Evidence Interchange Format</div>
+        <h1>Verifiable Evidence Pack</h1>
+        <p class="lead">Self-contained, cryptographically signed, and RFC 3161-timestamped evidence bundles — verifiable completely offline with the Python 3 standard library alone.</p>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap" style="max-width:920px;display:grid;gap:28px">
+        <div class="ec-panel">
+          <h2>Why portable packs exist</h2>
+          <p style="margin-top:8px">Ask an AI model what a vendor published last month and it answers from whatever it can see today. Once a page changes, disputes over renewals, pricing, or refund terms become arguments about memory. An EstCheck Evidence Pack fixes each observed claim to its capture time, a signed corpus commitment, and an independent RFC 3161 timestamp.</p>
+        </div>
+
+        <div class="ec-table-wrap">
+          <table class="ec-table">
+            <thead>
+              <tr><th>Pack File</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>brief.md</code></td><td>Summary of coverage, detected changes, and evidence gaps</td></tr>
+              <tr><td><code>evidence.csv</code> / <code>evidence.json</code></td><td>Structured propositions with conditions, exceptions, geography, and observation timestamps</td></tr>
+              <tr><td><code>coverage.csv</code></td><td>Per-counterparty coverage including surfaces never observed</td></tr>
+              <tr><td><code>history.json</code> / <code>history.md</code></td><td>Bounded change intervals between observations</td></tr>
+              <tr><td><code>machine.json</code></td><td>Machine-readable capability and freshness contract for autonomous agents</td></tr>
+              <tr><td><code>schema/</code></td><td>JSON Schemas for the dataset and manifest</td></tr>
+              <tr><td><code>trust/</code></td><td>Public keys, signed corpus commitment, and verification instructions</td></tr>
+              <tr><td><code>manifest.json</code> + <code>manifest.json.tsr</code></td><td>SHA-256 digests, disclosure bounds, corpus head, and RFC 3161 timestamp token</td></tr>
+              <tr><td><code>verify.py</code></td><td>Standalone verifier requiring Python 3 standard library only</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ec-codebox" data-codebox>
+          <div class="ec-codebar">
+            <div class="ec-tabs"><button type="button" class="ec-tab active" data-tab="pack-run">Offline Verification (Zero Installs)</button></div>
+            <button type="button" class="ec-copy-btn" data-copy-active>Copy</button>
+          </div>
+          <div class="ec-code-pane active" data-pane="pack-run"><pre><code>cd offers/samples/estcheck-pack
+python3 verify.py</code></pre></div>
+          <div class="ec-code-output"><span class="ok">34/34 checks passed</span> · No account, no installation, no network required</div>
+        </div>
+
+        <div class="ec-callout caution">
+          <strong>Synthetic demonstration sample</strong>
+          <p style="margin-top:6px;font-size:14px">The default sample pack bundled in <code>offers/samples/estcheck-pack/</code> uses synthetic RFC 2606 <code>.example</code> domains so anyone can test offline verification and tamper detection immediately. Build packs from your own self-hosted ledger via <code>ops/build_evidence_pack.py</code>. REST endpoints: <code>GET /v1/pack</code>, <code>GET /v1/pack/sample.zip</code>; MCP tool: <code>estcheck_product</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg><span>EstCheck</span></a>
+          <p style="margin-top:12px;max-width:36ch;font-size:13.5px;color:var(--ink-3)">Open-source evidence integrity and independent verification infrastructure. Evidence should outlive the system that created it.</p>
+          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Apache-2.0 · Copyright 2026 DWS Offshore Fund</p>
+        </div>
+        <div>
+          <h4>Infrastructure</h4>
+          <ul>
+            <li><a href="/protocol.html">Protocol &amp; Lifecycle</a></li>
+            <li><a href="/verify.html">Interactive Verifier</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/use-cases.html">Use Cases</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="/developers.html">5-Minute Quickstart</a></li>
+            <li><a href="/docs.html">Documentation Hub</a></li>
+            <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+            <li><a href="/llms.txt">llms.txt Discovery</a></li>
+            <li><a href="/.well-known/agent.json">Agent Card JSON</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/commercial.html">Commercial Pathways</a></li>
+            <li><a href="/methodology.html">Methodology &amp; Semantics</a></li>
+            <li><a href="/pricing-history-pack.html">Evidence Pack Format</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (v0.4.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>No endpoint, receipt, or verification result authorizes a transaction (<code>action_authorised: false</code>). Published terms cited, not legal advice.</span>
+        <span>Best-effort open-source maintenance · No implied commercial SLA</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

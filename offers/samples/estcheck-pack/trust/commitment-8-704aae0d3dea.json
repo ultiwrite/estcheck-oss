@@ -1,0 +1,29 @@
+{
+ "format": "estcheck-anchor-commitment",
+ "format_version": 1,
+ "scope": "operator_ledger",
+ "ledger_id": "075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5",
+ "chain_head": 8,
+ "head_hash": "704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8",
+ "anchored_at": "2026-12-24T06:18:31Z",
+ "previous_anchor_hash": null,
+ "statement": "{\"anchored_at\":\"2026-12-24T06:18:31Z\",\"chain_head\":8,\"format\":\"estcheck-anchor\",\"format_version\":2,\"head_hash\":\"704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8\",\"ledger_id\":\"075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5\",\"previous_anchor_hash\":null}",
+ "statement_hash": "eb85e5737dba84f103773c81b0daf8465a3f707e2fae15d6516565971bbc1572",
+ "anchor_signature": "8f401e0cecb81ead26847bdf176e60337d6f1ae3fec80a58d23a6e47fdd343aecb45bb080cadbd4913f7083bc341b0cce393f6cceccb3763009ee3ab1a59f20e",
+ "anchor_key_id": "b3abaa9420bbcc89",
+ "observation_count": 8,
+ "first_observed_at": "2026-12-01T09:50:00Z",
+ "last_observed_at": "2026-12-01T13:00:00Z",
+ "export_sha256": null,
+ "establishes": [
+  "this ledger signed this chain position at this statement time",
+  "a timestamp authority observed these exact bytes (see the companion token)"
+ ],
+ "does_not_establish": [
+  "that any single observation is factually accurate",
+  "that the operator published every commitment it produced"
+ ],
+ "commitment_signature_version": 2,
+ "commitment_key_id": "b3abaa9420bbcc89",
+ "commitment_signature": "cd6d2a4c57709db371edf4c87221e3c939dd4022a6c1f39d352c92dbf4f937192af20979456b091dac4a9ca31f088d03f8d971312a3259c4ca13f6c9b1eed00d"
+}

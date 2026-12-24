@@ -1,0 +1,25 @@
+{
+  "format": "estcheck.merkle.proof.v1",
+  "proof_type": "inclusion",
+  "construction": "rfc6962-sha256",
+  "ledger_id": "075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5",
+  "checkpoint_id": null,
+  "tree_size": 8,
+  "leaf_index": 7,
+  "leaf_hash": "b614c4383a1cbd12b04237f7191a598ddf0a9a64b7ad8af542083bcec38b6c05",
+  "leaf_value": "704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8",
+  "merkle_root": "38651466acc914edc7a5596eb7fff8e79f6fd23add710ce1952b8ca15bfecf56",
+  "audit_path": [
+    "86b9332f020c9c37b16fc2a245a3159906136ab34fe2db6cdf7aaad22b31b245",
+    "9e5dc94632e5df32c1b09120982ef272f6e8fc1603fb3742d44bce5aefb8449b",
+    "d9c090386eb7ab98546440247615083c6551df65436593a8e5643fb33584e635"
+  ],
+  "establishes": [
+    "leaf_value is committed at leaf_index within the tree of tree_size leaves for merkle_root"
+  ],
+  "does_not_establish": [
+    "completeness of disclosed records for a counterparty",
+    "factual truth of the committed observation",
+    "external temporal existence unless merkle_root is bound to an independently witnessed checkpoint"
+  ]
+}

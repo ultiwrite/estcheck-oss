@@ -1,0 +1,6 @@
+# EstCheck harvest list — seed domains (one per line, first token is the domain)
+# Categories: gift cards, digital goods, agent-commerce/large merchants,
+# prepaid/stored-value, high-risk e-commerce, historical/problem cases
+perfectgift.com
+cardcash.com
+target.com

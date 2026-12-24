@@ -1,0 +1,42 @@
+# EstCheck — Open-Source Evidence Integrity & Independent Verification Infrastructure
+> Evidence should outlive the system that created it.
+
+Website: https://estcheck.com/
+Repository: https://github.com/ultiwrite/estcheck-oss
+Release: v0.4.0
+License: Apache-2.0
+Copyright: DWS Offshore Fund
+
+## Core Capabilities
+- Append-only SHA-256 hash-chained ledger with Ed25519 v2 domain-separated signatures
+- RFC 6962 Merkle inclusion proofs and RFC 9162 append-only consistency proofs
+- External witnessing via RFC 3161 TSA timestamps and OpenTimestamps
+- Zero-server offline verification (`estcheck-verify`, `verify_export.py`, stdlib-only `verify.py`, and browser WebCrypto at https://estcheck.com/verify)
+- AES-256-GCM encrypted off-box custody snapshots with verify-only restore boot
+- Self-hosted OpenAPI 3.1 REST API (`estcheck serve`) and stdio MCP server (`estcheck-mcp`) with 16 tools
+- Non-authorizing epistemic contract: `action_authorised` is always `false`
+
+## Quick Install & Offline Verification
+- Clone: `git clone https://github.com/ultiwrite/estcheck-oss.git && cd estcheck-oss && pip install .`
+- With MCP: `pip install ".[mcp]"`
+- Verify synthetic sample offline: `estcheck-verify examples/sample-ledger/evidence-export.json --public-key examples/sample-ledger/collector_public_key.pem`
+- Run 10-step walkthrough: `python3 examples/quickstart_walkthrough.py`
+
+## Machine-Readable Surfaces
+- OpenAPI 3.1 Specification: https://estcheck.com/openapi.json
+- Agent Discovery Card: https://estcheck.com/.well-known/agent.json
+- Synthetic Evidence Export: https://estcheck.com/assets/sample-ledger.json
+- Synthetic Public Key (Ed25519 PEM): https://estcheck.com/assets/collector_public_key.pem
+- Synthetic RFC 6962 Merkle Proof: https://estcheck.com/assets/merkle-inclusion-proof.json
+
+## Key Pages
+- Home & Live WebCrypto Verifier: https://estcheck.com/
+- Developers & Quickstart: https://estcheck.com/developers
+- Protocol Specification: https://estcheck.com/protocol
+- Interactive Verification Workbench: https://estcheck.com/verify
+- AI Agents & MCP Tools: https://estcheck.com/agents
+- Security & Trust Model: https://estcheck.com/security
+- Documentation Hub: https://estcheck.com/docs
+- Open Source & Governance: https://estcheck.com/open-source
+- Commercial Pathways: https://estcheck.com/commercial
+- Companion Federal Signal Feeds: https://signals.estcheck.com/ (MCP: https://signals.estcheck.com/mcp)

@@ -1,0 +1,1649 @@
+{
+ "name": "estcheck-initial-cohort-2026-12",
+ "selection_basis": "Commercially meaningful counterparties whose public terms, refund, cancellation, privacy or pricing representations are decision-relevant, are plausibly lawful to read, and are likely to change in ways that alter a commercial decision. Coverage is deliberately not exhaustive and each entity carries at most three surfaces. Expanded 2026-12-12 to merchant-of-record, digital-goods fulfillment, booking, procurement, identity verification, agent-facing APIs and transaction intermediaries. Entities whose homepage refuses automated access carry a verified first-party developer documentation alternate rather than being dropped. Expanded 2026-12-14 toward agentic-commerce and AI infrastructure: model and inference providers, MCP and agent tooling, card issuing and money-movement platforms, commerce platforms and identity verification, each chosen because its pricing, terms or eligibility conditions are public, comparable and materially change commercial decisions.",
+ "entities": [
+  {
+   "domain": "adyen.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "affirm.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "airbnb.com",
+   "category": "booking_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "airwallex.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "algolia.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "alloy.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "amazon.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "anthropic.com",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "arrow.com",
+   "category": "distributor",
+   "surfaces": [
+    "terms"
+   ],
+   "max_surfaces": 1
+  },
+  {
+   "domain": "atlassian.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4,
+   "alternates": {
+    "api_docs": "https://developer.atlassian.com/"
+   }
+  },
+  {
+   "domain": "auth0.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "avalara.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "avnet.com",
+   "category": "distributor",
+   "surfaces": [
+    "terms"
+   ],
+   "max_surfaces": 1
+  },
+  {
+   "domain": "bestbuy.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "bigcommerce.com",
+   "category": "digital_commerce",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "bill.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "blackhawknetwork.com",
+   "category": "giftcard_stored_value",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "pricing",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "booking.com",
+   "category": "booking_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "braintreepayments.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "cardcash.com",
+   "category": "giftcard_stored_value",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "chargebee.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "checkout.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "cloudflare.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "cohere.com",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "costco.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "coupa.com",
+   "category": "procurement_platform",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "dLocal.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "datadoghq.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "digitalocean.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "easypost.com",
+   "category": "logistics",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "ebay.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "envato.com",
+   "category": "digital_goods_fulfillment",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "escrow.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "etsy.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 3,
+   "alternates": {
+    "api_docs": "https://developers.etsy.com/"
+   }
+  },
+  {
+   "domain": "expedia.com",
+   "category": "booking_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "fastenal.com",
+   "category": "equipment_supplier",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "fastspring.com",
+   "category": "merchant_of_record",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "rdap"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "fictiv.com",
+   "category": "manufacturer",
+   "surfaces": [
+    "terms",
+    "privacy"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "fireworks.ai",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "fiverr.com",
+   "category": "commercial_service",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "flexport.com",
+   "category": "logistics",
+   "surfaces": [
+    "terms",
+    "privacy"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "giftcards.com",
+   "category": "giftcard_stored_value",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "github.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "gitlab.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "gocardless.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "godaddy.com",
+   "category": "digital_infrastructure",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3,
+   "alternates": {
+    "api_docs": "https://developer.godaddy.com/"
+   }
+  },
+  {
+   "domain": "grainger.com",
+   "category": "equipment_supplier",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "groq.com",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "gumroad.com",
+   "category": "digital_goods_fulfillment",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "rdap"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "heroku.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "homedepot.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "huggingface.co",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "ikea.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "ingeunity.com",
+   "category": "distributor",
+   "surfaces": [
+    "terms"
+   ],
+   "max_surfaces": 1
+  },
+  {
+   "domain": "invoiced.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "itch.io",
+   "category": "digital_goods_fulfillment",
+   "surfaces": [
+    "terms",
+    "refund",
+    "rdap"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "jumio.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "kayak.com",
+   "category": "booking_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "klarna.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "langchain.com",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "lemonsqueezy.com",
+   "category": "merchant_of_record",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "rdap"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "mailchimp.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "make.com",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "mcmaster.com",
+   "category": "equipment_supplier",
+   "surfaces": [
+    "terms"
+   ],
+   "max_surfaces": 1
+  },
+  {
+   "domain": "melio.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "mercadopago.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "middesk.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "rdap"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "mistral.ai",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "mongodb.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "namecheap.com",
+   "category": "digital_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund",
+    "pricing",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "netlify.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "newrelic.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "okta.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "onfido.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "openai.com",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "paddle.com",
+   "category": "merchant_of_record",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "payoneer.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "paypal.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund",
+    "pricing",
+    "rdap"
+   ],
+   "max_surfaces": 4,
+   "alternates": {
+    "api_docs": "https://developer.paypal.com/"
+   }
+  },
+  {
+   "domain": "perfectgift.com",
+   "category": "giftcard_stored_value",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "perplexity.ai",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "persona.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "postman.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "protolabs.com",
+   "category": "manufacturer",
+   "surfaces": [
+    "terms"
+   ],
+   "max_surfaces": 1
+  },
+  {
+   "domain": "railway.app",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "recurly.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "render.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "replicate.com",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "retool.com",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "revolut.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "ritz-carlton.com",
+   "category": "commercial_property",
+   "surfaces": [
+    "terms"
+   ],
+   "max_surfaces": 1
+  },
+  {
+   "domain": "sentry.io",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "shipbob.com",
+   "category": "logistics",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "shippo.com",
+   "category": "logistics",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "shopify.com",
+   "category": "digital_commerce",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "skrill.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund",
+    "pricing",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "slack.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "squarespace.com",
+   "category": "commercial_service",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "squareup.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4,
+   "alternates": {
+    "api_docs": "https://developer.squareup.com/"
+   }
+  },
+  {
+   "domain": "stripe.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "supabase.com",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "suttonbank.com",
+   "category": "giftcard_stored_value",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "target.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "taxjar.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "thomasnet.com",
+   "category": "distributor",
+   "surfaces": [
+    "terms",
+    "privacy"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "tipalti.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "together.ai",
+   "category": "ai_agent_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "twilio.com",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "uline.com",
+   "category": "equipment_supplier",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "upwork.com",
+   "category": "commercial_service",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "vendr.com",
+   "category": "procurement_platform",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "vercel.com",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "walmart.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "wayfair.com",
+   "category": "marketplace",
+   "surfaces": [
+    "terms",
+    "refund",
+    "privacy",
+    "rdap",
+    "certificate"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "wise.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "wix.com",
+   "category": "commercial_service",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "worldpay.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "terms",
+    "privacy",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "xometry.com",
+   "category": "manufacturer",
+   "surfaces": [
+    "terms",
+    "pricing"
+   ],
+   "max_surfaces": 2
+  },
+  {
+   "domain": "zapier.com",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "zoom.us",
+   "category": "software_api",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund",
+    "privacy",
+    "rdap"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "zuora.com",
+   "category": "transaction_intermediary",
+   "surfaces": [
+    "terms",
+    "pricing",
+    "refund"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "deepinfra.com",
+   "category": "ai_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "cerebras.ai",
+   "category": "ai_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "sambanova.ai",
+   "category": "ai_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "anyscale.com",
+   "category": "ai_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "openrouter.ai",
+   "category": "ai_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "novita.ai",
+   "category": "ai_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "baseten.co",
+   "category": "ai_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "modal.com",
+   "category": "ai_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "runpod.io",
+   "category": "ai_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "composio.dev",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "arcade.dev",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "smithery.ai",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "klavis.ai",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "e2b.dev",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "browserbase.com",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "apify.com",
+   "category": "agent_commerce_api",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "ramp.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "mercury.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "unit.co",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "moov.io",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "finix.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "lithic.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "marqeta.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "highnote.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "aument.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "payabli.com",
+   "category": "payment_infrastructure",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "saleor.io",
+   "category": "digital_commerce",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "medusajs.com",
+   "category": "digital_commerce",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "commercetools.com",
+   "category": "digital_commerce",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "swell.is",
+   "category": "digital_commerce",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "refund",
+    "privacy"
+   ],
+   "max_surfaces": 4
+  },
+  {
+   "domain": "veriff.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "privacy"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "incode.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "privacy"
+   ],
+   "max_surfaces": 3
+  },
+  {
+   "domain": "socure.com",
+   "category": "identity_verification",
+   "surfaces": [
+    "pricing",
+    "terms",
+    "privacy"
+   ],
+   "max_surfaces": 3
+  }
+ ],
+ "registry_note": "rdap and certificate surfaces are registry sources, not web pages: they answer a structured question about the domain itself and are collected even when the entity's website denies automated access, so a bot wall cannot remove a business from the corpus"
+}

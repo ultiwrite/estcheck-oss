@@ -1,0 +1,132 @@
+{
+ "claims": {
+  "depth_hours": 4.167,
+  "domains": 4,
+  "entities": 4,
+  "observations": 8,
+  "propositions": 19
+ },
+ "disclosure": {
+  "max_fragment_chars": 240,
+  "max_reconstruction_ratio": 0.092,
+  "policy": "proposition_fragments_only",
+  "retained_bodies_included": false
+ },
+ "does_not_establish": [
+  "that any observation is factually accurate",
+  "that the corpus is complete or continuously observed",
+  "that the seller identity was known independently of the published key fingerprint"
+ ],
+ "establishes": [
+  "these exact bytes are the pack that was described",
+  "the corpus head recorded here is the head the signed commitment names",
+  "the pack manifest existed no later than the timestamp the token carries"
+ ],
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "6950590a7c58c19d2f8aded7a9f34b185c64fd570789d6fb6f19b0564b260d6f",
+   "size": 1642
+  },
+  {
+   "path": "VERIFY.md",
+   "sha256": "2dc1f7a6d1b5f41e96f50fae66c0be7ec58c847232d95fd59f5f2b29a5736a22",
+   "size": 1894
+  },
+  {
+   "path": "brief.md",
+   "sha256": "be9a3a74a58212450725daa77aa7aa1aef6f7d1bdf4bee21569ad4089d8eda47",
+   "size": 2287
+  },
+  {
+   "path": "coverage.csv",
+   "sha256": "bd7946e768ff3a45d2f3079e937678c45d772d847d9118b4f53016613ee245df",
+   "size": 473
+  },
+  {
+   "path": "evidence.csv",
+   "sha256": "e1bc54ddb21e1075b62cb9cdb34d853c11d2bd83e52d3978798a59a1f91aec0e",
+   "size": 2257
+  },
+  {
+   "path": "evidence.json",
+   "sha256": "9aefee6a66fd53bd987bc13beda15307c750a6b743f7685ce1a50a088bd029c8",
+   "size": 36947
+  },
+  {
+   "path": "history.json",
+   "sha256": "a67cc29eea6a3fbc7c4af9f6965b14b2f89bf0137a90f9070944b05c6320bcdd",
+   "size": 2961
+  },
+  {
+   "path": "history.md",
+   "sha256": "8971afaa1964cd5b36ac1e030da658f6373465c6e501a6be8a2529215fc5daa2",
+   "size": 1535
+  },
+  {
+   "path": "machine.json",
+   "sha256": "8f218cac1efd8d1fb8111af15b830f94d8d2b8cc1e9477cf684afd86b04bad45",
+   "size": 2093
+  },
+  {
+   "path": "schema/evidence.schema.json",
+   "sha256": "c8ae1d9df41df3be61c9708d961274fb5160d03da2fe268107a0bd6996cefb9b",
+   "size": 2799
+  },
+  {
+   "path": "schema/manifest.schema.json",
+   "sha256": "84f8434a6c50daa2b844c1e76c4e3f0899b3689bd246614459b33448e58625ae",
+   "size": 1033
+  },
+  {
+   "path": "trust/TRUST-ANCHOR.md",
+   "sha256": "a74050b286353a087d83e2d25f1c34ca81c92fc5991c80eed6a144f4a56734ce",
+   "size": 1570
+  },
+  {
+   "path": "trust/commitment-8-704aae0d3dea.json",
+   "sha256": "9824381cc72689cb12facb37dd44da0efae0339e7b5effaa3db81b8ebb26cbf3",
+   "size": 1639
+  },
+  {
+   "path": "trust/public_keys.json",
+   "sha256": "67e58e7b87a761bddd8997a159b8a3b080636b1e812cdde7a01de5d24181eb6c",
+   "size": 481
+  },
+  {
+   "path": "verify.py",
+   "sha256": "dbfcd97fddb46416934838b4cce2f8eee09834d9bf6f1b756359afb6988eaf79",
+   "size": 23294
+  }
+ ],
+ "format": "estcheck-evidence-pack",
+ "format_version": 1,
+ "ledger": {
+  "chain_head": 8,
+  "head_hash": "704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8",
+  "ledger_id": "075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5"
+ },
+ "pack_id": "estcheck-704aae0d3dea-20261224T061831Z",
+ "produced_at": "2026-12-24T06:18:31Z",
+ "product": "commercial-conditions-pack",
+ "scope": null,
+ "title": "Synthetic Demonstration Evidence Pack (RFC 2606 .example domains)",
+ "trust": {
+  "commitments": [
+   {
+    "anchored_at": "2026-12-24T06:18:31Z",
+    "chain_head": 8,
+    "head_hash": "704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8",
+    "key_id": "b3abaa9420bbcc89",
+    "path": "trust/commitment-8-704aae0d3dea.json",
+    "sha256": "9824381cc72689cb12facb37dd44da0efae0339e7b5effaa3db81b8ebb26cbf3"
+   }
+  ],
+  "manifest_timestamp": {
+   "cafile": "/etc/ssl/certs/ca-certificates.crt",
+   "token": "manifest.json.tsr",
+   "tsa_url": "https://timestamp.sectigo.com"
+  },
+  "public_keys": "trust/public_keys.json"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "properties": {
+  "claims": {
+   "required": [
+    "propositions",
+    "observations",
+    "entities",
+    "domains"
+   ],
+   "type": "object"
+  },
+  "disclosure": {
+   "required": [
+    "policy",
+    "max_fragment_chars",
+    "retained_bodies_included"
+   ],
+   "type": "object"
+  },
+  "files": {
+   "items": {
+    "required": [
+     "path",
+     "sha256",
+     "size"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "format": {
+   "const": "estcheck-evidence-pack"
+  },
+  "format_version": {
+   "const": 1
+  },
+  "ledger": {
+   "required": [
+    "ledger_id",
+    "chain_head",
+    "head_hash"
+   ],
+   "type": "object"
+  },
+  "trust": {
+   "required": [
+    "public_keys",
+    "commitments"
+   ],
+   "type": "object"
+  }
+ },
+ "required": [
+  "format",
+  "format_version",
+  "pack_id",
+  "ledger",
+  "claims",
+  "disclosure",
+  "trust",
+  "files",
+  "establishes",
+  "does_not_establish"
+ ],
+ "title": "EstCheck evidence pack manifest",
+ "type": "object"
+}

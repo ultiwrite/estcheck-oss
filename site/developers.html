@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developers — EstCheck</title>
+  <meta name="description" content="Install EstCheck, generate independent Ed25519 keys, append signed evidence, and run offline verification via CLI, Python, REST API, Docker, or MCP.">
+  <link rel="canonical" href="https://estcheck.com/developers">
+  <meta property="og:title" content="Developers — EstCheck">
+  <meta property="og:description" content="Install EstCheck, generate independent Ed25519 keys, append signed evidence, and run offline verification via CLI, Python, REST API, Docker, or MCP.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/developers">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.4.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/developers.html" class="active">Developers</a></li>
+          <li><a href="/protocol.html" class="">Protocol</a></li>
+          <li><a href="/verify.html" class="">Verify</a></li>
+          <li><a href="/agents.html" class="">AI Agents</a></li>
+          <li><a href="/use-cases.html" class="">Use Cases</a></li>
+          <li><a href="/security.html" class="">Security</a></li>
+          <li><a href="/docs.html" class="">Docs</a></li>
+          <li><a href="/open-source.html" class="">Open Source</a></li>
+          <li><a href="/commercial.html" class="">Commercial</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/developers.html" class="active">Developers</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/verify.html" class="">Verify</a></li>
+        <li><a href="/agents.html" class="">AI Agents</a></li>
+        <li><a href="/use-cases.html" class="">Use Cases</a></li>
+        <li><a href="/security.html" class="">Security</a></li>
+        <li><a href="/docs.html" class="">Docs</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/commercial.html" class="">Commercial</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.4.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="ec-page-head">
+      <div class="ec-wrap">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Developers · 5-Minute Onboarding</div>
+        <h1>Install, sign, export, and verify in five minutes</h1>
+        <p class="lead">Every command and snippet below targets the actual released <code>EstCheck v0.4.0</code> interface — Python 3.11+, zero external accounts, and offline verification out of the box.</p>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Step 1 · Install</div>
+            <h2 style="margin-top:8px">Install from a fresh clone</h2>
+          </div>
+        </div>
+        <div class="ec-codebox" data-codebox>
+          <div class="ec-codebar">
+            <div class="ec-tabs">
+              <button type="button" class="ec-tab active" data-tab="install-core">Core (Python 3.11+)</button>
+              <button type="button" class="ec-tab" data-tab="install-mcp">With MCP Server</button>
+              <button type="button" class="ec-tab" data-tab="install-dev">Development &amp; Audit</button>
+            </div>
+            <button type="button" class="ec-copy-btn" data-copy-active>Copy</button>
+          </div>
+          <div class="ec-code-pane active" data-pane="install-core"><pre><code>git clone https://github.com/ultiwrite/estcheck-oss.git
+cd estcheck-oss
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install .</code></pre></div>
+          <div class="ec-code-pane" data-pane="install-mcp"><pre><code>git clone https://github.com/ultiwrite/estcheck-oss.git
+cd estcheck-oss
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install ".[mcp]"</code></pre></div>
+          <div class="ec-code-pane" data-pane="install-dev"><pre><code>git clone https://github.com/ultiwrite/estcheck-oss.git
+cd estcheck-oss
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+PYTHONDONTWRITEBYTECODE=1 python3 ops/run_tests.py --timeout 90</code></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ec-section ec-section-alt">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Step 2 · Standalone Offline Verification</div>
+            <h2 style="margin-top:8px">Verify synthetic artifacts before writing any code</h2>
+            <p>Confirm both the zero-EstCheck-import export verifier and the Python-stdlib-only Evidence Pack verifier on the bundled synthetic records.</p>
+          </div>
+        </div>
+        <div class="ec-grid-2">
+          <div class="ec-codebox" data-codebox>
+            <div class="ec-codebar">
+              <div class="ec-tabs"><button type="button" class="ec-tab active" data-tab="v1">Clean-Room Export Verifier</button></div>
+              <button type="button" class="ec-copy-btn" data-copy-active>Copy</button>
+            </div>
+            <div class="ec-code-pane active" data-pane="v1"><pre><code># Verify bundled 8-record synthetic ledger using out-of-band key
+estcheck-verify examples/sample-ledger/evidence-export.json \
+  --public-key examples/sample-ledger/collector_public_key.pem
+
+# Run the complete 10-step offline lifecycle &amp; tamper test
+python3 examples/quickstart_walkthrough.py</code></pre></div>
+            <div class="ec-code-output"><span class="ok">exit 0</span> · 8/8 records authenticated · 10/10 walkthrough steps passed</div>
+          </div>
+
+          <div class="ec-codebox" data-codebox>
+            <div class="ec-codebar">
+              <div class="ec-tabs"><button type="button" class="ec-tab active" data-tab="v2">Stdlib-Only Evidence Pack Verifier</button></div>
+              <button type="button" class="ec-copy-btn" data-copy-active>Copy</button>
+            </div>
+            <div class="ec-code-pane active" data-pane="v2"><pre><code># Zero third-party dependencies — Python 3 stdlib only (+ optional openssl for RFC 3161)
+(cd offers/samples/estcheck-pack &amp;&amp; python3 verify.py)</code></pre></div>
+            <div class="ec-code-output"><span class="ok">34/34 checks passed</span> · SHA-256 digests + Ed25519 + Sectigo RFC 3161 TSA verified</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Step 3 · Integration Examples</div>
+            <h2 style="margin-top:8px">Python, CLI, REST API, Docker, and MCP</h2>
+            <p>Every snippet below calls real modules and endpoints present in <code>v0.4.0</code>.</p>
+          </div>
+        </div>
+
+        <div class="ec-codebox" data-codebox>
+          <div class="ec-codebar">
+            <div class="ec-tabs" role="tablist">
+              <button type="button" class="ec-tab active" data-tab="ex-python" role="tab" aria-selected="true">Python Library</button>
+              <button type="button" class="ec-tab" data-tab="ex-cli" role="tab" aria-selected="false">CLI Workflow</button>
+              <button type="button" class="ec-tab" data-tab="ex-rest" role="tab" aria-selected="false">REST API</button>
+              <button type="button" class="ec-tab" data-tab="ex-docker" role="tab" aria-selected="false">Docker</button>
+              <button type="button" class="ec-tab" data-tab="ex-mcp" role="tab" aria-selected="false">MCP Server</button>
+            </div>
+            <button type="button" class="ec-copy-btn" data-copy-active>Copy</button>
+          </div>
+
+          <div class="ec-code-pane active" data-pane="ex-python"><pre><code>import tempfile
+from pathlib import Path
+from estcheck import anchor, cleanroom, merkle
+from estcheck.ledger import Ledger
+
+with tempfile.TemporaryDirectory() as tmp:
+    home = Path(tmp)
+    with Ledger(db_path=home / "ledger.db", keys_dir=home / "keys") as ledger:
+        # 1. Auto-generates an independent Ed25519 keypair in home/keys/
+        pub_pem = ledger.keys.public_key_pem()
+        (home / "pinned.pub.pem").write_text(pub_pem, encoding="utf-8")
+
+        # 2. Append a canonicalized, hash-chained, Ed25519-signed observation
+        row = ledger.append_observation(
+            "acme-payments.example",
+            "surface:pricing",
+            {"url": "https://acme-payments.example/pricing", "plan": "Pro", "usd_month": 49},
+            evidence_quality="web",
+            observed_at="2026-12-24T12:00:00Z",
+        )
+
+        # 3. Anchor signed head commitment &amp; export (public keys only)
+        anchor.anchor_head(ledger, destinations=["local"])
+        export_path = home / "evidence-export.json"
+        cleanroom.export_ledger(ledger, export_path)
+
+        # 4. Generate &amp; verify RFC 6962 Merkle inclusion proof
+        leaves = [o["record_hash"] for o in ledger.observations()]
+        proof = merkle.inclusion_proof(leaves, 0)
+        res = merkle.verify_inclusion(
+            leaf=row["record_hash"],
+            leaf_index=proof["leaf_index"],
+            tree_size=proof["tree_size"],
+            audit_path=proof["audit_path"],
+            expected_root=proof["merkle_root"],
+        )
+        assert res["ok"] is True</code></pre></div>
+
+          <div class="ec-code-pane" data-pane="ex-cli"><pre><code>export ESTCHECK_HOME="$PWD/my-estcheck-node"
+
+# Observe a domain and append signed records (creates local Ed25519 keypair)
+estcheck seed example.com
+
+# Verify local SHA-256 chain, Ed25519 signatures, and anchor discipline
+estcheck verify
+
+# Issue a signed Evidence Receipt and verify with only the public key
+estcheck receipt example.com --out receipt.json
+estcheck verify-receipt receipt.json \
+  --public-key "$ESTCHECK_HOME/keys/collector_ed25519.pub.pem"
+
+# Export ledger (never exports private key) and verify offline
+estcheck export --out evidence-export.json
+estcheck-verify evidence-export.json \
+  --public-key "$ESTCHECK_HOME/keys/collector_ed25519.pub.pem"</code></pre></div>
+
+          <div class="ec-code-pane" data-pane="ex-rest"><pre><code># Issue a local API key and start the self-hosted HTTP server
+export ESTCHECK_HOME="$PWD/my-estcheck-node"
+estcheck key --label local-dev
+estcheck serve --host 127.0.0.1 --port 8080
+
+# Health, readiness, capabilities, and authenticated queries
+curl -s http://127.0.0.1:8080/live
+curl -s http://127.0.0.1:8080/v1/capabilities
+curl -s http://127.0.0.1:8080/v1/verify
+curl -s -H "X-API-Key: $ESTCHECK_API_KEY" \
+  "http://127.0.0.1:8080/v1/evidence?domain=acme-payments.example"
+curl -s -H "X-API-Key: $ESTCHECK_API_KEY" \
+  "http://127.0.0.1:8080/v1/receipt?domain=acme-payments.example"</code></pre></div>
+
+          <div class="ec-code-pane" data-pane="ex-docker"><pre><code># Build and run a self-hosted instance with persistent volume storage
+cp .env.example .env
+docker compose up --build -d
+
+# Verify liveness &amp; OpenAPI capabilities
+curl -s http://127.0.0.1:8080/live
+curl -s http://127.0.0.1:8080/v1/capabilities
+
+# Run clean-room verification inside the container image
+docker run --rm estcheck:0.4.0 \
+  estcheck-verify /app/examples/sample-ledger/evidence-export.json \
+  --public-key /app/examples/sample-ledger/collector_public_key.pem</code></pre></div>
+
+          <div class="ec-code-pane" data-pane="ex-mcp"><pre><code>{
+  "mcpServers": {
+    "estcheck": {
+      "command": "estcheck-mcp",
+      "env": {
+        "ESTCHECK_HOME": "/absolute/path/to/estcheck-home"
+      }
+    }
+  }
+}</code></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ec-section ec-section-alt">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Command Reference</div>
+            <h2 style="margin-top:8px">Primary CLI entry points</h2>
+          </div>
+          <a class="ec-btn ec-btn-secondary" href="/docs.html">Full documentation index →</a>
+        </div>
+        <div class="ec-table-wrap">
+          <table class="ec-table">
+            <thead>
+              <tr><th>Command</th><th>Purpose</th><th>Requires Server?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>estcheck observe &lt;domain&gt;</code></td><td>Capture public signals, canonicalize, hash-chain, and sign with local Ed25519 key</td><td>No (local SQLite)</td></tr>
+              <tr><td><code>estcheck verify</code></td><td>Recompute SHA-256 chain and Ed25519 v2 signatures over local ledger</td><td>No</td></tr>
+              <tr><td><code>estcheck export --out file.json</code></td><td>Export ledger observations, anchors, and public keys (never private key)</td><td>No</td></tr>
+              <tr><td><code>estcheck-verify file.json --public-key key.pem</code></td><td>Zero-EstCheck-import clean-room verification + rollback check via <code>--published-heads</code></td><td>No (offline)</td></tr>
+              <tr><td><code>estcheck receipt &lt;domain&gt; --out r.json</code></td><td>Issue a signed, portable Evidence Receipt with explicit abstention fields</td><td>No</td></tr>
+              <tr><td><code>estcheck anchor-commit</code> / <code>anchor-stamp</code></td><td>Publish signed head commitments and attach RFC 3161 TSA timestamps</td><td>TSA optional</td></tr>
+              <tr><td><code>estcheck backup</code> / <code>restore</code></td><td>Create consistent SQLite backup and restore in verify-only custody mode</td><td>No</td></tr>
+              <tr><td><code>estcheck serve</code> / <code>estcheck-mcp</code></td><td>Run self-hosted OpenAPI 3.1 HTTP server or stdio MCP server for AI agents</td><td>Local bind</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg><span>EstCheck</span></a>
+          <p style="margin-top:12px;max-width:36ch;font-size:13.5px;color:var(--ink-3)">Open-source evidence integrity and independent verification infrastructure. Evidence should outlive the system that created it.</p>
+          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Apache-2.0 · Copyright 2026 DWS Offshore Fund</p>
+        </div>
+        <div>
+          <h4>Infrastructure</h4>
+          <ul>
+            <li><a href="/protocol.html">Protocol &amp; Lifecycle</a></li>
+            <li><a href="/verify.html">Interactive Verifier</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/use-cases.html">Use Cases</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="/developers.html">5-Minute Quickstart</a></li>
+            <li><a href="/docs.html">Documentation Hub</a></li>
+            <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+            <li><a href="/llms.txt">llms.txt Discovery</a></li>
+            <li><a href="/.well-known/agent.json">Agent Card JSON</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/commercial.html">Commercial Pathways</a></li>
+            <li><a href="/methodology.html">Methodology &amp; Semantics</a></li>
+            <li><a href="/pricing-history-pack.html">Evidence Pack Format</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (v0.4.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>No endpoint, receipt, or verification result authorizes a transaction (<code>action_authorised: false</code>). Published terms cited, not legal advice.</span>
+        <span>Best-effort open-source maintenance · No implied commercial SLA</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

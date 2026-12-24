@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "name": "EstCheck",
+  "version": "0.4.0",
+  "license": "Apache-2.0",
+  "description": "Open-source evidence integrity and independent verification infrastructure for digital systems and autonomous agents.",
+  "homepage": "https://estcheck.com/",
+  "repository": "https://github.com/ultiwrite/estcheck-oss",
+  "documentation": "https://estcheck.com/docs",
+  "openapi_spec": "https://estcheck.com/openapi.json",
+  "llms_txt": "https://estcheck.com/llms.txt",
+  "interactive_verifier": "https://estcheck.com/verify",
+  "invariants": {
+    "action_authorised": false,
+    "offline_verification": true,
+    "cryptography": [
+      "SHA-256",
+      "Ed25519-v2",
+      "RFC-6962-Merkle",
+      "RFC-3161-TSA",
+      "AES-256-GCM"
+    ]
+  },
+  "install": {
+    "python": "pip install .",
+    "python_mcp": "pip install \".[mcp]\"",
+    "cli_entrypoints": [
+      "estcheck",
+      "estcheck-verify",
+      "estcheck-mcp"
+    ]
+  },
+  "mcp": {
+    "transport": "stdio",
+    "command": "estcheck-mcp",
+    "tools": [
+      "estcheck_counterparty",
+      "estcheck_history",
+      "estcheck_propositions",
+      "estcheck_comparison",
+      "estcheck_changes",
+      "estcheck_evidence_bundle",
+      "estcheck_outcomes",
+      "estcheck_commitments",
+      "estcheck_attestation",
+      "estcheck_attestations",
+      "estcheck_profiles",
+      "estcheck_assess",
+      "estcheck_policy",
+      "estcheck_product",
+      "estcheck_monitors",
+      "estcheck_receipt"
+    ]
+  },
+  "synthetic_demo_artifacts": {
+    "evidence_export": "https://estcheck.com/assets/sample-ledger.json",
+    "public_key_pem": "https://estcheck.com/assets/collector_public_key.pem",
+    "merkle_inclusion_proof": "https://estcheck.com/assets/merkle-inclusion-proof.json"
+  }
+}

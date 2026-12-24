@@ -1,0 +1,23 @@
+name: Feature Proposal
+description: Suggest an improvement to EstCheck's evidence integrity, verification, or interop capabilities
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        EstCheck is maintained on a best-effort basis with no roadmap or support SLA.
+        Proposals that preserve cryptographic verification discipline and avoid adding unnecessary dependencies are most likely to fit.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What concrete verification, custody, or interop problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed design
+      description: Describe the proposed interface, trust-boundary impact, and how it can be tested.
+    validations:
+      required: true

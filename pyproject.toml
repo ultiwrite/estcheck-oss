@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "estcheck"
+version = "0.4.0"
+description = "Open evidence integrity and verification infrastructure: append-only signed ledgers, RFC 6962 Merkle proofs, RFC 3161/OTS anchoring, and clean-room verification."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "DWS Offshore Fund" },
+]
+keywords = [
+    "evidence-integrity",
+    "cryptographic-verification",
+    "merkle-proofs",
+    "ed25519",
+    "rfc3161",
+    "rfc6962",
+    "agentic-commerce",
+    "provenance",
+    "audit-trail",
+    "mcp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Archiving",
+]
+dependencies = [
+    "cryptography>=42.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.0.0",
+]
+dev = [
+    "mcp>=1.0.0",
+    "pip-audit>=2.7.0",
+]
+
+[project.scripts]
+estcheck = "estcheck.cli:main"
+estcheck-verify = "verify_export:main"
+estcheck-mcp = "estcheck.mcp_server:main"
+
+[project.urls]
+Homepage = "https://estcheck.com"
+Repository = "https://github.com/ultiwrite/estcheck-oss"
+Documentation = "https://estcheck.com/docs"
+Issues = "https://github.com/ultiwrite/estcheck-oss/issues"
+Changelog = "https://github.com/ultiwrite/estcheck-oss/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+py-modules = ["ledger", "verify_export", "check"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["estcheck*"]

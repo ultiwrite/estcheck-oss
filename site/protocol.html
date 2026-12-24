@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protocol & Architecture — EstCheck</title>
+  <meta name="description" content="Nine-stage cryptographic evidence lifecycle, RFC 6962 Merkle proofs, Ed25519 v2 signatures, RFC 3161 timestamping, and formal verification boundaries.">
+  <link rel="canonical" href="https://estcheck.com/protocol">
+  <meta property="og:title" content="Protocol & Architecture — EstCheck">
+  <meta property="og:description" content="Nine-stage cryptographic evidence lifecycle, RFC 6962 Merkle proofs, Ed25519 v2 signatures, RFC 3161 timestamping, and formal verification boundaries.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/protocol">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.4.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/developers.html" class="">Developers</a></li>
+          <li><a href="/protocol.html" class="active">Protocol</a></li>
+          <li><a href="/verify.html" class="">Verify</a></li>
+          <li><a href="/agents.html" class="">AI Agents</a></li>
+          <li><a href="/use-cases.html" class="">Use Cases</a></li>
+          <li><a href="/security.html" class="">Security</a></li>
+          <li><a href="/docs.html" class="">Docs</a></li>
+          <li><a href="/open-source.html" class="">Open Source</a></li>
+          <li><a href="/commercial.html" class="">Commercial</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/developers.html" class="">Developers</a></li>
+        <li><a href="/protocol.html" class="active">Protocol</a></li>
+        <li><a href="/verify.html" class="">Verify</a></li>
+        <li><a href="/agents.html" class="">AI Agents</a></li>
+        <li><a href="/use-cases.html" class="">Use Cases</a></li>
+        <li><a href="/security.html" class="">Security</a></li>
+        <li><a href="/docs.html" class="">Docs</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/commercial.html" class="">Commercial</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.4.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="ec-page-head">
+      <div class="ec-wrap">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Protocol Specification · EstCheck v0.4.0</div>
+        <h1>How evidence remains verifiable after its producer disappears</h1>
+        <p class="lead">EstCheck separates what can be proven mathematically from what requires human or institutional judgment. Below is the exact 9-stage lifecycle, its cryptographic primitives, and the boundary between independent verification and trusting an API.</p>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Evidence Lifecycle Diagram</div>
+            <h2 style="margin-top:8px">Observation to independent verification</h2>
+          </div>
+          <a class="ec-btn ec-btn-secondary" href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/PROTOCOL.md" target="_blank" rel="noopener">Read docs/PROTOCOL.md →</a>
+        </div>
+        <div class="ec-diagram">
+          <svg viewBox="0 0 1080 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EstCheck 9-stage evidence lifecycle from Observation to Independent Verification">
+  <defs>
+    <marker id="ec-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#666960"/>
+    </marker>
+    <marker id="ec-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#115e49"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="230" fill="#ffffff"/>
+  <!-- Phase boundaries -->
+  <rect x="12" y="14" width="600" height="202" rx="3" fill="#f6f5f0" stroke="#dad7cd" stroke-width="1"/>
+  <text x="24" y="34" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#666960" letter-spacing="0.8">PRODUCER / COLLECTOR TRUST BOUNDARY (SELF-HOSTED)</text>
+
+  <rect x="630" y="14" width="438" height="202" rx="3" fill="#e6f2ee" stroke="#9ecbc0" stroke-width="1"/>
+  <text x="642" y="34" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#115e49" letter-spacing="0.8">INDEPENDENT VERIFICATION BOUNDARY (ZERO PRODUCER TRUST)</text>
+
+  <!-- Row 1: stages 1..5 -->
+  <g font-family="IBM Plex Sans, sans-serif">
+    <rect x="24" y="52" width="104" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
+    <text x="32" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">01</text>
+    <text x="32" y="87" font-size="12" font-weight="600" fill="#141513">Observation</text>
+    <text x="32" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Raw payload</text>
+
+    <line x1="128" y1="81" x2="144" y2="81" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
+
+    <rect x="146" y="52" width="104" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
+    <text x="154" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">02</text>
+    <text x="154" y="87" font-size="12" font-weight="600" fill="#141513">Canonical</text>
+    <text x="154" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Sorted JSON</text>
+
+    <line x1="250" y1="81" x2="266" y2="81" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
+
+    <rect x="268" y="52" width="104" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
+    <text x="276" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">03</text>
+    <text x="276" y="87" font-size="12" font-weight="600" fill="#141513">Digest</text>
+    <text x="276" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">SHA-256 link</text>
+
+    <line x1="372" y1="81" x2="388" y2="81" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
+
+    <rect x="390" y="52" width="104" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
+    <text x="398" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">04</text>
+    <text x="398" y="87" font-size="12" font-weight="600" fill="#141513">Signature</text>
+    <text x="398" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Ed25519 v2</text>
+
+    <line x1="494" y1="81" x2="508" y2="81" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
+
+    <rect x="510" y="52" width="90" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
+    <text x="518" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">05</text>
+    <text x="518" y="87" font-size="11.5" font-weight="600" fill="#141513">Ledger</text>
+    <text x="518" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Append-only</text>
+
+    <!-- Connector down & across -->
+    <path d="M 555 110 L 555 166 L 516 166" fill="none" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
+
+    <!-- Stage 06 inside producer box bottom -->
+    <rect x="310" y="136" width="204" height="62" rx="2" fill="#ffffff" stroke="#115e49" stroke-width="1.2"/>
+    <text x="320" y="154" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">06 · COMMITMENT</text>
+    <text x="320" y="171" font-size="12" font-weight="600" fill="#141513">RFC 6962 Root &amp; Signed Head</text>
+    <text x="320" y="186" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">0x00/0x01 Merkle + Anchor v2</text>
+
+    <!-- Custody branch on bottom-left -->
+    <rect x="24" y="136" width="254" height="62" rx="2" fill="#ffffff" stroke="#dad7cd" stroke-dasharray="4 3"/>
+    <text x="34" y="154" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#666960">RECOVERY CUSTODY</text>
+    <text x="34" y="171" font-size="12" font-weight="600" fill="#141513">AES-256-GCM Off-Box Snapshots</text>
+    <text x="34" y="186" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Local / HTTPS / R2 / B2 → Verify-only restore</text>
+    <line x1="310" y1="167" x2="280" y2="167" stroke="#666960" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#ec-arr)"/>
+
+    <!-- Crossing trust boundary: 06 -> 07 -> 08 -> 09 -->
+    <path d="M 514 167 L 642 167 L 642 81 L 648 81" fill="none" stroke="#115e49" stroke-width="1.5" marker-end="url(#ec-arr-g)"/>
+
+    <rect x="650" y="52" width="128" height="62" rx="2" fill="#ffffff" stroke="#115e49"/>
+    <text x="659" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">07 · WITNESS</text>
+    <text x="659" y="87" font-size="12" font-weight="600" fill="#141513">External Timestamp</text>
+    <text x="659" y="102" font-family="IBM Plex Mono, monospace" font-size="9" fill="#444740">RFC 3161 / OTS</text>
+
+    <line x1="778" y1="83" x2="796" y2="83" stroke="#115e49" stroke-width="1.4" marker-end="url(#ec-arr-g)"/>
+
+    <rect x="798" y="52" width="124" height="62" rx="2" fill="#ffffff" stroke="#115e49"/>
+    <text x="807" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">08 · EXPORT</text>
+    <text x="807" y="87" font-size="12" font-weight="600" fill="#141513">Portable Artifact</text>
+    <text x="807" y="102" font-family="IBM Plex Mono, monospace" font-size="9" fill="#444740">JSON / Receipt / Pack</text>
+
+    <line x1="922" y1="83" x2="938" y2="83" stroke="#115e49" stroke-width="1.4" marker-end="url(#ec-arr-g)"/>
+
+    <rect x="940" y="52" width="116" height="146" rx="2" fill="#121413" stroke="#115e49" stroke-width="1.5"/>
+    <text x="949" y="72" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4ade80">09 · VERIFY</text>
+    <text x="949" y="92" font-size="12.5" font-weight="600" fill="#ffffff">Independent</text>
+    <text x="949" y="108" font-size="12.5" font-weight="600" fill="#ffffff">Verification</text>
+    <text x="949" y="132" font-family="IBM Plex Mono, monospace" font-size="9" fill="#939c96">Pinned pubkey</text>
+    <text x="949" y="146" font-family="IBM Plex Mono, monospace" font-size="9" fill="#939c96">Offline CLI /</text>
+    <text x="949" y="160" font-family="IBM Plex Mono, monospace" font-size="9" fill="#939c96">Browser WebCrypto</text>
+    <text x="949" y="182" font-family="IBM Plex Mono, monospace" font-size="9" fill="#4ade80">0 server calls</text>
+
+    <!-- Bottom verification note inside independent zone -->
+    <rect x="650" y="136" width="272" height="62" rx="2" fill="#ffffff" stroke="#9ecbc0"/>
+    <text x="660" y="155" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">SURVIVES PRODUCER SHUTDOWN</text>
+    <text x="660" y="172" font-size="11.5" fill="#141513">Verifier imports zero EstCheck code.</text>
+    <text x="660" y="187" font-family="IBM Plex Mono, monospace" font-size="9" fill="#444740">verify_export.py · verify.py (stdlib only)</text>
+  </g>
+</svg>
+        </div>
+
+        <div class="ec-table-wrap" style="margin-top:28px">
+          <table class="ec-table">
+            <thead>
+              <tr><th>Stage</th><th>Construction</th><th>Guarantee Established</th><th>Not Established</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>01 · Observation</strong></td>
+                <td>Structured capture with <code>observed_at</code>, source class, HTTP status, and explicit <code>negative_evidence</code></td>
+                <td>Captures exact raw bytes observed and explicitly records silence or failures</td>
+                <td>That the remote publisher stated truthful facts</td>
+              </tr>
+              <tr>
+                <td><strong>02 · Canonical Representation</strong></td>
+                <td>Sorted-key UTF-8 JSON (<code>separators=(",",":")</code>, duplicate keys rejected)</td>
+                <td>Deterministic byte sequence across Python, JS, and independent verifiers</td>
+                <td>Semantic equivalence of unstructured natural language</td>
+              </tr>
+              <tr>
+                <td><strong>03 · Digest</strong></td>
+                <td><code>SHA-256(prev_hash || canonical_json(body))</code></td>
+                <td>Any single-bit mutation invalidates the record hash and all subsequent links</td>
+                <td>Origin identity without a signature</td>
+              </tr>
+              <tr>
+                <td><strong>04 · Signature</strong></td>
+                <td>Ed25519 over <code>SHA-256("estcheck:observation:v2:" || record_hash)</code></td>
+                <td>Authenticates that the holder of <code>key_id</code> signed this exact digest</td>
+                <td>That the signer acted honestly or checked external facts</td>
+              </tr>
+              <tr>
+                <td><strong>05 · Append-Only Ledger</strong></td>
+                <td>Single-writer SQLite (<code>BEGIN IMMEDIATE</code>) chain from 64-zero genesis</td>
+                <td>Ordered linear log resisting silent in-place mutation</td>
+                <td>Split-view / rollback resistance without external witness</td>
+              </tr>
+              <tr>
+                <td><strong>06 · Commitment</strong></td>
+                <td>RFC 6962 Merkle Tree (<code>0x00</code> leaf, <code>0x01</code> node) + signed Anchor v2 statement</td>
+                <td>Logarithmic inclusion proofs and RFC 9162 append-only consistency proofs</td>
+                <td>Completeness across omitted records (selective disclosure)</td>
+              </tr>
+              <tr>
+                <td><strong>07 · External Witness / Timestamp</strong></td>
+                <td>RFC 3161 TSA token (<code>.tsr</code>) and/or OpenTimestamps calendar attestation</td>
+                <td>Committed bytes existed prior to witness <code>gen_time</code></td>
+                <td>Time of underlying real-world event before capture</td>
+              </tr>
+              <tr>
+                <td><strong>08 · Portable Evidence Artifact</strong></td>
+                <td><code>evidence-export.json</code>, signed Receipts, or stdlib-verifiable Evidence Packs</td>
+                <td>Self-contained exchange without shared databases or live API dependency</td>
+                <td>Public-key trust distribution (keys must be pinned out of band)</td>
+              </tr>
+              <tr>
+                <td><strong>09 · Independent Verification</strong></td>
+                <td><code>verify_export.py</code> (zero EstCheck imports), <code>verify.py</code> (stdlib only), or browser WebCrypto</td>
+                <td>Relying party independently validates hashes, signatures, anchors, and proofs</td>
+                <td>Transaction authorization (<code>action_authorised: false</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="ec-section ec-section-alt">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Formal Distinctions</div>
+            <h2 style="margin-top:8px">Seven properties that must never be conflated</h2>
+          </div>
+        </div>
+        <div class="ec-table-wrap">
+          <table class="ec-table">
+            <thead>
+              <tr><th>Property</th><th>Precise Meaning in EstCheck</th><th>Mechanism</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Evidence integrity</strong></td><td>Bytes have not changed since capture and sealing</td><td>Canonical JSON + SHA-256 record &amp; file digests</td></tr>
+              <tr><td><strong>Authenticity</strong></td><td>A specific cryptographic key signed this record or commitment</td><td>Domain-separated Ed25519 v2 + out-of-band pinned <code>key_id</code></td></tr>
+              <tr><td><strong>Provenance</strong></td><td>How and when an observation was acquired (<code>live_observed</code>, <code>independently_archived</code>, <code>retrospectively_reconstructed</code>)</td><td>Explicit provenance labels; archived data is never masked as live</td></tr>
+              <tr><td><strong>Temporal anchoring</strong></td><td>Upper bound proving bytes existed before a third-party timestamp</td><td>RFC 3161 TSA tokens (<code>manifest.json.tsr</code>) &amp; OpenTimestamps</td></tr>
+              <tr><td><strong>Append-only consistency</strong></td><td>Newer ledger states strictly extend older committed heads without rewriting history</td><td>Hash chain + RFC 6962 consistency proofs + external published heads</td></tr>
+              <tr><td><strong>Custody</strong></td><td>Durability and recoverability of the ledger outside the primary host</td><td>AES-256-GCM encrypted off-box snapshots + verify-only restore boot</td></tr>
+              <tr><td><strong>Independent verification</strong></td><td>Any third party validates claims locally without executing issuer code or trusting issuer servers</td><td><code>verify_export.py</code>, stdlib <code>verify.py</code>, WebCrypto verifier</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Architectural Contrast</div>
+            <h2 style="margin-top:8px">Why independent verification differs from trusting an API response</h2>
+          </div>
+        </div>
+        <div class="ec-grid-2">
+          <div class="ec-panel">
+            <span class="ec-tag caution">TYPICAL HOSTED API RESPONSE</span>
+            <h3 style="margin-top:12px">Trust the operator forever</h3>
+            <p style="margin-top:8px">When a service returns <code>{"verified": true}</code> over HTTPS, TLS only proves the server sent those bytes right now. If the operator edits its database next month, changes ownership, or shuts down, no third party can independently re-verify what was previously shown.</p>
+          </div>
+          <div class="ec-panel" style="border-color:var(--accent-border)">
+            <span class="ec-tag pass">ESTCHECK PORTABLE ARTIFACT</span>
+            <h3 style="margin-top:12px">Verify offline decades later</h3>
+            <p style="margin-top:8px">An EstCheck export, receipt, or Evidence Pack carries canonical observation bytes, SHA-256 chain links, Ed25519 signatures, RFC 6962 Merkle paths, and optional RFC 3161 timestamps. Even if every EstCheck server goes offline permanently, any auditor with the pinned public key can re-verify every invariant locally.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg><span>EstCheck</span></a>
+          <p style="margin-top:12px;max-width:36ch;font-size:13.5px;color:var(--ink-3)">Open-source evidence integrity and independent verification infrastructure. Evidence should outlive the system that created it.</p>
+          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Apache-2.0 · Copyright 2026 DWS Offshore Fund</p>
+        </div>
+        <div>
+          <h4>Infrastructure</h4>
+          <ul>
+            <li><a href="/protocol.html">Protocol &amp; Lifecycle</a></li>
+            <li><a href="/verify.html">Interactive Verifier</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/use-cases.html">Use Cases</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="/developers.html">5-Minute Quickstart</a></li>
+            <li><a href="/docs.html">Documentation Hub</a></li>
+            <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+            <li><a href="/llms.txt">llms.txt Discovery</a></li>
+            <li><a href="/.well-known/agent.json">Agent Card JSON</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/commercial.html">Commercial Pathways</a></li>
+            <li><a href="/methodology.html">Methodology &amp; Semantics</a></li>
+            <li><a href="/pricing-history-pack.html">Evidence Pack Format</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (v0.4.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>No endpoint, receipt, or verification result authorizes a transaction (<code>action_authorised: false</code>). Published terms cited, not legal advice.</span>
+        <span>Best-effort open-source maintenance · No implied commercial SLA</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

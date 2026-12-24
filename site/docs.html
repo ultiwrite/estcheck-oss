@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — EstCheck</title>
+  <meta name="description" content="Complete documentation index for EstCheck v0.4.0: quickstart, cryptographic protocol, architecture, OpenAPI 3.1, MCP integration, backup and recovery.">
+  <link rel="canonical" href="https://estcheck.com/docs">
+  <meta property="og:title" content="Documentation — EstCheck">
+  <meta property="og:description" content="Complete documentation index for EstCheck v0.4.0: quickstart, cryptographic protocol, architecture, OpenAPI 3.1, MCP integration, backup and recovery.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/docs">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.4.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/developers.html" class="">Developers</a></li>
+          <li><a href="/protocol.html" class="">Protocol</a></li>
+          <li><a href="/verify.html" class="">Verify</a></li>
+          <li><a href="/agents.html" class="">AI Agents</a></li>
+          <li><a href="/use-cases.html" class="">Use Cases</a></li>
+          <li><a href="/security.html" class="">Security</a></li>
+          <li><a href="/docs.html" class="active">Docs</a></li>
+          <li><a href="/open-source.html" class="">Open Source</a></li>
+          <li><a href="/commercial.html" class="">Commercial</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/developers.html" class="">Developers</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/verify.html" class="">Verify</a></li>
+        <li><a href="/agents.html" class="">AI Agents</a></li>
+        <li><a href="/use-cases.html" class="">Use Cases</a></li>
+        <li><a href="/security.html" class="">Security</a></li>
+        <li><a href="/docs.html" class="active">Docs</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/commercial.html" class="">Commercial</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.4.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="ec-page-head">
+      <div class="ec-wrap">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Documentation Hub · v0.4.0</div>
+        <h1>Authoritative technical documentation</h1>
+        <p class="lead">Direct navigation into EstCheck's specifications, operational guides, API contracts, and executable examples in <code>ultiwrite/estcheck-oss</code>.</p>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-docs-layout">
+          <aside class="ec-docs-nav" aria-label="Documentation sections">
+            <div class="ec-docs-nav-title">Getting Started</div>
+            <ul>
+              <li><a href="#doc-quickstart">Quickstart Guide</a></li>
+              <li><a href="#doc-examples">Executable Examples</a></li>
+              <li><a href="#doc-deploy">Self-Hosted Deployment</a></li>
+            </ul>
+            <div class="ec-docs-nav-title">Core Specifications</div>
+            <ul>
+              <li><a href="#doc-protocol">Protocol &amp; Crypto</a></li>
+              <li><a href="#doc-architecture">System Architecture</a></li>
+              <li><a href="#doc-api">REST API &amp; OpenAPI 3.1</a></li>
+              <li><a href="#doc-agents">AI-Agent &amp; MCP Guide</a></li>
+            </ul>
+            <div class="ec-docs-nav-title">Operations &amp; Custody</div>
+            <ul>
+              <li><a href="#doc-backup">Backup &amp; Recovery</a></li>
+              <li><a href="#doc-interop">Read-Only Interop Boundary</a></li>
+              <li><a href="#doc-troubleshooting">Troubleshooting</a></li>
+            </ul>
+          </aside>
+
+          <div class="ec-docs-content">
+            <div id="doc-quickstart" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>docs/QUICKSTART.md</div>
+              <h2 style="margin-top:8px">Five-Minute Quickstart</h2>
+              <p style="margin-top:8px">Step-by-step installation from a fresh clone, offline verification of bundled synthetic records, generating independent Ed25519 keys, appending observations, and starting a local API node.</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener">Open docs/QUICKSTART.md on GitHub →</a> · <a href="/developers.html">View inline examples</a></p>
+            </div>
+
+            <div id="doc-protocol" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>docs/PROTOCOL.md</div>
+              <h2 style="margin-top:8px">Protocol &amp; Cryptographic Primitives</h2>
+              <p style="margin-top:8px">Exact byte-level definitions for canonical JSON serialization, SHA-256 record chaining, domain-separated Ed25519 v2 signing digests, Anchor v2 statements, RFC 6962 Merkle inclusion &amp; consistency proofs, and RFC 3161 / OpenTimestamps witnessing.</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/PROTOCOL.md" target="_blank" rel="noopener">Open docs/PROTOCOL.md on GitHub →</a> · <a href="/protocol.html">Visual lifecycle overview</a></p>
+            </div>
+
+            <div id="doc-architecture" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>docs/ARCHITECTURE.md</div>
+              <h2 style="margin-top:8px">System Architecture</h2>
+              <p style="margin-top:8px">Module layout across the 60 core Python modules in <code>estcheck/</code>, single-writer SQLite transaction serialization, key custody states, optional Cloudflare Workers edge collector (<code>deploy/cf-collector/</code>), and clean-room verifier separation.</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Open docs/ARCHITECTURE.md on GitHub →</a></p>
+            </div>
+
+            <div id="doc-api" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>docs/API.md · docs/openapi.json</div>
+              <h2 style="margin-top:8px">REST API &amp; OpenAPI 3.1 Specification</h2>
+              <p style="margin-top:8px">Authentication via per-key rate-limited <code>X-API-Key</code> headers, health/readiness endpoints (<code>/live</code>, <code>/ready</code>, <code>/health</code>, <code>/integrity</code>), evidence retrieval, policy evaluation, receipts, commitments, and Evidence Pack downloads.</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/API.md" target="_blank" rel="noopener">Open docs/API.md on GitHub →</a> · <a href="/openapi.json">Download openapi.json</a></p>
+            </div>
+
+            <div id="doc-agents" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>docs/AI-AGENT-INTEGRATION.md</div>
+              <h2 style="margin-top:8px">AI-Agent &amp; MCP Integration</h2>
+              <p style="margin-top:8px">Connecting stdio MCP clients to <code>estcheck-mcp</code>, handling abstention statuses safely, verifying receipts before downstream actions, and non-authorizing policy contracts (<code>action_authorised: false</code>).</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/AI-AGENT-INTEGRATION.md" target="_blank" rel="noopener">Open docs/AI-AGENT-INTEGRATION.md on GitHub →</a> · <a href="/agents.html">Agent patterns &amp; tool table</a></p>
+            </div>
+
+            <div id="doc-backup" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>docs/BACKUP-RECOVERY.md</div>
+              <h2 style="margin-top:8px">Encrypted Custody, Backup &amp; Verify-Only Recovery</h2>
+              <p style="margin-top:8px">Configuring AES-256-GCM off-box backups (local filesystem, generic HTTPS PUT, Cloudflare R2, Backblaze B2 via zero-dep AWS SigV4), verifying restored snapshots in verify-only mode, and running <code>ops/offbox_restore_proof.py</code>.</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/BACKUP-RECOVERY.md" target="_blank" rel="noopener">Open docs/BACKUP-RECOVERY.md on GitHub →</a></p>
+            </div>
+
+            <div id="doc-deploy" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>docs/DEPLOYMENT.md</div>
+              <h2 style="margin-top:8px">Self-Hosted &amp; Edge Deployment</h2>
+              <p style="margin-top:8px">Docker Compose configuration, environment variable reference (<code>.env.example</code>), Cloudflare Workers edge collector deployment (<code>deploy/cf-collector/</code>), and optional external clock worker (<code>deploy/mistral-clock/</code>).</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/DEPLOYMENT.md" target="_blank" rel="noopener">Open docs/DEPLOYMENT.md on GitHub →</a></p>
+            </div>
+
+            <div id="doc-interop" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>docs/INTEROP-BOUNDARY.md</div>
+              <h2 style="margin-top:8px">Read-Only Consumer Interop Boundary</h2>
+              <p style="margin-top:8px">Strict read-only evidence consumption boundaries and configurable anti-circular-trust disclosures (<code>ESTCHECK_AFFILIATE_CONSUMERS</code>) so downstream evaluators never silently mutate or launder ledger history.</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/INTEROP-BOUNDARY.md" target="_blank" rel="noopener">Open docs/INTEROP-BOUNDARY.md on GitHub →</a></p>
+            </div>
+
+            <div id="doc-examples" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>examples/</div>
+              <h2 style="margin-top:8px">Executable Examples &amp; Synthetic Corpus</h2>
+              <p style="margin-top:8px">Run <code>examples/quickstart_walkthrough.py</code> (complete 10-step offline verification &amp; recovery suite), <code>examples/api_client.py</code>, or inspect <code>examples/sample-ledger/</code> and <code>offers/samples/estcheck-pack/</code>.</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/examples/quickstart_walkthrough.py" target="_blank" rel="noopener">View quickstart_walkthrough.py →</a> · <a href="/verify.html">Verify sample in browser</a></p>
+            </div>
+
+            <div id="doc-troubleshooting" class="ec-panel">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>docs/TROUBLESHOOTING.md</div>
+              <h2 style="margin-top:8px">Troubleshooting Guide</h2>
+              <p style="margin-top:8px">Common fixes for <code>openssl</code> RFC 3161 availability, virtual environment <code>PATH</code> resolution, verify-only restored database behavior, and key rotation checks.</p>
+              <p style="margin-top:12px"><a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/TROUBLESHOOTING.md" target="_blank" rel="noopener">Open docs/TROUBLESHOOTING.md on GitHub →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg><span>EstCheck</span></a>
+          <p style="margin-top:12px;max-width:36ch;font-size:13.5px;color:var(--ink-3)">Open-source evidence integrity and independent verification infrastructure. Evidence should outlive the system that created it.</p>
+          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Apache-2.0 · Copyright 2026 DWS Offshore Fund</p>
+        </div>
+        <div>
+          <h4>Infrastructure</h4>
+          <ul>
+            <li><a href="/protocol.html">Protocol &amp; Lifecycle</a></li>
+            <li><a href="/verify.html">Interactive Verifier</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/use-cases.html">Use Cases</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="/developers.html">5-Minute Quickstart</a></li>
+            <li><a href="/docs.html">Documentation Hub</a></li>
+            <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+            <li><a href="/llms.txt">llms.txt Discovery</a></li>
+            <li><a href="/.well-known/agent.json">Agent Card JSON</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/commercial.html">Commercial Pathways</a></li>
+            <li><a href="/methodology.html">Methodology &amp; Semantics</a></li>
+            <li><a href="/pricing-history-pack.html">Evidence Pack Format</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (v0.4.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>No endpoint, receipt, or verification result authorizes a transaction (<code>action_authorised: false</code>). Published terms cited, not legal advice.</span>
+        <span>Best-effort open-source maintenance · No implied commercial SLA</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

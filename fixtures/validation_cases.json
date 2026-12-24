@@ -1,0 +1,4 @@
+[
+  {"domain": "target.com", "expected_flag": false, "note": "company predating its domain is normal; regression case for the founding-year false positive"},
+  {"domain": "perfectgift.com", "expected_flag": true, "note": "issuer claim contradicted when FDIC exact-name search finds nothing, or impossible founding claim"}
+]

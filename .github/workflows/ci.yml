@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Regression Suite (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and optional dependencies
+        run: pip install --upgrade pip && pip install ".[dev]"
+      - name: Asset-boundary and secret hygiene check
+        run: python3 ops/check_asset_boundary.py --json
+      - name: Run full unittest suite
+        run: python3 -m unittest discover -s tests -v
+      - name: Run 10-step independent verification walkthrough
+        run: python3 examples/quickstart_walkthrough.py --json
+      - name: Run REST API client walkthrough
+        run: python3 examples/api_client.py
+
+  fuzz:
+    name: Seeded Fuzz Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: Deterministic seeded fuzz (fixed seed 20261202)
+        run: python3 -m unittest tests.test_fuzz -v
+
+  security-and-packaging:
+    name: Security Scan & Clean Package Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Secret scan (private keys and tracked databases)
+        run: |
+          if git ls-files | grep -iE '\.(key|p12|pfx|db|sqlite|sqlite3)$'; then
+            echo "Prohibited key or database file tracked in Git"
+            exit 1
+          fi
+          if git grep -lE "BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY" -- ':!tests/' ':!ops/check_asset_boundary.py' 2>/dev/null; then
+            echo "Private key material committed"
+            exit 1
+          fi
+      - name: Build sdist and wheel
+        run: |
+          pip install --upgrade pip build twine
+          python3 -m build
+          twine check dist/*
+      - name: Verify clean wheel install and CLI entry points
+        run: |
+          python3 -m venv /tmp/clean-install
+          /tmp/clean-install/bin/pip install dist/*.whl
+          /tmp/clean-install/bin/estcheck-verify examples/sample-ledger/evidence-export.json \
+            --public-key examples/sample-ledger/collector_public_key.pem
+          /tmp/clean-install/bin/estcheck --help >/dev/null
+      - name: Dependency vulnerability audit
+        run: |
+          pip install ".[dev]"
+          pip-audit --desc on
+
+  docker:
+    name: Docker Image Build Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build container image
+        run: docker build -t estcheck:ci .
+      - name: Smoke-test container CLI
+        run: docker run --rm estcheck:ci --help >/dev/null

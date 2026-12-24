@@ -1,0 +1,122 @@
+{
+ "controls": [
+  {
+   "id": "control-cardcash",
+   "label": "matched_control_legitimate_exchange",
+   "note": "gift-card exchange, long-operating; CDX earliest snapshot 2001-04-04 (acquired 2026-12-03)",
+   "provenance": "retrospectively_reconstructed",
+   "subject": "cardcash.com"
+  },
+  {
+   "id": "control-perfectgift",
+   "label": "matched_control_legitimate_program_merchant",
+   "note": "CDX earliest 1999-01-25; domain registered 1997; founding worked example",
+   "provenance": "retrospectively_reconstructed",
+   "subject": "perfectgift.com"
+  },
+  {
+   "id": "control-suttonbank",
+   "label": "matched_control_issuer_node",
+   "note": "FDIC cert 5962 active; named issuer on PerfectGift agreement",
+   "provenance": "live_observed",
+   "subject": "suttonbank.com"
+  }
+ ],
+ "dev_cases": [
+  {
+   "event": "FL AG court shutdown, >$800K fines (news4jax 2026-03-30; complaints since 2019)",
+   "evidence_cutoff": "2026-03-30",
+   "id": "giftcarddeal-com",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_reconstruction_pending",
+   "subject": "giftcarddeal.com"
+  },
+  {
+   "event": "FTC TRO 2025-03-05, >= $14M, permanent ban Aug 2025",
+   "evidence_cutoff": "2025-03-05",
+   "id": "click-profit-ftc",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_identity_uncertain",
+   "subject": "Click Profit LLC (clickprofit.com domain UNVERIFIED \u2014 possible recycled domain; identity link not established)"
+  },
+  {
+   "event": "FTC Oct 2024 shutdown, >$12M",
+   "evidence_cutoff": "2024-10-01",
+   "id": "ecom-bizop-ftc-2024",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_reconstruction_pending",
+   "subject": "unnamed FTC biz-op defendants (name-churn)"
+  },
+  {
+   "event": "DOJ domain seizure (synthetic opioids)",
+   "evidence_cutoff": "indictment_unseal_date",
+   "id": "eworldtrade",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_anticipated_miss",
+   "subject": "eWorldTrade"
+  },
+  {
+   "event": "DOJ seizure since ~2016 operation",
+   "evidence_cutoff": "seizure_date",
+   "id": "popeyetools",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_anticipated_miss_long_tenure",
+   "subject": "PopeyeTools"
+  }
+ ],
+ "frozen_at": "2026-12-03T17:10:25Z",
+ "heldout_cases": [
+  {
+   "event": "Jan 2025 international seizure",
+   "evidence_cutoff": "2025-01-29",
+   "id": "cracked-nulled-sellix",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_node_case",
+   "subject": "Cracked/Nulled/Sellix/StarkRDP"
+  },
+  {
+   "event": "FTC $46M settlement Aug 2025",
+   "evidence_cutoff": "2025-08",
+   "id": "apple-giftcard-46m",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_tier1_node",
+   "subject": "Apple (issuer node)"
+  },
+  {
+   "event": "FTC $10M settlement 2025-06-20 (2013-2018 conduct)",
+   "evidence_cutoff": "2025-06-20",
+   "id": "walmart-ftc-10m",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_anticipated_miss_by_scope",
+   "subject": "Walmart money-transfer service"
+  },
+  {
+   "event": "DOJ Nov 2025 (~42 FL stores, 2024)",
+   "evidence_cutoff": "2025-11",
+   "id": "doj-counterfeit-cards",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_out_of_scope_blind_spot",
+   "subject": "physical gift-card tampering rings"
+  },
+  {
+   "event": "FTC Sept 2024 forfeiture + bans",
+   "evidence_cutoff": "2024-09",
+   "id": "legion-media-ftc-2024",
+   "label": "adverse_public_enforcement",
+   "provenance": "retrospectively_reconstructed",
+   "status": "manifest_frozen_entity_graph_case",
+   "subject": "Legion Media/KP Commerce/Pinnacle Payments"
+  }
+ ],
+ "manifest_version": 1,
+ "method": "Addendum 2 A.7: diverse failure mechanisms, matched surviving controls, frozen evidence cutoffs, separate FP/FN/lead-time/abstention metrics; no tuning against this corpus afterward"
+}

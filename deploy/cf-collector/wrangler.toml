@@ -1,0 +1,34 @@
+# EstCheck Autonomous Collector — Cloudflare Workers Reference Configuration
+# Before deploying, create your own D1 database and R2 bucket:
+#   wrangler d1 create estcheck-ledger
+#   wrangler r2 bucket create estcheck-custody
+#   wrangler secret put ESTCHECK_SIGNING_SEED_B64
+#   wrangler secret put ESTCHECK_BACKUP_KEY_HEX
+#   wrangler secret put ESTCHECK_ADMIN_TOKEN
+# Then replace REPLACE_WITH_YOUR_D1_DATABASE_ID below with the UUID printed by Wrangler.
+
+name = "estcheck-collector"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+# Ticks every 15 minutes unattended; adaptive per-surface cadence selects only due targets.
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "estcheck-ledger"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "CUSTODY_BUCKET"
+bucket_name = "estcheck-custody"
+
+[vars]
+LINEAGE_NAME = "estcheck-cf-collector"
+MAX_TARGETS_PER_TICK = "8"
+LEASE_TTL_SECONDS = "600"
+EXPECTED_HEARTBEAT_MINUTES = "30"
+COLLECTOR_USER_AGENT = "EstCheckCollector/0.4 (+https://github.com/ultiwrite/estcheck-oss; public policy archival)"
+CUSTODY_BUCKET_LABEL = "configured-r2-bucket (prefix custody/)"

@@ -1,0 +1,22 @@
+EstCheck
+Copyright 2026 DWS Offshore Fund
+
+This product includes software developed for EstCheck and released under the
+Apache License, Version 2.0.
+
+Implemented public specifications and standards:
+- RFC 6962 / RFC 9162 (Certificate Transparency Merkle Hash Tree inclusion and
+  consistency proofs) — implemented in estcheck/merkle.py and
+  deploy/cf-collector/src/crypto.js.
+- RFC 8032 (Edwards-Curve Digital Signature Algorithm — Ed25519 verification) —
+  standalone standard-library verification implemented in
+  packaging/verify_standalone.py.
+- RFC 3161 (Internet X.509 Public Key Infrastructure Time-Stamp Protocol) —
+  client query/verification wrapper implemented in estcheck/timestamp.py and
+  ops/verify_anchor.py.
+- AWS Signature Version 4 (HMAC-SHA256 S3-compatible request signing) —
+  implemented in estcheck/s3_custody.py.
+
+Third-party runtime dependencies are NOT vendored into this repository and are
+installed separately under their respective open-source licenses. See
+THIRD-PARTY-LICENSES.md for the full dependency and compatibility inventory.

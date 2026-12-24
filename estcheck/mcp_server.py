@@ -1,0 +1,293 @@
+import json
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from estcheck import comparison, config, engine, entities, receipt
+from estcheck.ledger import Ledger
+
+
+def counterparty_payload(domain: str) -> dict:
+    with Ledger() as ledger:
+        v = engine.verify_domain(ledger, domain)
+        v["tenure_summary"] = entities.tenure_report(ledger, domain)
+        v["evidence_references"] = v.get("sources", {})
+        v["provenance"] = sorted({o["provenance_class"] for o in ledger.observations(domain=domain)})
+        return v
+
+
+def receipt_payload(receipt_id: str) -> str:
+    key = os.environ.get("ESTCHECK_MCP_RECEIPT_API_KEY")
+    if not key:
+        return json.dumps({"error": "receipt retrieval is not configured"})
+    with Ledger() as ledger:
+        status, payload = receipt.read_delivered_receipt(ledger, receipt_id, key)
+        return payload if status == 200 else json.dumps(payload)
+
+
+def _register_receipt_tool(server):
+    if os.environ.get("ESTCHECK_MCP_RECEIPT_API_KEY"):
+        @server.tool()
+        def estcheck_receipt(receipt_id: str) -> str:
+            """Retrieve previously issued signed receipt JSON without running a new check."""
+            return receipt_payload(receipt_id)
+    return server
+
+
+def history_payload(domain: str, at: str | None = None,
+                    include_excerpt: bool = False,
+                    mode: str = "as_observed") -> dict:
+    with Ledger() as ledger:
+        return ledger.history_at(domain, at or config.utcnow(),
+                                 include_excerpt=bool(include_excerpt), mode=mode)
+
+
+def comparison_payload(domain: list[str] | None = None) -> dict:
+    with Ledger() as ledger:
+        document = comparison.compare(ledger, [d for d in (domain or []) if d] or None)
+    document["generated_at"] = config.utcnow()
+    return document
+
+
+def changes_payload(domain: str, since: str | None = None) -> dict:
+    from estcheck import consequence
+    with Ledger() as ledger:
+        rows = ledger.changes(domain=domain, since=since)
+    annotated = consequence.annotate(rows)
+    verdicts: dict[str, int] = {}
+    for item in annotated:
+        verdicts[item["verdict"]] = verdicts.get(item["verdict"], 0) + 1
+    return {"domain": domain, "verdict_counts": verdicts,
+            "changes": [dict(row, **{"verdict": item["verdict"],
+                                     "consequences": item["consequences"],
+                                     "material_delta": item["material_delta"],
+                                     "verdict_note": item["note"]})
+                        for row, item in zip(rows, annotated)]}
+
+
+def propositions_payload(domain: str = "", predicate: str = "",
+                         as_of: str = "") -> dict:
+    with Ledger() as ledger:
+        rows = ledger.propositions(config.normalize_domain(domain) if domain else None,
+                                   predicate=predicate or None)
+        if as_of:
+            rows = [row for row in rows if row["created_at"] <= as_of]
+        return {"domain": domain or None, "as_of": as_of or config.utcnow(),
+                "count": len(rows),
+                "propositions": [{key: row[key] for key in
+                                  ("id", "domain", "predicate", "object", "conditions",
+                                   "exceptions", "geography", "temporal", "source",
+                                   "evidentiary_status", "limitations", "relevance",
+                                   "observation_id", "created_at")}
+                                 for row in rows],
+                "limitations": ["a proposition is an observed representation, not an "
+                                "independently verified fact"]}
+
+
+def product_payload() -> dict:
+    from estcheck import product
+    return product.descriptor()
+
+
+def assets_payload() -> dict:
+    with Ledger() as ledger:
+        return ledger.assets_summary()
+
+
+def evidence_bundle_payload(domain: str, at: str | None = None,
+                            limit: int = 100) -> dict:
+    from estcheck import evidence
+    with Ledger() as ledger:
+        return evidence.build_bundle(ledger, domain, at=at or None,
+                                     history_limit=limit)
+
+
+def outcomes_payload(subject: str) -> dict:
+    from estcheck import outcomes
+    with Ledger() as ledger:
+        return {"schema_version": 1, "subject": subject,
+                "public_only": True,
+                "outcomes": outcomes.list_outcomes(ledger, subject, public_only=True)}
+
+
+def commitments_payload(commitment_id: str | None = None) -> dict:
+    """Published commitments, or the verification of one commitment's timestamp."""
+    from estcheck import commitments as commitments_mod
+    if commitment_id:
+        return commitments_mod.verify(commitment_id)
+    return commitments_mod.load()
+
+
+def attestation_payload(attestation_id: str) -> dict:
+    """One attestation with its signature, effect at this instant and explicit limits."""
+    from estcheck import attestation as att_mod
+    with Ledger() as ledger:
+        row = ledger.attestation(attestation_id)
+        if row is None:
+            return {"found": False, "attestation_id": attestation_id,
+                    "reason": "no attestation with that identifier"}
+        check = att_mod.verify(row, ledger=ledger)
+        public = {key: row.get(key) for key in
+                  ("id", "issuer", "subject", "assertion_type", "scope", "issued_at",
+                   "effective_from", "expires_at", "status", "supersedes", "correction_of")}
+        return {"found": True, "attestation": public, "verification": check}
+
+
+def attestations_payload(subject: str | None = None,
+                         assertion_type: str | None = None) -> dict:
+    with Ledger() as ledger:
+        rows = ledger.attestations(subject=subject, assertion_type=assertion_type)
+        return {"count": len(rows), "attestations": [
+            {key: row.get(key) for key in
+             ("id", "issuer", "subject", "assertion_type", "issued_at", "expires_at", "status")}
+            for row in rows]}
+
+
+def assess_payload(domain: str, profile: str, at: str | None = None) -> dict:
+    """Assess one commercial action profile. Never authorises a transaction."""
+    from estcheck import profiles as profiles_mod
+    with Ledger() as ledger:
+        return profiles_mod.assess(ledger, domain, profile, at=at or None)
+
+
+def profiles_payload() -> dict:
+    from estcheck import profiles as profiles_mod
+    return profiles_mod.catalogue()
+
+
+def policy_payload(domain: str, policy_document: str, at: str | None = None) -> dict:
+    """Evaluate a caller-supplied policy document. Satisfying it is not permission to transact."""
+    from estcheck import policy as policy_mod
+    document = json.loads(policy_document)
+    with Ledger() as ledger:
+        return policy_mod.evaluate(ledger, domain, document, at=at or None)
+
+
+def monitor_events_payload(domain: str | None = None) -> dict:
+    """Configured monitors and any recorded events for a domain."""
+    with Ledger() as ledger:
+        monitors = ledger.monitors()
+        if domain:
+            wanted = config.normalize_domain(domain)
+            monitors = [item for item in monitors if (item.get("domain") or "") == wanted]
+        events = []
+        for monitor in monitors:
+            events.extend(ledger.monitor_events(monitor["id"]))
+        return {"schema_version": 1, "domain": domain, "count": len(monitors),
+                "monitors": monitors, "events": events,
+                "action_authorised": False,
+                "note": ("an event records that a monitored surface changed; delivery to an "
+                         "external endpoint is reported separately and is not implied")}
+
+
+def _server():
+    try:
+        from mcp.server.fastmcp import FastMCP
+        return FastMCP("estcheck")
+    except Exception:
+        from mcp.server.mcpserver import MCPServer
+        return MCPServer("estcheck")
+
+
+def build_server():
+    """Register every operation once, whatever MCP package is installed.
+
+    The tool surface must not depend on which transport library imported first: an
+    agent that can verify a commitment on one install and cannot on another would
+    be reading two different products.
+    """
+    server = _server()
+
+    @server.tool()
+    def estcheck_counterparty(domain: str) -> str:
+        """Check a merchant/counterparty domain: verdict, tenure, churn events, evidence references, uncertainty, provenance."""
+        return json.dumps(counterparty_payload(domain), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_history(domain: str, at: str = "", include_excerpt: bool = False,
+                         mode: str = "as_observed") -> str:
+        """What had been observed for a counterparty by an instant: observations, representations, applicable periods, coverage and what was never observed. mode=as_observed answers what was known by the cutoff; mode=retrospective also admits records acquired later that the source itself dates before it, each labelled acquired_after_cutoff. Retained page text is withheld unless include_excerpt is set."""
+        return json.dumps(history_payload(domain, at or None, include_excerpt, mode),
+                          ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_propositions(domain: str = "", predicate: str = "",
+                              as_of: str = "") -> str:
+        """Commercial propositions observed for a domain: predicate, object, conditions, exceptions, geography, temporal block, evidentiary status, commercial actions supported."""
+        return json.dumps(propositions_payload(domain, predicate, as_of),
+                          ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_comparison(domain: list[str] | None = None) -> str:
+        """Cross-counterparty snapshot of conditions that mean the same thing across providers: whether a refund position is stated and which way, the refund window, automatic renewal, and a documented machine-callable interface (MCP), each with the observation identity behind it. The unknown rate is counted over every observed counterparty, so silence is visible rather than filled in, and a stated denial is reported as an answer rather than an absence. Prices are excluded because their units do not convert. No retained page text is returned."""
+        return json.dumps(comparison_payload(domain), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_changes(domain: str, since: str = "") -> str:
+        """Commercial change history for a counterparty, separated from cosmetic and failed retrievals. A change with nothing extractable is reported unresolved, not harmless."""
+        return json.dumps(changes_payload(domain, since or None), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_evidence_bundle(domain: str, at: str = "", limit: int = 100) -> str:
+        """Signed evidence bundle: observations, assertions, provenance, authentication, temporal blocks, changes, attestations, uncertainty."""
+        return json.dumps(evidence_bundle_payload(domain, at or None, limit),
+                          ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_outcomes(subject: str) -> str:
+        """Confirmed public commercial outcomes for a subject, with provenance levels and explicit limitations. A self-reported outcome is never presented as provider-confirmed."""
+        return json.dumps(outcomes_payload(subject), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_commitments(commitment_id: str = "") -> str:
+        """Published commitments to the ledger chain position, or verification of one commitment's independent RFC 3161 timestamp. Establishes that these bytes existed before gen_time, not that any record is accurate."""
+        return json.dumps(commitments_payload(commitment_id or None), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_attestation(attestation_id: str) -> str:
+        """Verify one attestation: signature, issuer versus signer, scope, expiry, revocation. Domain control is not legal identity."""
+        return json.dumps(attestation_payload(attestation_id), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_attestations(subject: str = "", assertion_type: str = "") -> str:
+        """List attestations about a subject or of one type, with status and expiry. An empty list is not evidence that none exists."""
+        return json.dumps(attestations_payload(subject or None, assertion_type or None),
+                          ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_profiles() -> str:
+        """Commercial action profiles: what each decision context requires, its freshness limits and abstention conditions."""
+        return json.dumps(profiles_payload(), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_assess(domain: str, profile: str, at: str = "") -> str:
+        """Assess one decision context against the evidence held. action_authorised is always false: a satisfied profile is not permission to transact."""
+        return json.dumps(assess_payload(domain, profile, at or None), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_policy(domain: str, policy_document: str, at: str = "") -> str:
+        """Evaluate a caller-supplied policy document over recorded evidence, including explicit abstention. Satisfying a policy does not authorise a transaction."""
+        return json.dumps(policy_payload(domain, policy_document, at or None),
+                          ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_product() -> str:
+        """The purchasable evidence pack: buyer question, contents, measured coverage and historical depth, verification command that needs no repository access, pricing hypothesis with its validation status, and listing state."""
+        return json.dumps(product_payload(), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_monitors(domain: str = "") -> str:
+        """Configured monitors and their events. Delivery to an external endpoint is reported separately and is not implied."""
+        return json.dumps(monitor_events_payload(domain or None), ensure_ascii=False)
+
+    return _register_receipt_tool(server)
+
+
+def main():
+    build_server().run()
+
+
+if __name__ == "__main__":
+    main()

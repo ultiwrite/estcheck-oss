@@ -1,0 +1,20 @@
+domain,predicate,amount,currency,period,conditions,geography,observed_from,observed_to,evidentiary_status,observation_id
+acme-payments.example,cancellation_notice,,,,,,,,first_party_claimed,8a53cf6da4184691b5f3182996e6f4fd
+acme-payments.example,cancellation_notice,,,,,,,,first_party_claimed,a9a87bc816354b7885d7cabfe87bd76f
+acme-payments.example,operated_by,,,,,,,,first_party_claimed,8a53cf6da4184691b5f3182996e6f4fd
+acme-payments.example,operated_by,,,,,,,,first_party_claimed,a9a87bc816354b7885d7cabfe87bd76f
+acme-payments.example,price,59.0,USD,month,"{'kind': 'condition', 'text': 'billed monthly'}",,,,first_party_claimed,8a53cf6da4184691b5f3182996e6f4fd
+acme-payments.example,price,49.0,USD,month,"{'kind': 'condition', 'text': 'billed monthly'}",,,,first_party_claimed,a9a87bc816354b7885d7cabfe87bd76f
+acme-payments.example,refund_window,,,,,,,,first_party_claimed,8a53cf6da4184691b5f3182996e6f4fd
+acme-payments.example,refund_window,,,,,,,,first_party_claimed,a9a87bc816354b7885d7cabfe87bd76f
+acme-payments.example,subscription_renewal,,,,,,,,first_party_claimed,8a53cf6da4184691b5f3182996e6f4fd
+acme-payments.example,subscription_renewal,,,,,,,,first_party_claimed,a9a87bc816354b7885d7cabfe87bd76f
+aurora-commerce.example,operated_by,,,,,,,,first_party_claimed,2b702f4a773d4379a480dac90241f310
+aurora-commerce.example,price,29.0,USD,month,"{'kind': 'condition', 'text': 'billed monthly'}",,,,first_party_claimed,2b702f4a773d4379a480dac90241f310
+aurora-commerce.example,refund_window,,,,,,,,first_party_claimed,2b702f4a773d4379a480dac90241f310
+meridian-api.example,operated_by,,,,,,,,first_party_claimed,ea147960a9bb4d2e9c086ef16abaa059
+meridian-api.example,price,19.0,USD,month,"{'kind': 'condition', 'text': 'billed monthly'}",,,,first_party_claimed,ea147960a9bb4d2e9c086ef16abaa059
+meridian-api.example,refund_window,,,,,,,,first_party_claimed,ea147960a9bb4d2e9c086ef16abaa059
+northstar-cloud.example,mcp_capability,,,,,,,,first_party_claimed,77a850ba5687466f93a3543ac57ee94e
+northstar-cloud.example,operated_by,,,,,,,,first_party_claimed,77a850ba5687466f93a3543ac57ee94e
+northstar-cloud.example,price,99.0,USD,month,"{'kind': 'condition', 'text': 'billed annually'}",,,,first_party_claimed,77a850ba5687466f93a3543ac57ee94e

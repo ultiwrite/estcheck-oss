@@ -1,0 +1,15 @@
+{
+ "active_key_id": "b3abaa9420bbcc89",
+ "contains_private_key": false,
+ "format": "estcheck-public-keyring",
+ "format_version": 1,
+ "ledger_id": "075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5",
+ "public_keys": {
+  "b3abaa9420bbcc89": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAx9Ay0MTNmOgCyJzyV/ioCDJALakgApUIWVGb1sX8xek=\n-----END PUBLIC KEY-----\n"
+ },
+ "required_key_ids": [
+  "b3abaa9420bbcc89"
+ ],
+ "sources": [],
+ "written_at": "2026-12-24T06:18:32Z"
+}

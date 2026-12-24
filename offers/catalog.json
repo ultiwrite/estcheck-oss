@@ -1,0 +1,306 @@
+{
+ "catalog_version": 1,
+ "operator_note": "Reference open-source deliverable catalog. Samples bundled in this repository use synthetic RFC 2606 (.example) demonstration records only. Coverage is measured at read time from the operator's own ledger.",
+ "offers": [
+  {
+   "id": "historical-commercial-policy-pack",
+   "name": "Historical commercial policy pack",
+   "status": "available",
+   "deliverable": {
+    "format": "signed JSONL, one proposition per line plus a manifest block",
+    "generator": "python3 ledger.py deliverable --domain <domain> --out <file>",
+    "verifier": "python3 ledger.py verify-deliverable <file> --public-key <key>",
+    "fields": [
+     "domain",
+     "predicate",
+     "object",
+     "conditions",
+     "exceptions",
+     "geography",
+     "temporal",
+     "source",
+     "evidence_refs",
+     "extraction_method",
+     "evidentiary_status",
+     "limitations",
+     "relevance",
+     "observation_id",
+     "created_at"
+    ],
+    "manifest": [
+     "ledger_id",
+     "chain_head",
+     "record_count",
+     "payload_digest",
+     "key_id",
+     "signature"
+    ]
+   },
+   "answerable_questions": [
+    "what did this counterparty's terms, refund and pricing representations say when EstCheck observed them",
+    "on what conditions and exceptions were those representations stated",
+    "for which jurisdictions were they stated",
+    "what did EstCheck observe about the operator, issuer, licence or registration",
+    "which of these has changed since first observation"
+   ],
+   "not_delivered": [
+    "any conclusion about whether the counterparty will perform",
+    "any statement that a first-party claim is true",
+    "retained page text or third-party prose beyond a bounded evidence span",
+    "coverage for entities EstCheck has not observed"
+   ],
+   "pricing_hypothesis": {
+    "model": "self-hosted open-source generator (operator-configurable)",
+    "per_entity_pack_usd": 0,
+    "validation_status": "open-source reference implementation"
+   },
+   "readiness": {
+    "generator_works": true,
+    "verifier_works": true,
+    "tamper_detection_tested": true,
+    "coverage_today": null,
+    "coverage_trend": "measured at read time from the ledger and reported as corpus_today",
+    "coverage_source": "corpus_today"
+   },
+   "limitations": [
+    "a request for a domain outside the observed corpus returns an explicit empty result, not an estimate",
+    "conditions are preserved only where the observed page stated them; the pack names which propositions carry them"
+   ]
+  },
+  {
+   "id": "policy-change-monitor",
+   "name": "Commercial policy change monitor",
+   "status": "available",
+   "deliverable": {
+    "format": "signed local inbox or webhook event per material change",
+    "generator": "python3 ledger.py monitors create|run",
+    "notes": "delivery is implemented and tested for self-hosted operators"
+   },
+   "pricing_hypothesis": {
+    "model": "self-hosted open-source monitor",
+    "per_entity_month_usd": 0,
+    "validation_status": "open-source reference implementation"
+   },
+   "readiness": {
+    "detection_works": true,
+    "delivery_works": true,
+    "subscribers": 0,
+    "coverage_source": "corpus_today"
+   }
+  },
+  {
+   "id": "cohort-intelligence-dataset",
+   "name": "Cohort commercial intelligence dataset",
+   "status": "available",
+   "deliverable": {
+    "format": "signed JSONL over a whole cohort plus a coverage report",
+    "generator": "python3 ledger.py deliverable --out <file>",
+    "includes_coverage_report": true
+   },
+   "pricing_hypothesis": {
+    "model": "self-hosted open-source export",
+    "annual_usd": 0,
+    "validation_status": "open-source reference implementation"
+   },
+   "readiness": {
+    "generator_works": true,
+    "coverage_source": "corpus_today"
+   }
+  },
+  {
+   "id": "commercial-conditions-pack",
+   "name": "Commercial conditions pack",
+   "status": "sample-published",
+   "buyer_question": "Which prices, refund windows, renewal terms and licensing restrictions do these vendors publish, when were they observed, and can I confirm the record was not altered after the fact without trusting the seller?",
+   "deliverable": {
+    "format": "zip containing a self-contained evidence pack (JSON, CSV, schemas, manifest, trust material, standalone verifier)",
+    "generator": "python3 ops/build_evidence_pack.py --out <dir> --commitment-dir <commitments>",
+    "verifier": "python3 verify.py (standard library only; no repository access, no account, no network)",
+    "schema": "offers/samples/estcheck-pack/schema/",
+    "sample": "offers/samples/estcheck-pack",
+    "http_descriptor": "/v1/pack",
+    "http_download": "/v1/pack/sample.zip",
+    "page": "/pricing-history-pack.html",
+    "mcp_operation": "estcheck_product"
+   },
+   "pricing_hypothesis": {
+    "model": "self-hosted open-source pack generator",
+    "one_off_usd": 0,
+    "validation_status": "open-source synthetic demonstration sample"
+   },
+   "readiness": "synthetic demonstration sample builds, verifies offline, and is downloadable through the local API",
+   "not_supportable_today": [
+    "price trend",
+    "completeness of vendor coverage",
+    "stability between observations"
+   ],
+   "realised": {
+    "listings": 0,
+    "buyers": 0,
+    "revenue_usd": 0
+   },
+   "evidence_integrity": {
+    "retained_documents_included": false,
+    "proposition_fragments_included": true,
+    "fragment_limit_chars": 240,
+    "corpus_commitment_signed": true,
+    "independent_timestamp_over_manifest": true,
+    "verification_requires_repository_access": false
+   }
+  },
+  {
+   "id": "comparative-commercial-snapshot",
+   "name": "Comparative commercial snapshot",
+   "status": "published-free",
+   "deliverable": {
+    "format": "zip containing comparison.json, comparison.md and manifest.json",
+    "generator": "python3 ops/build_comparison.py --out <dir>",
+    "verifier": "recompute sha256 for each file in manifest.json and compare; manifest.json.corpus_head binds the files to the ledger head they were built from",
+    "published_at": "releases/tag/comparison-latest",
+    "fields": [
+     "domain",
+     "refund position",
+     "refund window in days",
+     "full-refund statement",
+     "automatic renewal",
+     "documented MCP components",
+     "coverage per counterparty",
+     "observation identity per cell",
+     "unknown rate per condition"
+    ]
+   },
+   "answerable_questions": [
+    "which observed counterparties state a refund window, and what is it in days",
+    "which observed counterparties state that refunds are not available",
+    "which observed counterparties state that paid plans renew automatically",
+    "which observed counterparties document a machine-callable interface (MCP)",
+    "how often is the observed corpus silent on each of those conditions"
+   ],
+   "not_delivered": [
+    "prices: the corpus holds per-month, per-seat, per-million-token and per-transaction amounts that do not convert into each other",
+    "any statement about conditions after the declared observation window",
+    "any reading of silence as a denial, or of a stated denial as a gap",
+    "coverage for counterparties that were not observed",
+    "any conclusion about which provider a buyer should choose",
+    "exclusivity: this artifact is published openly and is not sold"
+   ],
+   "pricing_hypothesis": {
+    "model": "none - published free",
+    "per_snapshot_usd": 0,
+    "validation_status": "not a product hypothesis; the artifact is free"
+   },
+   "readiness": {
+    "generator_works": true,
+    "verifier_works": true,
+    "tamper_detection_tested": true,
+    "coverage_today": null,
+    "published_asset": "comparison-latest",
+    "build_refuses_on": "a manifest digest that does not match the built files",
+    "coverage_source": "corpus_today"
+   },
+   "limitations": [
+    "a snapshot describes one observation window and does not update",
+    "the compared conditions are the three the corpus holds enough of to compare; price is deliberately excluded",
+    "silence and denial are different facts and the artifact reports them separately",
+    "a counterparty absent from the table was observed and said nothing that matched these conditions"
+   ]
+  },
+  {
+   "id": "signed-counterparty-dossier",
+   "name": "Signed counterparty dossier",
+   "status": "available",
+   "deliverable": {
+    "format": "JSONL (one proposition per line plus a manifest block) or single-document JSON",
+    "generator": "python3 ledger.py deliverable --domain <domain> --format jsonl --out <file>",
+    "verifier": "python3 ledger.py verify-deliverable <file> --public-key <published key>",
+    "sample": "offers/samples/dossier/acme-payments.example.jsonl",
+    "fields": [
+     "domain",
+     "predicate",
+     "object",
+     "conditions",
+     "exceptions",
+     "geography",
+     "temporal",
+     "source",
+     "evidence_refs",
+     "extraction_method",
+     "evidentiary_status",
+     "limitations",
+     "relevance",
+     "observation_id",
+     "created_at"
+    ],
+    "manifest": [
+     "ledger_id",
+     "chain_head",
+     "record_count",
+     "payload_digest",
+     "key_id",
+     "signature",
+     "signed"
+    ]
+   },
+   "answerable_questions": [
+    "everything this counterparty published about prices, refunds, renewal, capability and identity on the surfaces EstCheck read, in one file",
+    "which observation each statement came from, and when it was read",
+    "what the corpus holds for this counterparty that the public snapshot does not show"
+   ],
+   "not_delivered": [
+    "any conclusion about whether the counterparty will perform",
+    "retained page text beyond the bounded evidence spans the corpus already holds",
+    "coverage for surfaces EstCheck has not read, which the manifest reports as gaps"
+   ],
+   "pricing_hypothesis": {
+    "model": "self-hosted signed deliverable (example reference price: operator-defined)",
+    "per_dossier_usd": 49,
+    "basis": "example operator-configurable reference value; unvalidated",
+    "validation_status": "example hypothesis - open-source reference"
+   },
+   "readiness": {
+    "generator_works": true,
+    "verifier_works": true,
+    "coverage_source": "corpus_today",
+    "sample_published": "offers/samples/dossier/acme-payments.example.jsonl",
+    "fulfilment": "generated directly from any self-hosted EstCheck ledger"
+   },
+   "limitations": [
+    "a dossier states what was observed, not what is true now",
+    "a counterparty whose surfaces EstCheck could not read yields few records, and the manifest says which surfaces those are",
+    "the bundled sample is synthetic (RFC 2606 .example domain) for offline verification testing"
+   ]
+  }
+ ],
+ "distribution": {
+  "machine_readable": [
+   "GET /v1/offers",
+   "GET /v1/capabilities",
+   "docs/openapi.json"
+  ],
+  "known_gaps": [
+   "no public checkout",
+   "no published price validation",
+   "no buyer contacted"
+  ],
+  "product_page": "site/pricing-history-pack.html"
+ },
+ "formats": {
+  "jsonl": "signed, one proposition per line plus a manifest block (machine-readable, default)",
+  "json": "the same payload as a single JSON document",
+  "csv": "flat file with a stable header for spreadsheet and BI use",
+  "digest_markdown": "human-readable digest: what is claimed, on what terms, since when, and what it cannot establish"
+ },
+ "buyer_question": "Which commercial terms does this counterparty state, on what conditions, for which jurisdictions, and what can be independently checked about when EstCheck observed them?",
+ "delivery": {
+  "generator": "python3 ledger.py deliverable --domain <domain> --out <file> --format jsonl|csv",
+  "verification": "python3 ledger.py verify-deliverable <file> --public-key <pem>",
+  "verified_properties": [
+   "produced by the signing key holder",
+   "not edited after production"
+  ],
+  "not_verified_properties": [
+   "that any proposition is true",
+   "that the corpus was unaltered before delivery"
+  ]
+ }
+}

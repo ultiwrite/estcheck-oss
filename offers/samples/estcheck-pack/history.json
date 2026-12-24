@@ -1,0 +1,85 @@
+{
+ "changes": [
+  {
+   "change_class": "pricing",
+   "change_id": "cf066cbbd4dc4d76bd37c3d1bd071524",
+   "consequences": [
+    "uncertain_consequence"
+   ],
+   "consequential": true,
+   "deltas": [
+    {
+     "after": 59,
+     "before": 49,
+     "currency": "USD",
+     "field": "price.amount"
+    },
+    {
+     "after": 14,
+     "before": 30,
+     "field": "refund_window.days"
+    }
+   ],
+   "detected_at": "2026-12-01T14:00:00Z",
+   "domain": "acme-payments.example",
+   "effective_date": null,
+   "effective_date_established": false,
+   "event": "pricing_and_refund_update",
+   "evidence_class": "assertion_change",
+   "from_observation": "a9a87bc816354b7885d7cabfe87bd76f",
+   "interval_hours": 4.0,
+   "note": "Synthetic demonstration: Standard API plan changed from $49/mo to $59/mo and refund window narrowed from 30 days to 14 days",
+   "observed_after": "2026-12-01T14:00:00Z",
+   "observed_before": "2026-12-01T10:00:00Z",
+   "proposition_deltas": [],
+   "surface": "pricing",
+   "to_observation": "8a53cf6da4184691b5f3182996e6f4fd",
+   "uncertain": false,
+   "verdict": "unconfirmed_change",
+   "verdict_note": "content differs but no assertion is marked material in either direction, so no commercial consequence is claimed"
+  }
+ ],
+ "counts": {
+  "by_consequence": {
+   "uncertain_consequence": 1
+  },
+  "by_evidence_class": {
+   "assertion_change": 1
+  },
+  "by_verdict": {
+   "unconfirmed_change": 1
+  },
+  "changes": 1,
+  "commercial_assertion_changes": 1,
+  "consequential": 1,
+  "observations_compared": 8,
+  "surfaces_compared": 1,
+  "surfaces_with_repeated_instability": [],
+  "uncertain": 0
+ },
+ "does_not_establish": [
+  "that every row is a commercial change: rows classified unstable_acquisition carry no assertion delta and repeat without consequence, which is what a changing render looks like rather than a changing policy",
+  "that a change is still in force, or that anything changed during an unobserved interval",
+  "that a change was effective on the observation date rather than before it",
+  "that the surfaces listed are every surface the counterparty operates"
+ ],
+ "first_detected_change": {
+  "change_id": "cf066cbbd4dc4d76bd37c3d1bd071524",
+  "domain": "acme-payments.example",
+  "observed_after": "2026-12-01T14:00:00Z",
+  "surface": "pricing"
+ },
+ "format": "estcheck-history",
+ "format_version": 1,
+ "scope": null,
+ "surfaces_compared": [
+  "pricing"
+ ],
+ "time_semantics": {
+  "detected_at": "when EstCheck recorded the comparison, which is not when anything happened",
+  "effective_date": "null unless the source itself states one; a detection time is not an effective date and this pack does not invent one",
+  "observed_after": "the first observation after it; the change happened between them",
+  "observed_before": "the last observation before the change that this pack holds",
+  "untouched_interval": "time between two observations of a surface is not a period of stability; nothing was watched during it"
+ }
+}

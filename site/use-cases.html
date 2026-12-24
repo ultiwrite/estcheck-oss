@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Cases — EstCheck</title>
+  <meta name="description" content="Practical applications of EstCheck across security engineering, audit and compliance, financial infrastructure, autonomous agents, investigations, and data provenance.">
+  <link rel="canonical" href="https://estcheck.com/use-cases">
+  <meta property="og:title" content="Use Cases — EstCheck">
+  <meta property="og:description" content="Practical applications of EstCheck across security engineering, audit and compliance, financial infrastructure, autonomous agents, investigations, and data provenance.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/use-cases">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.4.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/developers.html" class="">Developers</a></li>
+          <li><a href="/protocol.html" class="">Protocol</a></li>
+          <li><a href="/verify.html" class="">Verify</a></li>
+          <li><a href="/agents.html" class="">AI Agents</a></li>
+          <li><a href="/use-cases.html" class="active">Use Cases</a></li>
+          <li><a href="/security.html" class="">Security</a></li>
+          <li><a href="/docs.html" class="">Docs</a></li>
+          <li><a href="/open-source.html" class="">Open Source</a></li>
+          <li><a href="/commercial.html" class="">Commercial</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/developers.html" class="">Developers</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/verify.html" class="">Verify</a></li>
+        <li><a href="/agents.html" class="">AI Agents</a></li>
+        <li><a href="/use-cases.html" class="active">Use Cases</a></li>
+        <li><a href="/security.html" class="">Security</a></li>
+        <li><a href="/docs.html" class="">Docs</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/commercial.html" class="">Commercial</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.4.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="ec-page-head">
+      <div class="ec-wrap">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Use Cases</div>
+        <h1>Where producer-independent evidence matters</h1>
+        <p class="lead">EstCheck is domain-agnostic evidence integrity infrastructure. Whenever a system records external representations, automated decisions, or time-sensitive state that another party must later audit, portable cryptographic verification replaces brittle logs.</p>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-grid-2">
+          <div class="ec-panel">
+            <span class="ec-tag">01 · SECURITY ENGINEERING</span>
+            <h3 style="margin-top:12px">Tamper-evident security &amp; incident telemetry</h3>
+            <p style="margin-top:8px">Record external posture observations, certificate transparency logs, DNS/RDAP snapshots, and incident timelines into an append-only Ed25519-signed chain with AES-256-GCM off-box custody so logs remain auditable even after host compromise.</p>
+          </div>
+          <div class="ec-panel">
+            <span class="ec-tag">02 · AUDIT &amp; COMPLIANCE</span>
+            <h3 style="margin-top:12px">Point-in-time regulatory &amp; policy provenance</h3>
+            <p style="margin-top:8px">Archive third-party disclosures, terms of service, and fee schedules with SHA-256 content digests and RFC 3161 timestamps. Export self-contained Evidence Packs that external auditors verify offline using the Python standard library alone.</p>
+          </div>
+          <div class="ec-panel">
+            <span class="ec-tag">03 · FINANCIAL INFRASTRUCTURE</span>
+            <h3 style="margin-top:12px">Counterparty &amp; commercial condition continuity</h3>
+            <p style="margin-top:8px">Track longitudinal changes in published refund terms, auto-renewal windows, licensing boundaries, and registry filings without conflating domain age with entity identity or treating silence as confirmation.</p>
+          </div>
+          <div class="ec-panel">
+            <span class="ec-tag">04 · AUTONOMOUS COMMERCE &amp; AGENTS</span>
+            <h3 style="margin-top:12px">Pre-action agent evidence &amp; receipts</h3>
+            <p style="margin-top:8px">Give procurement, treasury, and workflow agents machine-readable evidence bundles and signed execution receipts before downstream systems authorize spend — with explicit abstention whenever evidence is missing or stale.</p>
+          </div>
+          <div class="ec-panel">
+            <span class="ec-tag">05 · INVESTIGATIVE &amp; JOURNALISM PLATFORMS</span>
+            <h3 style="margin-top:12px">Preserving volatile web &amp; public records</h3>
+            <p style="margin-top:8px">Capture primary-source pages before retroactive edits or takedowns. Pair raw content digests with RFC 3161 / OpenTimestamps commitments so claims of prior existence hold up independently of the archiving organization.</p>
+          </div>
+          <div class="ec-panel">
+            <span class="ec-tag">06 · SOFTWARE SUPPLY CHAIN &amp; RESEARCH</span>
+            <h3 style="margin-top:12px">Reproducible datasets &amp; attestation trails</h3>
+            <p style="margin-top:8px">Anchor dataset snapshots, model evaluation inputs, and signed attestations with selective RFC 6962 Merkle inclusion proofs so collaborators verify provenance without downloading an entire corpus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg><span>EstCheck</span></a>
+          <p style="margin-top:12px;max-width:36ch;font-size:13.5px;color:var(--ink-3)">Open-source evidence integrity and independent verification infrastructure. Evidence should outlive the system that created it.</p>
+          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Apache-2.0 · Copyright 2026 DWS Offshore Fund</p>
+        </div>
+        <div>
+          <h4>Infrastructure</h4>
+          <ul>
+            <li><a href="/protocol.html">Protocol &amp; Lifecycle</a></li>
+            <li><a href="/verify.html">Interactive Verifier</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/use-cases.html">Use Cases</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="/developers.html">5-Minute Quickstart</a></li>
+            <li><a href="/docs.html">Documentation Hub</a></li>
+            <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+            <li><a href="/llms.txt">llms.txt Discovery</a></li>
+            <li><a href="/.well-known/agent.json">Agent Card JSON</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/commercial.html">Commercial Pathways</a></li>
+            <li><a href="/methodology.html">Methodology &amp; Semantics</a></li>
+            <li><a href="/pricing-history-pack.html">Evidence Pack Format</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (v0.4.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>No endpoint, receipt, or verification result authorizes a transaction (<code>action_authorised: false</code>). Published terms cited, not legal advice.</span>
+        <span>Best-effort open-source maintenance · No implied commercial SLA</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

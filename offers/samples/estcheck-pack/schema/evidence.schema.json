@@ -1,0 +1,177 @@
+{
+ "$defs": {
+  "observation": {
+   "properties": {
+    "access_class": {
+     "type": "string"
+    },
+    "content_digest": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "distribution": {
+     "enum": [
+      "public_excerpt",
+      "digest_only",
+      "withheld"
+     ]
+    },
+    "domain": {
+     "type": "string"
+    },
+    "license_class": {
+     "type": "string"
+    },
+    "observation_id": {
+     "type": "string"
+    },
+    "observed_at": {
+     "type": "string"
+    },
+    "surface": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "observation_id",
+    "domain",
+    "surface",
+    "observed_at"
+   ],
+   "type": "object"
+  },
+  "proposition": {
+   "properties": {
+    "conditions": {
+     "type": "array"
+    },
+    "domain": {
+     "type": "string"
+    },
+    "evidence_refs": {
+     "items": {
+      "properties": {
+       "span": {
+        "maxLength": 240,
+        "type": "string"
+       }
+      },
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "evidentiary_status": {
+     "type": "string"
+    },
+    "excerpt_withheld": {
+     "type": "boolean"
+    },
+    "geography": {
+     "type": "array"
+    },
+    "id": {
+     "type": "string"
+    },
+    "object": {
+     "type": [
+      "object",
+      "string",
+      "null"
+     ]
+    },
+    "observation_id": {
+     "type": "string"
+    },
+    "predicate": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "domain",
+    "predicate",
+    "object",
+    "evidentiary_status",
+    "observation_id"
+   ],
+   "type": "object"
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "properties": {
+  "assessments": {
+   "type": "array"
+  },
+  "changes": {
+   "type": "object"
+  },
+  "corpus": {
+   "required": [
+    "ledger_id",
+    "head_hash",
+    "chain_head",
+    "observations",
+    "first_observed_at",
+    "last_observed_at",
+    "depth_hours"
+   ],
+   "type": "object"
+  },
+  "coverage": {
+   "type": "array"
+  },
+  "disclosure": {
+   "properties": {
+    "max_fragment_chars": {
+     "const": 240
+    },
+    "retained_bodies_included": {
+     "const": false
+    }
+   },
+   "required": [
+    "retained_bodies_included",
+    "max_fragment_chars"
+   ],
+   "type": "object"
+  },
+  "limitations": {
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "observations": {
+   "items": {
+    "$ref": "#/$defs/observation"
+   },
+   "type": "array"
+  },
+  "pack_format_version": {
+   "const": 1
+  },
+  "pack_id": {
+   "type": "string"
+  },
+  "propositions": {
+   "items": {
+    "$ref": "#/$defs/proposition"
+   },
+   "type": "array"
+  }
+ },
+ "required": [
+  "pack_format_version",
+  "pack_id",
+  "corpus",
+  "disclosure",
+  "propositions",
+  "observations",
+  "coverage",
+  "limitations"
+ ],
+ "title": "EstCheck evidence pack dataset",
+ "type": "object"
+}

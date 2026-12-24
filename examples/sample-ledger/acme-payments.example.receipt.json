@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "receipt_type": "domain_evidence",
+  "receipt_id": "6c9da5576128413f915baa925bd16f3c",
+  "issued_at": "2026-12-24T06:18:31Z",
+  "counterparty": {
+    "domain": "acme-payments.example"
+  },
+  "verdict": "INSUFFICIENT COSTLY EVIDENCE",
+  "verdict_semantics": "abstention: evidence too costly or unavailable to assess; a first-class output",
+  "elements": [
+    {
+      "element": "legal_identity_corroboration",
+      "status": "NOT VERIFIED",
+      "detail": "no registry/issuer corroboration available; see per-signal evidence"
+    },
+    {
+      "element": "domain_continuity",
+      "status": "OBSERVED",
+      "detail": "first observed 2026-12-01T09:50:00Z; 5 answered observations of 5 stored; last 2026-12-01T14:00:00Z; churn events: 0"
+    },
+    {
+      "element": "material_contradictions",
+      "status": "NOT VERIFIED",
+      "detail": "insufficient evidence to assess material contradictions"
+    },
+    {
+      "element": "settlement_beneficiary_status",
+      "status": "NOT VERIFIED",
+      "detail": "escalation-tier element; not assessed in the essential signal tier"
+    },
+    {
+      "element": "fulfillment_capability_status",
+      "status": "NOT VERIFIED",
+      "detail": "escalation-tier element; never established by any verdict"
+    },
+    {
+      "element": "sanctions_screening",
+      "status": "NOT VERIFIED",
+      "detail": "not performed; this receipt is not a sanctions clearance"
+    },
+    {
+      "element": "corporate_registry",
+      "status": "NOT VERIFIED",
+      "detail": "not performed; no corporate-registry source is in this methodology"
+    }
+  ],
+  "unverified": [
+    "no founding-year claim extracted"
+  ],
+  "evidence": {
+    "methodology_version": "estcheck-methodology-1.0",
+    "rule_version": "estcheck-rules-1.1",
+    "evidence_hash": "a200ec54eb41a9cde1d696aeb87fe7699e0f4e5ae477a64334cff12691748ede",
+    "sources": {
+      "surface:pricing": {
+        "record_hash": "e4b9a7213bcc316a19f6a88e0d0c6c1b8f935803173230729990c8d80bdb56bb",
+        "observed_at": "2026-12-01T14:00:00Z",
+        "fetch_method": "synthetic-demo",
+        "http_status": 200,
+        "provenance_class": "live_observed",
+        "availability": "observed",
+        "observation_outcome": "substantive",
+        "signed": true,
+        "authentication": {
+          "status": "authenticated",
+          "signed": true,
+          "key_id": "b3abaa9420bbcc89",
+          "signature_version": 2,
+          "key_available": true,
+          "reason": null
+        }
+      },
+      "site": {
+        "record_hash": "fd36ea4792b5d1db8a5853b2f31767313ad37c30db58353cd7e73d6e6f4aae99",
+        "observed_at": "2026-12-01T09:52:00Z",
+        "fetch_method": "synthetic-demo",
+        "http_status": 200,
+        "provenance_class": "live_observed",
+        "availability": "observed",
+        "observation_outcome": "substantive",
+        "signed": true,
+        "authentication": {
+          "status": "authenticated",
+          "signed": true,
+          "key_id": "b3abaa9420bbcc89",
+          "signature_version": 2,
+          "key_available": true,
+          "reason": null
+        }
+      },
+      "crtsh": {
+        "record_hash": "7a6be9e6b6dc1268dc2206f3d3e1014b4a7b58beb322d83dc470d651fed5c5d5",
+        "observed_at": "2026-12-01T09:51:00Z",
+        "fetch_method": "synthetic-demo",
+        "http_status": 200,
+        "provenance_class": "live_observed",
+        "availability": "observed",
+        "observation_outcome": "substantive",
+        "signed": true,
+        "authentication": {
+          "status": "authenticated",
+          "signed": true,
+          "key_id": "b3abaa9420bbcc89",
+          "signature_version": 2,
+          "key_available": true,
+          "reason": null
+        }
+      },
+      "rdap": {
+        "record_hash": "8c1745473c3082ada175490921ebbcc9fc92e3866da6d6acb4dc8815031c5fdb",
+        "observed_at": "2026-12-01T09:50:00Z",
+        "fetch_method": "synthetic-demo",
+        "http_status": 200,
+        "provenance_class": "live_observed",
+        "availability": "observed",
+        "observation_outcome": "substantive",
+        "signed": true,
+        "authentication": {
+          "status": "authenticated",
+          "signed": true,
+          "key_id": "b3abaa9420bbcc89",
+          "signature_version": 2,
+          "key_available": true,
+          "reason": null
+        }
+      }
+    },
+    "observation_count": 5,
+    "substantive_observation_count": 5,
+    "first_observed": "2026-12-01T09:50:00Z",
+    "latest_observed": "2026-12-01T14:00:00Z",
+    "churn_event_count": 0,
+    "chain_head": 8,
+    "head_hash": "704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8",
+    "ledger_id": "075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5",
+    "dependencies": {
+      "ledger_id": "075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5",
+      "ledger_format_version": 2,
+      "chain_head": 8,
+      "head_hash": "704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8",
+      "domain": "acme-payments.example",
+      "rule_version": "estcheck-rules-1.1",
+      "methodology_version": "estcheck-methodology-1.0",
+      "record_hashes": [
+        "7a6be9e6b6dc1268dc2206f3d3e1014b4a7b58beb322d83dc470d651fed5c5d5",
+        "8c1745473c3082ada175490921ebbcc9fc92e3866da6d6acb4dc8815031c5fdb",
+        "e4b9a7213bcc316a19f6a88e0d0c6c1b8f935803173230729990c8d80bdb56bb",
+        "fd36ea4792b5d1db8a5853b2f31767313ad37c30db58353cd7e73d6e6f4aae99"
+      ],
+      "observation_times": [
+        "2026-12-01T09:50:00Z",
+        "2026-12-01T09:51:00Z",
+        "2026-12-01T09:52:00Z",
+        "2026-12-01T14:00:00Z"
+      ]
+    },
+    "authentication": {
+      "all_cited_records_signed": true,
+      "unsigned_sources": [],
+      "invalid_signature_sources": [],
+      "ledger": {
+        "ok": true,
+        "checked_at": "2026-12-24T06:18:31Z",
+        "fresh": true,
+        "fully_authenticated": true,
+        "legacy_unsigned_records": 0,
+        "note": null
+      }
+    },
+    "last_anchor": {
+      "anchored_at": "2026-12-24T06:18:31Z",
+      "chain_head": 8,
+      "head_hash": "704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8"
+    }
+  },
+  "time_semantics": {
+    "T1_observation": {
+      "first": "2026-12-01T09:50:00Z",
+      "latest": "2026-12-01T14:00:00Z",
+      "note": "when the cited sources were observed"
+    },
+    "T2_issuance": "issued_at is set by this receipt and is signed with it",
+    "T3_delivery": "not part of this signed artifact: delivery and retrieval are recorded by the issuer as separate, unsigned execution events",
+    "T4_decision": "not part of this signed artifact: a relying party's decision time must come from that party's own record"
+  },
+  "disclaimer": "This receipt documents the evidence available at assessment time and the defined process followed. It does not guarantee counterparty performance, payment safety, fulfillment, solvency, or future behavior, and it is not a transfer or assumption of liability.",
+  "signature_version": 2,
+  "receipt_hash": "3229010ecc4f2fd71682e2f1945d8a739e29723226684a5d59aa3a54586c23cc",
+  "signature": "c3636914ee9951bf5ebbc64034817507482ace9880431e4415eecda225f3da2151b0dddf53663a8c1b77658274bf0b3d98935ddc75b9cdbcd6d9b100117fb00b",
+  "key_id": "b3abaa9420bbcc89"
+}

@@ -1,0 +1,333 @@
+{
+  "benchmark_version": 1,
+  "description": "Evidence-grounded extraction benchmark for commercial propositions. Texts are written for this benchmark (synthetic, not retained third-party content) and model the shapes real sources take: policies, pricing, documentation, identity disclosures, promotional pages and internally inconsistent pages. Every expectation is a property of the text, not of a vendor's corpus.",
+  "limitations": [
+    "a controlled benchmark of 15 composed cases does not establish real-world accuracy",
+    "expectations encode this repository's ontology; a different ontology would score differently",
+    "recall is measured against predicates the text clearly states, not against every predicate it could imply",
+    "no retained third-party excerpts are included; real corpus measurements are reported separately"
+  ],
+  "cases": [
+    {
+      "id": "refund_policy",
+      "kind": "refund",
+      "surface_type": "refund",
+      "text": "Refund Policy\nRefunds are available within 30 days of purchase, provided that the item is returned in its original packaging, excluding gift cards. Refunds are issued to the original payment method.",
+      "expected_predicates": [
+        "refund_window"
+      ],
+      "expected_conditions": [
+        "provided that"
+      ],
+      "expected_exceptions": [
+        "excluding gift cards"
+      ],
+      "expected_objects": {
+        "refund_window": {
+          "days": 30
+        }
+      },
+      "expected_geography": [],
+      "expected_status": {
+        "refund_window": "first_party_claimed"
+      },
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "cancellation_policy",
+      "kind": "cancellation",
+      "surface_type": "cancellation",
+      "text": "Cancellation\nYou may cancel your subscription at any time. Cancellations must be requested at least 14 days before the next billing date, except for prepaid annual plans, which cannot be cancelled mid-term.",
+      "expected_predicates": [
+        "cancellation_notice"
+      ],
+      "expected_conditions": [
+        "must be requested"
+      ],
+      "expected_exceptions": [
+        "except for prepaid annual plans"
+      ],
+      "expected_objects": {
+        "cancellation_notice": {
+          "notice_days": 14
+        }
+      },
+      "expected_geography": [],
+      "expected_status": {
+        "cancellation_notice": "first_party_claimed"
+      },
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "pricing_page",
+      "kind": "pricing",
+      "surface_type": "pricing",
+      "text": "Pricing. Starter is $29 per month. Growth is $99 per month and includes 10 seats. Enterprise pricing is available only if you contact sales, subject to a minimum purchase of $2000 per year.",
+      "expected_predicates": [
+        "price",
+        "minimum_purchase"
+      ],
+      "expected_conditions": [
+        "subject to",
+        "only if"
+      ],
+      "expected_exceptions": [],
+      "expected_objects": {
+        "minimum_purchase": {
+          "amount": 2000.0
+        }
+      },
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "subscription_terms",
+      "kind": "subscription",
+      "surface_type": "terms",
+      "text": "Subscriptions renew automatically at the end of each billing period unless cancelled. Prices exclude applicable taxes. Subscriptions are available in the United States and Canada only.",
+      "expected_predicates": [
+        "subscription_renewal"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {
+        "subscription_renewal": {
+          "auto_renew": true
+        }
+      },
+      "expected_geography": [
+        "US",
+        "CA"
+      ],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "service_description",
+      "kind": "service",
+      "surface_type": "service",
+      "text": "Our platform provides a payments API and a webhook delivery service for merchants. Orders are delivered within 5 business days. The service carries a 99.95% uptime commitment.",
+      "expected_predicates": [
+        "declares_capability",
+        "fulfillment_condition",
+        "service_availability"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {
+        "service_availability": {
+          "uptime_percent": 99.95
+        }
+      },
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "developer_docs",
+      "kind": "developer_docs",
+      "surface_type": "api_docs",
+      "text": "API reference. Authentication uses OAuth 2.0. Create a charge with POST /v1/charges. Retrieve a charge with GET /v1/charges/{id}. The sandbox environment is available for testing.",
+      "expected_predicates": [
+        "declares_capability",
+        "api_operation"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {},
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "api_capability",
+      "kind": "api_capability",
+      "surface_type": "api_docs",
+      "text": "Capabilities. The API supports idempotent requests and exposes a GraphQL endpoint. Webhook retries are supported for up to 72 hours.",
+      "expected_predicates": [
+        "declares_capability"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {},
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "mcp_capability",
+      "kind": "mcp_capability",
+      "surface_type": "api_docs",
+      "text": "Model Context Protocol. This provider documents an MCP server that exposes catalogue and checkout tools. The MCP endpoint requires an OAuth access token.",
+      "expected_predicates": [
+        "mcp_capability",
+        "declares_capability"
+      ],
+      "expected_conditions": [
+        "requires"
+      ],
+      "expected_exceptions": [],
+      "expected_objects": {},
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "identity_disclosure",
+      "kind": "identity",
+      "surface_type": "terms",
+      "text": "Legal notice. This website is operated by Northwind Commerce Ltd. Card services are issued by Example Bank. Effective 2026-01-01 this notice replaces all earlier versions.",
+      "expected_predicates": [
+        "operated_by",
+        "issued_by"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {
+        "operated_by": {
+          "name": "Northwind Commerce Ltd"
+        },
+        "issued_by": {
+          "name": "Example Bank"
+        }
+      },
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null,
+      "expected_applicable_from": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "registration_record",
+      "kind": "registration",
+      "surface_type": "terms",
+      "text": "Corporate information. The operator is registered in England and Wales under company number 09876543.",
+      "expected_predicates": [
+        "commercial_registration"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {
+        "commercial_registration": {
+          "identifier": "09876543"
+        }
+      },
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "licensing_record",
+      "kind": "licensing",
+      "surface_type": "terms",
+      "text": "Regulatory status. We are licensed by the Financial Conduct Authority to provide payment services. Licence details are available on request.",
+      "expected_predicates": [
+        "license_claim"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {
+        "license_claim": {
+          "authority": "the Financial Conduct Authority"
+        }
+      },
+      "expected_geography": [],
+      "expected_status": {
+        "license_claim": "first_party_claimed"
+      },
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "affiliation_claim",
+      "kind": "affiliation",
+      "surface_type": "service",
+      "text": "Partners. We are an authorized distributor of Acme Pay in Europe. We are in partnership with Globex Corporation for fulfilment.",
+      "expected_predicates": [
+        "affiliation_claim",
+        "distribution_relationship"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {},
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "dynamic_homepage",
+      "kind": "dynamic_homepage",
+      "surface_type": "homepage",
+      "text": "Spring sale ends Friday. Build faster with the platform developers love. Trusted by thousands of teams. Sign up today and get started in minutes.",
+      "expected_predicates": [],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {},
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [],
+      "expected_temporal_event_time": null
+    },
+    {
+      "id": "ambiguous_representation",
+      "kind": "ambiguous",
+      "surface_type": "refund",
+      "text": "We care about our customers. Refunds are handled case by case by our support team.",
+      "expected_predicates": [
+        "refund_window"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {},
+      "expected_geography": [],
+      "expected_status": {},
+      "expected_abstentions": [
+        {
+          "predicate": "refund_window",
+          "field": "days",
+          "reason": "no refund period is stated; the period remains unknown"
+        }
+      ],
+      "expected_temporal_event_time": null,
+      "note": "a refund page that states no period yields a refund proposition whose period stays unknown; the same wording on a marketing homepage yields no refund proposition at all"
+    },
+    {
+      "id": "contradictory_representation",
+      "kind": "contradictory",
+      "surface_type": "refund",
+      "text": "Refunds are available within 30 days of purchase. Refunds are available within 14 days of purchase.",
+      "expected_predicates": [
+        "refund_window"
+      ],
+      "expected_conditions": [],
+      "expected_exceptions": [],
+      "expected_objects": {},
+      "expected_geography": [],
+      "expected_status": {
+        "refund_window": "contradicted"
+      },
+      "expected_abstentions": [
+        {
+          "predicate": "refund_window",
+          "field": "days",
+          "reason": "the same source states conflicting values for this predicate; neither value is established"
+        }
+      ],
+      "expected_temporal_event_time": null,
+      "expected_contradiction_predicates": [
+        "refund_window"
+      ]
+    }
+  ]
+}

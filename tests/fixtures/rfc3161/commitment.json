@@ -1,0 +1,8 @@
+{
+ "chain_head": 45,
+ "format": "estcheck-anchor-commitment",
+ "format_version": 1,
+ "head_hash": "c2881c0c7003e7bc2f012905bc19bfc0d3c8e877681eb855ad631ce1572cb77f",
+ "note": "test fixture bound to a real RFC 3161 token issued 2026-12-13; not a production commitment",
+ "observation_count": 45
+}

@@ -1,0 +1,34 @@
+name: Bug Report
+description: Report a reproducible defect or verification failure
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        EstCheck is maintained on a best-effort basis with no response-time SLA.
+        For security vulnerabilities, please use **Security → Advisories → Report a vulnerability** instead of opening a public issue.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear, concise description of the defect and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction steps
+      description: Exact commands or script needed to reproduce on a fresh checkout.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, OS, installation method (source / wheel / Docker), and EstCheck version.
+      placeholder: "Python 3.12, Ubuntu 24.04, estcheck 0.4.0"
+    validations:
+      required: true

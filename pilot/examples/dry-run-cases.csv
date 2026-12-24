@@ -1,0 +1,7 @@
+case_ref,domain,expected_operator
+UW-MATCH,match.example,Example Services LLC
+UW-DISC,disc.example,Example Services LLC
+UW-ABSTAIN,abstain.example,Example Services LLC
+,,
+BAD-1,not a domain,Example Services LLC
+UW-GAP,gap.example,Example Services LLC

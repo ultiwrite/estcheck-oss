@@ -1,0 +1,29 @@
+# Preserve exact signed byte sequences across Windows, Linux, and macOS checkouts
+* text=auto eol=lf
+
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.log text eol=lf
+*.pub text eol=lf
+*.pem text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+*.db binary
+*.sqlite binary
+*.tsr binary
+*.ots binary
+*.gz binary
+*.zip binary
+*.png binary
+*.jpg binary
+
+# Sealed cryptographically signed / RFC 3161-timestamped artifacts must keep exact bytes
+offers/samples/estcheck-pack/** -text
+examples/sample-ledger/** -text
+site/assets/** -text

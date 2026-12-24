@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Runtime EstCheck state (NEVER commit live ledgers or private keys)
+ledger.db
+ledger.db-wal
+ledger.db-shm
+*.db
+*.sqlite
+*.sqlite3
+keys/
+*.pem
+*.key
+*.p12
+*.pfx
+backups/
+anchors/
+daily.log
+anchors.log
+execution-receipts.jsonl
+/evidence-export.json
+
+# Allow committed public keys and synthetic sample ledger exports
+!examples/sample-ledger/collector_public_key.pem
+!examples/sample-ledger/evidence-export.json
+!offers/samples/dossier/collector_public_key.pem
+!site/assets/collector_public_key.pem
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!deploy/mistral-clock/.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

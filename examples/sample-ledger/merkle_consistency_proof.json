@@ -1,0 +1,20 @@
+{
+  "format": "estcheck.merkle.proof.v1",
+  "proof_type": "consistency",
+  "construction": "rfc6962-sha256",
+  "ledger_id": "075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5",
+  "old_size": 4,
+  "new_size": 8,
+  "old_root": "d9c090386eb7ab98546440247615083c6551df65436593a8e5643fb33584e635",
+  "new_root": "38651466acc914edc7a5596eb7fff8e79f6fd23add710ce1952b8ca15bfecf56",
+  "consistency_path": [
+    "8c66b247a947b62e793ea98815cb45b212c804ce8d41c472596b34d51d4818a7"
+  ],
+  "establishes": [
+    "the tree of new_size leaves is an append-only extension of old_size leaves without rewriting history"
+  ],
+  "does_not_establish": [
+    "that no separate split-view fork was shown to a different verifier",
+    "factual truth of appended observations"
+  ]
+}

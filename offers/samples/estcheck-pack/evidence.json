@@ -1,0 +1,1263 @@
+{
+ "assessments": [
+  {
+   "action_authorised": false,
+   "decision": "abstain",
+   "domain": "acme-payments.example",
+   "profile": "digital_service_procurement",
+   "requirements_met": 0,
+   "requirements_total": 2,
+   "status": "abstained_insufficient_evidence",
+   "title": "Digital service procurement",
+   "unmet": [
+    "observed_terms",
+    "observed_pricing"
+   ]
+  },
+  {
+   "action_authorised": false,
+   "decision": "abstain",
+   "domain": "aurora-commerce.example",
+   "profile": "digital_service_procurement",
+   "requirements_met": 0,
+   "requirements_total": 2,
+   "status": "abstained_insufficient_evidence",
+   "title": "Digital service procurement",
+   "unmet": [
+    "observed_terms",
+    "observed_pricing"
+   ]
+  },
+  {
+   "action_authorised": false,
+   "decision": "abstain",
+   "domain": "meridian-api.example",
+   "profile": "digital_service_procurement",
+   "requirements_met": 0,
+   "requirements_total": 2,
+   "status": "abstained_insufficient_evidence",
+   "title": "Digital service procurement",
+   "unmet": [
+    "observed_terms",
+    "observed_pricing"
+   ]
+  },
+  {
+   "action_authorised": false,
+   "decision": "abstain",
+   "domain": "northstar-cloud.example",
+   "profile": "digital_service_procurement",
+   "requirements_met": 0,
+   "requirements_total": 2,
+   "status": "abstained_insufficient_evidence",
+   "title": "Digital service procurement",
+   "unmet": [
+    "observed_terms",
+    "observed_pricing"
+   ]
+  }
+ ],
+ "changes": {
+  "events_total": 1,
+  "material": 1,
+  "note": "only changes between two recorded observations are reported; an unobserved interval is not a period of stability"
+ },
+ "corpus": {
+  "chain_head": 8,
+  "depth_hours": 4.167,
+  "entities": 4,
+  "first_observed_at": "2026-12-01T09:50:00Z",
+  "head_hash": "704aae0d3dea7656690edbaf8ab1d33ae81a14b49097bf2aff16ea4d5b7692f8",
+  "last_observed_at": "2026-12-01T14:00:00Z",
+  "ledger_id": "075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5",
+  "observations": 8,
+  "surfaces": [
+   "crtsh",
+   "rdap",
+   "site",
+   "surface:pricing",
+   "surface:refund",
+   "surface:terms"
+  ]
+ },
+ "coverage": [
+  {
+   "domain": "acme-payments.example",
+   "first_observed_at": "2026-12-01T09:50:00Z",
+   "last_observed_at": "2026-12-01T14:00:00Z",
+   "observations": 5,
+   "price_propositions": 2,
+   "propositions": 10,
+   "surfaces_observed": "crtsh,rdap,site,surface:pricing"
+  },
+  {
+   "domain": "aurora-commerce.example",
+   "first_observed_at": "2026-12-01T12:00:00Z",
+   "last_observed_at": "2026-12-01T12:00:00Z",
+   "observations": 1,
+   "price_propositions": 1,
+   "propositions": 3,
+   "surfaces_observed": "surface:refund"
+  },
+  {
+   "domain": "meridian-api.example",
+   "first_observed_at": "2026-12-01T13:00:00Z",
+   "last_observed_at": "2026-12-01T13:00:00Z",
+   "observations": 1,
+   "price_propositions": 1,
+   "propositions": 3,
+   "surfaces_observed": "surface:pricing"
+  },
+  {
+   "domain": "northstar-cloud.example",
+   "first_observed_at": "2026-12-01T11:00:00Z",
+   "last_observed_at": "2026-12-01T11:00:00Z",
+   "observations": 1,
+   "price_propositions": 1,
+   "propositions": 3,
+   "surfaces_observed": "surface:terms"
+  }
+ ],
+ "disclosure": {
+  "honours_recorded_licence": true,
+  "max_fragment_chars": 240,
+  "measurement": {
+   "digest_only": 0,
+   "excerpts_withheld": 3,
+   "max_reconstruction_ratio": 0.092,
+   "observations_by_distribution": {
+    "public_excerpt": 5,
+    "withheld": 3
+   },
+   "observations_measured": 5,
+   "policy": "fragments quote the sentence each proposition came from; a very short document can be largely reproduced by its own claims, so the ratio is measured and published rather than asserted; text is quoted only where the recorded licence and access class permit it",
+   "worst_observation_id": "a9a87bc816354b7885d7cabfe87bd76f"
+  },
+  "note": "fragments are the sentence a proposition was extracted from, bounded, and quoted only where the observation's recorded access and licence classes permit redistribution; the full retained document stays with the operator",
+  "proposition_fragments_included": true,
+  "retained_bodies_included": false
+ },
+ "history": {
+  "counts": {
+   "by_consequence": {
+    "uncertain_consequence": 1
+   },
+   "by_evidence_class": {
+    "assertion_change": 1
+   },
+   "by_verdict": {
+    "unconfirmed_change": 1
+   },
+   "changes": 1,
+   "commercial_assertion_changes": 1,
+   "consequential": 1,
+   "observations_compared": 8,
+   "surfaces_compared": 1,
+   "surfaces_with_repeated_instability": [],
+   "uncertain": 0
+  },
+  "document": "history.json",
+  "does_not_establish": [
+   "that every row is a commercial change: rows classified unstable_acquisition carry no assertion delta and repeat without consequence, which is what a changing render looks like rather than a changing policy",
+   "that a change is still in force, or that anything changed during an unobserved interval",
+   "that a change was effective on the observation date rather than before it",
+   "that the surfaces listed are every surface the counterparty operates"
+  ],
+  "first_detected_change": {
+   "change_id": "cf066cbbd4dc4d76bd37c3d1bd071524",
+   "domain": "acme-payments.example",
+   "observed_after": "2026-12-01T14:00:00Z",
+   "surface": "pricing"
+  },
+  "time_semantics": {
+   "detected_at": "when EstCheck recorded the comparison, which is not when anything happened",
+   "effective_date": "null unless the source itself states one; a detection time is not an effective date and this pack does not invent one",
+   "observed_after": "the first observation after it; the change happened between them",
+   "observed_before": "the last observation before the change that this pack holds",
+   "untouched_interval": "time between two observations of a surface is not a period of stability; nothing was watched during it"
+  }
+ },
+ "limitations": [
+  "this pack describes what the counterparties themselves published at the moments EstCheck observed it; it is not an independent verification of any claim",
+  "observed history covers 4.167 hours between 2026-12-01T09:50:00Z and 2026-12-01T14:00:00Z; it is a short record, not longitudinal intelligence",
+  "conditions are periodic observations: an unobserved interval is not evidence that a condition stayed the same, and absence of an observation is not evidence that a condition does not exist",
+  "no retained document body is included; each proposition carries a bounded evidence fragment and an observation id that resolves in the operator's ledger",
+  "coverage is limited to the domains listed; nothing here establishes completeness",
+  "verification establishes who committed these bytes and when, not that the underlying commercial statements are accurate",
+  "3 observation(s) are listed by identifier, digest and count only: their recorded access or licence class does not permit redistribution of their text, so their propositions carry no quoted fragment here"
+ ],
+ "observations": [
+  {
+   "access_class": null,
+   "body_chars": 0,
+   "content_digest": null,
+   "distribution": "withheld",
+   "domain": "acme-payments.example",
+   "evidence_quality": "registry",
+   "fetch_method": "synthetic-demo",
+   "fragment_chars": 0,
+   "http_status": 200,
+   "license_class": null,
+   "observation_id": "59caf360b1674046bdfa90a1673c93e5",
+   "observed_at": "2026-12-01T09:50:00Z",
+   "provenance_class": "live_observed",
+   "retained": false,
+   "retention_class": null,
+   "surface": "rdap"
+  },
+  {
+   "access_class": null,
+   "body_chars": 0,
+   "content_digest": null,
+   "distribution": "withheld",
+   "domain": "acme-payments.example",
+   "evidence_quality": "log",
+   "fetch_method": "synthetic-demo",
+   "fragment_chars": 0,
+   "http_status": 200,
+   "license_class": null,
+   "observation_id": "24b98b84ebc6487d8dbddf7de872ecfa",
+   "observed_at": "2026-12-01T09:51:00Z",
+   "provenance_class": "live_observed",
+   "retained": false,
+   "retention_class": null,
+   "surface": "crtsh"
+  },
+  {
+   "access_class": null,
+   "body_chars": 0,
+   "content_digest": null,
+   "distribution": "withheld",
+   "domain": "acme-payments.example",
+   "evidence_quality": "web",
+   "fetch_method": "synthetic-demo",
+   "fragment_chars": 0,
+   "http_status": 200,
+   "license_class": null,
+   "observation_id": "d1457f0c583444aab47a9313aad9bb1a",
+   "observed_at": "2026-12-01T09:52:00Z",
+   "provenance_class": "live_observed",
+   "retained": false,
+   "retention_class": null,
+   "surface": "site"
+  },
+  {
+   "access_class": "public",
+   "body_chars": 3592,
+   "content_digest": "00eb30ae836d3e057e5950b63c3deda7a29d3eb207a36cbf2ee1604dba6a0263",
+   "distribution": "public_excerpt",
+   "domain": "acme-payments.example",
+   "evidence_quality": "web",
+   "fetch_method": "synthetic-demo",
+   "fragment_chars": 332,
+   "http_status": 200,
+   "license_class": "public_observation",
+   "observation_id": "a9a87bc816354b7885d7cabfe87bd76f",
+   "observed_at": "2026-12-01T10:00:00Z",
+   "provenance_class": "live_observed",
+   "retained": false,
+   "retention_class": "standard",
+   "surface": "surface:pricing"
+  },
+  {
+   "access_class": "public",
+   "body_chars": 3570,
+   "content_digest": "5b026f6579b05b43f448fe46351db641a00440190e2710fb31860c78ac17531d",
+   "distribution": "public_excerpt",
+   "domain": "northstar-cloud.example",
+   "evidence_quality": "web",
+   "fetch_method": "synthetic-demo",
+   "fragment_chars": 172,
+   "http_status": 200,
+   "license_class": "public_observation",
+   "observation_id": "77a850ba5687466f93a3543ac57ee94e",
+   "observed_at": "2026-12-01T11:00:00Z",
+   "provenance_class": "live_observed",
+   "retained": false,
+   "retention_class": "standard",
+   "surface": "surface:terms"
+  },
+  {
+   "access_class": "public",
+   "body_chars": 3506,
+   "content_digest": "7fff3466561136d99b0d966a9dfb44ca2438e42ffb8c11631319227208a3b852",
+   "distribution": "public_excerpt",
+   "domain": "aurora-commerce.example",
+   "evidence_quality": "web",
+   "fetch_method": "synthetic-demo",
+   "fragment_chars": 158,
+   "http_status": 200,
+   "license_class": "public_observation",
+   "observation_id": "2b702f4a773d4379a480dac90241f310",
+   "observed_at": "2026-12-01T12:00:00Z",
+   "provenance_class": "live_observed",
+   "retained": false,
+   "retention_class": "standard",
+   "surface": "surface:refund"
+  },
+  {
+   "access_class": "public",
+   "body_chars": 3535,
+   "content_digest": "037b9e52d3b2989246b3be7a2ce4af0a821a705251704145a3c6799853bcea51",
+   "distribution": "public_excerpt",
+   "domain": "meridian-api.example",
+   "evidence_quality": "web",
+   "fetch_method": "synthetic-demo",
+   "fragment_chars": 143,
+   "http_status": 200,
+   "license_class": "public_observation",
+   "observation_id": "ea147960a9bb4d2e9c086ef16abaa059",
+   "observed_at": "2026-12-01T13:00:00Z",
+   "provenance_class": "live_observed",
+   "retained": false,
+   "retention_class": "standard",
+   "surface": "surface:pricing"
+  },
+  {
+   "access_class": "public",
+   "body_chars": 3592,
+   "content_digest": "62b168c4a847a74a00caf8e23b3715f246868454f0d8c36344a319b8027e08f3",
+   "distribution": "public_excerpt",
+   "domain": "acme-payments.example",
+   "evidence_quality": "web",
+   "fetch_method": "synthetic-demo",
+   "fragment_chars": 332,
+   "http_status": 200,
+   "license_class": "public_observation",
+   "observation_id": "8a53cf6da4184691b5f3182996e6f4fd",
+   "observed_at": "2026-12-01T14:00:00Z",
+   "provenance_class": "live_observed",
+   "retained": false,
+   "retention_class": "standard",
+   "surface": "surface:pricing"
+  }
+ ],
+ "pack_format_version": 1,
+ "pack_id": "estcheck-704aae0d3dea-20261224T061831Z",
+ "produced_at": "2026-12-24T06:18:31Z",
+ "product": "commercial-conditions-pack",
+ "propositions": [
+  {
+   "conditions": [],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "Subscriptions renew automatically unless canceled at least 7 days before renewal.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "68d5ec3adccd4fff83c4356d3ff84884",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "notice_days": 7
+   },
+   "observation_id": "8a53cf6da4184691b5f3182996e6f4fd",
+   "predicate": "cancellation_notice",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "cancel_subscription",
+    "renew_subscription",
+    "prepare_commercial_dispute"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T14:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T14:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "Subscriptions renew automatically unless canceled at least 7 days before renewal.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "770ac67b489445cb9d2dbe91b52f4ed4",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "notice_days": 7
+   },
+   "observation_id": "a9a87bc816354b7885d7cabfe87bd76f",
+   "predicate": "cancellation_notice",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "cancel_subscription",
+    "renew_subscription",
+    "prepare_commercial_dispute"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T10:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T10:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "This website is operated by Acme Payments Demo LLC.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "4ed778755da94313ac39730df6bde9d3",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "name": "Acme Payments Demo LLC"
+   },
+   "observation_id": "8a53cf6da4184691b5f3182996e6f4fd",
+   "predicate": "operated_by",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "onboard_vendor",
+    "evaluate_commercial_representation",
+    "approve_commercial_payment"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T14:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T14:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "This website is operated by Acme Payments Demo LLC.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "6b692f80f82e423381f74c9ff4fd9474",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "name": "Acme Payments Demo LLC"
+   },
+   "observation_id": "a9a87bc816354b7885d7cabfe87bd76f",
+   "predicate": "operated_by",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "onboard_vendor",
+    "evaluate_commercial_representation",
+    "approve_commercial_payment"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T10:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T10:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [
+    {
+     "kind": "condition",
+     "text": "billed monthly"
+    }
+   ],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "Standard API plan is $59 per month, billed monthly.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "073f05e454c6478e94efb06e349e72dd",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "amount": 59.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "observation_id": "8a53cf6da4184691b5f3182996e6f4fd",
+   "predicate": "price",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "purchase_service",
+    "purchase_product",
+    "renew_subscription",
+    "evaluate_refund_claim"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T14:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T14:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [
+    {
+     "kind": "condition",
+     "text": "billed monthly"
+    }
+   ],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "Standard API plan is $49 per month, billed monthly.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "1ac7ca8d067247d285158e5604cb7756",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "amount": 49.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "observation_id": "a9a87bc816354b7885d7cabfe87bd76f",
+   "predicate": "price",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "purchase_service",
+    "purchase_product",
+    "renew_subscription",
+    "evaluate_refund_claim"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T10:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T10:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "Refunds are available within 14 days of purchase for unused balance.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "bacb8b4e65d046deb75594df17344492",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "available": true,
+    "days": 14,
+    "full": false
+   },
+   "observation_id": "8a53cf6da4184691b5f3182996e6f4fd",
+   "predicate": "refund_window",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "evaluate_refund_claim",
+    "purchase_product",
+    "prepare_commercial_dispute"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T14:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T14:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "Refunds are available within 30 days of purchase for unused balance.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "0e68b6b9360c4a1fa98c0223870d6243",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "available": true,
+    "days": 30,
+    "full": false
+   },
+   "observation_id": "a9a87bc816354b7885d7cabfe87bd76f",
+   "predicate": "refund_window",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "evaluate_refund_claim",
+    "purchase_product",
+    "prepare_commercial_dispute"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T10:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T10:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "Subscriptions renew automatically unless canceled at least 7 days before renewal.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "36e83c4312a6473e8817ed3082aea8ef",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "auto_renew": true
+   },
+   "observation_id": "8a53cf6da4184691b5f3182996e6f4fd",
+   "predicate": "subscription_renewal",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "renew_subscription",
+    "cancel_subscription"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T14:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T14:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "acme-payments.example",
+   "evidence_refs": [
+    {
+     "span": "Subscriptions renew automatically unless canceled at least 7 days before renewal.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "e550e90759bc42819307d8da45aa41c5",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "auto_renew": true
+   },
+   "observation_id": "a9a87bc816354b7885d7cabfe87bd76f",
+   "predicate": "subscription_renewal",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "renew_subscription",
+    "cancel_subscription"
+   ],
+   "source": "surface:pricing",
+   "subject": "acme-payments.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T10:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T10:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "aurora-commerce.example",
+   "evidence_refs": [
+    {
+     "span": "This website is operated by Aurora Commerce Demo Inc.",
+     "surface_type": "refund"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "aa3e0d4f6d1f43a987a626db2c696264",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "name": "Aurora Commerce Demo Inc"
+   },
+   "observation_id": "2b702f4a773d4379a480dac90241f310",
+   "predicate": "operated_by",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "onboard_vendor",
+    "evaluate_commercial_representation",
+    "approve_commercial_payment"
+   ],
+   "source": "surface:refund",
+   "subject": "aurora-commerce.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T12:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T12:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [
+    {
+     "kind": "condition",
+     "text": "billed monthly"
+    }
+   ],
+   "domain": "aurora-commerce.example",
+   "evidence_refs": [
+    {
+     "span": "Starter tier is $29 per month, billed monthly.",
+     "surface_type": "refund"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "a099f83dbaa048098ed358cbde33aa52",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "amount": 29.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "observation_id": "2b702f4a773d4379a480dac90241f310",
+   "predicate": "price",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "purchase_service",
+    "purchase_product",
+    "renew_subscription",
+    "evaluate_refund_claim"
+   ],
+   "source": "surface:refund",
+   "subject": "aurora-commerce.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T12:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T12:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "aurora-commerce.example",
+   "evidence_refs": [
+    {
+     "span": "Full refunds are issued within 30 days of initial purchase.",
+     "surface_type": "refund"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "50de7385060e4065b21ca3f4490765f4",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "available": true,
+    "days": 30,
+    "full": false
+   },
+   "observation_id": "2b702f4a773d4379a480dac90241f310",
+   "predicate": "refund_window",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "evaluate_refund_claim",
+    "purchase_product",
+    "prepare_commercial_dispute"
+   ],
+   "source": "surface:refund",
+   "subject": "aurora-commerce.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T12:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T12:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "meridian-api.example",
+   "evidence_refs": [
+    {
+     "span": "This website is operated by Meridian API Demo Ltd.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "011af88400864d61a4a0afcef2f20dad",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "name": "Meridian API Demo Ltd"
+   },
+   "observation_id": "ea147960a9bb4d2e9c086ef16abaa059",
+   "predicate": "operated_by",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "onboard_vendor",
+    "evaluate_commercial_representation",
+    "approve_commercial_payment"
+   ],
+   "source": "surface:pricing",
+   "subject": "meridian-api.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T13:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T13:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [
+    {
+     "kind": "condition",
+     "text": "billed monthly"
+    }
+   ],
+   "domain": "meridian-api.example",
+   "evidence_refs": [
+    {
+     "span": "Developer tier is $19 per month, billed monthly.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "4b1c9181bcfb46cb9b8c1beff55cfef8",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "amount": 19.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "observation_id": "ea147960a9bb4d2e9c086ef16abaa059",
+   "predicate": "price",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "purchase_service",
+    "purchase_product",
+    "renew_subscription",
+    "evaluate_refund_claim"
+   ],
+   "source": "surface:pricing",
+   "subject": "meridian-api.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T13:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T13:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "meridian-api.example",
+   "evidence_refs": [
+    {
+     "span": "Refunds within 15 days for annual plans only.",
+     "surface_type": "pricing"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "b27081754f4d491e99116d938203c68e",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "available": true,
+    "days": 15,
+    "full": false
+   },
+   "observation_id": "ea147960a9bb4d2e9c086ef16abaa059",
+   "predicate": "refund_window",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "evaluate_refund_claim",
+    "purchase_product",
+    "prepare_commercial_dispute"
+   ],
+   "source": "surface:pricing",
+   "subject": "meridian-api.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T13:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T13:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "northstar-cloud.example",
+   "evidence_refs": [
+    {
+     "span": "Provides a Model Context Protocol (MCP) server for automated integrations.",
+     "surface_type": "terms"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "15116e8416bd47eeb23a4c98992ea2ad",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it",
+    "capability stated on a marketing surface; a mention is not evidence of an operative capability"
+   ],
+   "object": {
+    "component": "server",
+    "protocol": "mcp"
+   },
+   "observation_id": "77a850ba5687466f93a3543ac57ee94e",
+   "predicate": "mcp_capability",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "connect_mcp_server",
+    "investigate_material_service_change"
+   ],
+   "source": "surface:terms",
+   "subject": "northstar-cloud.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T11:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T11:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [],
+   "domain": "northstar-cloud.example",
+   "evidence_refs": [
+    {
+     "span": "This website is operated by Northstar Cloud Demo Corp.",
+     "surface_type": "terms"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "30eda4816694479cb61807b1a1540404",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "name": "Northstar Cloud Demo Corp"
+   },
+   "observation_id": "77a850ba5687466f93a3543ac57ee94e",
+   "predicate": "operated_by",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "onboard_vendor",
+    "evaluate_commercial_representation",
+    "approve_commercial_payment"
+   ],
+   "source": "surface:terms",
+   "subject": "northstar-cloud.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T11:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T11:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  },
+  {
+   "conditions": [
+    {
+     "kind": "condition",
+     "text": "billed annually"
+    }
+   ],
+   "domain": "northstar-cloud.example",
+   "evidence_refs": [
+    {
+     "span": "Team plan is $99 per month, billed annually.",
+     "surface_type": "terms"
+    }
+   ],
+   "evidentiary_status": "first_party_claimed",
+   "exceptions": [],
+   "excerpt_withheld": false,
+   "geography": [],
+   "id": "0a61f902637a4d7ba05c32bf30d15db5",
+   "limitations": [
+    "first-party representation; EstCheck observed the claim and has not independently verified it"
+   ],
+   "object": {
+    "amount": 99.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "observation_id": "77a850ba5687466f93a3543ac57ee94e",
+   "predicate": "price",
+   "recorded_at": "2026-12-24T06:18:31Z",
+   "relevance": [
+    "purchase_service",
+    "purchase_product",
+    "renew_subscription",
+    "evaluate_refund_claim"
+   ],
+   "source": "surface:terms",
+   "subject": "northstar-cloud.example",
+   "temporal": {
+    "applicable_from": null,
+    "applicable_to": null,
+    "assertion_time": "2026-12-01T11:00:00Z",
+    "event_precision": "unknown",
+    "event_time": null,
+    "expires_at": null,
+    "note": null,
+    "publication_time": null,
+    "retrieval_time": "2026-12-01T11:00:00Z",
+    "temporal_version": 1,
+    "uncertainty": [
+     "no effective or applicable period is stated by the page"
+    ]
+   }
+  }
+ ],
+ "scope": null
+}

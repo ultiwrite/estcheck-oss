@@ -1,0 +1,70 @@
+{
+  "benchmark_version": 1,
+  "description": "Structure-aware extraction cases. The markup shapes are modelled on the real defect that made live conditions zero: policy text separated from its qualifiers by table structure, headings, list nesting and footnote markers. The texts are written for this benchmark; no retained third-party content is included.",
+  "limitations": [
+    "six composed markup shapes do not represent the web; they represent the structures that broke live extraction",
+    "live measurement is reported separately by ops/evaluate_live_extraction.py against the operator corpus",
+    "association is tested only where the source states the relationship structurally"
+  ],
+  "cases": [
+    {
+      "id": "pricing_table_with_billing_columns",
+      "surface_type": "pricing",
+      "why": "the live corpus lost every price-to-unit relationship because a flat text reading destroys table cells",
+      "markup": "<h2>Pricing</h2><table><thead><tr><th>Plan</th><th>Price</th><th>Billing</th></tr></thead><tbody><tr><td>Starter</td><td>$29</td><td>per month</td></tr><tr><td>Growth</td><td>$99</td><td>per month, billed annually</td></tr></tbody></table>",
+      "expected": [
+        {"predicate": "price", "object": {"amount": 29.0, "currency": "USD", "period": "month", "plan": "Starter"}, "min_evidence_refs": 2},
+        {"predicate": "price", "object": {"amount": 99.0, "currency": "USD", "period": "month", "plan": "Growth"}, "has_condition": "billed annually", "min_evidence_refs": 2}
+      ]
+    },
+    {
+      "id": "price_without_a_billing_column",
+      "surface_type": "pricing",
+      "why": "a table row that states no interval must not inherit one from a neighbouring row",
+      "markup": "<h2>Plans</h2><table><tr><th>Plan</th><th>Price</th></tr><tr><td>Basic</td><td>$10</td></tr><tr><td>Pro</td><td>$20</td></tr></table>",
+      "expected": [
+        {"predicate": "price", "object": {"amount": 10.0, "currency": "USD", "period": null, "plan": "Basic"}},
+        {"predicate": "price", "object": {"amount": 20.0, "currency": "USD", "period": null, "plan": "Pro"}}
+      ],
+      "expected_limitation_contains": "period remains unknown"
+    },
+    {
+      "id": "jurisdiction_stated_in_a_heading",
+      "surface_type": "pricing",
+      "why": "a jurisdiction in a heading governs the section beneath it, and the join must be recorded",
+      "markup": "<h2>Pricing — United Kingdom</h2><p>The Growth plan is £79 per month.</p>",
+      "expected": [
+        {"predicate": "price", "has_condition": null}
+      ],
+      "expected_geography": ["GB"],
+      "expected_limitation_contains": "section_heading"
+    },
+    {
+      "id": "footnote_qualifies_the_linked_claim",
+      "surface_type": "refund",
+      "why": "policy exceptions routinely live in footnotes referenced by a marker",
+      "markup": "<h2>Refunds</h2><ul><li>Refunds are available within 30 days of purchase.[1]</li><li>Gift cards are excluded from refunds.</li></ul><p>[1] Applies to annual plans only.</p>",
+      "expected": [
+        {"predicate": "refund_window", "object": {"available": true, "days": 30}, "has_condition": "Applies to annual plans only."}
+      ]
+    },
+    {
+      "id": "script_truncated_mid_statement",
+      "surface_type": "refund",
+      "why": "the retained excerpt that produced 0 live conditions was mostly JavaScript; code must not become a commercial claim",
+      "markup": "<p>Terms apply to all purchases.</p><script>!function(n){var M,A=1e6;n.RXVM=function(r){r=r||{};",
+      "expected": [],
+      "expected_no_propositions": true
+    },
+    {
+      "id": "sentence_qualifier_not_crossed",
+      "surface_type": "terms",
+      "why": "an unrelated sentence two blocks away must never be attached to a claim",
+      "markup": "<p>Cancellations must be requested 14 days before renewal.</p><h2>Privacy</h2><p>We exclude marketing partners from data sharing.</p>",
+      "expected": [
+        {"predicate": "cancellation_notice", "object": {"notice_days": 14}}
+      ],
+      "expected_no_condition_from_other_section": "exclude marketing partners"
+    }
+  ]
+}
