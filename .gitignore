@@ -16,6 +16,9 @@ ledger.db-shm
 *.db
 *.sqlite
 *.sqlite3
+*.duckdb
+*.duckdb.wal
+retraction_watch.csv
 keys/
 *.pem
 *.key
@@ -33,6 +36,7 @@ execution-receipts.jsonl
 !examples/sample-ledger/evidence-export.json
 !offers/samples/dossier/collector_public_key.pem
 !site/assets/collector_public_key.pem
+!site/data/aletheia_public_key.pem
 
 # Environment & secrets
 .env
