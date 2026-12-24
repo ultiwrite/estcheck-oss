@@ -1,16 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://estcheck.com/</loc></url>
+  <url><loc>https://estcheck.com/explorer</loc></url>
+  <url><loc>https://estcheck.com/investigations</loc></url>
+  <url><loc>https://estcheck.com/researchers</loc></url>
+  <url><loc>https://estcheck.com/institutions</loc></url>
+  <url><loc>https://estcheck.com/methods</loc></url>
+  <url><loc>https://estcheck.com/research</loc></url>
+  <url><loc>https://estcheck.com/data</loc></url>
+  <url><loc>https://estcheck.com/corrections</loc></url>
+  <url><loc>https://estcheck.com/funding</loc></url>
+  <url><loc>https://estcheck.com/verify</loc></url>
+  <url><loc>https://estcheck.com/open-source</loc></url>
   <url><loc>https://estcheck.com/developers</loc></url>
   <url><loc>https://estcheck.com/protocol</loc></url>
-  <url><loc>https://estcheck.com/verify</loc></url>
   <url><loc>https://estcheck.com/agents</loc></url>
-  <url><loc>https://estcheck.com/use-cases</loc></url>
   <url><loc>https://estcheck.com/security</loc></url>
-  <url><loc>https://estcheck.com/open-source</loc></url>
   <url><loc>https://estcheck.com/docs</loc></url>
-  <url><loc>https://estcheck.com/commercial</loc></url>
-  <url><loc>https://estcheck.com/workspace-mcp-2027</loc></url>
-  <url><loc>https://estcheck.com/methodology.html</loc></url>
-  <url><loc>https://estcheck.com/pricing-history-pack.html</loc></url>
+  <url><loc>https://estcheck.com/use-cases</loc></url>
 </urlset>

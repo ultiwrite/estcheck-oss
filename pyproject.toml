@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "estcheck"
-version = "0.4.0"
-description = "Open evidence integrity and verification infrastructure: append-only signed ledgers, RFC 6962 Merkle proofs, RFC 3161/OTS anchoring, and clean-room verification."
+version = "0.5.0"
+description = "Open-source scientific network integrity observatory and evidence verification infrastructure: append-only signed ledgers, RFC 6962 Merkle proofs, multilayer bibliometric auditing, and offline verification."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -20,7 +20,9 @@ keywords = [
     "ed25519",
     "rfc3161",
     "rfc6962",
-    "agentic-commerce",
+    "metascience",
+    "research-integrity",
+    "bibliometrics",
     "provenance",
     "audit-trail",
     "mcp",
@@ -48,6 +50,14 @@ dependencies = [
 mcp = [
     "mcp>=1.0.0",
 ]
+aletheia = [
+    "duckdb>=1.1.0",
+    "pyarrow>=17.0.0",
+    "networkx>=3.2",
+    "igraph>=0.11.0",
+    "scipy>=1.13.0",
+    "numpy>=1.26.0",
+]
 dev = [
     "mcp>=1.0.0",
     "pip-audit>=2.7.0",
@@ -57,6 +67,7 @@ dev = [
 estcheck = "estcheck.cli:main"
 estcheck-verify = "verify_export:main"
 estcheck-mcp = "estcheck.mcp_server:main"
+estcheck-aletheia = "estcheck.aletheia.cli:main"
 
 [project.urls]
 Homepage = "https://estcheck.com"

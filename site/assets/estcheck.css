@@ -1460,6 +1460,500 @@ table.ec-table {
   }
 }
 
+/* =========================================================================
+   Project Aletheia Scientific Network Observatory Components
+   Synthesized from Mobbin references: incident.io Catalog Graph, Braintrust
+   Dataset Split Inspector, GitHub Network Timeline, Dovetail Evidence Stream.
+   Strictly preserves Archival Instrument tokens (zero gradients/glassmorphism).
+   ========================================================================= */
+
+.ec-obs-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  margin-top: 28px;
+  padding-top: 20px;
+  gap: 16px;
+}
+
+.ec-obs-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ec-obs-kpi-num {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.ec-obs-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+/* incident.io-inspired Interactive Network Explorer Shell */
+.al-explorer-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 320px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  min-height: 620px;
+}
+
+.al-controls-rail {
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.al-control-block {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+
+.al-control-block:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.al-control-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+
+.al-select,
+.al-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.al-select:focus,
+.al-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.al-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.al-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.al-chip.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+.al-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Dotted Archival Graph Canvas */
+.al-canvas-pane {
+  position: relative;
+  background-color: #faf9f5;
+  background-image: radial-gradient(#cfcbb9 1px, transparent 1px);
+  background-size: 18px 18px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.al-canvas-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.al-canvas-svg-wrap {
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+}
+
+.al-canvas-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  display: block;
+}
+
+.al-canvas-foot {
+  padding: 9px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Braintrust-inspired Right Inspector Drawer */
+.al-inspector-pane {
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  padding: 16px;
+  overflow-y: auto;
+  max-height: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.al-inspector-head {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.al-inspector-head h3 {
+  margin: 4px 0 4px;
+  font-size: 15.5px;
+}
+
+.al-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.al-metric-cell {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.al-metric-cell .k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.al-metric-cell .v {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+/* Retention Curve Bar Chart */
+.al-bar-list {
+  display: grid;
+  gap: 7px;
+}
+
+.al-bar-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.al-bar-track {
+  height: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.al-bar-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.al-bar-fill.caution {
+  background: var(--caution);
+}
+
+.al-bar-fill.danger {
+  background: var(--danger);
+}
+
+/* Braintrust-inspired Dense Table + Split Drawer */
+.al-split-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.al-table-pane {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.al-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.al-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.al-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  padding: 10px 10px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  white-space: normal;
+}
+
+.al-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.al-table tbody tr {
+  cursor: pointer;
+}
+
+.al-table tbody tr:hover {
+  background: #f3f2ec;
+}
+
+.al-table tbody tr.selected {
+  background: var(--accent-tint);
+}
+
+/* Badges & Epistemic Status Tags */
+.al-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink-2);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ec-panel code,
+.ec-panel-alt code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.al-tag.ok {
+  background: var(--accent-tint);
+  border-color: var(--accent-border);
+  color: var(--accent-hover);
+}
+
+.al-tag.warn {
+  background: var(--caution-tint);
+  border-color: var(--caution-border);
+  color: var(--caution);
+}
+
+.al-tag.alert {
+  background: var(--danger-tint);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+/* GitHub-inspired Horizontal Snapshot Timeline Rail */
+.al-timeline-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.al-snap-node {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.al-snap-node.active {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+/* Dovetail-inspired Evidence & Corrections Stream */
+.al-stream {
+  display: grid;
+  gap: 12px;
+}
+
+.al-stream-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+
+.al-stream-card.caution {
+  border-left-color: var(--caution);
+}
+
+.al-stream-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+
+.al-notice-banner {
+  background: var(--caution-tint);
+  border: 1px solid var(--caution-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 15px;
+  font-size: 13.5px;
+  color: #4f3100;
+}
+
+.ec-grid-2 > *,
+.ec-grid-3 > *,
+.ec-panel,
+.ec-panel-alt {
+  min-width: 0;
+}
+
+.al-metric-cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.al-metric-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.al-table th,
+.al-table td {
+  padding: 9px 8px;
+}
+
+@media (max-width: 1140px) {
+  .ec-obs-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .al-explorer-shell {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+  .al-inspector-pane {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    max-height: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .al-explorer-shell,
+  .al-split-workbench {
+    grid-template-columns: 1fr;
+  }
+  .al-controls-rail {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .al-timeline-rail,
+  .al-metric-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ec-obs-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 560px) {
   .ec-wrap {
     padding: 0 16px;
@@ -1476,7 +1970,10 @@ table.ec-table {
   .ec-rule-grid,
   .ec-rule-grid-2,
   .ec-meta-strip,
-  .ec-footer-grid {
+  .ec-footer-grid,
+  .ec-obs-kpi-strip,
+  .al-timeline-rail,
+  .al-metric-grid-4 {
     grid-template-columns: 1fr;
   }
   .ec-kv-row {

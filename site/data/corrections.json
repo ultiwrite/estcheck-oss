@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-24T22:10:39Z",
+  "count": 1,
+  "corrections": [
+    {
+      "correction_id": "corr_d7c1f7dba392c33f",
+      "target_type": "methodology_scope",
+      "target_id": "aletheia_net_047",
+      "correction_type": "missing_context",
+      "summary": "Initial corpus-boundary context note: OpenAlex S3 ingestion covers 4 recent dense Parquet partitions (1.26M works); external citations originating from non-sampled partitions are unobserved and recorded as snapshot-bounded rather than proven absent.",
+      "evidence_url": "https://estcheck.com/methods",
+      "status": "applied",
+      "submitted_at": "2026-12-24T22:10:39Z",
+      "resolved_at": "2026-12-24T22:10:39Z",
+      "estcheck_record_hash": "15977ed702a898c5c1e11bca3f810263accca690953ad7f31430f145d5c479dd"
+    }
+  ]
+}

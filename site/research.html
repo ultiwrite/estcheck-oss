@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empirical Research & Ablation — EstCheck Project Aletheia</title>
+  <meta name="description" content="Empirical ablation comparing Baselines A-C against longitudinal multilayer analysis (Experimental D-F) across real OpenAlex networks, hindsight-free validation benchmarks, and live NCBI PMC OA provenance audits.">
+  <link rel="canonical" href="https://estcheck.com/research">
+  <meta property="og:title" content="Empirical Research & Ablation — EstCheck Project Aletheia">
+  <meta property="og:description" content="Empirical ablation comparing Baselines A-C against longitudinal multilayer analysis (Experimental D-F) across real OpenAlex networks, hindsight-free validation benchmarks, and live NCBI PMC OA provenance audits.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/research">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/aletheia-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.5.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/explorer.html" class="">Explorer</a></li>
+          <li><a href="/investigations.html" class="">Investigations</a></li>
+          <li><a href="/researchers.html" class="">Researchers</a></li>
+          <li><a href="/institutions.html" class="">Institutions</a></li>
+          <li><a href="/methods.html" class="">Methods</a></li>
+          <li><a href="/research.html" class="active">Research</a></li>
+          <li><a href="/data.html" class="">Data</a></li>
+          <li><a href="/corrections.html" class="">Corrections</a></li>
+          <li><a href="/funding.html" class="">Funding</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/explorer.html" class="">Explorer</a></li>
+        <li><a href="/investigations.html" class="">Investigations</a></li>
+        <li><a href="/researchers.html" class="">Researchers</a></li>
+        <li><a href="/institutions.html" class="">Institutions</a></li>
+        <li><a href="/methods.html" class="">Methods</a></li>
+        <li><a href="/research.html" class="active">Research</a></li>
+        <li><a href="/data.html" class="">Data</a></li>
+        <li><a href="/corrections.html" class="">Corrections</a></li>
+        <li><a href="/funding.html" class="">Funding</a></li>
+        <li><a href="/verify.html" class="">Verify Ledger</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/developers.html" class="">Developers & CLI</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/docs.html" class="">Documentation</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.5.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ec-section" style="padding-top:34px" data-aletheia-research>
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Empirical Ablation · Proving Marginal Multilayer Value</div>
+            <h1 style="font-size:clamp(26px,3.2vw,36px);margin-top:6px">Empirical Research &amp; Methodological Ablation</h1>
+            <p>Comparing ordinary citation counts (Baseline A), reciprocal cartel screening (Baseline B), and citation+coauthorship (Baseline C) against longitudinal multilayer analysis (Experimental D–F) across both real OpenAlex communities and a hindsight-free controlled validation benchmark.</p>
+          </div>
+          <a class="ec-btn ec-btn-secondary" href="/data.html">Download ablation JSON →</a>
+        </div>
+
+        <div class="al-metric-grid-4" style="margin-bottom:24px" data-ablation-unique></div>
+
+        <h2 style="margin-bottom:12px">Baselines A–C vs. Experimental D–F Comparison</h2>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);margin-bottom:30px">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Discovery Methodology</th>
+                <th>Real Corpus Hits (Top 80 Leiden)</th>
+                <th>Pre-Disclosure Recall (as_of_2020)</th>
+                <th>Full Controlled Recall (as_of_2025)</th>
+                <th>Controlled False Positives</th>
+                <th>Controlled F1</th>
+              </tr>
+            </thead>
+            <tbody data-ablation-tbody>
+              <tr><td colspan="6" class="mono" style="color:var(--ink-3)">Loading /data/ablation_results.json…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ec-panel" style="margin-bottom:28px">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Campaign G · Live NCBI PMC Open Access Provenance Audit</div>
+          <h2 style="margin-top:8px;margin-bottom:12px">Apparent Corroboration vs. Underlying Evidence Origins</h2>
+          <p style="font-size:14px;color:var(--ink-2);margin-bottom:14px">Demonstrating selective full-text evidence-origin inspection without bulk paper redistribution: 10 live Open Access Mendelian randomization articles fetched via NCBI PMC E-utilities JATS XML were audited for underlying cohort and repository accessions.</p>
+          <div data-campaign-g-box>Loading Campaign G live audit…</div>
+        </div>
+
+        <div class="ec-panel-alt">
+          <h3>Honest Limitations &amp; Negative Results</h3>
+          <ul class="ec-checklist" style="margin-top:10px">
+            <li><strong>Snapshot boundary:</strong> Our initial 4-partition OpenAlex S3 slice covers 1,260,453 real works; external citations originating in unsampled partitions are unobserved, causing raw internal-share estimates on dense subgraphs to skew higher until full-corpus ingestion scales.</li>
+            <li><strong>Selective tuning needed on real dense clusters:</strong> Because Experimental D detects 77/80 top-ranked dense clusters (including 45 invisible to Baselines A/B), downstream human prioritization relies on decomposed component ranks and peer-stratified z-scores rather than binary flags alone.</li>
+            <li><strong>Editorial board sparsity:</strong> Public Crossref works metadata exposes explicit editor arrays on only a small fraction of journal articles (5 documented editorial links in our 45-DOI targeted sample); expanding open editorial-board archives is an explicit Milestone 2 research priority.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/" style="margin-bottom:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+            <span>EstCheck · Project Aletheia</span>
+          </a>
+          <p style="margin:8px 0 0;max-width:340px">Open-source scientific network integrity observatory and tamper-evident evidence ledger. Structural measurements document observable relationships—never automated verdicts of misconduct.</p>
+        </div>
+        <div>
+          <h4>Scientific Observatory</h4>
+          <ul>
+            <li><a href="/">Observatory Home</a></li>
+            <li><a href="/explorer.html">Network Explorer</a></li>
+            <li><a href="/investigations.html">Network Investigations</a></li>
+            <li><a href="/researchers.html">Researcher Profiles</a></li>
+            <li><a href="/institutions.html">Institution Profiles</a></li>
+            <li><a href="/corrections.html">Corrections Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Methods &amp; Public Data</h4>
+          <ul>
+            <li><a href="/methods.html">Methodology &amp; Baselines</a></li>
+            <li><a href="/research.html">Empirical Research &amp; Ablation</a></li>
+            <li><a href="/data.html">Open Data &amp; Reproducibility</a></li>
+            <li><a href="/verify.html">Interactive WebCrypto Verifier</a></li>
+            <li><a href="/funding.html">Funding &amp; Public-Interest Mission</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Core Infrastructure</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/developers.html">Developers, Python &amp; CLI</a></li>
+            <li><a href="/protocol.html">Ledger Protocol (RFC 6962)</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+            <li><a href="/docs.html">Documentation</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (Apache-2.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>Apache License 2.0 · Copyright 2026 DWS Offshore Fund · Best-effort open-source maintenance, no warranty or SLA.</span>
+        <span>Open metadata sources: OpenAlex (CC0), ROR v2.17 (CC0), Crossref, ORCID, NCBI PMC OA, Retraction Watch (derived counts only).</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

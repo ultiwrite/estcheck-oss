@@ -2,33 +2,33 @@
 
 **Evidence should outlive the system that created it.**
 
-Open-source evidence integrity and independent verification infrastructure for digital systems and autonomous agents — [estcheck.com](https://estcheck.com) · [Interactive Verifier](https://estcheck.com/verify) · [Documentation](https://estcheck.com/docs) · Apache-2.0.
+Open-source **scientific network integrity observatory (Project Aletheia)** and **evidence verification infrastructure** — [estcheck.com](https://estcheck.com) · [Network Explorer](https://estcheck.com/explorer) · [Interactive Verifier](https://estcheck.com/verify) · [Documentation](https://estcheck.com/docs) · Apache-2.0.
 
-EstCheck provides the cryptographic and operational primitives to record, sign, preserve, export, verify, and independently recover digital evidence without requiring relying parties to trust the evidence producer:
+EstCheck combines two tightly integrated open-source layers:
 
-- **AI agents & autonomous systems** — machine-verifiable records, explicit abstention, signed execution receipts, 16 native MCP tools, and non-authorizing policy evaluation (`action_authorised: false`).
-- **Security, audit & compliance systems** — tamper-evident append-only logs, clean-room offline verification using out-of-band pinned keys, and AES-256-GCM encrypted off-box custody with verify-only restore.
-- **Commercial, investigative & provenance workflows** — dated point-in-time capture of external instruments, longitudinal change tracking, RFC 6962 Merkle inclusion/consistency proofs, and RFC 3161 / OpenTimestamps external witnessing.
-- **Software supply-chain & research infrastructure** — self-contained portable Evidence Packs verifiable offline with the Python standard library alone.
+- **Project Aletheia (`estcheck[aletheia]`) — Scientific Network Integrity & Credibility Dependency Auditing** — longitudinal, multilayer structural auditing over open bibliographic registries (OpenAlex CC0 Parquet, ROR v2.17 CC0, Crossref / Retraction Watch, ORCID Public API v3.0, NCBI PMC Open Access) producing reproducible, non-adjudicative investigative lead packets backed by signed ledger commitments. See [`docs/aletheia/README.md`](docs/aletheia/README.md).
+- **Core Evidence Ledger (`estcheck`)** — cryptographic primitives to record, sign, preserve, export, verify, and independently recover digital evidence without requiring relying parties to trust the evidence producer (SHA-256 hash chain, Ed25519 v2 signatures, RFC 6962 Merkle proofs, RFC 3161 / OpenTimestamps external anchoring, AES-256-GCM encrypted off-box custody, REST API, and 16 native MCP tools).
 
-EstCheck records **what was observed, when it was observed, what was authenticated, what remained unknown, which versioned rules were applied, and what a relying party decided** — while explicitly printing what the record does **not** establish. No endpoint, receipt, or tool ever certifies safety, guarantees performance, or authorizes a transaction (`action_authorised: false`).
+EstCheck records **what was observed, when it was observed, what was authenticated, what remained unknown, which versioned rules were applied, and what a relying party decided** — while explicitly printing what the record does **not** establish. No endpoint, receipt, lead packet, or tool ever adjudicates misconduct, certifies safety, or authorizes a transaction (`is_misconduct_determination: false`, `action_authorised: false`).
 
 ---
 
 ## Why independently verifiable evidence matters
 
-When an autonomous agent or analyst checks a counterparty's pricing, terms, refund window, or identity today, a live web lookup leaves no auditable record once the page changes. Screenshots cannot be independently dated, and operator-hosted databases ask every relying party to trust the operator.
+When an autonomous agent, researcher, or auditor evaluates scholarly credibility or an external instrument today, isolated checks miss collective structural dependencies and live web pages change silently. Screenshots cannot be independently dated, and operator-hosted databases ask every relying party to trust the operator.
 
 EstCheck separates **evidence capture** from **trust**:
 
 ```mermaid
 flowchart LR
-    S["Public Sources / Direct Observations"] --> L["Append-Only SQLite Ledger\nSHA-256 Chain + Ed25519 v2"]
+    S["Open Scientific Registries\n& Direct Observations"] --> ALET["Project Aletheia\nDuckDB + Multilayer Temporal Graph\nDimensions I-X & Ablation"]
+    ALET --> L["Append-Only SQLite Ledger\nSHA-256 Chain + Ed25519 v2"]
+    S --> L
     L --> M["RFC 6962 Merkle Tree\nInclusion + Consistency Proofs"]
-    L --> R["Signed Evidence Receipts\n& Evidence Bundles"]
+    L --> R["Signed Lead Packets,\nReceipts & Corrections"]
     L --> A["Commitments & External Anchors\nRFC 3161 TSA + OpenTimestamps"]
     L --> C["AES-256-GCM Off-Box Custody\nLocal / HTTPS / R2 / B2"]
-    M --> V["Independent Verifiers\nverify_export.py / verify_standalone.py\n(Zero Server, Out-of-Band Key)"]
+    M --> V["Independent Verifiers\nverify_export.py / Browser WebCrypto\n(Zero Server, Out-of-Band Key)"]
     R --> V
     A --> V
     L --> API["REST API (OpenAPI 3.1)\n& MCP Server (stdio)"]
@@ -40,6 +40,7 @@ flowchart LR
 
 | Capability | Implementation | What it guarantees (and what it does not) |
 |---|---|---|
+| **Scientific network integrity (`estcheck.aletheia`)** | [`estcheck/aletheia/`](estcheck/aletheia/), [`docs/aletheia/README.md`](docs/aletheia/README.md) | Metadata-first DuckDB temporal multilayer graph, 5-state reversible entity resolution (ORCID/ROR), Dimensions I–X, 6-stage credibility-dependency removal curves, stratified baselines, Baseline A–F ablation, and ledger-committed public corrections. Produces reproducible investigative leads—never misconduct verdicts. |
 | **Append-only signed ledger** | [`estcheck/ledger.py`](estcheck/ledger.py), [`estcheck/trust.py`](estcheck/trust.py) | SHA-256 hash chain + per-record Ed25519 domain-separated v2 signatures (`BEGIN IMMEDIATE` single-writer serialization). Refuses to append without a usable signing key. |
 | **RFC 6962 Merkle proofs** | [`estcheck/merkle.py`](estcheck/merkle.py) | Logarithmic inclusion proofs and RFC 9162 append-only consistency proofs with `0x00`/`0x01` domain separation. |
 | **External timestamping & anchoring** | [`estcheck/anchor.py`](estcheck/anchor.py), [`estcheck/timestamp.py`](estcheck/timestamp.py), [`ops/witness_canonical.py`](ops/witness_canonical.py), [`ops/upgrade_ots.py`](ops/upgrade_ots.py) | Signed versioned head commitments, RFC 3161 TSA queries/verification via OpenSSL, and OpenTimestamps calendar submission/Bitcoin upgrade parsing. |
@@ -47,9 +48,9 @@ flowchart LR
 | **Evidence interchange & receipts** | [`estcheck/receipt.py`](estcheck/receipt.py), [`estcheck/evidence.py`](estcheck/evidence.py), [`estcheck/deliverable.py`](estcheck/deliverable.py), [`ops/build_evidence_pack.py`](ops/build_evidence_pack.py) | Idempotent signed Evidence Receipts, signed JSONL dossiers, self-contained Evidence Packs, and signed case-control/replay archives. |
 | **Policy & verification primitives** | [`estcheck/policy.py`](estcheck/policy.py), [`estcheck/primitives.py`](estcheck/primitives.py), [`estcheck/profiles.py`](estcheck/profiles.py), [`estcheck/attestation.py`](estcheck/attestation.py), [`estcheck/delegation.py`](estcheck/delegation.py) | Versioned verification primitives, caller-supplied policy evaluation with explicit abstention, signed attestations with domain-control challenges, and scoped agent delegation. |
 | **Encrypted custody & recovery** | [`estcheck/custody.py`](estcheck/custody.py), [`estcheck/s3_custody.py`](estcheck/s3_custody.py), [`estcheck/corpus.py`](estcheck/corpus.py) | Consistent SQLite backups encrypted with AES-256-GCM to local disk, generic HTTPS, Cloudflare R2, or Backblaze B2 (zero-dep AWS SigV4). Restores always boot in verify-only mode. |
-| **APIs & AI-agent surfaces** | [`estcheck/api.py`](estcheck/api.py), [`estcheck/mcp_server.py`](estcheck/mcp_server.py), [`docs/openapi.json`](docs/openapi.json) | Self-hosted REST API with OpenAPI 3.1 spec, API-key rate limiting, health/readiness endpoints, and stdio MCP server with 15+ tools. |
+| **APIs & AI-agent surfaces** | [`estcheck/api.py`](estcheck/api.py), [`estcheck/mcp_server.py`](estcheck/mcp_server.py), [`docs/openapi.json`](docs/openapi.json) | Self-hosted REST API with OpenAPI 3.1 spec, API-key rate limiting, health/readiness endpoints, and stdio MCP server with 16 tools. |
 | **Read-only interop boundary** | [`estcheck/interop.py`](estcheck/interop.py) | Strict read-only consumer boundary with configurable anti-circular-trust disclosures for affiliated consumers. |
-| **Serverless edge collector (optional)** | [`deploy/cf-collector/`](deploy/cf-collector/) | Zero-dependency Cloudflare Workers collector using native WebCrypto Ed25519, RFC 6962 Merkle checkpoints, D1 storage, and encrypted R2 custody snapshots. |
+| **Serverless edge collector & observatory** | [`deploy/cf-collector/`](deploy/cf-collector/), [`deploy/estcheck-web/`](deploy/estcheck-web/) | Zero-dependency Cloudflare Workers collector (WebCrypto Ed25519 + D1 + R2) and static Scientific Network Observatory powering `estcheck.com`. |
 
 ---
 

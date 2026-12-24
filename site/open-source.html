@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open Source & Governance — EstCheck</title>
-  <meta name="description" content="Apache-2.0 licensing, DWS Offshore Fund copyright, v0.4.0 release verification, dependency audit, and sustainable maintenance model.">
+  <meta name="description" content="Apache-2.0 licensing, DWS Offshore Fund copyright, v0.5.0 release verification, dependency audit, and sustainable maintenance model.">
   <link rel="canonical" href="https://estcheck.com/open-source">
   <meta property="og:title" content="Open Source & Governance — EstCheck">
-  <meta property="og:description" content="Apache-2.0 licensing, DWS Offshore Fund copyright, v0.4.0 release verification, dependency audit, and sustainable maintenance model.">
+  <meta property="og:description" content="Apache-2.0 licensing, DWS Offshore Fund copyright, v0.5.0 release verification, dependency audit, and sustainable maintenance model.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://estcheck.com/open-source">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
@@ -15,7 +15,7 @@
   <script src="/assets/site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+      <a class="skip-link" href="#main">Skip to main content</a>
   <header class="ec-header">
     <div class="ec-wrap">
       <nav class="ec-nav-bar" aria-label="Primary navigation">
@@ -28,18 +28,18 @@
   <circle cx="14" cy="14" r="1.5" fill="#141513"/>
 </svg>
           <span>EstCheck</span>
-          <span class="ec-brand-tag">v0.4.0</span>
+          <span class="ec-brand-tag">v0.5.0</span>
         </a>
         <ul class="ec-nav-links">
-          <li><a href="/developers.html" class="">Developers</a></li>
-          <li><a href="/protocol.html" class="">Protocol</a></li>
-          <li><a href="/verify.html" class="">Verify</a></li>
-          <li><a href="/agents.html" class="">AI Agents</a></li>
-          <li><a href="/use-cases.html" class="">Use Cases</a></li>
-          <li><a href="/security.html" class="">Security</a></li>
-          <li><a href="/docs.html" class="">Docs</a></li>
-          <li><a href="/open-source.html" class="active">Open Source</a></li>
-          <li><a href="/commercial.html" class="">Commercial</a></li>
+          <li><a href="/explorer.html" class="">Explorer</a></li>
+          <li><a href="/investigations.html" class="">Investigations</a></li>
+          <li><a href="/researchers.html" class="">Researchers</a></li>
+          <li><a href="/institutions.html" class="">Institutions</a></li>
+          <li><a href="/methods.html" class="">Methods</a></li>
+          <li><a href="/research.html" class="">Research</a></li>
+          <li><a href="/data.html" class="">Data</a></li>
+          <li><a href="/corrections.html" class="">Corrections</a></li>
+          <li><a href="/funding.html" class="">Funding</a></li>
         </ul>
         <div class="ec-nav-actions">
           <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
@@ -49,16 +49,21 @@
     </div>
     <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
       <ul>
-        <li><a href="/developers.html" class="">Developers</a></li>
-        <li><a href="/protocol.html" class="">Protocol</a></li>
-        <li><a href="/verify.html" class="">Verify</a></li>
-        <li><a href="/agents.html" class="">AI Agents</a></li>
-        <li><a href="/use-cases.html" class="">Use Cases</a></li>
-        <li><a href="/security.html" class="">Security</a></li>
-        <li><a href="/docs.html" class="">Docs</a></li>
+        <li><a href="/explorer.html" class="">Explorer</a></li>
+        <li><a href="/investigations.html" class="">Investigations</a></li>
+        <li><a href="/researchers.html" class="">Researchers</a></li>
+        <li><a href="/institutions.html" class="">Institutions</a></li>
+        <li><a href="/methods.html" class="">Methods</a></li>
+        <li><a href="/research.html" class="">Research</a></li>
+        <li><a href="/data.html" class="">Data</a></li>
+        <li><a href="/corrections.html" class="">Corrections</a></li>
+        <li><a href="/funding.html" class="">Funding</a></li>
+        <li><a href="/verify.html" class="">Verify Ledger</a></li>
         <li><a href="/open-source.html" class="active">Open Source</a></li>
-        <li><a href="/commercial.html" class="">Commercial</a></li>
-        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.4.0) →</a></li>
+        <li><a href="/developers.html" class="">Developers & CLI</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/docs.html" class="">Documentation</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.5.0) →</a></li>
       </ul>
     </div>
   </header>
@@ -84,7 +89,7 @@
           <div class="ec-panel">
             <span class="ec-tag">REPOSITORY</span>
             <h3 style="margin-top:12px"><code>ultiwrite/estcheck-oss</code></h3>
-            <p style="margin-top:8px;font-size:14.25px">Clean standalone open-source repository starting at release <code>v0.4.0</code> with zero private operational history, synthetic sample records, and automated asset-boundary enforcement.</p>
+            <p style="margin-top:8px;font-size:14.25px">Clean standalone open-source repository starting at release <code>v0.5.0</code> with zero private operational history, synthetic sample records, and automated asset-boundary enforcement.</p>
           </div>
           <div class="ec-panel">
             <span class="ec-tag">DEPENDENCIES</span>
@@ -99,7 +104,7 @@
       <div class="ec-wrap">
         <div class="ec-section-header">
           <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span>Release Artifacts · v0.4.0</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Release Artifacts · v0.5.0</div>
             <h2 style="margin-top:8px">Verifying release integrity</h2>
           </div>
           <a class="ec-btn ec-btn-primary" href="https://github.com/ultiwrite/estcheck-oss/releases" target="_blank" rel="noopener">View GitHub Releases →</a>
@@ -111,7 +116,7 @@
             </thead>
             <tbody>
               <tr><td>Python wheel &amp; sdist</td><td><code>estcheck-0.4.0-py3-none-any.whl</code> / <code>.tar.gz</code></td><td>Verify SHA-256 against <code>SHA256SUMS.txt</code> attached to GitHub Release</td></tr>
-              <tr><td>Container image</td><td><code>Dockerfile</code> + <code>docker-compose.yml</code></td><td>Deterministic build from tagged revision <code>v0.4.0</code></td></tr>
+              <tr><td>Container image</td><td><code>Dockerfile</code> + <code>docker-compose.yml</code></td><td>Deterministic build from tagged revision <code>v0.5.0</code></td></tr>
               <tr><td>OpenAPI specification</td><td><code>docs/openapi.json</code></td><td>AST-verified route parity via <code>tests/test_openapi.py</code></td></tr>
               <tr><td>Synthetic demo ledger &amp; pack</td><td><code>examples/sample-ledger/</code> &amp; <code>offers/samples/estcheck-pack/</code></td><td>Offline verification via <code>verify_export.py</code> and stdlib <code>verify.py</code></td></tr>
             </tbody>
@@ -140,54 +145,59 @@
     </section>
   </main>
 
-  <footer class="ec-footer">
+      <footer class="ec-footer">
     <div class="ec-wrap">
       <div class="ec-footer-grid">
         <div>
-          <a class="ec-brand" href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <a class="ec-brand" href="/" style="margin-bottom:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
   <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
   <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
   <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
   <circle cx="6" cy="14" r="1.5" fill="#141513"/>
   <circle cx="14" cy="14" r="1.5" fill="#141513"/>
-</svg><span>EstCheck</span></a>
-          <p style="margin-top:12px;max-width:36ch;font-size:13.5px;color:var(--ink-3)">Open-source evidence integrity and independent verification infrastructure. Evidence should outlive the system that created it.</p>
-          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Apache-2.0 · Copyright 2026 DWS Offshore Fund</p>
+</svg>
+            <span>EstCheck · Project Aletheia</span>
+          </a>
+          <p style="margin:8px 0 0;max-width:340px">Open-source scientific network integrity observatory and tamper-evident evidence ledger. Structural measurements document observable relationships—never automated verdicts of misconduct.</p>
         </div>
         <div>
-          <h4>Infrastructure</h4>
+          <h4>Scientific Observatory</h4>
           <ul>
-            <li><a href="/protocol.html">Protocol &amp; Lifecycle</a></li>
-            <li><a href="/verify.html">Interactive Verifier</a></li>
-            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
-            <li><a href="/use-cases.html">Use Cases</a></li>
-            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+            <li><a href="/">Observatory Home</a></li>
+            <li><a href="/explorer.html">Network Explorer</a></li>
+            <li><a href="/investigations.html">Network Investigations</a></li>
+            <li><a href="/researchers.html">Researcher Profiles</a></li>
+            <li><a href="/institutions.html">Institution Profiles</a></li>
+            <li><a href="/corrections.html">Corrections Register</a></li>
           </ul>
         </div>
         <div>
-          <h4>Developers</h4>
+          <h4>Methods &amp; Public Data</h4>
           <ul>
-            <li><a href="/developers.html">5-Minute Quickstart</a></li>
-            <li><a href="/docs.html">Documentation Hub</a></li>
-            <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
-            <li><a href="/llms.txt">llms.txt Discovery</a></li>
-            <li><a href="/.well-known/agent.json">Agent Card JSON</a></li>
+            <li><a href="/methods.html">Methodology &amp; Baselines</a></li>
+            <li><a href="/research.html">Empirical Research &amp; Ablation</a></li>
+            <li><a href="/data.html">Open Data &amp; Reproducibility</a></li>
+            <li><a href="/verify.html">Interactive WebCrypto Verifier</a></li>
+            <li><a href="/funding.html">Funding &amp; Public-Interest Mission</a></li>
           </ul>
         </div>
         <div>
-          <h4>Project</h4>
+          <h4>Core Infrastructure</h4>
           <ul>
             <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
-            <li><a href="/commercial.html">Commercial Pathways</a></li>
-            <li><a href="/methodology.html">Methodology &amp; Semantics</a></li>
-            <li><a href="/pricing-history-pack.html">Evidence Pack Format</a></li>
-            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (v0.4.0)</a></li>
+            <li><a href="/developers.html">Developers, Python &amp; CLI</a></li>
+            <li><a href="/protocol.html">Ledger Protocol (RFC 6962)</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+            <li><a href="/docs.html">Documentation</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (Apache-2.0)</a></li>
           </ul>
         </div>
       </div>
       <div class="ec-footer-bottom">
-        <span>No endpoint, receipt, or verification result authorizes a transaction (<code>action_authorised: false</code>). Published terms cited, not legal advice.</span>
-        <span>Best-effort open-source maintenance · No implied commercial SLA</span>
+        <span>Apache License 2.0 · Copyright 2026 DWS Offshore Fund · Best-effort open-source maintenance, no warranty or SLA.</span>
+        <span>Open metadata sources: OpenAlex (CC0), ROR v2.17 (CC0), Crossref, ORCID, NCBI PMC OA, Retraction Watch (derived counts only).</span>
       </div>
     </div>
   </footer>

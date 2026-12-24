@@ -1,0 +1,2174 @@
+{
+  "generated_at": "2026-12-24T22:10:39Z",
+  "count": 126,
+  "institutions": [
+    {
+      "institution_id": "https://ror.org/0095xwr23",
+      "canonical_name": "Max Planck Institute of Microstructure Physics",
+      "ror_id": "https://ror.org/0095xwr23",
+      "country_code": "DE",
+      "inst_type": "facility",
+      "city": "Halle",
+      "resolved_researchers_in_subgraph": 13,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/01hhn8329",
+          "target_name": "Max Planck Society",
+          "relation_type": "parent"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/0190ak572",
+      "canonical_name": "New York University",
+      "ror_id": "https://ror.org/0190ak572",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "New York",
+      "resolved_researchers_in_subgraph": 149,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/037tm7f56",
+          "target_name": "Courant Institute School of Mathematics, Computing, and Data Science",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00e5k0821",
+          "target_name": "New York University Abu Dhabi",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02pthyn77",
+          "target_name": "New York University Florence",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05mq03431",
+          "target_name": "New York University Paris",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01rz15025",
+          "target_name": "New York University Press",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02vpsdb40",
+          "target_name": "New York University Shanghai",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04w8msd94",
+          "target_name": "NYU Grossman Long Island School of Medicine",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01ky34z31",
+          "target_name": "Bellevue Hospital Center",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/0065vkd37",
+          "target_name": "Brookdale University Hospital and Medical Center",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/05j5k1t23",
+          "target_name": "Coleridge Initiative",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01e41cf67",
+      "canonical_name": "Los Alamos National Laboratory",
+      "ror_id": "https://ror.org/01e41cf67",
+      "country_code": "US",
+      "inst_type": "facility",
+      "city": "Los Alamos",
+      "resolved_researchers_in_subgraph": 105,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/031yh0y38",
+          "target_name": "Center for Integrated Nanotechnologies",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03s53g630",
+          "target_name": "National High Magnetic Field Laboratory",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02tmabg35",
+          "target_name": "Triad National Security (United States)",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/03sk1we31",
+          "target_name": "National Nuclear Security Administration",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/05cwx3318",
+          "target_name": "National Microbiome Data Collaborative",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/01dvj3d25",
+          "target_name": "Atmospheric Radiation Measurement User Facility",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/040g91402",
+          "target_name": "CICE Consortium",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01gyxrk03",
+      "canonical_name": "Université de Picardie Jules Verne",
+      "ror_id": "https://ror.org/01gyxrk03",
+      "country_code": "FR",
+      "inst_type": "education",
+      "city": "Amiens",
+      "resolved_researchers_in_subgraph": 3,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/02bhp7a56",
+          "target_name": "Ecologie et Dynamique des Systèmes Anthropisés",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01c62av11",
+          "target_name": "Groupe de Recherche sur l'Alcool et les Pharmacodépendances",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04smxbm79",
+          "target_name": "Laboratoire Amiénois de Mathématique Fondamentale et Appliquée",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02m9cs548",
+          "target_name": "Laboratoire de Réactivité et Chimie des Solides",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01gje7n16",
+          "target_name": "Laboratoire de Glycochimie, des Antimicrobiens et des Agroressources",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00m090414",
+          "target_name": "Maison Européenne des Sciences Humaines et Sociales",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05ewvzm89",
+          "target_name": "Périnatalité & Risques Toxiques",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/032v67m28",
+          "target_name": "UMR Transfrontalière BioEcoAgro",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02a9mrq41",
+          "target_name": "Groupe de Recherches sur l’Analyse Multimodale de la Fonction Cérébrale",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00rxdng69",
+          "target_name": "Centre universitaire de recherches sur l'Action Publique et le Politique Épistémologie & Sciences Sociales",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01xtjs520",
+      "canonical_name": "Institut Laue-Langevin",
+      "ror_id": "https://ror.org/01xtjs520",
+      "country_code": "FR",
+      "inst_type": "facility",
+      "city": "Grenoble",
+      "resolved_researchers_in_subgraph": 17,
+      "ror_lineage_relationships": [],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/02550n020",
+      "canonical_name": "European Synchrotron Radiation Facility",
+      "ror_id": "https://ror.org/02550n020",
+      "country_code": "FR",
+      "inst_type": "facility",
+      "city": "Grenoble",
+      "resolved_researchers_in_subgraph": 15,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/04wcn4e27",
+          "target_name": "LEAPS",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/02d02f052",
+      "canonical_name": "Czech Academy of Sciences, Institute of Physics of Materials",
+      "ror_id": "https://ror.org/02d02f052",
+      "country_code": "CZ",
+      "inst_type": "facility",
+      "city": "Brno",
+      "resolved_researchers_in_subgraph": 1,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/053avzc18",
+          "target_name": "Czech Academy of Sciences",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/01p7k1986",
+          "target_name": "Central European Institute of Technology",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/02feahw73",
+      "canonical_name": "Centre National de la Recherche Scientifique",
+      "ror_id": "https://ror.org/02feahw73",
+      "country_code": "FR",
+      "inst_type": "funder",
+      "city": "Paris",
+      "resolved_researchers_in_subgraph": 1168,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/003412r28",
+          "target_name": "Centre de Recherches en Cancérologie de Toulouse",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/026tf7535",
+          "target_name": "Centre Max Weber",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/027defw95",
+          "target_name": "Centre de Compétences NanoSciences Ile-de-France",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01rzzcx32",
+          "target_name": "Centre de Recherches Critiques sur le Droit",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03yz3tz18",
+          "target_name": "Direction Générale Déléguée aux Ressources",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/043nepn57",
+          "target_name": "Direction Générale Déléguée à la Science",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02t220m45",
+          "target_name": "Délégation Bretagne et Pays de la Loire",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00jsv7j98",
+          "target_name": "Electrophysiology and Heart Modeling Institute",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/054f5fc35",
+          "target_name": "Fédération Informatique de Lyon",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00avmbz91",
+          "target_name": "Georgia Tech-CNRS Laboratory",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047",
+        "aletheia_net_045",
+        "aletheia_net_059"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/02yhj4v17",
+      "canonical_name": "FZU - Institute of Physics of the Czech Academy of Sciences",
+      "ror_id": "https://ror.org/02yhj4v17",
+      "country_code": "CZ",
+      "inst_type": "facility",
+      "city": "Prague",
+      "resolved_researchers_in_subgraph": 3,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/05cn0b378",
+          "target_name": "Prague Asterix Laser System",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/020vvqg79",
+          "target_name": "Materials Growth and Measurement Laboratory",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02mebaz96",
+          "target_name": "Research Infrastructure for Fermilab Experiments",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/004fpq690",
+          "target_name": "CzechNanoLab Research Infrastructure",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01b1h1f72",
+          "target_name": "Research Infrastructure AUGER‑CZ",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01t0a1151",
+          "target_name": "Research Infrastructure for Experiments at CERN",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/013zggc82",
+          "target_name": "Cherenkov Telescope Array – participation of the Czech Republic",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/053avzc18",
+          "target_name": "Czech Academy of Sciences",
+          "relation_type": "parent"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/04d836q62",
+      "canonical_name": "TU Wien",
+      "ror_id": "https://ror.org/04d836q62",
+      "country_code": "AT",
+      "inst_type": "education",
+      "city": "Vienna",
+      "resolved_researchers_in_subgraph": 36,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/01cbw5x35",
+          "target_name": "Christian Doppler Laboratory for Thermoelectricity",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/014cpn338",
+          "target_name": "Vienna Center for Quantum Science and Technology",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/023dz9m50",
+          "target_name": "Complexity Science Hub",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/053avzc18",
+      "canonical_name": "Czech Academy of Sciences",
+      "ror_id": "https://ror.org/053avzc18",
+      "country_code": "CZ",
+      "inst_type": "funder",
+      "city": "Prague",
+      "resolved_researchers_in_subgraph": 38,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/05ef3yq64",
+          "target_name": "Academia Nakladatelství",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03tp8z347",
+          "target_name": "Czech Academy of Sciences, Astronomical Institute",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05pq4yn02",
+          "target_name": "Czech Academy of Sciences, Biology Centre",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03zkxs276",
+          "target_name": "Czech Academy of Sciences, Centre of Administration and Operations",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03bh94f16",
+          "target_name": "Centre of the Region Haná for Biotechnical and Agricultural Research",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02gndyy51",
+          "target_name": "Czech Botanical Society",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01b23gh75",
+          "target_name": "Czech Society for Biochemistry and Molecular Biology",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01y3ft232",
+          "target_name": "Czech Academy of Sciences, Economics Institute",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04dea3c58",
+          "target_name": "Engineering Academy of the Czech Republic",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01v5hek98",
+          "target_name": "Czech Academy of Sciences, Global Change Research Institute",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/0051rme32",
+      "canonical_name": "Northwest A&F University",
+      "ror_id": "https://ror.org/0051rme32",
+      "country_code": "CN",
+      "inst_type": "education",
+      "city": "Yangling",
+      "resolved_researchers_in_subgraph": 40,
+      "ror_lineage_relationships": [],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01kj4z117",
+      "canonical_name": "Southwest University",
+      "ror_id": "https://ror.org/01kj4z117",
+      "country_code": "CN",
+      "inst_type": "education",
+      "city": "Chongqing",
+      "resolved_researchers_in_subgraph": 61,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/0478phh31",
+          "target_name": "State Key Laboratory of Silkworm Genomic Biology",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/020mc2j67",
+      "canonical_name": "Jiangsu Key Laboratory of Construction Materials",
+      "ror_id": "https://ror.org/020mc2j67",
+      "country_code": "CN",
+      "inst_type": "facility",
+      "city": "Nanjing",
+      "resolved_researchers_in_subgraph": 1,
+      "ror_lineage_relationships": [],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/02egmk993",
+      "canonical_name": "University of Science and Technology Beijing",
+      "ror_id": "https://ror.org/02egmk993",
+      "country_code": "CN",
+      "inst_type": "education",
+      "city": "Beijing",
+      "resolved_researchers_in_subgraph": 36,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/01pvjzw40",
+          "target_name": "State Key Laboratory of New Technology of Iron and Steel Metallurgy",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01f29ny64",
+          "target_name": "State Key Laboratory for Advanced Metals and Materials",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/034t30j35",
+      "canonical_name": "Chinese Academy of Sciences",
+      "ror_id": "https://ror.org/034t30j35",
+      "country_code": "CN",
+      "inst_type": "funder",
+      "city": "Beijing",
+      "resolved_researchers_in_subgraph": 1237,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/02jkmyk67",
+          "target_name": "Academy of Mathematics and Systems Science",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0419fj215",
+          "target_name": "Aerospace Information Research Institute",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05qm21180",
+          "target_name": "Beijing Advanced Sciences and Innovation Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/049gn7z52",
+          "target_name": "Beijing Institute of Genomics",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/028fy7q25",
+          "target_name": "Botanical Society of China",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00vpwhm04",
+          "target_name": "Center for Excellence in Brain Science and Intelligence Technology",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02rrdvm96",
+          "target_name": "Center for Excellence in Molecular Cell Science",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04ew43640",
+          "target_name": "Center for Excellence in Molecular Plant Sciences",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00h52n341",
+          "target_name": "Changchun Institute of Applied Chemistry",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/012rct222",
+          "target_name": "Changchun Institute of Optics, Fine Mechanics and Physics",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/03893we55",
+      "canonical_name": "Zhejiang Sci-Tech University",
+      "ror_id": "https://ror.org/03893we55",
+      "country_code": "CN",
+      "inst_type": "education",
+      "city": "Hangzhou",
+      "resolved_researchers_in_subgraph": 18,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/05ngygk78",
+          "target_name": "Keyi College of Zhejiang Sci-Tech University",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/03pa1rf77",
+      "canonical_name": "Institute of Metal Research",
+      "ror_id": "https://ror.org/03pa1rf77",
+      "country_code": "CN",
+      "inst_type": "facility",
+      "city": "Shenyang",
+      "resolved_researchers_in_subgraph": 4,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/054qdnd47",
+          "target_name": "State Key Laboratory of Metal Corrosion and Protection",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/034t30j35",
+          "target_name": "Chinese Academy of Sciences",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/04gpjfg13",
+          "target_name": "International Centre for Materials Physics",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/04c4dkn09",
+      "canonical_name": "University of Science and Technology of China",
+      "ror_id": "https://ror.org/04c4dkn09",
+      "country_code": "CN",
+      "inst_type": "education",
+      "city": "Hefei",
+      "resolved_researchers_in_subgraph": 354,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/02w5xy446",
+          "target_name": "CAS Key Laboratory of Urban Pollutant Conversion",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04ttadj76",
+          "target_name": "Collaborative Innovation Center of Advanced Microstructures",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/030ebc654",
+          "target_name": "Hefei Material Science and Technology Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01jeedh73",
+          "target_name": "Hefei National Center for Physical Sciences at Nanoscale",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03rx2tr07",
+          "target_name": "National Synchrotron Radiation Laboratory",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01vq13895",
+          "target_name": "State Key Laboratory of Fire Science",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0303gny42",
+          "target_name": "State Key Laboratory of Nuclear Detection and Nuclear Electronics",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/034t30j35",
+          "target_name": "Chinese Academy of Sciences",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/03h3fdc41",
+          "target_name": "Collaborative Innovation Center of Suzhou Nano Science and Technology",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/026z4ds93",
+          "target_name": "Deep Space Exploration Laboratory",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/0530pts50",
+      "canonical_name": "South China University of Technology",
+      "ror_id": "https://ror.org/0530pts50",
+      "country_code": "CN",
+      "inst_type": "education",
+      "city": "Guangzhou",
+      "resolved_researchers_in_subgraph": 89,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/04jnpk588",
+          "target_name": "South China Institute of Collaborative Innovation",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/020bzb737",
+          "target_name": "State Key Laboratory of Subtropical Building Science",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02gxm3r19",
+          "target_name": "State Key Laboratory of Pulp and Paper Engineering",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03d61dw70",
+          "target_name": "State Key Laboratory of Luminescent Materials and Devices",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/00te3t702",
+      "canonical_name": "University of Georgia",
+      "ror_id": "https://ror.org/00te3t702",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Athens",
+      "resolved_researchers_in_subgraph": 85,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/0014w1417",
+          "target_name": "Georgia Sea Grant",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04sqkw483",
+          "target_name": "University of Georgia Research Foundation",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03hjqxp26",
+          "target_name": "Skidaway Institute of Oceanography",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/017wcm924",
+          "target_name": "University System of Georgia",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/017bfx208",
+          "target_name": "Georgia Coastal Ecosystems Long Term Ecological Research",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/02bbtx688",
+          "target_name": "Georgia Agricultural Experiment Station",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/00vasag41",
+      "canonical_name": "University of Neuchâtel",
+      "ror_id": "https://ror.org/00vasag41",
+      "country_code": "CH",
+      "inst_type": "education",
+      "city": "Neuchâtel",
+      "resolved_researchers_in_subgraph": 4,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/034w84t89",
+          "target_name": "International Centre for Sports Studies",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/055d2j725",
+          "target_name": "nccr – on the move",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/019whta54",
+      "canonical_name": "University of Lausanne",
+      "ror_id": "https://ror.org/019whta54",
+      "country_code": "CH",
+      "inst_type": "education",
+      "city": "Lausanne",
+      "resolved_researchers_in_subgraph": 33,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/03kwyfa97",
+          "target_name": "Swiss Cancer Center Léman",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/010dca812",
+          "target_name": "Cantonal and University Library of Lausanne",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/05a353079",
+          "target_name": "Centre Hospitalier Universitaire Vaudois",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/047f01g80",
+          "target_name": "Swiss National Data and Service Center for the Humanities",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03wma5x57",
+          "target_name": "Swiss Centre for Applied Human Toxicology",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/04mcdza51",
+          "target_name": "Centre universitaire de médecine générale et santé publique, Lausanne",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/00weppy16",
+          "target_name": "FORS – Swiss Centre of Expertise in the Social Sciences",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03eere626",
+          "target_name": "Brocher Foundation",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/004h88r69",
+          "target_name": "Fondation Leenaards",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/01czqbr06",
+          "target_name": "Swiss School of Public Health",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01na82s61",
+      "canonical_name": "United States Department of Agriculture",
+      "ror_id": "https://ror.org/01na82s61",
+      "country_code": "US",
+      "inst_type": "government",
+      "city": "Washington",
+      "resolved_researchers_in_subgraph": 12,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/01xx4fy37",
+          "target_name": "Agricultural Marketing Service",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02d2m2044",
+          "target_name": "Agricultural Research Service",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0599wfz09",
+          "target_name": "Animal and Plant Health Inspection Service",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02bgabj83",
+          "target_name": "Center for Nutrition Policy and Promotion",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05ycxzd89",
+          "target_name": "Economic Research Service",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/050m26017",
+          "target_name": "Farm Service Agency",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/045k2ma45",
+          "target_name": "Food Safety and Inspection Service",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00t9khr87",
+          "target_name": "Food and Nutrition Service",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00t77bz53",
+          "target_name": "Foreign Agricultural Service",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/056mcm922",
+          "target_name": "Grain Inspection, Packers and Stockyards Administration",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01x8j4206",
+      "canonical_name": "Webster University",
+      "ror_id": "https://ror.org/01x8j4206",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "St Louis",
+      "resolved_researchers_in_subgraph": 1,
+      "ror_lineage_relationships": [],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/02d2m2044",
+      "canonical_name": "Agricultural Research Service",
+      "ror_id": "https://ror.org/02d2m2044",
+      "country_code": "US",
+      "inst_type": "government",
+      "city": "Washington",
+      "resolved_researchers_in_subgraph": 57,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/04d1tk502",
+          "target_name": "Agricultural Research Service - Midwest Area",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04qr9ne10",
+          "target_name": "Agricultural Research Service - Northeast Area",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00qv2zm13",
+          "target_name": "Agricultural Research Service - Pacific West Area",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03sqy6516",
+          "target_name": "Agricultural Research Service - Plains Area",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02pfwxe49",
+          "target_name": "Agricultural Research Service - Southeast Area",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01na82s61",
+          "target_name": "United States Department of Agriculture",
+          "relation_type": "parent"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/02ymw8z06",
+      "canonical_name": "University of Missouri",
+      "ror_id": "https://ror.org/02ymw8z06",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Columbia",
+      "resolved_researchers_in_subgraph": 28,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/032va1j59",
+          "target_name": "University of Missouri System",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/01a4gqp27",
+          "target_name": "Harry S. Truman Memorial Veterans' Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03yp8z857",
+          "target_name": "University of Missouri Health System",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/05jadkj46",
+          "target_name": "University of Missouri Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/0573j3j10",
+          "target_name": "Taylor Geospatial Institute",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03bm2s311",
+          "target_name": "Prairie Fork Charitable Endowment Trust",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/03k1gpj17",
+      "canonical_name": "Colorado State University",
+      "ror_id": "https://ror.org/03k1gpj17",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Fort Collins",
+      "resolved_researchers_in_subgraph": 39,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/03q8c8138",
+          "target_name": "CSU Ventures",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/021h2hc85",
+          "target_name": "Colorado Water Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01cc25b87",
+          "target_name": "Colorado Agricultural Experiment Station",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03xsh7c04",
+          "target_name": "Colorado Clinical and Translational Sciences Institute",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01me7wg25",
+          "target_name": "Center for Risk-Based Community Resilience Planning",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05dsxms80",
+          "target_name": "Cooperative Institute for Research in the Atmosphere",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03xj0x983",
+          "target_name": "Colorado State University System",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/04cqn7d42",
+          "target_name": "University of Colorado Cancer Center",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/02wavzm11",
+          "target_name": "Konza Prairie Long Term Ecological Research",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/019q0z051",
+          "target_name": "Rocky Mountain Advanced Computing Consortium",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/03m2x1q45",
+      "canonical_name": "University of Arizona",
+      "ror_id": "https://ror.org/03m2x1q45",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Tucson",
+      "resolved_researchers_in_subgraph": 166,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/054zw2979",
+          "target_name": "Arizona Space Grant Consortium",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/053sq3902",
+          "target_name": "Arizona Experiment Station",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/023drta67",
+          "target_name": "BIO5 Institute",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02drhvq25",
+          "target_name": "University of Arizona College of Medicine- Phoenix",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0302kbs89",
+          "target_name": "Interdisciplinary and Global Environmental Studies",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00msg2n84",
+          "target_name": "Lowell Institute for Mineral Resources",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0054f1w39",
+          "target_name": "Arizona's Public Universities",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/05tbp9v13",
+          "target_name": "Valleywise Health",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03ae6qy41",
+          "target_name": "Phoenix Children's Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/02xbk5j62",
+          "target_name": "Banner - University Medical Center Tucson",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/03t52dk35",
+      "canonical_name": "Western Sydney University",
+      "ror_id": "https://ror.org/03t52dk35",
+      "country_code": "AU",
+      "inst_type": "education",
+      "city": "Richmond",
+      "resolved_researchers_in_subgraph": 33,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/058xdtn86",
+          "target_name": "ARC Centre of Excellence for Plant Success in Nature and Agriculture",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00qrpt643",
+          "target_name": "Bankstown Lidcombe Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/017bddy38",
+          "target_name": "Blacktown & Mount Druitt Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/04c318s33",
+          "target_name": "Camden and Campbelltown Hospitals",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03zzzks34",
+          "target_name": "Liverpool Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/00p6her27",
+          "target_name": "Sydney College of Divinity",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/04xx5ce35",
+          "target_name": "Fairfield Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/004kvma63",
+          "target_name": "Lismore Base Hospital",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/044s8gt42",
+      "canonical_name": "Naturéum",
+      "ror_id": "https://ror.org/044s8gt42",
+      "country_code": "CH",
+      "inst_type": "archive",
+      "city": "Lausanne",
+      "resolved_researchers_in_subgraph": 1,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/04e3n2221",
+          "target_name": "Musée cantonal de géologie",
+          "relation_type": "predecessor"
+        },
+        {
+          "target_id": "https://ror.org/039dkqy33",
+          "target_name": "Musée et Jardins botaniques cantonaux",
+          "relation_type": "predecessor"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/05hs6h993",
+      "canonical_name": "Michigan State University",
+      "ror_id": "https://ror.org/05hs6h993",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "East Lansing",
+      "resolved_researchers_in_subgraph": 91,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/01cpcy908",
+          "target_name": "McLaren Regional Medical Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/015tnsz82",
+          "target_name": "Michigan Sea Grant",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00qerpb33",
+          "target_name": "National Superconducting Cyclotron Laboratory",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02vkce854",
+          "target_name": "Kellogg Biological Station Long Term Ecological Research",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03r4g9w46",
+          "target_name": "Facility for Rare Isotope Beams",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0599cab37",
+          "target_name": "Henry Ford Health + Michigan State University Health Sciences",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02cf0dh84",
+          "target_name": "International Research Laboratory for Nuclear Physics and Nuclear Astrophysics",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03964hc96",
+          "target_name": "Borgess Medical Center",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/050qpjf10",
+          "target_name": "Botsford Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/032zc6m47",
+          "target_name": "Bronson Methodist Hospital",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01e3m7079",
+      "canonical_name": "University of Cincinnati",
+      "ror_id": "https://ror.org/01e3m7079",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Cincinnati",
+      "resolved_researchers_in_subgraph": 79,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/02d9zm307",
+          "target_name": "Charles P. Taft Research Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0561zqn56",
+          "target_name": "University System of Ohio",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/01hcyya48",
+          "target_name": "Cincinnati Children's Hospital Medical Center",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/045r80n66",
+          "target_name": "Cincinnati VA Medical Center",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/01aeq1t78",
+          "target_name": "Shriners Hospitals for Children - Cincinnati",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/02p72h367",
+          "target_name": "University of Cincinnati Medical Center",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01g5y5k24",
+      "canonical_name": "High Energy Accelerator Research Organization",
+      "ror_id": "https://ror.org/01g5y5k24",
+      "country_code": "JP",
+      "inst_type": "facility",
+      "city": "Tsukuba",
+      "resolved_researchers_in_subgraph": 20,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/02vck8g64",
+          "target_name": "Japan Proton Accelerator Research Complex",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/053xn4v04",
+          "target_name": "International Center for Quantum-field Measurement Systems for Studies of the Universe and Particles",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01948cb05",
+          "target_name": "KEK Applied Research Laboratory",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0327y7e25",
+          "target_name": "Institute of Materials Structure Science",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01qradn92",
+          "target_name": "KEK Accelerator Laboratory",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00nwp9g54",
+          "target_name": "Institute of Particle and Nuclear Studies",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05hd5sq58",
+          "target_name": "Toshiko Yuasa Laboratory",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/048rj2z13",
+          "target_name": "Ministry of Education, Culture, Sports, Science and Technology",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/053cg0167",
+          "target_name": "Joint Institute for Computational Fundamental Science",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01gaw2478",
+      "canonical_name": "Teikyo University",
+      "ror_id": "https://ror.org/01gaw2478",
+      "country_code": "JP",
+      "inst_type": "education",
+      "city": "Tokyo",
+      "resolved_researchers_in_subgraph": 3,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/02p6v5z38",
+          "target_name": "Teikyo University Hospital, Mizonokuchi",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01y27my20",
+          "target_name": "Teikyo University Junior College",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00tze5d69",
+          "target_name": "Teikyo University Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03edth057",
+          "target_name": "Teikyo University Chiba Medical Center",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/02e16g702",
+      "canonical_name": "Hokkaido University",
+      "ror_id": "https://ror.org/02e16g702",
+      "country_code": "JP",
+      "inst_type": "education",
+      "city": "Sapporo",
+      "resolved_researchers_in_subgraph": 18,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/0419drx70",
+          "target_name": "Hokkaido University Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/005fy9z45",
+          "target_name": "Plant Breeding Institute (Japan)",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/00jfbk955",
+          "target_name": "Hokkaido University Veterinary Teaching Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/0148spr50",
+          "target_name": "Frontier Research Center for Advanced Material and Life Science, Faculty of Advanced Life Science, Hokkaido University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0319h6x77",
+          "target_name": "Institute for Genetic Medicine, Hokkaido University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03wsrqz11",
+          "target_name": "Institute for Catalysis, Hokkaido University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04z6qv748",
+          "target_name": "Hokkaido University International Institute for Zoonosis Control",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05edd0703",
+          "target_name": "Institute of Low Temperature Science, Hokkaido University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00z8a5a73",
+          "target_name": "Research Institute for Electronic Science, Hokkaido University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00yt4ss70",
+          "target_name": "One Health Research Center, Hokkaido University",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/03cxys317",
+      "canonical_name": "Yamaguchi University",
+      "ror_id": "https://ror.org/03cxys317",
+      "country_code": "JP",
+      "inst_type": "education",
+      "city": "Yamaguchi",
+      "resolved_researchers_in_subgraph": 7,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/02dgmxb18",
+          "target_name": "Yamaguchi University Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/000pr5j65",
+          "target_name": "Research Institute for Cell Design Medical Science, Yamaguchi University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05ba0yt34",
+          "target_name": "Research Institute for Time Studies, Yamaguchi University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02psaj626",
+          "target_name": "Research Center for Yamaguchi Studies",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00f6by922",
+          "target_name": "Yamaguchi University Archaeological Museum",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/03ss88z23",
+      "canonical_name": "Kagoshima University",
+      "ror_id": "https://ror.org/03ss88z23",
+      "country_code": "JP",
+      "inst_type": "education",
+      "city": "Kagoshima",
+      "resolved_researchers_in_subgraph": 17,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/02r946p38",
+          "target_name": "Kagoshima City Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/02dkdym27",
+          "target_name": "Kagoshima University Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03cjfaa71",
+          "target_name": "Kagoshima TLO (Japan)",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/0059h2t89",
+          "target_name": "Joint Research Center for Human Retrovirus Infection, Kumamoto University",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03gv4pa48",
+          "target_name": "Joint Research Center for Human Retrovirus Infection, Kagoshima University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05bgn1z16",
+          "target_name": "International Center for Island Studies, Kagoshima University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00mmct743",
+          "target_name": "Center for Advanced Science Research and Promotion, Kagoshima University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04th98w08",
+          "target_name": "Kagoshima University Museum",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03szygz89",
+          "target_name": "Research and Education Center for Natural Hazards, Kagoshima University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05xgymj38",
+          "target_name": "Research Center for Archaeology, Kagoshima University",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/03vaz2582",
+      "canonical_name": "Veterinary Medical Center",
+      "ror_id": "https://ror.org/03vaz2582",
+      "country_code": "JP",
+      "inst_type": "healthcare",
+      "city": "Tokyo",
+      "resolved_researchers_in_subgraph": 6,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/057zh3y96",
+          "target_name": "The University of Tokyo",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/046fm7598",
+      "canonical_name": "Gunma University",
+      "ror_id": "https://ror.org/046fm7598",
+      "country_code": "JP",
+      "inst_type": "education",
+      "city": "Maebashi",
+      "resolved_researchers_in_subgraph": 14,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/05kq1z994",
+          "target_name": "Gunma University Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/015vdva42",
+          "target_name": "Institute for Molecular and Cellular Regulation, Gunma University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02qbq6y69",
+          "target_name": "Organization for Promotion of Heavy Ion Medicine, Gunma University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01s2ch551",
+          "target_name": "Gunma University Heavy Ion Medical Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05dky5e97",
+          "target_name": "Gunma University Center for Food Science and Wellness",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03h5bm355",
+          "target_name": "Gunma University Center for Mathematics and Data Science",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/030yzf221",
+          "target_name": "Centre for Research and Training on Interprofessional Education, Gunma University",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/004b54105",
+          "target_name": "Gunma University Initiative for Advanced Research",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/04tj63d06",
+      "canonical_name": "North Carolina State University",
+      "ror_id": "https://ror.org/04tj63d06",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Raleigh",
+      "resolved_researchers_in_subgraph": 71,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/04nv7tt16",
+          "target_name": "Center for Dielectrics & Piezoelectrics",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01kgxxx41",
+          "target_name": "North Carolina Sea Grant",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/058465397",
+          "target_name": "North Carolina Space Grant Consortium",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03hakdk41",
+          "target_name": "Lampe Joint Department of Biomedical Engineering",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02yjqwr70",
+          "target_name": "Triangle Center for Evolutionary Medicine",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/009hmnr85",
+          "target_name": "Southeast Climate Adaptation Science Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0568g2481",
+          "target_name": "The Nonwovens Institute",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03mpd4h52",
+          "target_name": "North Carolina State Climate Office",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03784zd57",
+          "target_name": "Center for Marine Sciences and Technology",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04k7cvz88",
+          "target_name": "North Carolina Institute for Climate Studies",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/057zh3y96",
+      "canonical_name": "The University of Tokyo",
+      "ror_id": "https://ror.org/057zh3y96",
+      "country_code": "JP",
+      "inst_type": "education",
+      "city": "Tokyo",
+      "resolved_researchers_in_subgraph": 278,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/0059vr703",
+          "target_name": "Laboratory for Integrated Micro-Mechatronic Systems",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03bbyax37",
+          "target_name": "Spintronics Research Network of Japan",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/008td3p62",
+          "target_name": "Institute for Cosmic Ray Research",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/007xn7v02",
+          "target_name": "Japanese-French Laboratory for Informatics",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/019pnrt02",
+          "target_name": "International Laboratory for Astrophysics, Neutrino and Cosmology Experiments",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05jdygk67",
+          "target_name": "Dynamical Control of Materials",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02dag7450",
+          "target_name": "French-Japanese Laboratory of Mathematics and its Interactions",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/022cvpj02",
+          "target_name": "University of Tokyo Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03vaz2582",
+          "target_name": "Veterinary Medical Center",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/02hz6a710",
+          "target_name": "LocationMind (Japan)",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/000e0be47",
+      "canonical_name": "Northwestern University",
+      "ror_id": "https://ror.org/000e0be47",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Evanston",
+      "resolved_researchers_in_subgraph": 408,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/004x7d471",
+          "target_name": "Center for Light Energy Activated Redox Processes",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00rncr820",
+          "target_name": "International Institute for Nanotechnology",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00g1rc256",
+          "target_name": "Central DuPage Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/049qtwc86",
+          "target_name": "Jesse Brown VA Medical Center",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/05626m728",
+          "target_name": "John H. Stroger, Jr. Hospital of Cook County",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03a6zw892",
+          "target_name": "Lurie Children's Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/03fhrtz10",
+          "target_name": "Northwestern Medicine Lake Forest Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/009543z50",
+          "target_name": "Northwestern Memorial Hospital",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/02ja0m249",
+          "target_name": "Shirley Ryan AbilityLab",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/006m74d95",
+          "target_name": "Northwestern University in Qatar",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_029"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/006w34k90",
+      "canonical_name": "Howard Hughes Medical Institute",
+      "ror_id": "https://ror.org/006w34k90",
+      "country_code": "US",
+      "inst_type": "facility",
+      "city": "Chevy Chase",
+      "resolved_researchers_in_subgraph": 314,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/013sk6x84",
+          "target_name": "Janelia Research Campus",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_029"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/00cvxb145",
+      "canonical_name": "University of Washington",
+      "ror_id": "https://ror.org/00cvxb145",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Seattle",
+      "resolved_researchers_in_subgraph": 707,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/03djjyk45",
+          "target_name": "Center for Effective Global Action",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0394z0v14",
+          "target_name": "Harborview Injury Prevention and Research Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/022c13n15",
+          "target_name": "Health Alliance International",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/0155sw530",
+          "target_name": "Seattle Epidemiologic Information and Research Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03d17d270",
+          "target_name": "University of Washington Applied Physics Laboratory",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/047fr0y29",
+          "target_name": "Washington Sea Grant",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01bfczx74",
+          "target_name": "Washington Space Grant Consortium",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/052w21a87",
+          "target_name": "Friday Harbor Laboratories",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02ygzhr13",
+          "target_name": "University of Washington Bothell",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05n8t2628",
+          "target_name": "University of Washington Tacoma",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_029"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/01y2jtd41",
+      "canonical_name": "University of Wisconsin–Madison",
+      "ror_id": "https://ror.org/01y2jtd41",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Madison",
+      "resolved_researchers_in_subgraph": 239,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/05cb4rb43",
+          "target_name": "Morgridge Institute for Research",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04gq8q482",
+          "target_name": "North Temperate Lakes Long Term Ecological Research",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02kj3rm24",
+          "target_name": "Wisconsin Geological and Natural History Survey",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/001p3qb93",
+          "target_name": "Space Science and Engineering Center",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/01k3ptk15",
+          "target_name": "Cooperative Institute for Meteorological Satellite Studies",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/05pqx5m04",
+          "target_name": "Wisconsin Electric Machines and Power Electronics Consortium",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03ydkyb10",
+          "target_name": "University of Wisconsin System",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/03b8vas82",
+          "target_name": "National Atmospheric Deposition Program",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/04r3s7465",
+          "target_name": "McMurdo Dry Valleys Long Term Ecological Research",
+          "relation_type": "related"
+        },
+        {
+          "target_id": "https://ror.org/02mqqhj42",
+          "target_name": "UW Health University Hospital",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_029"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/02jqj7156",
+      "canonical_name": "George Mason University",
+      "ror_id": "https://ror.org/02jqj7156",
+      "country_code": "US",
+      "inst_type": "education",
+      "city": "Fairfax",
+      "resolved_researchers_in_subgraph": 38,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/037130043",
+          "target_name": "Virginia Serious Game Institute",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04smycn12",
+          "target_name": "Roy Rosenzweig Center for History and New Media",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03n3k9q60",
+          "target_name": "Statistical Assessment Service",
+          "relation_type": "related"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_029"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/004fze387",
+      "canonical_name": "Scuola Internazionale Superiore di Studi Avanzati",
+      "ror_id": "https://ror.org/004fze387",
+      "country_code": "IT",
+      "inst_type": "education",
+      "city": "Trieste",
+      "resolved_researchers_in_subgraph": 38,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/04ys00n93",
+          "target_name": "Institute for Geometry and Physics",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_045"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/005ta0471",
+      "canonical_name": "Istituto Nazionale di Fisica Nucleare",
+      "ror_id": "https://ror.org/005ta0471",
+      "country_code": "IT",
+      "inst_type": "funder",
+      "city": "Rome",
+      "resolved_researchers_in_subgraph": 35,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/02wdzfm91",
+          "target_name": "Centro Siciliano di Fisica Nucleare e di Struttura della Materia",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/030ws5c69",
+          "target_name": "Istituto Nazionale di Fisica Nucleare, Galileo Galilei Institute for Theoretical Physics",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02s8k0k61",
+          "target_name": "Istituto Nazionale di Fisica Nucleare, Laboratori Nazionali del Gran Sasso",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/043qcb444",
+          "target_name": "Gran Sasso Science Institute",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/022hq6c49",
+          "target_name": "Istituto Nazionale di Fisica Nucleare, Sezione di Bari",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04j0x0h93",
+          "target_name": "Istituto Nazionale di Fisica Nucleare, Sezione di Bologna",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/03paz5966",
+          "target_name": "Istituto Nazionale di Fisica Nucleare, Sezione di Cagliari",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02pq29p90",
+          "target_name": "Istituto Nazionale di Fisica Nucleare, Sezione di Catania",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/00zs3y046",
+          "target_name": "Istituto Nazionale di Fisica Nucleare, Sezione di Ferrara",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/02vv5y108",
+          "target_name": "Istituto Nazionale di Fisica Nucleare, Sezione di Firenze",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_045"
+      ]
+    },
+    {
+      "institution_id": "https://ror.org/009gyvm78",
+      "canonical_name": "The Abdus Salam International Centre for Theoretical Physics (ICTP)",
+      "ror_id": "https://ror.org/009gyvm78",
+      "country_code": "IT",
+      "inst_type": "facility",
+      "city": "Trieste",
+      "resolved_researchers_in_subgraph": 6,
+      "ror_lineage_relationships": [
+        {
+          "target_id": "https://ror.org/04ys00n93",
+          "target_name": "Institute for Geometry and Physics",
+          "relation_type": "child"
+        },
+        {
+          "target_id": "https://ror.org/04h4z8k05",
+          "target_name": "UNESCO",
+          "relation_type": "parent"
+        },
+        {
+          "target_id": "https://ror.org/01r4aq231",
+          "target_name": "ICTP - East Africa Institute for Fundamental Research",
+          "relation_type": "child"
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_045"
+      ]
+    }
+  ]
+}

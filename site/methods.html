@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology & Baselines — EstCheck Project Aletheia</title>
+  <meta name="description" content="Ten structural investigative dimensions, 6-stage credibility-dependency removal curves, 5-state reversible entity resolution, and field-stratified comparison baselines.">
+  <link rel="canonical" href="https://estcheck.com/methods">
+  <meta property="og:title" content="Methodology & Baselines — EstCheck Project Aletheia">
+  <meta property="og:description" content="Ten structural investigative dimensions, 6-stage credibility-dependency removal curves, 5-state reversible entity resolution, and field-stratified comparison baselines.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/methods">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.5.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/explorer.html" class="">Explorer</a></li>
+          <li><a href="/investigations.html" class="">Investigations</a></li>
+          <li><a href="/researchers.html" class="">Researchers</a></li>
+          <li><a href="/institutions.html" class="">Institutions</a></li>
+          <li><a href="/methods.html" class="active">Methods</a></li>
+          <li><a href="/research.html" class="">Research</a></li>
+          <li><a href="/data.html" class="">Data</a></li>
+          <li><a href="/corrections.html" class="">Corrections</a></li>
+          <li><a href="/funding.html" class="">Funding</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/explorer.html" class="">Explorer</a></li>
+        <li><a href="/investigations.html" class="">Investigations</a></li>
+        <li><a href="/researchers.html" class="">Researchers</a></li>
+        <li><a href="/institutions.html" class="">Institutions</a></li>
+        <li><a href="/methods.html" class="active">Methods</a></li>
+        <li><a href="/research.html" class="">Research</a></li>
+        <li><a href="/data.html" class="">Data</a></li>
+        <li><a href="/corrections.html" class="">Corrections</a></li>
+        <li><a href="/funding.html" class="">Funding</a></li>
+        <li><a href="/verify.html" class="">Verify Ledger</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/developers.html" class="">Developers & CLI</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/docs.html" class="">Documentation</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.5.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ec-section" style="padding-top:34px">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Open Analytical Specification</div>
+            <h1 style="font-size:clamp(26px,3.2vw,36px);margin-top:6px">Methodology, Baselines &amp; Epistemic Boundaries</h1>
+            <p>Project Aletheia uses transparent, computationally inexpensive graph theory, bibliometrics, and public-record reconciliation—never opaque proprietary fraud scores or geographic proxies.</p>
+          </div>
+          <a class="ec-btn ec-btn-secondary" href="/research.html">View empirical ablation →</a>
+        </div>
+
+        <div class="al-notice-banner" style="margin-bottom:28px">
+          <strong>Methodological contract:</strong> Structural deviation is a <em>discovery signal</em> indicating a community merits deeper specialist review. It never constitutes proof of collusion, intent, or misconduct. Every comparison is stratified by scientific field, community size, and publication era—never nationality, geography, or institutional prestige.
+        </div>
+
+        <h2 style="margin-bottom:14px">Ten Investigative Dimensions</h2>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);margin-bottom:32px">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Primary Measurements</th>
+                <th>Explicit Interpretation Boundary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>I. Reciprocal Citations</strong></td><td>Weighted reciprocity, dyadic/community HHI, strongly connected components, 3-cycles, degree-corrected null lift</td><td>Reciprocity alone can arise naturally in small specialized subfields.</td></tr>
+              <tr><td><strong>II. Credibility Dependency</strong></td><td>6-stage citation-removal retention curve (self → coauthor → historical collaborator → shared institution → internal community) &amp; effective citing diversity</td><td>Removed citations are not automatically illegitimate; remaining citations are not automatically supportive.</td></tr>
+              <tr><td><strong>III. Multilayer Reinforcement</strong></td><td>Cross-layer Jaccard overlap &amp; multiplex convergence index across citations, coauthorship, affiliations, venues, editorial roles, funding, and integrity notices</td><td>Multiple overlapping ties identify convergence worthy of review, not intent.</td></tr>
+              <tr><td><strong>IV. Nominal Independence</strong></td><td>Former shared affiliations (ORCID/OpenAlex) &amp; ROR parent/child/successor links across nominally distinct institutions</td><td>Historical ties do not automatically eliminate legitimate scientific independence.</td></tr>
+              <tr><td><strong>V. Temporal Coordination</strong></td><td>Rolling-window citation/publication burst z-scores, author synchronization rate, change-point detection across <code>as_of_year</code> snapshots</td><td>Controls required for conferences, special issues, and consortium releases.</td></tr>
+              <tr><td><strong>VI. Editorial &amp; Publishing</strong></td><td>Venue &amp; publisher HHI concentration, Crossref documented editor-author overlap</td><td>Serving on an editorial board does not prove an editor handled any specific manuscript.</td></tr>
+              <tr><td><strong>VII. Integrity Propagation</strong></td><td>Retraction Watch taxonomy split separating honest/publisher errors from peer-review/citation/authorship/data notices; post-notice citation continuation</td><td>Coauthoring with an affected researcher does not establish shared responsibility.</td></tr>
+              <tr><td><strong>VIII. Cross-Entity Inconsistencies</strong></td><td>Affiliation chronology jumps, ORCID/identity collisions, conflicting venue/dataset identifiers</td><td>Metadata errors frequently reflect publisher or indexing defects rather than author misconduct.</td></tr>
+              <tr><td><strong>IX. Apparent Corroboration</strong></td><td>Selective NCBI PMC Open Access JATS XML provenance audit comparing citing group count vs. distinct underlying datasets/cohorts (UK Biobank, NHANES, TCGA, GEO)</td><td>Measures evidentiary origin concentration regardless of whether a scientific hypothesis is true.</td></tr>
+              <tr><td><strong>X. Network Resilience</strong></td><td>Targeted removal ablation of top citing node, dominant institution, internal citation layer, integrity-noticed authors, and uncertain identity links</td><td>Fragility signals single-bottleneck dependence relative to matched peer baselines.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ec-grid-2">
+          <div class="ec-panel">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Real-Data Validation</div>
+            <h3 style="margin-top:8px">5-State Reversible Entity Resolution</h3>
+            <p style="font-size:14px;color:var(--ink-2)">Entities carry explicit states: <code>CONFIRMED</code>, <code>PROBABLE</code>, <code>POSSIBLE</code>, <code>UNRESOLVED</code>, and <code>REJECTED</code>. Only <code>CONFIRMED</code> and <code>PROBABLE</code> merge automatically; every merge is reversible via <code>entity_resolution_events</code>.</p>
+            <div class="al-metric-grid" style="margin-top:14px">
+              <div class="al-metric-cell"><span class="k">ORCID Researcher Precision</span><span class="v">100.0%</span></div>
+              <div class="al-metric-cell"><span class="k">Researcher False-Merge Rate</span><span class="v">0.00%</span></div>
+              <div class="al-metric-cell"><span class="k">ROR Institution Precision</span><span class="v">100.0%</span></div>
+              <div class="al-metric-cell"><span class="k">Institution False-Merge Rate</span><span class="v">0.00%</span></div>
+            </div>
+            <p class="mono" style="font-size:11.5px;color:var(--ink-3);margin-top:10px">Evaluated on 130 real ORCID-verified OpenAlex author pairs (F1=0.849) &amp; 110 real ROR v2.17 alias/parent-child pairs (F1=0.868).</p>
+          </div>
+          <div class="ec-panel">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Comparison Baselines</div>
+            <h3 style="margin-top:8px">Peer-Stratified Null Comparison</h3>
+            <p style="font-size:14px;color:var(--ink-2)">Communities are compared strictly against matched strata defined by <code>(primary_field, size_bucket, era_bucket)</code> with hierarchical fallback and bootstrap sensitivity checks.</p>
+            <ul class="ec-checklist" style="margin-top:12px">
+              <li>Zero geographic, national, or institutional prestige penalties.</li>
+              <li>Low citation volume is never treated as an integrity weakness.</li>
+              <li>Hindsight-free historical snapshots (<code>as_of_year</code>) enforce temporal isolation across publications, citations, affiliations, and retraction notices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/" style="margin-bottom:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+            <span>EstCheck · Project Aletheia</span>
+          </a>
+          <p style="margin:8px 0 0;max-width:340px">Open-source scientific network integrity observatory and tamper-evident evidence ledger. Structural measurements document observable relationships—never automated verdicts of misconduct.</p>
+        </div>
+        <div>
+          <h4>Scientific Observatory</h4>
+          <ul>
+            <li><a href="/">Observatory Home</a></li>
+            <li><a href="/explorer.html">Network Explorer</a></li>
+            <li><a href="/investigations.html">Network Investigations</a></li>
+            <li><a href="/researchers.html">Researcher Profiles</a></li>
+            <li><a href="/institutions.html">Institution Profiles</a></li>
+            <li><a href="/corrections.html">Corrections Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Methods &amp; Public Data</h4>
+          <ul>
+            <li><a href="/methods.html">Methodology &amp; Baselines</a></li>
+            <li><a href="/research.html">Empirical Research &amp; Ablation</a></li>
+            <li><a href="/data.html">Open Data &amp; Reproducibility</a></li>
+            <li><a href="/verify.html">Interactive WebCrypto Verifier</a></li>
+            <li><a href="/funding.html">Funding &amp; Public-Interest Mission</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Core Infrastructure</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/developers.html">Developers, Python &amp; CLI</a></li>
+            <li><a href="/protocol.html">Ledger Protocol (RFC 6962)</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+            <li><a href="/docs.html">Documentation</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (Apache-2.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>Apache License 2.0 · Copyright 2026 DWS Offshore Fund · Best-effort open-source maintenance, no warranty or SLA.</span>
+        <span>Open metadata sources: OpenAlex (CC0), ROR v2.17 (CC0), Crossref, ORCID, NCBI PMC OA, Retraction Watch (derived counts only).</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

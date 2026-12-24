@@ -1,0 +1,275 @@
+{
+  "format": "estcheck.aletheia.corpus-census.v1",
+  "generated_at": "2026-12-24T22:10:38Z",
+  "macro_store_counts": {
+    "researchers": 2519951,
+    "institutions": 154045,
+    "research_groups": 0,
+    "publishers": 8828,
+    "venues": 67893,
+    "publications": 1260453,
+    "funders": 18968,
+    "funding_awards": 378410,
+    "datasets_artifacts": 0,
+    "integrity_notices": 74926,
+    "edges_authorship": 4760805,
+    "edges_coauthorship": 0,
+    "edges_citation": 225575,
+    "edges_affiliation": 1909559,
+    "edges_institution_rel": 84701,
+    "edges_editorial": 5,
+    "edges_funding": 540395,
+    "edges_artifact_share": 0,
+    "entity_resolution_merges": 0,
+    "source_snapshots": 3,
+    "corrections_log": 1
+  },
+  "derived_counts": {
+    "publications_indexed": 1260453,
+    "resolved_researchers_total": 2519951,
+    "resolved_researchers_confirmed_orcid": 1441891,
+    "resolved_researchers_probable_openalex": 1077847,
+    "resolved_institutions_total": 154045,
+    "institution_lineage_edges_ror": 84701,
+    "venues_indexed": 67893,
+    "publishers_indexed": 8828,
+    "citation_edges_internal": 225575,
+    "authorship_edges": 4760805,
+    "coauthorship_pairs_macro": 8087775,
+    "historical_affiliation_links": 1909559,
+    "editorial_links_documented": 5,
+    "funding_awards_indexed": 378410,
+    "funding_links": 540395,
+    "integrity_notices_total_retraction_watch": 74926,
+    "integrity_notices_linked_to_corpus_pubs": 391,
+    "historical_graph_snapshots_built": 5
+  },
+  "dense_analyzed_subgraph_2026": {
+    "as_of_year": 2026,
+    "publications": 35000,
+    "researchers": 108065,
+    "institutions": 30751,
+    "venues": 5157,
+    "pub_citation_edges": 1972,
+    "author_citation_edges": 96593,
+    "coauthor_pairs": 819148,
+    "affiliation_links": 136108,
+    "editorial_links": 5,
+    "funding_links": 39771,
+    "artifact_links": 0,
+    "integrity_noticed_publications": 9
+  },
+  "historical_subgraph_snapshots": [
+    {
+      "as_of_year": 2018,
+      "publications": 12376,
+      "researchers": 58722,
+      "institutions": 26330,
+      "venues": 3706,
+      "pub_citation_edges": 1032,
+      "author_citation_edges": 44141,
+      "coauthor_pairs": 365106,
+      "affiliation_links": 67664,
+      "editorial_links": 0,
+      "funding_links": 15529,
+      "artifact_links": 0,
+      "integrity_noticed_publications": 4
+    },
+    {
+      "as_of_year": 2020,
+      "publications": 13997,
+      "researchers": 68798,
+      "institutions": 27492,
+      "venues": 4045,
+      "pub_citation_edges": 1214,
+      "author_citation_edges": 52825,
+      "coauthor_pairs": 446590,
+      "affiliation_links": 81211,
+      "editorial_links": 1,
+      "funding_links": 21011,
+      "artifact_links": 0,
+      "integrity_noticed_publications": 4
+    },
+    {
+      "as_of_year": 2022,
+      "publications": 15777,
+      "researchers": 80618,
+      "institutions": 28582,
+      "venues": 4444,
+      "pub_citation_edges": 1482,
+      "author_citation_edges": 67922,
+      "coauthor_pairs": 555817,
+      "affiliation_links": 98070,
+      "editorial_links": 1,
+      "funding_links": 27813,
+      "artifact_links": 0,
+      "integrity_noticed_publications": 6
+    },
+    {
+      "as_of_year": 2024,
+      "publications": 17989,
+      "researchers": 95384,
+      "institutions": 29830,
+      "venues": 4818,
+      "pub_citation_edges": 1765,
+      "author_citation_edges": 84049,
+      "coauthor_pairs": 701229,
+      "affiliation_links": 117899,
+      "editorial_links": 5,
+      "funding_links": 35435,
+      "artifact_links": 0,
+      "integrity_noticed_publications": 9
+    },
+    {
+      "as_of_year": 2026,
+      "publications": 35000,
+      "researchers": 108065,
+      "institutions": 30751,
+      "venues": 5157,
+      "pub_citation_edges": 1972,
+      "author_citation_edges": 96593,
+      "coauthor_pairs": 819148,
+      "affiliation_links": 136108,
+      "editorial_links": 5,
+      "funding_links": 39771,
+      "artifact_links": 0,
+      "integrity_noticed_publications": 9
+    }
+  ],
+  "top_disciplines": [
+    {
+      "field": "Physics and Astronomy",
+      "publications": 273293
+    },
+    {
+      "field": "Medicine",
+      "publications": 180349
+    },
+    {
+      "field": "Engineering",
+      "publications": 114275
+    },
+    {
+      "field": "Social Sciences",
+      "publications": 98097
+    },
+    {
+      "field": "Biochemistry, Genetics and Molecular Biology",
+      "publications": 70839
+    },
+    {
+      "field": "Computer Science",
+      "publications": 66063
+    },
+    {
+      "field": "Agricultural and Biological Sciences",
+      "publications": 57581
+    },
+    {
+      "field": "Arts and Humanities",
+      "publications": 54579
+    },
+    {
+      "field": "Environmental Science",
+      "publications": 45907
+    },
+    {
+      "field": "Unspecified",
+      "publications": 40926
+    },
+    {
+      "field": "Psychology",
+      "publications": 30730
+    },
+    {
+      "field": "Business, Management and Accounting",
+      "publications": 29037
+    },
+    {
+      "field": "Economics, Econometrics and Finance",
+      "publications": 26758
+    },
+    {
+      "field": "Materials Science",
+      "publications": 26151
+    },
+    {
+      "field": "Earth and Planetary Sciences",
+      "publications": 25443
+    },
+    {
+      "field": "Neuroscience",
+      "publications": 20927
+    },
+    {
+      "field": "Mathematics",
+      "publications": 19768
+    },
+    {
+      "field": "Chemistry",
+      "publications": 19763
+    },
+    {
+      "field": "Health Professions",
+      "publications": 15448
+    },
+    {
+      "field": "Decision Sciences",
+      "publications": 12466
+    }
+  ],
+  "retraction_watch_reason_taxonomy": [
+    {
+      "category": "paper_mill_or_peer_review_manipulation",
+      "notices": 25857
+    },
+    {
+      "category": "plagiarism_or_duplication",
+      "notices": 14269
+    },
+    {
+      "category": "administrative_or_unspecified",
+      "notices": 12872
+    },
+    {
+      "category": "methodological_or_data_reliability",
+      "notices": 6542
+    },
+    {
+      "category": "honest_error_or_publisher_error",
+      "notices": 5744
+    },
+    {
+      "category": "data_or_image_misconduct",
+      "notices": 3704
+    },
+    {
+      "category": "misconduct_or_ethics_investigation",
+      "notices": 3363
+    },
+    {
+      "category": "citation_manipulation_or_authorship",
+      "notices": 2575
+    }
+  ],
+  "source_snapshots": [
+    {
+      "snapshot_id": "crossref_retraction_watch_latest",
+      "source": "crossref_retraction_watch",
+      "sha256": "24701a3c4db51a9d4c60b482af56f90f5bb24da1f2b123a5f66371f8ccdf19ed",
+      "records": 74926
+    },
+    {
+      "snapshot_id": "ror_v2_17_2026_12_14",
+      "source": "ror_zenodo_dump",
+      "sha256": "7811484f69ecc2db94d1ecf2f74a7a6e82d0103722295c36094cda9c996392e8",
+      "records": 153858
+    },
+    {
+      "snapshot_id": "openalex_parquet_2026-10-14_4parts",
+      "source": "openalex_parquet_s3",
+      "sha256": "e67fbce816dcca9f0fa311d65374509dc4785661116f57bdd7c631db8f66e843",
+      "records": 1260408
+    }
+  ]
+}

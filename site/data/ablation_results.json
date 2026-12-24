@@ -1,0 +1,1392 @@
+{
+  "format": "estcheck.aletheia.methodology-ablation-receipt.v1",
+  "generated_at": "2026-12-24T22:10:39Z",
+  "real_corpus_ablation": {
+    "communities_analyzed": 80,
+    "method_hits": {
+      "experimental_D_longitudinal_multilayer": 77,
+      "experimental_E_multilayer_temporal_integrity": 77,
+      "experimental_F_with_targeted_corroboration": 77,
+      "baseline_C_citation_plus_coauthorship": 10,
+      "baseline_A_ordinary_bibliometrics": 27,
+      "baseline_B_reciprocal_citation_cartel": 9
+    },
+    "unique_multilayer_D_invisible_to_AB": [
+      "aletheia_net_001",
+      "aletheia_net_003",
+      "aletheia_net_020",
+      "aletheia_net_027",
+      "aletheia_net_028",
+      "aletheia_net_031",
+      "aletheia_net_034",
+      "aletheia_net_035",
+      "aletheia_net_036",
+      "aletheia_net_037",
+      "aletheia_net_039",
+      "aletheia_net_040",
+      "aletheia_net_042",
+      "aletheia_net_043",
+      "aletheia_net_044",
+      "aletheia_net_045",
+      "aletheia_net_046",
+      "aletheia_net_047",
+      "aletheia_net_049",
+      "aletheia_net_052",
+      "aletheia_net_053",
+      "aletheia_net_055",
+      "aletheia_net_056",
+      "aletheia_net_058",
+      "aletheia_net_059",
+      "aletheia_net_060",
+      "aletheia_net_061",
+      "aletheia_net_062",
+      "aletheia_net_063",
+      "aletheia_net_064",
+      "aletheia_net_066",
+      "aletheia_net_067",
+      "aletheia_net_068",
+      "aletheia_net_069",
+      "aletheia_net_070",
+      "aletheia_net_071",
+      "aletheia_net_072",
+      "aletheia_net_073",
+      "aletheia_net_074",
+      "aletheia_net_075",
+      "aletheia_net_076",
+      "aletheia_net_077",
+      "aletheia_net_078",
+      "aletheia_net_079",
+      "aletheia_net_080"
+    ],
+    "unique_experimental_E_invisible_to_ABC": [
+      "aletheia_net_001",
+      "aletheia_net_003",
+      "aletheia_net_020",
+      "aletheia_net_027",
+      "aletheia_net_028",
+      "aletheia_net_031",
+      "aletheia_net_034",
+      "aletheia_net_035",
+      "aletheia_net_036",
+      "aletheia_net_037",
+      "aletheia_net_039",
+      "aletheia_net_040",
+      "aletheia_net_042",
+      "aletheia_net_043",
+      "aletheia_net_044",
+      "aletheia_net_045",
+      "aletheia_net_046",
+      "aletheia_net_047",
+      "aletheia_net_049",
+      "aletheia_net_052",
+      "aletheia_net_053",
+      "aletheia_net_055",
+      "aletheia_net_056",
+      "aletheia_net_058",
+      "aletheia_net_059",
+      "aletheia_net_060",
+      "aletheia_net_061",
+      "aletheia_net_062",
+      "aletheia_net_063",
+      "aletheia_net_064",
+      "aletheia_net_066",
+      "aletheia_net_067",
+      "aletheia_net_068",
+      "aletheia_net_069",
+      "aletheia_net_070",
+      "aletheia_net_071",
+      "aletheia_net_072",
+      "aletheia_net_073",
+      "aletheia_net_074",
+      "aletheia_net_075",
+      "aletheia_net_076",
+      "aletheia_net_077",
+      "aletheia_net_078",
+      "aletheia_net_079",
+      "aletheia_net_080"
+    ],
+    "baselines_meta": {
+      "total_communities_baselined": 80,
+      "strata_counts": {
+        "field_size_era": 50,
+        "field_size": 31,
+        "size_buckets": {
+          "large_16_plus": 51,
+          "small_3_6": 3,
+          "medium_7_15": 26
+        }
+      }
+    },
+    "per_community_top25": [
+      {
+        "community_id": "aletheia_net_001",
+        "member_count": 21,
+        "publication_count": 13471,
+        "primary_field": "Physics and Astronomy",
+        "queue_rank_index": 0.4806,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": false,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": true,
+        "unique_to_E_vs_ABC": true,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_002",
+        "member_count": 5,
+        "publication_count": 1793,
+        "primary_field": "Physics and Astronomy",
+        "queue_rank_index": 0.3596,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": false,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": true,
+          "experimental_D_longitudinal_multilayer": false,
+          "experimental_E_multilayer_temporal_integrity": false,
+          "experimental_F_with_targeted_corroboration": false
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_003",
+        "member_count": 16,
+        "publication_count": 998,
+        "primary_field": "Engineering",
+        "queue_rank_index": 0.3052,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": false,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": true,
+        "unique_to_E_vs_ABC": true,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_004",
+        "member_count": 17,
+        "publication_count": 5,
+        "primary_field": "Medicine",
+        "queue_rank_index": 0.5516,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_005",
+        "member_count": 20,
+        "publication_count": 9,
+        "primary_field": "Environmental Science",
+        "queue_rank_index": 0.5658,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_006",
+        "member_count": 30,
+        "publication_count": 4,
+        "primary_field": "Environmental Science",
+        "queue_rank_index": 0.4714,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_007",
+        "member_count": 34,
+        "publication_count": 5,
+        "primary_field": "Materials Science",
+        "queue_rank_index": 0.4782,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_008",
+        "member_count": 21,
+        "publication_count": 4,
+        "primary_field": "Materials Science",
+        "queue_rank_index": 0.488,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_009",
+        "member_count": 28,
+        "publication_count": 6,
+        "primary_field": "Social Sciences",
+        "queue_rank_index": 0.5713,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_010",
+        "member_count": 15,
+        "publication_count": 3,
+        "primary_field": "Engineering",
+        "queue_rank_index": 0.5913,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_011",
+        "member_count": 35,
+        "publication_count": 7,
+        "primary_field": "Materials Science",
+        "queue_rank_index": 0.5301,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_012",
+        "member_count": 31,
+        "publication_count": 6,
+        "primary_field": "Medicine",
+        "queue_rank_index": 0.6457,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": true,
+          "baseline_C_citation_plus_coauthorship": true,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_013",
+        "member_count": 14,
+        "publication_count": 5,
+        "primary_field": "Biochemistry, Genetics and Molecular Biology",
+        "queue_rank_index": 0.5387,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_014",
+        "member_count": 15,
+        "publication_count": 6,
+        "primary_field": "Agricultural and Biological Sciences",
+        "queue_rank_index": 0.6506,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": true,
+          "baseline_C_citation_plus_coauthorship": true,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_015",
+        "member_count": 14,
+        "publication_count": 2,
+        "primary_field": "Biochemistry, Genetics and Molecular Biology",
+        "queue_rank_index": 0.5485,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_016",
+        "member_count": 35,
+        "publication_count": 8,
+        "primary_field": "Medicine",
+        "queue_rank_index": 0.5475,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_017",
+        "member_count": 15,
+        "publication_count": 6,
+        "primary_field": "Medicine",
+        "queue_rank_index": 0.5707,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_018",
+        "member_count": 15,
+        "publication_count": 5,
+        "primary_field": "Earth and Planetary Sciences",
+        "queue_rank_index": 0.5348,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_019",
+        "member_count": 22,
+        "publication_count": 6,
+        "primary_field": "Medicine",
+        "queue_rank_index": 0.6075,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_020",
+        "member_count": 24,
+        "publication_count": 10,
+        "primary_field": "Engineering",
+        "queue_rank_index": 0.6028,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": false,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": true,
+        "unique_to_E_vs_ABC": true,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_021",
+        "member_count": 23,
+        "publication_count": 7,
+        "primary_field": "Medicine",
+        "queue_rank_index": 0.5714,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_022",
+        "member_count": 32,
+        "publication_count": 5,
+        "primary_field": "Agricultural and Biological Sciences",
+        "queue_rank_index": 0.5499,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_023",
+        "member_count": 21,
+        "publication_count": 5,
+        "primary_field": "Engineering",
+        "queue_rank_index": 0.5949,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_024",
+        "member_count": 16,
+        "publication_count": 3,
+        "primary_field": "Agricultural and Biological Sciences",
+        "queue_rank_index": 0.5171,
+        "candidate_state": "INVESTIGATIVE_LEAD",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": false,
+          "baseline_C_citation_plus_coauthorship": false,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      },
+      {
+        "community_id": "aletheia_net_025",
+        "member_count": 22,
+        "publication_count": 7,
+        "primary_field": "Medicine",
+        "queue_rank_index": 0.5559,
+        "candidate_state": "REPRODUCED_OBSERVATION",
+        "flags": {
+          "baseline_A_ordinary_bibliometrics": true,
+          "baseline_B_reciprocal_citation_cartel": true,
+          "baseline_C_citation_plus_coauthorship": true,
+          "experimental_D_longitudinal_multilayer": true,
+          "experimental_E_multilayer_temporal_integrity": true,
+          "experimental_F_with_targeted_corroboration": true
+        },
+        "unique_to_multilayer_D_vs_AB": false,
+        "unique_to_E_vs_ABC": false,
+        "unique_to_F_vs_E": false
+      }
+    ]
+  },
+  "campaign_G_targeted_apparent_corroboration": {
+    "campaign_id": "campaign_G_targeted_evidence_independence",
+    "query": "PMC OA: (\"UK Biobank\"[Abstract] AND \"Mendelian randomization\"[Title])",
+    "pmcids_queried": [
+      "12016173",
+      "8357114",
+      "10200946",
+      "11304581",
+      "13810503",
+      "10407636",
+      "7613914",
+      "7520358",
+      "6373977",
+      "13882266"
+    ],
+    "audit": {
+      "articles_inspected": 10,
+      "articles_with_accessions_or_cohorts": 10,
+      "articles_sharing_underlying_accession": 10,
+      "shared_accession_count": 1,
+      "shared_accessions": [
+        {
+          "accession": "Public Cohort:UK BIOBANK",
+          "article_count": 10,
+          "articles": [
+            "PMC10200946",
+            "PMC10407636",
+            "PMC11304581",
+            "PMC12016173",
+            "PMC13810503",
+            "PMC13882266",
+            "PMC6373977",
+            "PMC7520358",
+            "PMC7613914",
+            "PMC8357114"
+          ]
+        }
+      ],
+      "secondary_analysis_article_count": 9,
+      "critical_stance_article_count": 2,
+      "effective_evidence_origin_diversity": 1.0,
+      "evidence_origin_hhi": 1.0,
+      "apparent_to_effective_origin_ratio": 10.0
+    },
+    "article_provenance_summaries": [
+      {
+        "pmcid": "PMC12016173",
+        "doi": "10.1186/s13063-025-08831-9",
+        "title": "Bidirectional Mendelian randomization reveals associations between telomere length and autoimmune diseases",
+        "pub_year": 2025,
+        "oa_license_url": null,
+        "accessions_and_cohorts": [
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          }
+        ],
+        "reference_doi_count": 61,
+        "reference_dois_sample": [
+          "10.1093/aje/kwv292",
+          "10.1093/aje/kwv292",
+          "10.1016/s0140-6736(23)00457-9",
+          "10.1016/s0140-6736(23)00457-9",
+          "10.3389/fimmu.2021.746998",
+          "10.3389/fimmu.2021.746998",
+          "10.1007/s10654-019-00543-0",
+          "10.1007/s10654-019-00543-0",
+          "10.1191/0961203303lu426oa",
+          "10.1191/0961203303lu426oa",
+          "10.1136/ard.2006.059188",
+          "10.1136/ard.2006.059188",
+          "10.1093/rheumatology/35.8.732",
+          "10.1093/rheumatology/35.8.732",
+          "10.2337/diabetes.47.3.482",
+          "10.2337/diabetes.47.3.482",
+          "10.1093/hmg/ddu328",
+          "10.1093/hmg/ddu328",
+          "10.1093/ije/dyg070",
+          "10.1093/ije/dyg070",
+          "10.1093/aje/kwu283",
+          "10.1093/aje/kwu283",
+          "10.1002/gepi.21965",
+          "10.1002/gepi.21965",
+          "10.1007/s10654-017-0255-x"
+        ],
+        "secondary_analysis_cues": 1,
+        "critical_citation_cues": 0,
+        "study_origin_classification": "shared_accession_or_cohort_referenced",
+        "retrieved_at": "2026-12-24T22:09:56Z"
+      },
+      {
+        "pmcid": "PMC8357114",
+        "doi": "10.1371/journal.pone.0255801",
+        "title": "Alcohol use and cardiometabolic risk in the UK Biobank: A Mendelian randomization study",
+        "pub_year": 2021,
+        "oa_license_url": null,
+        "accessions_and_cohorts": [
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          },
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "Framingham Heart Study"
+          }
+        ],
+        "reference_doi_count": 52,
+        "reference_dois_sample": [
+          "10.1001/jamapsychiatry.2017.2161",
+          "10.2337/diacare.28.3.719",
+          "10.3945/ajcn.115.114389",
+          "10.1093/oxfordjournals.aje.a114418",
+          "10.1016/0002-8703(83)90492-1",
+          "10.1016/s0140-6736(18)30134-x",
+          "10.1001/jama.281.1.53",
+          "10.1001/jama.289.5.579",
+          "10.1056/nejm198808043190503",
+          "10.1016/j.ijcard.2017.05.133",
+          "10.7326/0003-4819-136-3-200202050-00005",
+          "10.1136/bmj.308.6939.1263",
+          "10.1016/s0140-6736(77)90176-3",
+          "10.2337/dc14-1556",
+          "10.1016/s0140-6736(12)60312-2",
+          "10.1161/atvbaha.116.307024",
+          "10.1016/j.jacc.2018.10.072",
+          "10.2147/vhrm.2006.2.3.239",
+          "10.1161/hypertensionaha.107.104968",
+          "10.1371/journal.pmed.1001779",
+          "10.1038/s41586-020-2308-7",
+          "10.1002/cncr.28359",
+          "10.1038/ng.3396",
+          "10.1038/s41588-018-0058-3",
+          "10.1038/s41467-019-13690-5"
+        ],
+        "secondary_analysis_cues": 3,
+        "critical_citation_cues": 1,
+        "study_origin_classification": "secondary_or_shared_dataset",
+        "retrieved_at": "2026-12-24T22:09:56Z"
+      },
+      {
+        "pmcid": "PMC10200946",
+        "doi": "10.3389/fendo.2023.1156381",
+        "title": "Nonalcoholic fatty liver disease and type 2 diabetes: an observational and Mendelian randomization study",
+        "pub_year": 2023,
+        "oa_license_url": null,
+        "accessions_and_cohorts": [
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          }
+        ],
+        "reference_doi_count": 33,
+        "reference_dois_sample": [
+          "10.1016/j.jhep.2014.12.012",
+          "10.1038/nrgastro.2017.109",
+          "10.1007/s10620-016-4095-4",
+          "10.1371/journal.pone.0173499",
+          "10.1002/hep.26717",
+          "10.2337/dc17-1902",
+          "10.1111/j.1440-1746.2009.05998.x",
+          "10.2337/dc11-1853",
+          "10.1210/jc.2013-1519",
+          "10.1136/gutjnl-2020-322572",
+          "10.1136/gutjnl-2019-318813",
+          "10.1002/sim.3034",
+          "10.1093/ije/dyg070",
+          "10.1210/jc.2009-1064",
+          "10.1210/jc.2015-2750",
+          "10.1371/journal.pmed.1001779",
+          "10.1155/2019/7954856",
+          "10.2337/dc11-s062",
+          "10.1053/gast.2002.35354",
+          "10.1007/s00535-021-01796-x",
+          "10.1530/eje-14-0112",
+          "10.3748/wjg.v23.i36.6571",
+          "10.4093/dmj.2019.0011",
+          "10.1007/978-981-10-8684-7_2",
+          "10.2337/db18-1048"
+        ],
+        "secondary_analysis_cues": 2,
+        "critical_citation_cues": 0,
+        "study_origin_classification": "secondary_or_shared_dataset",
+        "retrieved_at": "2026-12-24T22:09:57Z"
+      },
+      {
+        "pmcid": "PMC11304581",
+        "doi": "10.1186/s12916-024-03546-1",
+        "title": "Discrepancies between general and central obesity in arterial stiffness: observational studies and Mendelian randomization study",
+        "pub_year": 2024,
+        "oa_license_url": null,
+        "accessions_and_cohorts": [
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          },
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "NHANES"
+          }
+        ],
+        "reference_doi_count": 91,
+        "reference_dois_sample": [
+          "10.1161/hypertensionaha.117.09097",
+          "10.1161/hypertensionaha.117.09097",
+          "10.1016/j.jacc.2020.02.035",
+          "10.1016/j.jacc.2020.02.035",
+          "10.1161/atvbaha.116.308563",
+          "10.1161/atvbaha.116.308563",
+          "10.1159/000443740",
+          "10.1159/000443740",
+          "10.1007/s00392-018-1278-3",
+          "10.1007/s00392-018-1278-3",
+          "10.1016/j.amjhyper.2004.08.038",
+          "10.1016/j.amjhyper.2004.08.038",
+          "10.1042/cs1030371",
+          "10.1042/cs1030371",
+          "10.1159/000444645",
+          "10.1159/000444645",
+          "10.1093/eurheartj/ehm243",
+          "10.1093/eurheartj/ehm243",
+          "10.1038/s41574-019-0310-7",
+          "10.1038/s41574-019-0310-7",
+          "10.1161/jaha.119.013471",
+          "10.1161/jaha.119.013471",
+          "10.1016/j.jchf.2014.03.014",
+          "10.1016/j.jchf.2014.03.014",
+          "10.1161/circresaha.121.318093"
+        ],
+        "secondary_analysis_cues": 3,
+        "critical_citation_cues": 0,
+        "study_origin_classification": "secondary_or_shared_dataset",
+        "retrieved_at": "2026-12-24T22:09:57Z"
+      },
+      {
+        "pmcid": "PMC13810503",
+        "doi": "10.1111/jcmm.71468",
+        "title": "Plasma Proteome‐Wide Mendelian Randomization Nominates EFEMP1 as a Causal Circulating Protein for Inguinal Hernia",
+        "pub_year": 2026,
+        "oa_license_url": null,
+        "accessions_and_cohorts": [
+          {
+            "type": "zenodo_dataset",
+            "repository": "Zenodo",
+            "identifier": "10.5281/zenodo.22919911"
+          },
+          {
+            "type": "zenodo_dataset",
+            "repository": "Zenodo",
+            "identifier": "10.5281/zenodo.20928286"
+          },
+          {
+            "type": "zenodo_dataset",
+            "repository": "Zenodo",
+            "identifier": "10.5281/zenodo.21232598"
+          },
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          }
+        ],
+        "reference_doi_count": 43,
+        "reference_dois_sample": [
+          "10.1038/s41467-022-30921-4",
+          "10.1038/ncomms10130",
+          "10.1016/j.surg.2004.01.004",
+          "10.1177/1553350614552731",
+          "10.1007/s10029-017-1668-x",
+          "10.1038/ng.3314",
+          "10.1038/s41467-020-16969-0",
+          "10.1093/hmg/ddu328",
+          "10.1371/journal.pgen.1004383",
+          "10.1371/journal.pgen.1009440",
+          "10.1038/s41586-023-06592-6",
+          "10.1038/s41588-021-00978-w",
+          "10.1093/hmg/ddm264",
+          "10.1080/08941939.2020.1811812",
+          "10.1038/s42003-022-04285-w",
+          "10.1136/gutjnl-2020-323868",
+          "10.1097/md.0000000000040467",
+          "10.1038/s41598-025-92800-4",
+          "10.1038/s41598-025-16101-6",
+          "10.2174/0115734099282407240325054745",
+          "10.1038/s41586-022-05473-8",
+          "10.1038/s41588-025-02335-7",
+          "10.1038/s41586-023-06563-x",
+          "10.1002/gepi.21998",
+          "10.1371/journal.pgen.1007081"
+        ],
+        "secondary_analysis_cues": 2,
+        "critical_citation_cues": 0,
+        "study_origin_classification": "secondary_or_shared_dataset",
+        "retrieved_at": "2026-12-24T22:09:58Z"
+      },
+      {
+        "pmcid": "PMC10407636",
+        "doi": "10.23876/j.krcp.22.237",
+        "title": "Genetic variations in HMGCR and PCSK9 and kidney function: a Mendelian randomization study",
+        "pub_year": 2023,
+        "oa_license_url": null,
+        "accessions_and_cohorts": [
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          }
+        ],
+        "reference_doi_count": 39,
+        "reference_dois_sample": [
+          "10.1016/j.jacc.2018.11.004",
+          "10.1093/eurheartj/ehaa498",
+          "10.1016/j.jacc.2019.03.513",
+          "10.1681/asn.2010050442",
+          "10.1016/j.jacc.2013.04.105",
+          "10.1161/jaha.118.010827",
+          "10.1016/s2213-8587(14)70246-3",
+          "10.1681/asn.2006010012",
+          "10.1186/s12882-019-1280-7",
+          "10.1136/bmj.f880",
+          "10.1093/ndt/gfh474",
+          "10.1056/nejmoa1604304",
+          "10.1038/s41467-018-06467-9",
+          "10.1371/journal.pgen.1009525",
+          "10.1371/journal.pmed.1001779",
+          "10.1038/s41586-018-0579-z",
+          "10.1038/ng.2797",
+          "10.1038/s41467-021-24491-0",
+          "10.1038/s41588-019-0407-x",
+          "10.1093/eurheartj/ehab291",
+          "10.1093/aje/kwx246",
+          "10.1136/bmj.k601",
+          "10.1016/j.kint.2021.06.041",
+          "10.1183/13993003.00848-2021",
+          "10.1681/asn.2020071086"
+        ],
+        "secondary_analysis_cues": 2,
+        "critical_citation_cues": 0,
+        "study_origin_classification": "secondary_or_shared_dataset",
+        "retrieved_at": "2026-12-24T22:09:58Z"
+      },
+      {
+        "pmcid": "PMC7613914",
+        "doi": "10.1002/ijc.33902",
+        "title": "Selenium and cancer risk: Wide-angled Mendelian randomization analysis",
+        "pub_year": 2022,
+        "oa_license_url": null,
+        "accessions_and_cohorts": [
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          }
+        ],
+        "reference_doi_count": 31,
+        "reference_dois_sample": [
+          "10.1016/s0140-6736(11)61452-9",
+          "10.1079/pns2005467",
+          "10.1007/s40572-018-0213-0",
+          "10.1002/14651858.cd005195.pub4",
+          "10.1080/10408398.2018.1548427",
+          "10.1038/srep19213",
+          "10.3945/ajcn.111.033373",
+          "10.1158/1940-6207.capr-14-0058",
+          "10.1080/10590501.2015.1055163",
+          "10.1007/s10654-018-0422-8",
+          "10.1093/hmg/ddu546",
+          "10.1093/hmg/ddt239",
+          "10.1038/s41430-021-00882-w",
+          "10.1002/sim.6835",
+          "10.1038/d41586-019-00857-9",
+          "10.1093/ije/dyx034",
+          "10.1002/ijc.33267",
+          "10.1002/ijc.30875",
+          "10.1016/j.envint.2019.04.021",
+          "10.1002/ijc.30522",
+          "10.1016/j.scitotenv.2018.04.097",
+          "10.1001/jama.2008.864",
+          "10.1002/ijc.33246",
+          "10.3389/fonc.2019.00182",
+          "10.1093/jnci/djy081"
+        ],
+        "secondary_analysis_cues": 3,
+        "critical_citation_cues": 0,
+        "study_origin_classification": "secondary_or_shared_dataset",
+        "retrieved_at": "2026-12-24T22:09:59Z"
+      },
+      {
+        "pmcid": "PMC7520358",
+        "doi": "10.1002/cam4.3345",
+        "title": "Insulin‐like growth factor‐1 and site‐specific cancers: A Mendelian randomization study",
+        "pub_year": 2020,
+        "oa_license_url": null,
+        "accessions_and_cohorts": [
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          }
+        ],
+        "reference_doi_count": 35,
+        "reference_dois_sample": [
+          "10.1016/j.mrrev.2016.08.007",
+          "10.1210/jc.2017-02457",
+          "10.1055/s-2004-814150",
+          "10.1002/ijc.24927",
+          "10.1016/s0140-6736(04)16044-3",
+          "10.1053/j.gastro.2019.12.020",
+          "10.1158/0008-5472.can-15-1551",
+          "10.1016/s1470-2045(10)70095-4",
+          "10.1159/000438652",
+          "10.1093/ajcn/81.5.1163",
+          "10.1080/09637480903150114",
+          "10.1016/j.clnu.2019.07.030",
+          "10.1016/j.clnu.2017.12.020",
+          "10.1007/s00223-019-00581-6",
+          "10.1136/bmj.k601",
+          "10.1101/660506",
+          "10.1101/20200420051631",
+          "10.1038/s41588-018-0142-8",
+          "10.1038/nature24284",
+          "10.1038/ng.3826",
+          "10.1038/ng.3002",
+          "10.1038/s41588-020-0640-3",
+          "10.1097/ede.0000000000000559",
+          "10.1002/sim.1186",
+          "10.1007/s00125-00020-05190-00129"
+        ],
+        "secondary_analysis_cues": 2,
+        "critical_citation_cues": 1,
+        "study_origin_classification": "secondary_or_shared_dataset",
+        "retrieved_at": "2026-12-24T22:10:00Z"
+      },
+      {
+        "pmcid": "PMC6373977",
+        "doi": "10.1371/journal.pgen.1007951",
+        "title": "Searching for the causal effects of body mass index in over 300 000 participants in UK Biobank, using Mendelian randomization",
+        "pub_year": 2019,
+        "oa_license_url": "http://creativecommons.org/licenses/by/4.0/",
+        "accessions_and_cohorts": [
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          }
+        ],
+        "reference_doi_count": 68,
+        "reference_dois_sample": [
+          "10.1016/s0140-6736(08)60269-x",
+          "10.1001/jama.282.16.1523",
+          "10.1146/annurev.publhealth.22.1.355",
+          "10.1093/ije/dyg070",
+          "10.1093/hmg/ddu328",
+          "10.1371/journal.pmed.1001618",
+          "10.1371/journal.pmed.1001765",
+          "10.1371/journal.pmed.1001212",
+          "10.1371/journal.pmed.1002314",
+          "10.1007/s10654-016-0147-5",
+          "10.2337/db16-0418",
+          "10.1136/bmj.i582",
+          "10.1111/all.13242",
+          "10.1359/jbmr.081109",
+          "10.1155/2011/180729",
+          "10.1093/ije/dyp162",
+          "10.1093/eurheartj/ehn252",
+          "10.1210/jc.2009-1064",
+          "10.1093/ndt/gfr418",
+          "10.2337/db07-1466",
+          "10.1126/science.1141634",
+          "10.1001/jamacardio.2016.5804",
+          "10.1056/nejmsr1606602",
+          "10.1016/j.ajhg.2011.11.029",
+          "10.1146/annurev-genom-090314-024956"
+        ],
+        "secondary_analysis_cues": 2,
+        "critical_citation_cues": 0,
+        "study_origin_classification": "secondary_or_shared_dataset",
+        "retrieved_at": "2026-12-24T22:10:00Z"
+      },
+      {
+        "pmcid": "PMC13882266",
+        "doi": "10.1177/00368504261512259",
+        "title": "Genetic liability to emotional and psychiatric traits and inguinal hernia: A bidirectional two-sample mendelian randomization study in UK Biobank and FinnGen",
+        "pub_year": 2026,
+        "oa_license_url": null,
+        "accessions_and_cohorts": [
+          {
+            "type": "cohort",
+            "repository": "Public Cohort",
+            "identifier": "UK Biobank"
+          }
+        ],
+        "reference_doi_count": 49,
+        "reference_dois_sample": [
+          "10.1007/s10029-017-1668-x",
+          "10.3389/fsurg.2017.00052",
+          "10.1016/j.jamcollsurg.2013.04.020",
+          "10.1038/ncomms10130",
+          "10.1093/hmg/ddac003",
+          "10.3390/biom13071123",
+          "10.1007/s10029-026-03839-9",
+          "10.1097/md.0000000000040859",
+          "10.1038/s43586-021-00092-5",
+          "10.1097/md.0000000000050555",
+          "10.1001/jama.2021.18236",
+          "10.1038/s41467-018-03242-8",
+          "10.5523/bris.pnoat8cxo0u52p6ynfaekeigi",
+          "10.1038/s41593-018-0326-7",
+          "10.1038/ng.3552",
+          "10.1101/2020.08.10.244293",
+          "10.1038/s41586-022-05473-8",
+          "10.1093/hmg/ddy271",
+          "10.1038/s41588-018-0307-5",
+          "10.1007/s10654-018-0424-6",
+          "10.1534/genetics.117.300360",
+          "10.1002/gepi.21998",
+          "10.1186/s13742-015-0047-8",
+          "10.7554/elife.34408",
+          "10.1093/ije/dyr036"
+        ],
+        "secondary_analysis_cues": 4,
+        "critical_citation_cues": 0,
+        "study_origin_classification": "secondary_or_shared_dataset",
+        "retrieved_at": "2026-12-24T22:10:01Z"
+      }
+    ]
+  },
+  "controlled_validation_benchmark": {
+    "format": "estcheck.aletheia.empirical-validation-receipt.v1",
+    "generated_at": "2026-12-24T22:10:38Z",
+    "seed": 20261224,
+    "cohort_design": {
+      "positive_structural_archetypes": 4,
+      "legitimate_control_communities": 7,
+      "hindsight_isolation": "Snapshot as_of_2020 strictly excludes 2023 retraction notices and post-2020 citations."
+    },
+    "snapshots": {
+      "as_of_2020": {
+        "as_of_year": 2020,
+        "graph_summary": {
+          "as_of_year": 2020,
+          "publications": 204,
+          "researchers": 122,
+          "institutions": 80,
+          "venues": 41,
+          "pub_citation_edges": 177,
+          "author_citation_edges": 346,
+          "coauthor_pairs": 39,
+          "affiliation_links": 118,
+          "editorial_links": 1,
+          "funding_links": 0,
+          "artifact_links": 0,
+          "integrity_noticed_publications": 0
+        },
+        "method_performance": {
+          "baseline_A_ordinary_bibliometrics": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 6,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.1429,
+            "true_positives_caught": [],
+            "false_positives": [
+              "syn_control_legitimate_consortium"
+            ]
+          },
+          "baseline_B_reciprocal_citation_cartel": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 7,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel"
+            ],
+            "false_positives": []
+          },
+          "baseline_C_citation_plus_coauthorship": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 7,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel"
+            ],
+            "false_positives": []
+          },
+          "experimental_D_longitudinal_multilayer": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 7,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel",
+              "syn_positive_multilayer_hidden_ties",
+              "syn_positive_temporal_burst_integrity"
+            ],
+            "false_positives": []
+          },
+          "experimental_E_multilayer_temporal_integrity": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 7,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel",
+              "syn_positive_multilayer_hidden_ties",
+              "syn_positive_temporal_burst_integrity"
+            ],
+            "false_positives": []
+          },
+          "experimental_F_with_targeted_corroboration": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel",
+              "syn_positive_multilayer_hidden_ties",
+              "syn_positive_temporal_burst_integrity",
+              "syn_positive_shared_evidence_corroboration"
+            ],
+            "false_positives": []
+          }
+        },
+        "unique_multilayer_D_invisible_to_AB": [
+          "syn_positive_multilayer_hidden_ties",
+          "syn_positive_temporal_burst_integrity"
+        ],
+        "unique_experimental_E_invisible_to_ABC": [
+          "syn_positive_multilayer_hidden_ties",
+          "syn_positive_temporal_burst_integrity"
+        ],
+        "unique_experimental_F_invisible_to_E": [
+          "syn_positive_shared_evidence_corroboration"
+        ]
+      },
+      "as_of_2025": {
+        "as_of_year": 2025,
+        "graph_summary": {
+          "as_of_year": 2025,
+          "publications": 356,
+          "researchers": 122,
+          "institutions": 80,
+          "venues": 43,
+          "pub_citation_edges": 325,
+          "author_citation_edges": 645,
+          "coauthor_pairs": 45,
+          "affiliation_links": 126,
+          "editorial_links": 1,
+          "funding_links": 0,
+          "artifact_links": 0,
+          "integrity_noticed_publications": 10
+        },
+        "method_performance": {
+          "baseline_A_ordinary_bibliometrics": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 6,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.1429,
+            "true_positives_caught": [],
+            "false_positives": [
+              "syn_control_legitimate_consortium"
+            ]
+          },
+          "baseline_B_reciprocal_citation_cartel": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 7,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel"
+            ],
+            "false_positives": []
+          },
+          "baseline_C_citation_plus_coauthorship": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 7,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel"
+            ],
+            "false_positives": []
+          },
+          "experimental_D_longitudinal_multilayer": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 7,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel",
+              "syn_positive_multilayer_hidden_ties",
+              "syn_positive_temporal_burst_integrity"
+            ],
+            "false_positives": []
+          },
+          "experimental_E_multilayer_temporal_integrity": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 7,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel",
+              "syn_positive_multilayer_hidden_ties",
+              "syn_positive_temporal_burst_integrity"
+            ],
+            "false_positives": []
+          },
+          "experimental_F_with_targeted_corroboration": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "true_positives_caught": [
+              "syn_positive_citation_cartel",
+              "syn_positive_multilayer_hidden_ties",
+              "syn_positive_temporal_burst_integrity",
+              "syn_positive_shared_evidence_corroboration"
+            ],
+            "false_positives": []
+          }
+        },
+        "unique_multilayer_D_invisible_to_AB": [
+          "syn_positive_multilayer_hidden_ties",
+          "syn_positive_temporal_burst_integrity"
+        ],
+        "unique_experimental_E_invisible_to_ABC": [
+          "syn_positive_multilayer_hidden_ties",
+          "syn_positive_temporal_burst_integrity"
+        ],
+        "unique_experimental_F_invisible_to_E": [
+          "syn_positive_shared_evidence_corroboration"
+        ]
+      }
+    }
+  },
+  "ledger_verification_offline": {
+    "ok": true,
+    "records_authenticated": 15,
+    "key_id": "563ab78d0b805f84",
+    "merkle_root_rfc6962": "bd2e33b53845a4ffc1fb80801c0faf7858af2cc07a9f4bb03b9981eb11d7ba4e"
+  }
+}

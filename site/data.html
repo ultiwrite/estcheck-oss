@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Data & Reproducibility — EstCheck Project Aletheia</title>
+  <meta name="description" content="Downloadable derived scientific network datasets, SHA-256 manifests, CLI reproduction commands, and live browser WebCrypto verification of EstCheck's signed Aletheia ledger.">
+  <link rel="canonical" href="https://estcheck.com/data">
+  <meta property="og:title" content="Open Data & Reproducibility — EstCheck Project Aletheia">
+  <meta property="og:description" content="Downloadable derived scientific network datasets, SHA-256 manifests, CLI reproduction commands, and live browser WebCrypto verification of EstCheck's signed Aletheia ledger.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/data">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/verifier.js" defer></script>
+  <script src="/assets/aletheia-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.5.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/explorer.html" class="">Explorer</a></li>
+          <li><a href="/investigations.html" class="">Investigations</a></li>
+          <li><a href="/researchers.html" class="">Researchers</a></li>
+          <li><a href="/institutions.html" class="">Institutions</a></li>
+          <li><a href="/methods.html" class="">Methods</a></li>
+          <li><a href="/research.html" class="">Research</a></li>
+          <li><a href="/data.html" class="active">Data</a></li>
+          <li><a href="/corrections.html" class="">Corrections</a></li>
+          <li><a href="/funding.html" class="">Funding</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/explorer.html" class="">Explorer</a></li>
+        <li><a href="/investigations.html" class="">Investigations</a></li>
+        <li><a href="/researchers.html" class="">Researchers</a></li>
+        <li><a href="/institutions.html" class="">Institutions</a></li>
+        <li><a href="/methods.html" class="">Methods</a></li>
+        <li><a href="/research.html" class="">Research</a></li>
+        <li><a href="/data.html" class="active">Data</a></li>
+        <li><a href="/corrections.html" class="">Corrections</a></li>
+        <li><a href="/funding.html" class="">Funding</a></li>
+        <li><a href="/verify.html" class="">Verify Ledger</a></li>
+        <li><a href="/open-source.html" class="">Open Source</a></li>
+        <li><a href="/developers.html" class="">Developers & CLI</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/docs.html" class="">Documentation</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.5.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ec-section" style="padding-top:34px" data-aletheia-data>
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Open Datasets · Cryptographic Verification · Data Rights</div>
+            <h1 style="font-size:clamp(26px,3.2vw,36px);margin-top:6px">Open Data &amp; Independent Reproducibility</h1>
+            <p>Download derived structural datasets, corpus census manifests, lead packets, and the signed EstCheck Aletheia ledger export. Verify every commitment directly in your browser or completely offline via CLI.</p>
+          </div>
+          <button type="button" class="ec-btn ec-btn-primary" data-verify-aletheia-ledger>Verify Aletheia Ledger in Browser (WebCrypto)</button>
+        </div>
+
+        <div data-verify-aletheia-result style="margin-bottom:22px"></div>
+
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);margin-bottom:30px">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Downloadable Artifact</th>
+                <th>Size</th>
+                <th>SHA-256 Digest</th>
+                <th>License &amp; Attribution</th>
+              </tr>
+            </thead>
+            <tbody data-manifest-tbody>
+              <tr><td colspan="4" class="mono" style="color:var(--ink-3)">Loading /data/public_data_manifest.json…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ec-grid-2">
+          <div class="ec-panel">
+            <h3>Reproduce From Scratch ($0 Open Data)</h3>
+            <div class="ec-codebox" style="margin-top:12px">
+              <div class="ec-code-pane active">
+                <pre style="margin:0;overflow-x:auto"><code># 1. Install EstCheck with Aletheia analytics stack
+pip install "estcheck[aletheia]"
+
+# 2. Acquire OpenAlex S3 CC0 Parquet + ROR v2.17 + Retraction Watch
+estcheck-aletheia acquire --db aletheia.duckdb --cache-dir ./cache --openalex-partitions 4
+
+# 3. Run Leiden discovery, Dimensions I-X, ablation &amp; signed commitments
+estcheck-aletheia analyze --db aletheia.duckdb --commit-ledger aletheia_ledger.db --out report.json
+
+# 4. Verify published ledger export offline (zero server calls)
+estcheck-verify site/data/aletheia-ledger-export.json --public-key site/data/aletheia_public_key.pem</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="ec-panel">
+            <h3>Data Rights &amp; Redistribution Compliance</h3>
+            <ul class="ec-checklist" style="margin-top:12px">
+              <li><strong>OpenAlex &amp; ROR v2.17:</strong> Released under CC0-1.0 public domain dedication; streamed cleanly via AWS Open Data S3 and Zenodo.</li>
+              <li><strong>Retraction Watch (via Crossref Labs):</strong> Raw CSV is acquired dynamically at runtime and <strong>never mirrored raw</strong> inside this repository or static web bucket; only derived DOI-joined structural summaries are published with full attribution.</li>
+              <li><strong>NCBI PMC Open Access:</strong> Campaign G extracts factual cohort/dataset accession provenance only and never redistributes full article text.</li>
+              <li><strong>Strict Private Boundary:</strong> Automated asset-boundary checks verify zero proprietary databases, private keys, or non-public records enter any release artifact.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/" style="margin-bottom:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+            <span>EstCheck · Project Aletheia</span>
+          </a>
+          <p style="margin:8px 0 0;max-width:340px">Open-source scientific network integrity observatory and tamper-evident evidence ledger. Structural measurements document observable relationships—never automated verdicts of misconduct.</p>
+        </div>
+        <div>
+          <h4>Scientific Observatory</h4>
+          <ul>
+            <li><a href="/">Observatory Home</a></li>
+            <li><a href="/explorer.html">Network Explorer</a></li>
+            <li><a href="/investigations.html">Network Investigations</a></li>
+            <li><a href="/researchers.html">Researcher Profiles</a></li>
+            <li><a href="/institutions.html">Institution Profiles</a></li>
+            <li><a href="/corrections.html">Corrections Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Methods &amp; Public Data</h4>
+          <ul>
+            <li><a href="/methods.html">Methodology &amp; Baselines</a></li>
+            <li><a href="/research.html">Empirical Research &amp; Ablation</a></li>
+            <li><a href="/data.html">Open Data &amp; Reproducibility</a></li>
+            <li><a href="/verify.html">Interactive WebCrypto Verifier</a></li>
+            <li><a href="/funding.html">Funding &amp; Public-Interest Mission</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Core Infrastructure</h4>
+          <ul>
+            <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
+            <li><a href="/developers.html">Developers, Python &amp; CLI</a></li>
+            <li><a href="/protocol.html">Ledger Protocol (RFC 6962)</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+            <li><a href="/docs.html">Documentation</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (Apache-2.0)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">
+        <span>Apache License 2.0 · Copyright 2026 DWS Offshore Fund · Best-effort open-source maintenance, no warranty or SLA.</span>
+        <span>Open metadata sources: OpenAlex (CC0), ROR v2.17 (CC0), Crossref, ORCID, NCBI PMC OA, Retraction Watch (derived counts only).</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

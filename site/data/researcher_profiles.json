@@ -1,0 +1,3841 @@
+{
+  "generated_at": "2026-12-24T22:10:39Z",
+  "count": 241,
+  "researchers": [
+    {
+      "researcher_id": "https://openalex.org/A5005552040",
+      "canonical_name": "L. Udvardi",
+      "orcid": "0000-0002-0822-2439",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Engineering",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/04d836q62",
+          "canonical_name": "TU Wien",
+          "ror_id": "https://ror.org/04d836q62",
+          "country_code": "AT",
+          "years": [
+            1991
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5083035317",
+          "name": "A. Pasturel",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5048737312",
+          "name": "P. Weinberger",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5023179845",
+      "canonical_name": "Leonid M. Sandratskii",
+      "orcid": "0000-0001-6879-2874",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/0095xwr23",
+          "canonical_name": "Max Planck Institute of Microstructure Physics",
+          "ror_id": "https://ror.org/0095xwr23",
+          "country_code": "DE",
+          "years": [
+            2012
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087778855",
+          "name": "P. Bruno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036543480",
+          "name": "G. Bouzerar",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5088239272",
+          "name": "Lars Bergqvist",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5061657934",
+          "name": "I. Turek",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5023843825",
+      "canonical_name": "Josef Kudrnovsky",
+      "orcid": "0000-0002-9968-6748",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 5,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/04d836q62",
+          "canonical_name": "TU Wien",
+          "ror_id": "https://ror.org/04d836q62",
+          "country_code": "AT",
+          "years": [
+            1991
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/01xtjs520",
+          "canonical_name": "Institut Laue-Langevin",
+          "ror_id": "https://ror.org/01xtjs520",
+          "country_code": "FR",
+          "years": [
+            2003
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/053avzc18",
+          "canonical_name": "Czech Academy of Sciences",
+          "ror_id": "https://ror.org/053avzc18",
+          "country_code": "CZ",
+          "years": [
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/02yhj4v17",
+          "canonical_name": "FZU - Institute of Physics of the Czech Academy of Sciences",
+          "ror_id": "https://ror.org/02yhj4v17",
+          "country_code": "CZ",
+          "years": [
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 4
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036543480",
+          "name": "G. Bouzerar",
+          "shared_works": 3
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087778855",
+          "name": "P. Bruno",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023179845",
+          "name": "Leonid M. Sandratskii",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5088239272",
+          "name": "Lars Bergqvist",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5061657934",
+          "name": "I. Turek",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5083035317",
+          "name": "A. Pasturel",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5048737312",
+          "name": "P. Weinberger",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5025921769",
+      "canonical_name": "Jan Lancok",
+      "orcid": "0000-0002-4897-140X",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/053avzc18",
+          "canonical_name": "Czech Academy of Sciences",
+          "ror_id": "https://ror.org/053avzc18",
+          "country_code": "CZ",
+          "years": [
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5058622627",
+          "name": "Jaromı́r Kopeček",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036169124",
+          "name": "V. Cháb",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5085287663",
+          "name": "J. Honolka",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5054610041",
+          "name": "Oleg Heczko",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5075930342",
+          "name": "Yaroslav Polyak",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5036169124",
+      "canonical_name": "V. Cháb",
+      "orcid": "0000-0002-3870-4033",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/053avzc18",
+          "canonical_name": "Czech Academy of Sciences",
+          "ror_id": "https://ror.org/053avzc18",
+          "country_code": "CZ",
+          "years": [
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5025921769",
+          "name": "Jan Lancok",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5058622627",
+          "name": "Jaromı́r Kopeček",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5085287663",
+          "name": "J. Honolka",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5054610041",
+          "name": "Oleg Heczko",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5075930342",
+          "name": "Yaroslav Polyak",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5036543480",
+      "canonical_name": "G. Bouzerar",
+      "orcid": "0000-0003-2424-5523",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 3,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/0095xwr23",
+          "canonical_name": "Max Planck Institute of Microstructure Physics",
+          "ror_id": "https://ror.org/0095xwr23",
+          "country_code": "DE",
+          "years": [
+            2003
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/01xtjs520",
+          "canonical_name": "Institut Laue-Langevin",
+          "ror_id": "https://ror.org/01xtjs520",
+          "country_code": "FR",
+          "years": [
+            2007
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/02feahw73",
+          "canonical_name": "Centre National de la Recherche Scientifique",
+          "ror_id": "https://ror.org/02feahw73",
+          "country_code": "FR",
+          "years": [
+            2011
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 3
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087778855",
+          "name": "P. Bruno",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023179845",
+          "name": "Leonid M. Sandratskii",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5088239272",
+          "name": "Lars Bergqvist",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5061657934",
+          "name": "I. Turek",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103581665",
+          "name": "Richard Bouzerar",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5048737312",
+      "canonical_name": "P. Weinberger",
+      "orcid": "0000-0003-4172-6193",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Physics and Astronomy",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/04d836q62",
+          "canonical_name": "TU Wien",
+          "ror_id": "https://ror.org/04d836q62",
+          "country_code": "AT",
+          "years": [
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/0190ak572",
+          "canonical_name": "New York University",
+          "ror_id": "https://ror.org/0190ak572",
+          "country_code": "US",
+          "years": [
+            2012
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/01e41cf67",
+          "canonical_name": "Los Alamos National Laboratory",
+          "ror_id": "https://ror.org/01e41cf67",
+          "country_code": "US",
+          "years": [
+            1990
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5083035317",
+          "name": "A. Pasturel",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5005552040",
+          "name": "L. Udvardi",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5054610041",
+      "canonical_name": "Oleg Heczko",
+      "orcid": "0000-0002-7647-3141",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/053avzc18",
+          "canonical_name": "Czech Academy of Sciences",
+          "ror_id": "https://ror.org/053avzc18",
+          "country_code": "CZ",
+          "years": [
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5025921769",
+          "name": "Jan Lancok",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5058622627",
+          "name": "Jaromı́r Kopeček",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036169124",
+          "name": "V. Cháb",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5085287663",
+          "name": "J. Honolka",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5075930342",
+          "name": "Yaroslav Polyak",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5058622627",
+      "canonical_name": "Jaromı́r Kopeček",
+      "orcid": "0000-0002-9337-4639",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/053avzc18",
+          "canonical_name": "Czech Academy of Sciences",
+          "ror_id": "https://ror.org/053avzc18",
+          "country_code": "CZ",
+          "years": [
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5025921769",
+          "name": "Jan Lancok",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036169124",
+          "name": "V. Cháb",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5085287663",
+          "name": "J. Honolka",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5054610041",
+          "name": "Oleg Heczko",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5075930342",
+          "name": "Yaroslav Polyak",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5061657934",
+      "canonical_name": "I. Turek",
+      "orcid": "0000-0002-0604-6590",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/02d02f052",
+          "canonical_name": "Czech Academy of Sciences, Institute of Physics of Materials",
+          "ror_id": "https://ror.org/02d02f052",
+          "country_code": "CZ",
+          "years": [
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/053avzc18",
+          "canonical_name": "Czech Academy of Sciences",
+          "ror_id": "https://ror.org/053avzc18",
+          "country_code": "CZ",
+          "years": [
+            2022
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087778855",
+          "name": "P. Bruno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023179845",
+          "name": "Leonid M. Sandratskii",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036543480",
+          "name": "G. Bouzerar",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5088239272",
+          "name": "Lars Bergqvist",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5075930342",
+      "canonical_name": "Yaroslav Polyak",
+      "orcid": null,
+      "identity_state": "PROBABLE",
+      "resolution_confidence": 0.84,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/053avzc18",
+          "canonical_name": "Czech Academy of Sciences",
+          "ror_id": "https://ror.org/053avzc18",
+          "country_code": "CZ",
+          "years": [
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5025921769",
+          "name": "Jan Lancok",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5058622627",
+          "name": "Jaromı́r Kopeček",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036169124",
+          "name": "V. Cháb",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5085287663",
+          "name": "J. Honolka",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5054610041",
+          "name": "Oleg Heczko",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5081270411",
+      "canonical_name": "V. Drchal",
+      "orcid": "0000-0002-6628-7417",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 4,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/04d836q62",
+          "canonical_name": "TU Wien",
+          "ror_id": "https://ror.org/04d836q62",
+          "country_code": "AT",
+          "years": [
+            1991
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/053avzc18",
+          "canonical_name": "Czech Academy of Sciences",
+          "ror_id": "https://ror.org/053avzc18",
+          "country_code": "CZ",
+          "years": [
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/02yhj4v17",
+          "canonical_name": "FZU - Institute of Physics of the Czech Academy of Sciences",
+          "ror_id": "https://ror.org/02yhj4v17",
+          "country_code": "CZ",
+          "years": [
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 4
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036543480",
+          "name": "G. Bouzerar",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087778855",
+          "name": "P. Bruno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023179845",
+          "name": "Leonid M. Sandratskii",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5088239272",
+          "name": "Lars Bergqvist",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5061657934",
+          "name": "I. Turek",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5083035317",
+          "name": "A. Pasturel",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5048737312",
+          "name": "P. Weinberger",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5083035317",
+      "canonical_name": "A. Pasturel",
+      "orcid": "0000-0001-6334-9005",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Engineering",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/02feahw73",
+          "canonical_name": "Centre National de la Recherche Scientifique",
+          "ror_id": "https://ror.org/02feahw73",
+          "country_code": "FR",
+          "years": [
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5048737312",
+          "name": "P. Weinberger",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5005552040",
+          "name": "L. Udvardi",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5085287663",
+      "canonical_name": "J. Honolka",
+      "orcid": "0000-0001-9822-1263",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/053avzc18",
+          "canonical_name": "Czech Academy of Sciences",
+          "ror_id": "https://ror.org/053avzc18",
+          "country_code": "CZ",
+          "years": [
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5025921769",
+          "name": "Jan Lancok",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5058622627",
+          "name": "Jaromı́r Kopeček",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036169124",
+          "name": "V. Cháb",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5054610041",
+          "name": "Oleg Heczko",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5075930342",
+          "name": "Yaroslav Polyak",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5087778855",
+      "canonical_name": "P. Bruno",
+      "orcid": "0000-0002-2574-1943",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Physics and Astronomy",
+      "works_in_subgraph": 2,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/0095xwr23",
+          "canonical_name": "Max Planck Institute of Microstructure Physics",
+          "ror_id": "https://ror.org/0095xwr23",
+          "country_code": "DE",
+          "years": [
+            2003
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/02550n020",
+          "canonical_name": "European Synchrotron Radiation Facility",
+          "ror_id": "https://ror.org/02550n020",
+          "country_code": "FR",
+          "years": [
+            2008
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036543480",
+          "name": "G. Bouzerar",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023179845",
+          "name": "Leonid M. Sandratskii",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5088239272",
+          "name": "Lars Bergqvist",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5061657934",
+          "name": "I. Turek",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5088239272",
+      "canonical_name": "Lars Bergqvist",
+      "orcid": "0000-0003-4341-5663",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Physics and Astronomy",
+      "works_in_subgraph": 1,
+      "affiliations": [],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087778855",
+          "name": "P. Bruno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023179845",
+          "name": "Leonid M. Sandratskii",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5036543480",
+          "name": "G. Bouzerar",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5061657934",
+          "name": "I. Turek",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5103581665",
+      "canonical_name": "Richard Bouzerar",
+      "orcid": null,
+      "identity_state": "PROBABLE",
+      "resolution_confidence": 0.84,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/01gyxrk03",
+          "canonical_name": "Université de Picardie Jules Verne",
+          "ror_id": "https://ror.org/01gyxrk03",
+          "country_code": "FR",
+          "years": [
+            2007
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5036543480",
+          "name": "G. Bouzerar",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5081270411",
+          "name": "V. Drchal",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5023843825",
+          "name": "Josef Kudrnovsky",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_047"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5009230504",
+      "canonical_name": "Jianing Xu",
+      "orcid": "0000-0002-2135-9560",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Engineering",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/04c4dkn09",
+          "canonical_name": "University of Science and Technology of China",
+          "ror_id": "https://ror.org/04c4dkn09",
+          "country_code": "CN",
+          "years": [
+            2025
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5068619837",
+          "name": "Kaihui Dong",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5013651928",
+          "name": "Yongyong Cai",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5067432785",
+          "name": "D.R. Ni",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100335558",
+          "name": "Beibei Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5063212533",
+          "name": "Qizhong Zhao",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5010696218",
+      "canonical_name": "Chao Jian Xiang",
+      "orcid": "0000-0001-6649-681X",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Computer Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/01kj4z117",
+          "canonical_name": "Southwest University",
+          "ror_id": "https://ror.org/01kj4z117",
+          "country_code": "CN",
+          "years": [
+            2025
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5018027350",
+          "name": "Rongshen Huang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100457223",
+          "name": "Haitao Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5111038769",
+          "name": "Qingfeng Hou",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5013651928",
+      "canonical_name": "Yongyong Cai",
+      "orcid": "0000-0002-3890-0878",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Engineering",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/04c4dkn09",
+          "canonical_name": "University of Science and Technology of China",
+          "ror_id": "https://ror.org/04c4dkn09",
+          "country_code": "CN",
+          "years": [
+            2025
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5068619837",
+          "name": "Kaihui Dong",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5009230504",
+          "name": "Jianing Xu",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5067432785",
+          "name": "D.R. Ni",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100335558",
+          "name": "Beibei Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5063212533",
+          "name": "Qizhong Zhao",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5018027350",
+      "canonical_name": "Rongshen Huang",
+      "orcid": null,
+      "identity_state": "PROBABLE",
+      "resolution_confidence": 0.84,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5010696218",
+          "name": "Chao Jian Xiang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100457223",
+          "name": "Haitao Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5111038769",
+          "name": "Qingfeng Hou",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5026720417",
+      "canonical_name": "Hongliang Ming",
+      "orcid": "0000-0003-2406-9275",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 2,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/04c4dkn09",
+          "canonical_name": "University of Science and Technology of China",
+          "ror_id": "https://ror.org/04c4dkn09",
+          "country_code": "CN",
+          "years": [
+            2024
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5101941742",
+          "name": "Jianqiu Wang",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5090406302",
+          "name": "Jiazhen Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049909891",
+          "name": "Bin Wu",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5037077555",
+          "name": "Wei Sun",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5037077555",
+      "canonical_name": "Wei Sun",
+      "orcid": "0000-0003-3152-0124",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Engineering",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/020mc2j67",
+          "canonical_name": "Jiangsu Key Laboratory of Construction Materials",
+          "ror_id": "https://ror.org/020mc2j67",
+          "country_code": "CN",
+          "years": [
+            2013
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5101941742",
+          "name": "Jianqiu Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5026720417",
+          "name": "Hongliang Ming",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049909891",
+          "name": "Bin Wu",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5049035509",
+      "canonical_name": "En–Hou Han",
+      "orcid": "0000-0001-8567-6365",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 5,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/0530pts50",
+          "canonical_name": "South China University of Technology",
+          "ror_id": "https://ror.org/0530pts50",
+          "country_code": "CN",
+          "years": [
+            2023,
+            2024,
+            2025
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5101941742",
+          "name": "Jianqiu Wang",
+          "shared_works": 3
+        },
+        {
+          "researcher_id": "https://openalex.org/A5026720417",
+          "name": "Hongliang Ming",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5068619837",
+          "name": "Kaihui Dong",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5013651928",
+          "name": "Yongyong Cai",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5009230504",
+          "name": "Jianing Xu",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5067432785",
+          "name": "D.R. Ni",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100335558",
+          "name": "Beibei Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5063212533",
+          "name": "Qizhong Zhao",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5049909891",
+      "canonical_name": "Bin Wu",
+      "orcid": "0000-0002-2614-0736",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/04c4dkn09",
+          "canonical_name": "University of Science and Technology of China",
+          "ror_id": "https://ror.org/04c4dkn09",
+          "country_code": "CN",
+          "years": [
+            2024
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5101941742",
+          "name": "Jianqiu Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5026720417",
+          "name": "Hongliang Ming",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5037077555",
+          "name": "Wei Sun",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5063212533",
+      "canonical_name": "Qizhong Zhao",
+      "orcid": "0009-0000-8934-8465",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Engineering",
+      "works_in_subgraph": 1,
+      "affiliations": [],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5068619837",
+          "name": "Kaihui Dong",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5013651928",
+          "name": "Yongyong Cai",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5009230504",
+          "name": "Jianing Xu",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5067432785",
+          "name": "D.R. Ni",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100335558",
+          "name": "Beibei Wang",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5067432785",
+      "canonical_name": "D.R. Ni",
+      "orcid": "0000-0002-3400-4646",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Engineering",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5068619837",
+          "name": "Kaihui Dong",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5013651928",
+          "name": "Yongyong Cai",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5009230504",
+          "name": "Jianing Xu",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100335558",
+          "name": "Beibei Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5063212533",
+          "name": "Qizhong Zhao",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5068619837",
+      "canonical_name": "Kaihui Dong",
+      "orcid": "0000-0002-8027-185X",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Engineering",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/04c4dkn09",
+          "canonical_name": "University of Science and Technology of China",
+          "ror_id": "https://ror.org/04c4dkn09",
+          "country_code": "CN",
+          "years": [
+            2025
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5013651928",
+          "name": "Yongyong Cai",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5009230504",
+          "name": "Jianing Xu",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5067432785",
+          "name": "D.R. Ni",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100335558",
+          "name": "Beibei Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5063212533",
+          "name": "Qizhong Zhao",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5090406302",
+      "canonical_name": "Jiazhen Wang",
+      "orcid": "0000-0001-8483-8369",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2017
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/0051rme32",
+          "canonical_name": "Northwest A&F University",
+          "ror_id": "https://ror.org/0051rme32",
+          "country_code": "CN",
+          "years": [
+            2024
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5026720417",
+          "name": "Hongliang Ming",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5101941742",
+          "name": "Jianqiu Wang",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5100335558",
+      "canonical_name": "Beibei Wang",
+      "orcid": "0009-0001-8226-9972",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Engineering",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2025
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/02egmk993",
+          "canonical_name": "University of Science and Technology Beijing",
+          "ror_id": "https://ror.org/02egmk993",
+          "country_code": "CN",
+          "years": [
+            2024
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/03893we55",
+          "canonical_name": "Zhejiang Sci-Tech University",
+          "ror_id": "https://ror.org/03893we55",
+          "country_code": "CN",
+          "years": [
+            2018
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5068619837",
+          "name": "Kaihui Dong",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5013651928",
+          "name": "Yongyong Cai",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5009230504",
+          "name": "Jianing Xu",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5067432785",
+          "name": "D.R. Ni",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5063212533",
+          "name": "Qizhong Zhao",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5100338539",
+      "canonical_name": "Xiaohui Li",
+      "orcid": "0000-0002-5600-3820",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5100773944",
+          "name": "Wei Ke",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5101941742",
+          "name": "Jianqiu Wang",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5100457223",
+      "canonical_name": "Haitao Wang",
+      "orcid": "0000-0002-4570-8753",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2013
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5010696218",
+          "name": "Chao Jian Xiang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5018027350",
+          "name": "Rongshen Huang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5111038769",
+          "name": "Qingfeng Hou",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5100773944",
+      "canonical_name": "Wei Ke",
+      "orcid": "0000-0003-0218-9102",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/03pa1rf77",
+          "canonical_name": "Institute of Metal Research",
+          "ror_id": "https://ror.org/03pa1rf77",
+          "country_code": "CN",
+          "years": [
+            2006
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5101941742",
+          "name": "Jianqiu Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100338539",
+          "name": "Xiaohui Li",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5101941742",
+      "canonical_name": "Jianqiu Wang",
+      "orcid": "0000-0002-9667-3511",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 3,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/04c4dkn09",
+          "canonical_name": "University of Science and Technology of China",
+          "ror_id": "https://ror.org/04c4dkn09",
+          "country_code": "CN",
+          "years": [
+            2024
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 3
+        },
+        {
+          "researcher_id": "https://openalex.org/A5026720417",
+          "name": "Hongliang Ming",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5090406302",
+          "name": "Jiazhen Wang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100773944",
+          "name": "Wei Ke",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100338539",
+          "name": "Xiaohui Li",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5049909891",
+          "name": "Bin Wu",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5037077555",
+          "name": "Wei Sun",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5111038769",
+      "canonical_name": "Qingfeng Hou",
+      "orcid": null,
+      "identity_state": "PROBABLE",
+      "resolution_confidence": 0.84,
+      "primary_field": "Materials Science",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/0530pts50",
+          "canonical_name": "South China University of Technology",
+          "ror_id": "https://ror.org/0530pts50",
+          "country_code": "CN",
+          "years": [
+            2025
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/034t30j35",
+          "canonical_name": "Chinese Academy of Sciences",
+          "ror_id": "https://ror.org/034t30j35",
+          "country_code": "CN",
+          "years": [
+            2023
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5049035509",
+          "name": "En–Hou Han",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5010696218",
+          "name": "Chao Jian Xiang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5018027350",
+          "name": "Rongshen Huang",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5100457223",
+          "name": "Haitao Wang",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_053"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5001434786",
+      "canonical_name": "Bruce E. Hibbard",
+      "orcid": "0000-0001-8067-4416",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 6,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/02ymw8z06",
+          "canonical_name": "University of Missouri",
+          "ror_id": "https://ror.org/02ymw8z06",
+          "country_code": "US",
+          "years": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/02d2m2044",
+          "canonical_name": "Agricultural Research Service",
+          "ror_id": "https://ror.org/02d2m2044",
+          "country_code": "US",
+          "years": [
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/01na82s61",
+          "canonical_name": "United States Department of Agriculture",
+          "ror_id": "https://ror.org/01na82s61",
+          "country_code": "US",
+          "years": [
+            2025
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5008000439",
+          "name": "L. B. Bjostad",
+          "shared_works": 4
+        },
+        {
+          "researcher_id": "https://openalex.org/A5025474812",
+          "name": "E. J. Bernklau",
+          "shared_works": 4
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078981371",
+          "name": "Ivan Hiltpold",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5055846361",
+          "name": "Xianchun Li",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5043940609",
+          "name": "John R. Ruberson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5041500225",
+          "name": "George David Buntin",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5033655450",
+          "name": "William Paul Williams",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5109970817",
+          "name": "Jeffrey P. Wilson",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5004526283",
+      "canonical_name": "Nadir Álvarez",
+      "orcid": "0000-0002-0729-166X",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Biochemistry, Genetics and Molecular Biology",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/019whta54",
+          "canonical_name": "University of Lausanne",
+          "ror_id": "https://ror.org/019whta54",
+          "country_code": "CH",
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/044s8gt42",
+          "canonical_name": "Naturéum",
+          "ror_id": "https://ror.org/044s8gt42",
+          "country_code": "CH",
+          "years": [
+            2025
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5060213332",
+          "name": "Jonathan G. Lundgren",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5039013257",
+          "name": "Nicole E. Miller‐Struttmann",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5008000439",
+          "name": "L. B. Bjostad",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5025474812",
+          "name": "E. J. Bernklau",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078981371",
+          "name": "Ivan Hiltpold",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5008000439",
+      "canonical_name": "L. B. Bjostad",
+      "orcid": null,
+      "identity_state": "PROBABLE",
+      "resolution_confidence": 0.84,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 4,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/03k1gpj17",
+          "canonical_name": "Colorado State University",
+          "ror_id": "https://ror.org/03k1gpj17",
+          "country_code": "US",
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 4
+        },
+        {
+          "researcher_id": "https://openalex.org/A5025474812",
+          "name": "E. J. Bernklau",
+          "shared_works": 4
+        },
+        {
+          "researcher_id": "https://openalex.org/A5101934231",
+          "name": "Andrew P. Norton",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5060213332",
+          "name": "Jonathan G. Lundgren",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5039013257",
+          "name": "Nicole E. Miller‐Struttmann",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5004526283",
+          "name": "Nadir Álvarez",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078981371",
+          "name": "Ivan Hiltpold",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5025474812",
+      "canonical_name": "E. J. Bernklau",
+      "orcid": "0000-0001-9643-2972",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 4,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/03k1gpj17",
+          "canonical_name": "Colorado State University",
+          "ror_id": "https://ror.org/03k1gpj17",
+          "country_code": "US",
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5008000439",
+          "name": "L. B. Bjostad",
+          "shared_works": 4
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 4
+        },
+        {
+          "researcher_id": "https://openalex.org/A5101934231",
+          "name": "Andrew P. Norton",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5060213332",
+          "name": "Jonathan G. Lundgren",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5039013257",
+          "name": "Nicole E. Miller‐Struttmann",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5004526283",
+          "name": "Nadir Álvarez",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078981371",
+          "name": "Ivan Hiltpold",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5033655450",
+      "canonical_name": "William Paul Williams",
+      "orcid": "0000-0002-7827-3186",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/02d2m2044",
+          "canonical_name": "Agricultural Research Service",
+          "ror_id": "https://ror.org/02d2m2044",
+          "country_code": "US",
+          "years": [
+            1990
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5055846361",
+          "name": "Xianchun Li",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5043940609",
+          "name": "John R. Ruberson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5041500225",
+          "name": "George David Buntin",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5109970817",
+          "name": "Jeffrey P. Wilson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078121746",
+          "name": "Yigen Chen",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5077056218",
+          "name": "Xinzhi Ni",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5039013257",
+      "canonical_name": "Nicole E. Miller‐Struttmann",
+      "orcid": "0000-0002-4799-4802",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/02ymw8z06",
+          "canonical_name": "University of Missouri",
+          "ror_id": "https://ror.org/02ymw8z06",
+          "country_code": "US",
+          "years": [
+            2013
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/01x8j4206",
+          "canonical_name": "Webster University",
+          "ror_id": "https://ror.org/01x8j4206",
+          "country_code": "US",
+          "years": [
+            2022
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5060213332",
+          "name": "Jonathan G. Lundgren",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5004526283",
+          "name": "Nadir Álvarez",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5008000439",
+          "name": "L. B. Bjostad",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5025474812",
+          "name": "E. J. Bernklau",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078981371",
+          "name": "Ivan Hiltpold",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5041500225",
+      "canonical_name": "George David Buntin",
+      "orcid": "0009-0003-1999-6477",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/00te3t702",
+          "canonical_name": "University of Georgia",
+          "ror_id": "https://ror.org/00te3t702",
+          "country_code": "US",
+          "years": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5055846361",
+          "name": "Xianchun Li",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5043940609",
+          "name": "John R. Ruberson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5033655450",
+          "name": "William Paul Williams",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5109970817",
+          "name": "Jeffrey P. Wilson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078121746",
+          "name": "Yigen Chen",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5077056218",
+          "name": "Xinzhi Ni",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5043940609",
+      "canonical_name": "John R. Ruberson",
+      "orcid": "0000-0002-4475-8177",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/00te3t702",
+          "canonical_name": "University of Georgia",
+          "ror_id": "https://ror.org/00te3t702",
+          "country_code": "US",
+          "years": [
+            2011
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5055846361",
+          "name": "Xianchun Li",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5041500225",
+          "name": "George David Buntin",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5033655450",
+          "name": "William Paul Williams",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5109970817",
+          "name": "Jeffrey P. Wilson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078121746",
+          "name": "Yigen Chen",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5077056218",
+          "name": "Xinzhi Ni",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5055846361",
+      "canonical_name": "Xianchun Li",
+      "orcid": "0000-0001-8332-7356",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/03m2x1q45",
+          "canonical_name": "University of Arizona",
+          "ror_id": "https://ror.org/03m2x1q45",
+          "country_code": "US",
+          "years": [
+            2011
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5043940609",
+          "name": "John R. Ruberson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5041500225",
+          "name": "George David Buntin",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5033655450",
+          "name": "William Paul Williams",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5109970817",
+          "name": "Jeffrey P. Wilson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078121746",
+          "name": "Yigen Chen",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5077056218",
+          "name": "Xinzhi Ni",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5060213332",
+      "canonical_name": "Jonathan G. Lundgren",
+      "orcid": "0000-0002-9860-3613",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/02d2m2044",
+          "canonical_name": "Agricultural Research Service",
+          "ror_id": "https://ror.org/02d2m2044",
+          "country_code": "US",
+          "years": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5039013257",
+          "name": "Nicole E. Miller‐Struttmann",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5004526283",
+          "name": "Nadir Álvarez",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5008000439",
+          "name": "L. B. Bjostad",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5025474812",
+          "name": "E. J. Bernklau",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078981371",
+          "name": "Ivan Hiltpold",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5077056218",
+      "canonical_name": "Xinzhi Ni",
+      "orcid": "0000-0002-2428-3717",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/02d2m2044",
+          "canonical_name": "Agricultural Research Service",
+          "ror_id": "https://ror.org/02d2m2044",
+          "country_code": "US",
+          "years": [
+            2011
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5055846361",
+          "name": "Xianchun Li",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5043940609",
+          "name": "John R. Ruberson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5041500225",
+          "name": "George David Buntin",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5033655450",
+          "name": "William Paul Williams",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5109970817",
+          "name": "Jeffrey P. Wilson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078121746",
+          "name": "Yigen Chen",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5078121746",
+      "canonical_name": "Yigen Chen",
+      "orcid": "0000-0002-7565-2324",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/05hs6h993",
+          "canonical_name": "Michigan State University",
+          "ror_id": "https://ror.org/05hs6h993",
+          "country_code": "US",
+          "years": [
+            2011
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5055846361",
+          "name": "Xianchun Li",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5043940609",
+          "name": "John R. Ruberson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5041500225",
+          "name": "George David Buntin",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5033655450",
+          "name": "William Paul Williams",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5109970817",
+          "name": "Jeffrey P. Wilson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5077056218",
+          "name": "Xinzhi Ni",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5078981371",
+      "canonical_name": "Ivan Hiltpold",
+      "orcid": "0000-0001-6374-6684",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 2,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/03t52dk35",
+          "canonical_name": "Western Sydney University",
+          "ror_id": "https://ror.org/03t52dk35",
+          "country_code": "AU",
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/02ymw8z06",
+          "canonical_name": "University of Missouri",
+          "ror_id": "https://ror.org/02ymw8z06",
+          "country_code": "US",
+          "years": [
+            2013
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/00vasag41",
+          "canonical_name": "University of Neuchâtel",
+          "ror_id": "https://ror.org/00vasag41",
+          "country_code": "CH",
+          "years": [
+            2009,
+            2010,
+            2011,
+            2012
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5060213332",
+          "name": "Jonathan G. Lundgren",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5039013257",
+          "name": "Nicole E. Miller‐Struttmann",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5004526283",
+          "name": "Nadir Álvarez",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5008000439",
+          "name": "L. B. Bjostad",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5025474812",
+          "name": "E. J. Bernklau",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5101934231",
+      "canonical_name": "Andrew P. Norton",
+      "orcid": "0000-0001-8297-6100",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Biochemistry, Genetics and Molecular Biology",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/03k1gpj17",
+          "canonical_name": "Colorado State University",
+          "ror_id": "https://ror.org/03k1gpj17",
+          "country_code": "US",
+          "years": [
+            2014,
+            2015,
+            2016
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5008000439",
+          "name": "L. B. Bjostad",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5025474812",
+          "name": "E. J. Bernklau",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5109970817",
+      "canonical_name": "Jeffrey P. Wilson",
+      "orcid": null,
+      "identity_state": "PROBABLE",
+      "resolution_confidence": 0.84,
+      "primary_field": "Agricultural and Biological Sciences",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/02d2m2044",
+          "canonical_name": "Agricultural Research Service",
+          "ror_id": "https://ror.org/02d2m2044",
+          "country_code": "US",
+          "years": [
+            2011
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5055846361",
+          "name": "Xianchun Li",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5043940609",
+          "name": "John R. Ruberson",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5041500225",
+          "name": "George David Buntin",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5033655450",
+          "name": "William Paul Williams",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001434786",
+          "name": "Bruce E. Hibbard",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5078121746",
+          "name": "Yigen Chen",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5077056218",
+          "name": "Xinzhi Ni",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_014"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5000752378",
+      "canonical_name": "Satoshi Suzuki",
+      "orcid": "0000-0002-7414-0490",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/057zh3y96",
+          "canonical_name": "The University of Tokyo",
+          "ror_id": "https://ror.org/057zh3y96",
+          "country_code": "JP",
+          "years": [
+            2012
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5002863575",
+          "name": "Hajime Tsujimoto",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5065111139",
+          "name": "Kazuyuki Uchida",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087349260",
+          "name": "Masashi Takahashi",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5101988318",
+          "name": "Atsushi Fujita",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5013533742",
+          "name": "Chie Tamamoto‐Mochizuki",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103429568",
+          "name": "Yasuhito Fujino",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5001328052",
+      "canonical_name": "Aki Fujiwara‐Igarashi",
+      "orcid": "0000-0003-0386-3728",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/057zh3y96",
+          "canonical_name": "The University of Tokyo",
+          "ror_id": "https://ror.org/057zh3y96",
+          "country_code": "JP",
+          "years": [
+            2014,
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5002863575",
+          "name": "Hajime Tsujimoto",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103429568",
+          "name": "Yasuhito Fujino",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5113724471",
+          "name": "Kazuyuki Uchida",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5107119108",
+          "name": "Kenji Nakamura",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5056807675",
+          "name": "Shingo Maeda",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5029742883",
+          "name": "Saaya Hiyoshi",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5020827683",
+          "name": "Ko Nakashima",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5002863575",
+      "canonical_name": "Hajime Tsujimoto",
+      "orcid": "0000-0002-3771-6235",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 6,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/057zh3y96",
+          "canonical_name": "The University of Tokyo",
+          "ror_id": "https://ror.org/057zh3y96",
+          "country_code": "JP",
+          "years": [
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/03vaz2582",
+          "canonical_name": "Veterinary Medical Center",
+          "ror_id": "https://ror.org/03vaz2582",
+          "country_code": "JP",
+          "years": [
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 6
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103429568",
+          "name": "Yasuhito Fujino",
+          "shared_works": 5
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087349260",
+          "name": "Masashi Takahashi",
+          "shared_works": 4
+        },
+        {
+          "researcher_id": "https://openalex.org/A5020827683",
+          "name": "Ko Nakashima",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5017355197",
+          "name": "Yuko Goto‐Koshino",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5086535576",
+          "name": "Hiroyuki Nakayama",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5005239900",
+          "name": "Yoshinori Takeuchi",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5065111139",
+          "name": "Kazuyuki Uchida",
+          "shared_works": 2
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5002957631",
+      "canonical_name": "Masaru Okuda",
+      "orcid": "0000-0003-4690-8244",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/03cxys317",
+          "canonical_name": "Yamaguchi University",
+          "ror_id": "https://ror.org/03cxys317",
+          "country_code": "JP",
+          "years": [
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/01e3m7079",
+          "canonical_name": "University of Cincinnati",
+          "ror_id": "https://ror.org/01e3m7079",
+          "country_code": "US",
+          "years": [
+            1999
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5002863575",
+          "name": "Hajime Tsujimoto",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5082636959",
+          "name": "Kenichi Masuda",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5035815195",
+          "name": "Nobuo Sasaki",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5084255017",
+          "name": "Ryohei Nishimura",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5029779077",
+          "name": "Noriko Kanaya",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102915142",
+          "name": "Takayuki Nakagawa",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5040642526",
+          "name": "Rina Uyama",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5005239900",
+      "canonical_name": "Yoshinori Takeuchi",
+      "orcid": "0000-0001-9821-0513",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 2,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/057zh3y96",
+          "canonical_name": "The University of Tokyo",
+          "ror_id": "https://ror.org/057zh3y96",
+          "country_code": "JP",
+          "years": [
+            2008,
+            2009,
+            2010,
+            2011,
+            2012
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5002863575",
+          "name": "Hajime Tsujimoto",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5086535576",
+          "name": "Hiroyuki Nakayama",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087349260",
+          "name": "Masashi Takahashi",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103429568",
+          "name": "Yasuhito Fujino",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5110042866",
+          "name": "Koji Uetsuka",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5009843931",
+          "name": "Yusuke Sakai",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5020827683",
+          "name": "Ko Nakashima",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5009843931",
+      "canonical_name": "Yusuke Sakai",
+      "orcid": "0000-0003-0531-8256",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/057zh3y96",
+          "canonical_name": "The University of Tokyo",
+          "ror_id": "https://ror.org/057zh3y96",
+          "country_code": "JP",
+          "years": [
+            2008
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/03cxys317",
+          "canonical_name": "Yamaguchi University",
+          "ror_id": "https://ror.org/03cxys317",
+          "country_code": "JP",
+          "years": [
+            2017
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5002863575",
+          "name": "Hajime Tsujimoto",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5086535576",
+          "name": "Hiroyuki Nakayama",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5110042866",
+          "name": "Koji Uetsuka",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5020827683",
+          "name": "Ko Nakashima",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087349260",
+          "name": "Masashi Takahashi",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5112580241",
+          "name": "Mayumi Nakajima",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103429568",
+          "name": "Yasuhito Fujino",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5013533742",
+      "canonical_name": "Chie Tamamoto‐Mochizuki",
+      "orcid": "0000-0001-6423-7718",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/057zh3y96",
+          "canonical_name": "The University of Tokyo",
+          "ror_id": "https://ror.org/057zh3y96",
+          "country_code": "JP",
+          "years": [
+            2012
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5002863575",
+          "name": "Hajime Tsujimoto",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5065111139",
+          "name": "Kazuyuki Uchida",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5087349260",
+          "name": "Masashi Takahashi",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5101988318",
+          "name": "Atsushi Fujita",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5000752378",
+          "name": "Satoshi Suzuki",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103429568",
+          "name": "Yasuhito Fujino",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5017355197",
+      "canonical_name": "Yuko Goto‐Koshino",
+      "orcid": "0000-0002-5228-7125",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 2,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/03vaz2582",
+          "canonical_name": "Veterinary Medical Center",
+          "ror_id": "https://ror.org/03vaz2582",
+          "country_code": "JP",
+          "years": [
+            2015
+          ]
+        },
+        {
+          "institution_id": "https://ror.org/057zh3y96",
+          "canonical_name": "The University of Tokyo",
+          "ror_id": "https://ror.org/057zh3y96",
+          "country_code": "JP",
+          "years": [
+            2012,
+            2013,
+            2014
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5002863575",
+          "name": "Hajime Tsujimoto",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103429568",
+          "name": "Yasuhito Fujino",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5113724471",
+          "name": "Kazuyuki Uchida",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5107119108",
+          "name": "Kenji Nakamura",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5056807675",
+          "name": "Shingo Maeda",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001328052",
+          "name": "Aki Fujiwara‐Igarashi",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5029742883",
+          "name": "Saaya Hiyoshi",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5020827683",
+      "canonical_name": "Ko Nakashima",
+      "orcid": "0000-0002-4823-4821",
+      "identity_state": "CONFIRMED",
+      "resolution_confidence": 0.98,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 2,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/057zh3y96",
+          "canonical_name": "The University of Tokyo",
+          "ror_id": "https://ror.org/057zh3y96",
+          "country_code": "JP",
+          "years": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5002863575",
+          "name": "Hajime Tsujimoto",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103429568",
+          "name": "Yasuhito Fujino",
+          "shared_works": 2
+        },
+        {
+          "researcher_id": "https://openalex.org/A5113724471",
+          "name": "Kazuyuki Uchida",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5107119108",
+          "name": "Kenji Nakamura",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5056807675",
+          "name": "Shingo Maeda",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001328052",
+          "name": "Aki Fujiwara‐Igarashi",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5029742883",
+          "name": "Saaya Hiyoshi",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    },
+    {
+      "researcher_id": "https://openalex.org/A5029742883",
+      "canonical_name": "Saaya Hiyoshi",
+      "orcid": null,
+      "identity_state": "PROBABLE",
+      "resolution_confidence": 0.84,
+      "primary_field": "Medicine",
+      "works_in_subgraph": 1,
+      "affiliations": [
+        {
+          "institution_id": "https://ror.org/057zh3y96",
+          "canonical_name": "The University of Tokyo",
+          "ror_id": "https://ror.org/057zh3y96",
+          "country_code": "JP",
+          "years": [
+            2015
+          ]
+        }
+      ],
+      "top_coauthors": [
+        {
+          "researcher_id": "https://openalex.org/A5002863575",
+          "name": "Hajime Tsujimoto",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5102023606",
+          "name": "Koichi Ohno",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5103429568",
+          "name": "Yasuhito Fujino",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5113724471",
+          "name": "Kazuyuki Uchida",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5107119108",
+          "name": "Kenji Nakamura",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5056807675",
+          "name": "Shingo Maeda",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5001328052",
+          "name": "Aki Fujiwara‐Igarashi",
+          "shared_works": 1
+        },
+        {
+          "researcher_id": "https://openalex.org/A5020827683",
+          "name": "Ko Nakashima",
+          "shared_works": 1
+        }
+      ],
+      "network_ids": [
+        "aletheia_net_012"
+      ]
+    }
+  ]
+}

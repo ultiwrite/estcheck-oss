@@ -33,8 +33,15 @@ SECRET_AND_CONFIG_PATTERNS = (
     re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}"),
     re.compile(r'database_id\s*=\s*"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"', re.IGNORECASE),
 )
+PROPRIETARY_IP_PATTERNS = (
+    re.compile(r"\bNOESIS\b", re.IGNORECASE),
+    re.compile(r"\bSAASPOCALYPSE\b", re.IGNORECASE),
+    re.compile(r"saaspocalypse-os\.ultiwrite", re.IGNORECASE),
+    re.compile(r"\bmerchant_lake\b", re.IGNORECASE),
+)
 ALLOWED_TRACKED_DATABASES: frozenset[str] = frozenset()
-DB_SUFFIXES = (".db", ".sqlite", ".sqlite3")
+DB_SUFFIXES = (".db", ".sqlite", ".sqlite3", ".duckdb")
+DISALLOWED_RAW_MIRRORS = ("retraction_watch.csv",)
 
 
 def _git_tracked_files(repo_root: Path) -> list[str]:
@@ -211,12 +218,46 @@ def verify_synthetic_samples(repo_root: Path) -> dict:
     return {"ok": all(c["ok"] for c in checks.values()), "samples": checks}
 
 
+def scan_proprietary_ip_boundaries(
+    root: Path,
+    rel_paths: list[str],
+    *,
+    exclude_exact: frozenset[str] = frozenset({"ops/check_asset_boundary.py"}),
+) -> list[dict]:
+    """Ensure zero Ultiwrite proprietary IP symbols or disallowed raw dataset mirrors exist."""
+    findings = []
+    for rel in rel_paths:
+        norm = rel.replace("\\", "/")
+        if norm in exclude_exact:
+            continue
+        if any(norm.lower().endswith(m) for m in DISALLOWED_RAW_MIRRORS):
+            findings.append({"path": norm, "line": 0, "pattern": "disallowed_raw_mirror"})
+            continue
+        fp = root / norm
+        if not fp.is_file():
+            continue
+        try:
+            raw = fp.read_bytes()
+        except OSError:
+            continue
+        if b"\x00" in raw[:4096]:
+            continue
+        text = raw.decode("utf-8", errors="ignore")
+        for idx, line in enumerate(text.splitlines(), start=1):
+            for pat in PROPRIETARY_IP_PATTERNS:
+                if pat.search(line):
+                    findings.append({"path": norm, "line": idx, "pattern": pat.pattern})
+                    break
+    return findings
+
+
 def run_all_checks(repo_root: Path) -> dict:
     tracked = _git_tracked_files(repo_root)
     priv_findings = scan_private_key_headers(repo_root, tracked)
     db_findings = check_tracked_databases(tracked)
     path_findings = scan_local_path_leaks(repo_root, tracked)
     secret_findings = scan_secrets_and_live_ids(repo_root, tracked)
+    ip_findings = scan_proprietary_ip_boundaries(repo_root, tracked)
     sample_res = verify_synthetic_samples(repo_root)
 
     checks = {
@@ -228,6 +269,7 @@ def run_all_checks(repo_root: Path) -> dict:
         },
         "no_local_user_paths_in_docs": {"ok": not path_findings, "findings": path_findings},
         "no_secrets_or_live_ids": {"ok": not secret_findings, "findings": secret_findings},
+        "no_proprietary_ip_or_raw_mirrors": {"ok": not ip_findings, "findings": ip_findings},
         "synthetic_samples_verify": sample_res,
     }
     ok = all(item["ok"] for item in checks.values())

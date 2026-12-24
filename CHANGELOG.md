@@ -2,6 +2,21 @@
 
 All notable changes to EstCheck are documented in this file.
 
+## [0.5.0] — 2026-12-24
+
+**Project Aletheia — Scientific Network Integrity & Credibility Dependency Auditing** (Apache-2.0).
+
+### Added
+- **`estcheck.aletheia` Package (`estcheck/aletheia/`)**: Independently implemented, open-source metascience and research-integrity network auditing infrastructure (`pip install "estcheck[aletheia]"`).
+  - **21-table DuckDB Temporal Multilayer Warehouse (`schema.py`)** with ZSTD Parquet snapshot export and strict `as_of_year` temporal isolation.
+  - **Zero-Cost Open Registry Acquisition (`acquire.py`)**: Streams OpenAlex CC0 Apache Parquet directly from AWS Open Data S3 via DuckDB `httpfs` (plus PyArrow columnar ingestion for ROR v2.17 CC0 institutional lineage and Crossref/Retraction Watch notices, polite Crossref/ORCID enrichment, and selective NCBI PMC Open Access JATS XML evidence-origin inspection).
+  - **5-State Reversible Entity Resolution (`entity_resolution.py`)**: Explicit `CONFIRMED`, `PROBABLE`, `POSSIBLE`, `UNRESOLVED`, and `REJECTED` identity states with reversible merge logs (`100%` precision, `0%` false-merge rate validated on real ORCID & ROR v2.17 pairs).
+  - **Ten Structural Investigative Dimensions (`metrics.py`)**: Reciprocal citations, 6-stage credibility-dependency removal curves, multilayer mutual-reinforcement convergence, nominal institutional independence vs. ORCID/ROR lineage, temporal burst synchronization, editorial/venue concentration, integrity-event propagation (separating honest errors from manipulation indicators), cross-entity inconsistencies, selective OA apparent-corroboration audits, and network resilience ablation.
+  - **Peer-Stratified Baselines & Ablation (`baselines.py`, `campaigns.py`, `prioritize.py`)**: Field/size/era-stratified comparison baselines (zero geographic or prestige proxies), decomposed non-adjudicative prioritization (`is_misconduct_determination: false`), hindsight-free controlled validation benchmark, and Baseline A–F empirical ablation.
+  - **EstCheck Native Ledger Commitments & Public Corrections (`packets.py`, `corrections.py`, `cli.py`)**: Batch cryptographic commitment of corpus manifests, ablation receipts, investigative lead packets, and auditable public corrections into EstCheck's Ed25519 + RFC 6962 ledger, plus the `estcheck-aletheia` CLI.
+- **Public Scientific Observatory (`site/`, `deploy/estcheck-web/`)**: Upgraded `estcheck.com` with interactive Multilayer Network Explorer (layer toggles, historical `as_of_year` snapshots, 6-stage removal sensitivity, provenance inspector, subset JSON export), Network Investigations, Researcher Profiles, Institution Profiles, Methods, Empirical Research & Ablation, Open Data + live browser WebCrypto ledger verification, Public Corrections Register, and Public-Interest Funding pages.
+- **Asset-Boundary & IP Independence Enforcement (`ops/check_asset_boundary.py`)**: Automated checks blocking `.duckdb` binaries, raw `retraction_watch.csv` mirrors, and any proprietary Ultiwrite identifiers from entering the public repository.
+
 ## [0.4.0] — 2026-12-24
 
 Initial standalone open-source release under the **Apache License, Version 2.0**.

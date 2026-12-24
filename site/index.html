@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EstCheck — Open-Source Evidence Integrity & Independent Verification Infrastructure</title>
-  <meta name="description" content="Evidence should outlive the system that created it. Open-source infrastructure for recording, preserving, and independently verifying digital evidence.">
+  <title>EstCheck — Project Aletheia Scientific Network Integrity Observatory & Open Evidence Ledger</title>
+  <meta name="description" content="Open-source metascience and evidence integrity infrastructure for auditing multilayer scientific publishing networks and verifying tamper-evident digital records.">
   <link rel="canonical" href="https://estcheck.com/">
-  <meta property="og:title" content="EstCheck — Open-Source Evidence Integrity & Independent Verification Infrastructure">
-  <meta property="og:description" content="Evidence should outlive the system that created it. Open-source infrastructure for recording, preserving, and independently verifying digital evidence.">
+  <meta property="og:title" content="EstCheck — Project Aletheia Scientific Network Integrity Observatory & Open Evidence Ledger">
+  <meta property="og:description" content="Open-source metascience and evidence integrity infrastructure for auditing multilayer scientific publishing networks and verifying tamper-evident digital records.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://estcheck.com/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/estcheck.css">
   <script src="/assets/site.js" defer></script>
   <script src="/assets/verifier.js" defer></script>
+  <script src="/assets/aletheia-ui.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -29,18 +30,18 @@
   <circle cx="14" cy="14" r="1.5" fill="#141513"/>
 </svg>
           <span>EstCheck</span>
-          <span class="ec-brand-tag">v0.4.0</span>
+          <span class="ec-brand-tag">v0.5.0</span>
         </a>
         <ul class="ec-nav-links">
-          <li><a href="/developers.html" class="">Developers</a></li>
-          <li><a href="/protocol.html" class="">Protocol</a></li>
-          <li><a href="/verify.html" class="">Verify</a></li>
-          <li><a href="/agents.html" class="">AI Agents</a></li>
-          <li><a href="/use-cases.html" class="">Use Cases</a></li>
-          <li><a href="/security.html" class="">Security</a></li>
-          <li><a href="/docs.html" class="">Docs</a></li>
-          <li><a href="/open-source.html" class="">Open Source</a></li>
-          <li><a href="/commercial.html" class="">Commercial</a></li>
+          <li><a href="/explorer.html" class="">Explorer</a></li>
+          <li><a href="/investigations.html" class="">Investigations</a></li>
+          <li><a href="/researchers.html" class="">Researchers</a></li>
+          <li><a href="/institutions.html" class="">Institutions</a></li>
+          <li><a href="/methods.html" class="">Methods</a></li>
+          <li><a href="/research.html" class="">Research</a></li>
+          <li><a href="/data.html" class="">Data</a></li>
+          <li><a href="/corrections.html" class="">Corrections</a></li>
+          <li><a href="/funding.html" class="">Funding</a></li>
         </ul>
         <div class="ec-nav-actions">
           <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
@@ -50,23 +51,27 @@
     </div>
     <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
       <ul>
-        <li><a href="/developers.html" class="">Developers</a></li>
-        <li><a href="/protocol.html" class="">Protocol</a></li>
-        <li><a href="/verify.html" class="">Verify</a></li>
-        <li><a href="/agents.html" class="">AI Agents</a></li>
-        <li><a href="/use-cases.html" class="">Use Cases</a></li>
-        <li><a href="/security.html" class="">Security</a></li>
-        <li><a href="/docs.html" class="">Docs</a></li>
+        <li><a href="/explorer.html" class="">Explorer</a></li>
+        <li><a href="/investigations.html" class="">Investigations</a></li>
+        <li><a href="/researchers.html" class="">Researchers</a></li>
+        <li><a href="/institutions.html" class="">Institutions</a></li>
+        <li><a href="/methods.html" class="">Methods</a></li>
+        <li><a href="/research.html" class="">Research</a></li>
+        <li><a href="/data.html" class="">Data</a></li>
+        <li><a href="/corrections.html" class="">Corrections</a></li>
+        <li><a href="/funding.html" class="">Funding</a></li>
+        <li><a href="/verify.html" class="">Verify Ledger</a></li>
         <li><a href="/open-source.html" class="">Open Source</a></li>
-        <li><a href="/commercial.html" class="">Commercial</a></li>
-        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.4.0) →</a></li>
+        <li><a href="/developers.html" class="">Developers & CLI</a></li>
+        <li><a href="/protocol.html" class="">Protocol</a></li>
+        <li><a href="/docs.html" class="">Documentation</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.5.0) →</a></li>
       </ul>
     </div>
   </header>
 
   <main id="main">
-
-    <section class="ec-hero">
+    <section class="ec-hero" data-aletheia-home>
       <div class="ec-wrap">
         <div class="ec-hero-frame">
           <span class="ec-crosshair tl" aria-hidden="true">+</span>
@@ -75,114 +80,45 @@
           <span class="ec-crosshair br" aria-hidden="true">+</span>
           <div class="ec-hero-grid">
             <div class="ec-hero-copy">
-              <div class="eyebrow"><span class="eyebrow-dot"></span>Open-Source Evidence Integrity Infrastructure · Apache-2.0</div>
-              <h1>Evidence should outlive the system that created it.</h1>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Project Aletheia · Open Scientific Network Integrity Infrastructure · Apache-2.0</div>
+              <h1>Scientific credibility accumulates in networks. Measure the structure.</h1>
             </div>
             <div class="ec-hero-side">
-              <p class="lead">Open-source infrastructure for recording, preserving, and independently verifying digital evidence — built for software systems, audits, and autonomous agents.</p>
+              <p class="lead">Individual publications, citations, and collaborations can look unremarkable in isolation while their collective, longitudinal structure warrants investigation. EstCheck audits multilayer scholarly networks from open registries and commits reproducible evidence leads to an offline-verifiable cryptographic ledger.</p>
               <div class="ec-hero-actions">
-                <a class="ec-btn ec-btn-primary" href="/developers.html">Get started</a>
-                <a class="ec-btn ec-btn-secondary" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">View GitHub</a>
-                <a class="ec-btn ec-btn-ghost" href="#verify-demo">Verify an artifact ↓</a>
+                <a class="ec-btn ec-btn-primary" href="/explorer.html">Open Network Explorer</a>
+                <a class="ec-btn ec-btn-secondary" href="/investigations.html">Browse Lead Packets</a>
+                <a class="ec-btn ec-btn-ghost" href="#verify-demo">Verify Ledger ↓</a>
               </div>
             </div>
           </div>
 
-          <div class="ec-meta-strip">
-            <div class="ec-meta-item">
-              <span class="ec-meta-label">Cryptographic Core</span>
-              <span class="ec-meta-val">SHA-256 · Ed25519 v2 · RFC 6962</span>
+          <div class="ec-obs-kpi-strip" aria-label="Live corpus coverage metrics">
+            <div class="ec-obs-kpi">
+              <span class="ec-obs-kpi-num" data-kpi-pubs>1,260,453</span>
+              <span class="ec-obs-kpi-label">Publications Indexed</span>
             </div>
-            <div class="ec-meta-item">
-              <span class="ec-meta-label">External Witnessing</span>
-              <span class="ec-meta-val">RFC 3161 TSA · OpenTimestamps</span>
+            <div class="ec-obs-kpi">
+              <span class="ec-obs-kpi-num" data-kpi-researchers>2,519,951</span>
+              <span class="ec-obs-kpi-label">Resolved Researchers</span>
             </div>
-            <div class="ec-meta-item">
-              <span class="ec-meta-label">Custody &amp; Recovery</span>
-              <span class="ec-meta-val">AES-256-GCM · Verify-Only Restore</span>
+            <div class="ec-obs-kpi">
+              <span class="ec-obs-kpi-num" data-kpi-institutions>154,045</span>
+              <span class="ec-obs-kpi-label">ROR &amp; OpenAlex Institutions</span>
             </div>
-            <div class="ec-meta-item">
-              <span class="ec-meta-label">Offline Verification</span>
-              <span class="ec-meta-val">Zero Server · Pinned Public Key</span>
+            <div class="ec-obs-kpi">
+              <span class="ec-obs-kpi-num" data-kpi-notices>74,926</span>
+              <span class="ec-obs-kpi-label">Integrity Notices Linked</span>
+            </div>
+            <div class="ec-obs-kpi">
+              <span class="ec-obs-kpi-num" data-kpi-communities>80</span>
+              <span class="ec-obs-kpi-label">Communities Ablated</span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="verify-demo" class="ec-section">
-      <div class="ec-wrap">
-        <div class="ec-section-header">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span>Real Cryptographic Verification</div>
-            <h2 style="margin-top:8px">Inspect, verify, and intentionally tamper with an evidence ledger</h2>
-            <p>This workbench executes real WebCrypto SHA-256 hashing, Ed25519 signature verification, anchor commitment checks, and RFC 6962 Merkle inclusion proofs directly in your browser. Edit any payload character or trigger an attack preset to watch verification fail.</p>
-          </div>
-          <a class="ec-btn ec-btn-secondary" href="/verify.html">Open full workbench →</a>
-        </div>
-        
-      <div class="ec-verifier" data-estcheck-verifier
-           data-sample-export="/assets/sample-ledger.json"
-           data-sample-key="/assets/collector_public_key.pem"
-           data-sample-proof="/assets/merkle-inclusion-proof.json">
-        <div class="ec-verifier-head">
-          <div class="ec-verifier-title">
-            <strong>Interactive Evidence Verification Workbench (Live WebCrypto)</strong>
-            <span>Runs native SHA-256, Ed25519 v2, Anchor v2, and RFC 6962 Merkle proofs in your browser over the bundled synthetic ledger</span>
-          </div>
-          <div class="ec-verdict-banner pending" data-verdict role="status" aria-live="polite">INITIALIZING WEBCRYPTO…</div>
-        </div>
-
-        <div class="ec-verifier-toolbar">
-          <div class="ec-toolbar-group">
-            <label for="ec-record-select">Observation</label>
-            <select id="ec-record-select" class="ec-select" data-record-select aria-label="Select synthetic observation record"></select>
-          </div>
-          <div class="ec-toolbar-group">
-            <button type="button" class="ec-vbtn tamper" data-action="tamper-payload">Tamper payload</button>
-            <button type="button" class="ec-vbtn tamper" data-action="tamper-backdate">Backdate timestamp</button>
-            <button type="button" class="ec-vbtn tamper" data-action="tamper-rehash">Rehash without private key</button>
-            <button type="button" class="ec-vbtn tamper" data-action="tamper-truncate">Truncate head</button>
-            <button type="button" class="ec-vbtn reset" data-action="reset">Reset authentic</button>
+          <div data-home-status style="margin-top:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3)">
+            Live metrics loaded dynamically from <code>/data/corpus_census.json</code> · Snapshot sources: OpenAlex CC0 S3 Parquet (2026-10-14), ROR v2.17 CC0, Crossref / Retraction Watch, ORCID Public API v3.0, NCBI PMC OA.
           </div>
         </div>
-
-        <div class="ec-verifier-body">
-          <div class="ec-verifier-pane">
-            <div class="ec-pane-label">
-              <span>Observation Payload (editable to test tamper detection)</span>
-              <span data-edit-badge>AUTHENTIC SYNTHETIC RECORD</span>
-            </div>
-            <textarea class="ec-payload-editor" data-payload-editor spellcheck="false" aria-label="Editable synthetic observation JSON payload"></textarea>
-            <dl class="ec-kv-list" data-kv></dl>
-          </div>
-
-          <div class="ec-verifier-pane">
-            <div class="ec-pane-label">
-              <span>Cryptographic Verification Checks (5 Independent Invariants)</span>
-              <span>RFC 6962 + Ed25519</span>
-            </div>
-            <ul class="ec-check-list" data-checks></ul>
-            <div class="ec-merkle-path" data-merkle-box></div>
-            <div data-problems style="display:none;margin-top:12px;padding:10px 12px;background:#261214;border:1px solid #7f292e;border-radius:3px;font-family:var(--font-mono);font-size:11.75px;color:#fca5a5;"></div>
-          </div>
-        </div>
-
-        <div class="ec-cli-strip">
-          <span>$ estcheck-verify examples/sample-ledger/evidence-export.json --public-key examples/sample-ledger/collector_public_key.pem</span>
-          <button type="button" class="ec-copy-btn" data-copy-text="estcheck-verify examples/sample-ledger/evidence-export.json --public-key examples/sample-ledger/collector_public_key.pem">Copy CLI</button>
-        </div>
-
-        <div class="ec-verifier-foot">
-          <span>Synthetic RFC 2606 <code>.example</code> records · Verified locally via WebCrypto · Zero bytes leave your browser</span>
-          <span>
-            Download:
-            <a href="/assets/sample-ledger.json" download="evidence-export.json">evidence-export.json</a> ·
-            <a href="/assets/collector_public_key.pem" download="collector_public_key.pem">collector_public_key.pem</a> ·
-            <a href="/assets/merkle-inclusion-proof.json" download="merkle_inclusion_proof.json">merkle_inclusion_proof.json</a>
-          </span>
-        </div>
-      </div>
       </div>
     </section>
 
@@ -190,291 +126,138 @@
       <div class="ec-wrap">
         <div class="ec-section-header">
           <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span>Why Independent Verification Matters</div>
-            <h2 style="margin-top:8px">The producer of evidence should not be the sole authority able to verify it</h2>
-            <p>Live web pages change silently, screenshots prove nothing about capture time, and hosted APIs ask relying parties to trust the operator's database. EstCheck separates evidence capture from verification trust.</p>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Why Network-Level Auditing</div>
+            <h2 style="margin-top:8px">Single-paper screening misses collective mutual reinforcement</h2>
+            <p>Conventional research-integrity screening inspects manuscripts one by one. EstCheck treats the <strong>longitudinal multilayer network</strong> as the investigative unit—comparing observable dependency structures against field-and-size-matched baselines while preserving explicit epistemic boundaries.</p>
           </div>
+          <a class="ec-btn ec-btn-secondary" href="/methods.html">Read full methodology →</a>
         </div>
 
         <div class="ec-rule-grid">
           <div class="ec-rule-item">
-            <span class="ec-rule-num">01 / INTEGRITY</span>
-            <h3>Tamper-evident append-only records</h3>
-            <p>Every observation is canonicalized, linked to the previous SHA-256 record hash, and signed with a domain-separated Ed25519 v2 signature before commit.</p>
+            <span class="ec-rule-num">01 / METADATA FIRST</span>
+            <h3>Zero-cost bulk scholarly graphs</h3>
+            <p>Streams OpenAlex CC0 Parquet, ROR v2.17 lineage, and Retraction Watch notices directly in DuckDB ($0 API spend), reserving full-text OA inspection strictly for high-priority discovered clusters.</p>
           </div>
           <div class="ec-rule-item">
-            <span class="ec-rule-num">02 / PORTABILITY</span>
-            <h3>Verify without contacting the issuer</h3>
-            <p>Exported ledgers, signed receipts, and self-contained Evidence Packs verify offline with zero EstCheck imports or server access using an out-of-band pinned public key.</p>
+            <span class="ec-rule-num">02 / TEN DIMENSIONS</span>
+            <h3>Convergence across six layers</h3>
+            <p>Measures reciprocal citations, 6-stage credibility-dependency removal curves, coauthorship, historical ORCID/ROR ties, editorial overlap, temporal bursts, integrity neighborhoods, and shared cohorts.</p>
           </div>
           <div class="ec-rule-item">
-            <span class="ec-rule-num">03 / EPISTEMIC HONESTY</span>
-            <h3>Explicit uncertainty and abstention</h3>
-            <p>Every response prints what the cryptographic proof establishes and what it does not establish. Missing evidence yields explicit abstention, never guessed approval.</p>
+            <span class="ec-rule-num">03 / NON-ADJUDICATIVE</span>
+            <h3>Evidence leads, never fraud scores</h3>
+            <p>Every packet records benign alternative explanations, identity states (CONFIRMED to REJECTED), and missing-data caveats. A structural anomaly warrants examination—never automated accusation.</p>
           </div>
           <div class="ec-rule-item">
-            <span class="ec-rule-num">04 / SURVIVABILITY</span>
-            <h3>Encrypted off-box custody &amp; recovery</h3>
-            <p>SQLite snapshots encrypt locally with AES-256-GCM to local disk, HTTPS, R2, or B2. Restored ledgers boot strictly verify-only until integrity is confirmed.</p>
+            <span class="ec-rule-num">04 / CRYPTOGRAPHIC LEDGER</span>
+            <h3>Evidence that outlives its host</h3>
+            <p>Corpus manifests, ablation results, investigative lead packets, and public corrections are signed with Ed25519 v2 + RFC 6962 Merkle roots for independent offline verification.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="ec-section">
+    <section class="ec-section" data-aletheia-home>
       <div class="ec-wrap">
         <div class="ec-section-header">
           <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span>Protocol Architecture</div>
-            <h2 style="margin-top:8px">Nine stages from raw observation to producer-independent verification</h2>
-            <p>Each layer enforces a narrower, testable cryptographic property — never conflating a valid signature with factual truth or transaction authorization.</p>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Published Real-Corpus Observations</div>
+            <h2 style="margin-top:8px">Recent reproducible investigative lead packets</h2>
+            <p>Discovered via igraph Leiden partitioning over 1.26M OpenAlex works + Crossref/ORCID/ROR enrichment. Each packet is committed to EstCheck's signed ledger with downloadable JSON and interactive graph inspection.</p>
           </div>
-          <a class="ec-btn ec-btn-secondary" href="/protocol.html">Read protocol specification →</a>
+          <a class="ec-btn ec-btn-secondary" href="/investigations.html">View all lead packets →</a>
         </div>
-        <div class="ec-diagram">
-          <svg viewBox="0 0 1080 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EstCheck 9-stage evidence lifecycle from Observation to Independent Verification">
-  <defs>
-    <marker id="ec-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#666960"/>
-    </marker>
-    <marker id="ec-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#115e49"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="1080" height="230" fill="#ffffff"/>
-  <!-- Phase boundaries -->
-  <rect x="12" y="14" width="600" height="202" rx="3" fill="#f6f5f0" stroke="#dad7cd" stroke-width="1"/>
-  <text x="24" y="34" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#666960" letter-spacing="0.8">PRODUCER / COLLECTOR TRUST BOUNDARY (SELF-HOSTED)</text>
 
-  <rect x="630" y="14" width="438" height="202" rx="3" fill="#e6f2ee" stroke="#9ecbc0" stroke-width="1"/>
-  <text x="642" y="34" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#115e49" letter-spacing="0.8">INDEPENDENT VERIFICATION BOUNDARY (ZERO PRODUCER TRUST)</text>
-
-  <!-- Row 1: stages 1..5 -->
-  <g font-family="IBM Plex Sans, sans-serif">
-    <rect x="24" y="52" width="104" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
-    <text x="32" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">01</text>
-    <text x="32" y="87" font-size="12" font-weight="600" fill="#141513">Observation</text>
-    <text x="32" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Raw payload</text>
-
-    <line x1="128" y1="81" x2="144" y2="81" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
-
-    <rect x="146" y="52" width="104" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
-    <text x="154" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">02</text>
-    <text x="154" y="87" font-size="12" font-weight="600" fill="#141513">Canonical</text>
-    <text x="154" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Sorted JSON</text>
-
-    <line x1="250" y1="81" x2="266" y2="81" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
-
-    <rect x="268" y="52" width="104" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
-    <text x="276" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">03</text>
-    <text x="276" y="87" font-size="12" font-weight="600" fill="#141513">Digest</text>
-    <text x="276" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">SHA-256 link</text>
-
-    <line x1="372" y1="81" x2="388" y2="81" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
-
-    <rect x="390" y="52" width="104" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
-    <text x="398" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">04</text>
-    <text x="398" y="87" font-size="12" font-weight="600" fill="#141513">Signature</text>
-    <text x="398" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Ed25519 v2</text>
-
-    <line x1="494" y1="81" x2="508" y2="81" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
-
-    <rect x="510" y="52" width="90" height="58" rx="2" fill="#ffffff" stroke="#b8b4a7"/>
-    <text x="518" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">05</text>
-    <text x="518" y="87" font-size="11.5" font-weight="600" fill="#141513">Ledger</text>
-    <text x="518" y="101" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Append-only</text>
-
-    <!-- Connector down & across -->
-    <path d="M 555 110 L 555 166 L 516 166" fill="none" stroke="#666960" stroke-width="1.2" marker-end="url(#ec-arr)"/>
-
-    <!-- Stage 06 inside producer box bottom -->
-    <rect x="310" y="136" width="204" height="62" rx="2" fill="#ffffff" stroke="#115e49" stroke-width="1.2"/>
-    <text x="320" y="154" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">06 · COMMITMENT</text>
-    <text x="320" y="171" font-size="12" font-weight="600" fill="#141513">RFC 6962 Root &amp; Signed Head</text>
-    <text x="320" y="186" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">0x00/0x01 Merkle + Anchor v2</text>
-
-    <!-- Custody branch on bottom-left -->
-    <rect x="24" y="136" width="254" height="62" rx="2" fill="#ffffff" stroke="#dad7cd" stroke-dasharray="4 3"/>
-    <text x="34" y="154" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#666960">RECOVERY CUSTODY</text>
-    <text x="34" y="171" font-size="12" font-weight="600" fill="#141513">AES-256-GCM Off-Box Snapshots</text>
-    <text x="34" y="186" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666960">Local / HTTPS / R2 / B2 → Verify-only restore</text>
-    <line x1="310" y1="167" x2="280" y2="167" stroke="#666960" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#ec-arr)"/>
-
-    <!-- Crossing trust boundary: 06 -> 07 -> 08 -> 09 -->
-    <path d="M 514 167 L 642 167 L 642 81 L 648 81" fill="none" stroke="#115e49" stroke-width="1.5" marker-end="url(#ec-arr-g)"/>
-
-    <rect x="650" y="52" width="128" height="62" rx="2" fill="#ffffff" stroke="#115e49"/>
-    <text x="659" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">07 · WITNESS</text>
-    <text x="659" y="87" font-size="12" font-weight="600" fill="#141513">External Timestamp</text>
-    <text x="659" y="102" font-family="IBM Plex Mono, monospace" font-size="9" fill="#444740">RFC 3161 / OTS</text>
-
-    <line x1="778" y1="83" x2="796" y2="83" stroke="#115e49" stroke-width="1.4" marker-end="url(#ec-arr-g)"/>
-
-    <rect x="798" y="52" width="124" height="62" rx="2" fill="#ffffff" stroke="#115e49"/>
-    <text x="807" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">08 · EXPORT</text>
-    <text x="807" y="87" font-size="12" font-weight="600" fill="#141513">Portable Artifact</text>
-    <text x="807" y="102" font-family="IBM Plex Mono, monospace" font-size="9" fill="#444740">JSON / Receipt / Pack</text>
-
-    <line x1="922" y1="83" x2="938" y2="83" stroke="#115e49" stroke-width="1.4" marker-end="url(#ec-arr-g)"/>
-
-    <rect x="940" y="52" width="116" height="146" rx="2" fill="#121413" stroke="#115e49" stroke-width="1.5"/>
-    <text x="949" y="72" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4ade80">09 · VERIFY</text>
-    <text x="949" y="92" font-size="12.5" font-weight="600" fill="#ffffff">Independent</text>
-    <text x="949" y="108" font-size="12.5" font-weight="600" fill="#ffffff">Verification</text>
-    <text x="949" y="132" font-family="IBM Plex Mono, monospace" font-size="9" fill="#939c96">Pinned pubkey</text>
-    <text x="949" y="146" font-family="IBM Plex Mono, monospace" font-size="9" fill="#939c96">Offline CLI /</text>
-    <text x="949" y="160" font-family="IBM Plex Mono, monospace" font-size="9" fill="#939c96">Browser WebCrypto</text>
-    <text x="949" y="182" font-family="IBM Plex Mono, monospace" font-size="9" fill="#4ade80">0 server calls</text>
-
-    <!-- Bottom verification note inside independent zone -->
-    <rect x="650" y="136" width="272" height="62" rx="2" fill="#ffffff" stroke="#9ecbc0"/>
-    <text x="660" y="155" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#115e49">SURVIVES PRODUCER SHUTDOWN</text>
-    <text x="660" y="172" font-size="11.5" fill="#141513">Verifier imports zero EstCheck code.</text>
-    <text x="660" y="187" font-family="IBM Plex Mono, monospace" font-size="9" fill="#444740">verify_export.py · verify.py (stdlib only)</text>
-  </g>
-</svg>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface)">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Network ID</th>
+                <th>Lifecycle State</th>
+                <th>Researchers</th>
+                <th>Active Layers</th>
+                <th>External Recognition</th>
+                <th>Integrity Notices</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody data-home-leads-body>
+              <tr><td colspan="7" class="mono" style="color:var(--ink-3)">Loading published lead packets from /data/lead_packets.json…</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <section class="ec-section ec-section-alt">
+    <section id="verify-demo" class="ec-section ec-section-alt">
       <div class="ec-wrap">
-        <div class="ec-split">
+        <div class="ec-section-header">
           <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span>Developer Integration</div>
-            <h2 style="margin-top:8px">Install, generate independent keys, and verify in five minutes</h2>
-            <p style="margin-top:12px">Run EstCheck as a Python library, standalone CLI, self-hosted HTTP API (OpenAPI 3.1), Docker container, or stdio MCP server for autonomous agents. No account or external SaaS database required.</p>
-            <ul class="ec-checklist">
-              <li>Python 3.11+ with two runtime dependencies (<code>cryptography</code>, <code>requests</code>)</li>
-              <li>Standalone zero-import verifier (<code>estcheck-verify</code> / <code>verify_export.py</code>)</li>
-              <li>Stdlib-only offline Evidence Pack verifier (<code>verify.py</code>)</li>
-              <li>16 native MCP tools + OpenAPI 3.1 machine-readable contract</li>
-              <li>100% synthetic demonstration ledger bundled for immediate testing</li>
-            </ul>
-            <div style="display:flex;flex-wrap:wrap;gap:10px">
-              <a class="ec-btn ec-btn-primary" href="/developers.html">Developer guide</a>
-              <a class="ec-btn ec-btn-secondary" href="/docs.html">Browse documentation</a>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Underlying Cryptographic Infrastructure</div>
+            <h2 style="margin-top:8px">Inspect, verify, and intentionally tamper with an EstCheck ledger</h2>
+            <p>Every Aletheia manifest, lead packet, and correction relies on EstCheck's general-purpose Apache-2.0 evidence ledger. Test real browser WebCrypto SHA-256 hash chaining, Ed25519 v2 signatures, and RFC 6962 Merkle inclusion proofs below—or verify the live Aletheia publication ledger on <a href="/data.html">/data</a>.</p>
+          </div>
+          <a class="ec-btn ec-btn-secondary" href="/verify.html">Full verification workbench →</a>
+        </div>
+
+        <div class="ec-verifier" data-estcheck-verifier
+             data-sample-export="/assets/sample-ledger.json"
+             data-sample-key="/assets/collector_public_key.pem"
+             data-sample-proof="/assets/merkle-inclusion-proof.json">
+          <div class="ec-verifier-head">
+            <div class="ec-verifier-title">
+              <strong>Interactive Evidence Verification Workbench (Live WebCrypto)</strong>
+              <span>Runs native SHA-256, Ed25519 v2, Anchor v2, and RFC 6962 Merkle proofs in your browser</span>
+            </div>
+            <div class="ec-verdict-banner pending" data-verdict role="status" aria-live="polite">INITIALIZING WEBCRYPTO…</div>
+          </div>
+
+          <div class="ec-verifier-toolbar">
+            <div class="ec-toolbar-group">
+              <label for="ec-record-select">Observation</label>
+              <select id="ec-record-select" class="ec-select" data-record-select aria-label="Select synthetic observation record"></select>
+            </div>
+            <div class="ec-toolbar-group">
+              <button type="button" class="ec-vbtn tamper" data-action="tamper-payload">Tamper payload</button>
+              <button type="button" class="ec-vbtn tamper" data-action="tamper-backdate">Backdate timestamp</button>
+              <button type="button" class="ec-vbtn tamper" data-action="tamper-rehash">Rehash without private key</button>
+              <button type="button" class="ec-vbtn tamper" data-action="tamper-truncate">Truncate head</button>
+              <button type="button" class="ec-vbtn reset" data-action="reset">Reset authentic</button>
             </div>
           </div>
 
-          <div class="ec-codebox" data-codebox>
-            <div class="ec-codebar">
-              <div class="ec-tabs" role="tablist">
-                <button type="button" class="ec-tab active" data-tab="cli" role="tab" aria-selected="true">CLI</button>
-                <button type="button" class="ec-tab" data-tab="python" role="tab" aria-selected="false">Python</button>
-                <button type="button" class="ec-tab" data-tab="mcp" role="tab" aria-selected="false">MCP</button>
-                <button type="button" class="ec-tab" data-tab="docker" role="tab" aria-selected="false">Docker</button>
+          <div class="ec-verifier-body">
+            <div class="ec-verifier-pane">
+              <div class="ec-pane-label">
+                <span>Observation Payload (editable to test tamper detection)</span>
+                <span data-edit-badge>AUTHENTIC SYNTHETIC RECORD</span>
               </div>
-              <button type="button" class="ec-copy-btn" data-copy-active>Copy</button>
+              <textarea class="ec-payload-editor" data-payload-editor spellcheck="false" aria-label="Editable synthetic observation JSON payload"></textarea>
+              <dl class="ec-kv-list" data-kv></dl>
             </div>
-            <div class="ec-code-pane active" data-pane="cli"><pre><code>git clone https://github.com/ultiwrite/estcheck-oss.git
-cd estcheck-oss &amp;&amp; python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install .
 
-# Verify the bundled synthetic ledger offline (zero EstCheck imports)
-estcheck-verify examples/sample-ledger/evidence-export.json \
-  --public-key examples/sample-ledger/collector_public_key.pem
-
-# Run the full 10-step keygen, sign, tamper, Merkle, backup &amp; restore demo
-python3 examples/quickstart_walkthrough.py</code></pre></div>
-            <div class="ec-code-pane" data-pane="python"><pre><code>from pathlib import Path
-from estcheck.ledger import Ledger
-from estcheck import merkle
-
-with Ledger(db_path=Path("./node/ledger.db"), keys_dir=Path("./node/keys")) as ledger:
-    row = ledger.append_observation(
-        "acme-payments.example",
-        "surface:pricing",
-        {"url": "https://acme-payments.example/pricing", "status": 200},
-        evidence_quality="web",
-        observed_at="2026-12-24T12:00:00Z",
-    )
-    leaves = [o["record_hash"] for o in ledger.observations()]
-    proof = merkle.inclusion_proof(leaves, len(leaves) - 1)
-    assert merkle.verify_inclusion(
-        leaf=row["record_hash"], leaf_index=proof["leaf_index"],
-        tree_size=proof["tree_size"], audit_path=proof["audit_path"],
-        expected_root=proof["merkle_root"],
-    )["ok"]</code></pre></div>
-            <div class="ec-code-pane" data-pane="mcp"><pre><code>{
-  "mcpServers": {
-    "estcheck": {
-      "command": "estcheck-mcp",
-      "env": {
-        "ESTCHECK_HOME": "/path/to/your-estcheck-home"
-      }
-    }
-  }
-}</code></pre></div>
-            <div class="ec-code-pane" data-pane="docker"><pre><code>cp .env.example .env
-docker compose up --build -d
-curl -s http://127.0.0.1:8080/live
-curl -s http://127.0.0.1:8080/v1/capabilities | jq '.operations | length'</code></pre></div>
-            <div class="ec-code-output">
-              <div><span class="hl">$ estcheck-verify examples/sample-ledger/evidence-export.json --public-key examples/sample-ledger/collector_public_key.pem</span></div>
-              <div><span class="ok">"ok": true</span> · <span class="hl">"records_authenticated": 8</span> · <span class="hl">"fully_authenticated": true</span> · <span class="ok">"status": "ok"</span></div>
-              <div><span class="hl">ledger_id:</span> 075f0789039825ff5b521de6a72be8aa42ae9d9f67fdfa4471f2ceff68bcf7d5</div>
+            <div class="ec-verifier-pane">
+              <div class="ec-pane-label">
+                <span>Cryptographic Verification Checks (5 Independent Invariants)</span>
+                <span>RFC 6962 + Ed25519</span>
+              </div>
+              <ul class="ec-check-list" data-checks></ul>
+              <div class="ec-merkle-path" data-merkle-box></div>
+              <div data-problems style="display:none;margin-top:12px;padding:10px 12px;background:#261214;border:1px solid #7f292e;border-radius:3px;font-family:var(--font-mono);font-size:11.75px;color:#fca5a5;"></div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="ec-section">
-      <div class="ec-wrap">
-        <div class="ec-section-header">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span>Autonomous Systems &amp; Agentic Workflows</div>
-            <h2 style="margin-top:8px">Built for software agents that must show their work</h2>
-            <p>When an autonomous agent evaluates a vendor, cites a policy, or executes a workflow, callers and auditors need portable evidence of what the agent actually observed at decision time — without trusting the agent's memory or sharing a central database.</p>
+          <div class="ec-cli-strip">
+            <span>$ estcheck-verify site/data/aletheia-ledger-export.json --public-key site/data/aletheia_public_key.pem</span>
+            <button type="button" class="ec-copy-btn" data-copy-text="estcheck-verify site/data/aletheia-ledger-export.json --public-key site/data/aletheia_public_key.pem">Copy CLI</button>
           </div>
-          <a class="ec-btn ec-btn-secondary" href="/agents.html">Explore AI agent patterns →</a>
-        </div>
-        <div class="ec-rule-grid ec-rule-grid-3">
-          <div class="ec-rule-item">
-            <span class="ec-rule-num">AGENT PREFLIGHT</span>
-            <h3>Point-in-time decision receipts</h3>
-            <p>Issue idempotent, Ed25519-signed Evidence Receipts binding observed facts, applied policy version, and unverified gaps with <code>action_authorised: false</code>.</p>
-          </div>
-          <div class="ec-rule-item">
-            <span class="ec-rule-num">PORTABLE EXCHANGE</span>
-            <h3>Cross-system evidence without shared DBs</h3>
-            <p>Hand a signed receipt, Merkle inclusion proof, or Evidence Pack to another organization or auditor who validates it offline using only a pinned public key.</p>
-          </div>
-          <div class="ec-rule-item">
-            <span class="ec-rule-num">MACHINE DISCOVERY</span>
-            <h3>Native MCP + OpenAPI 3.1 + llms.txt</h3>
-            <p>External agents discover EstCheck via <a href="/llms.txt"><code>/llms.txt</code></a>, <a href="/openapi.json"><code>/openapi.json</code></a>, and <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code></a>, then connect via stdio MCP.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="ec-section ec-section-alt">
-      <div class="ec-wrap">
-        <div class="ec-boundary">
-          <div class="ec-boundary-col">
-            <h3><span class="ec-tag pass">OPEN-SOURCE CORE</span> Apache License 2.0</h3>
-            <p style="font-size:14.25px">EstCheck is independently installable, operable, and verifiable with zero dependency on private infrastructure or paid accounts. Copyright 2026 DWS Offshore Fund.</p>
-            <ul>
-              <li>Self-host with your own generated Ed25519 signing keys</li>
-              <li>Full regression suite, clean-room verifiers, Docker &amp; Cloudflare Worker edge collector included</li>
-              <li>Best-effort public maintenance without forced lock-in or proprietary core gates</li>
-            </ul>
-            <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px">
-              <a class="ec-btn ec-btn-primary" href="/open-source.html">Open-source release details</a>
-              <a class="ec-btn ec-btn-secondary" href="/commercial.html">Commercial pathways</a>
-            </div>
-          </div>
-          <div class="ec-boundary-col">
-            <h3><span class="ec-tag caution">EPISTEMIC DISCIPLINE</span> What EstCheck never claims</h3>
-            <p style="font-size:14.25px">Cryptographic integrity authenticates bytes and signers — not truth, solvency, or legal compliance.</p>
-            <ul>
-              <li>A valid signature does <strong>not</strong> prove an external website told the truth</li>
-              <li>Inclusion in a Merkle tree does <strong>not</strong> prove no other records were omitted</li>
-              <li>No endpoint or receipt ever authorizes a transaction (<code>action_authorised: false</code>)</li>
-              <li>Open-source distribution carries no commercial support SLA</li>
-            </ul>
+          <div class="ec-verifier-foot">
+            <span>Verified locally via WebCrypto · Zero bytes leave your browser</span>
+            <span>
+              <a href="/data.html">Download Aletheia Ledger &amp; Open Data →</a>
+            </span>
           </div>
         </div>
       </div>
@@ -485,50 +268,55 @@ curl -s http://127.0.0.1:8080/v1/capabilities | jq '.operations | length'</code>
     <div class="ec-wrap">
       <div class="ec-footer-grid">
         <div>
-          <a class="ec-brand" href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <a class="ec-brand" href="/" style="margin-bottom:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
   <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
   <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
   <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
   <circle cx="6" cy="14" r="1.5" fill="#141513"/>
   <circle cx="14" cy="14" r="1.5" fill="#141513"/>
-</svg><span>EstCheck</span></a>
-          <p style="margin-top:12px;max-width:36ch;font-size:13.5px;color:var(--ink-3)">Open-source evidence integrity and independent verification infrastructure. Evidence should outlive the system that created it.</p>
-          <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Apache-2.0 · Copyright 2026 DWS Offshore Fund</p>
+</svg>
+            <span>EstCheck · Project Aletheia</span>
+          </a>
+          <p style="margin:8px 0 0;max-width:340px">Open-source scientific network integrity observatory and tamper-evident evidence ledger. Structural measurements document observable relationships—never automated verdicts of misconduct.</p>
         </div>
         <div>
-          <h4>Infrastructure</h4>
+          <h4>Scientific Observatory</h4>
           <ul>
-            <li><a href="/protocol.html">Protocol &amp; Lifecycle</a></li>
-            <li><a href="/verify.html">Interactive Verifier</a></li>
-            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
-            <li><a href="/use-cases.html">Use Cases</a></li>
-            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+            <li><a href="/">Observatory Home</a></li>
+            <li><a href="/explorer.html">Network Explorer</a></li>
+            <li><a href="/investigations.html">Network Investigations</a></li>
+            <li><a href="/researchers.html">Researcher Profiles</a></li>
+            <li><a href="/institutions.html">Institution Profiles</a></li>
+            <li><a href="/corrections.html">Corrections Register</a></li>
           </ul>
         </div>
         <div>
-          <h4>Developers</h4>
+          <h4>Methods &amp; Public Data</h4>
           <ul>
-            <li><a href="/developers.html">5-Minute Quickstart</a></li>
-            <li><a href="/docs.html">Documentation Hub</a></li>
-            <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
-            <li><a href="/llms.txt">llms.txt Discovery</a></li>
-            <li><a href="/.well-known/agent.json">Agent Card JSON</a></li>
+            <li><a href="/methods.html">Methodology &amp; Baselines</a></li>
+            <li><a href="/research.html">Empirical Research &amp; Ablation</a></li>
+            <li><a href="/data.html">Open Data &amp; Reproducibility</a></li>
+            <li><a href="/verify.html">Interactive WebCrypto Verifier</a></li>
+            <li><a href="/funding.html">Funding &amp; Public-Interest Mission</a></li>
           </ul>
         </div>
         <div>
-          <h4>Project</h4>
+          <h4>Core Infrastructure</h4>
           <ul>
             <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
-            <li><a href="/commercial.html">Commercial Pathways</a></li>
-            <li><a href="/methodology.html">Methodology &amp; Semantics</a></li>
-            <li><a href="/pricing-history-pack.html">Evidence Pack Format</a></li>
-            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (v0.4.0)</a></li>
+            <li><a href="/developers.html">Developers, Python &amp; CLI</a></li>
+            <li><a href="/protocol.html">Ledger Protocol (RFC 6962)</a></li>
+            <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
+            <li><a href="/security.html">Security &amp; Trust Model</a></li>
+            <li><a href="/docs.html">Documentation</a></li>
+            <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub (Apache-2.0)</a></li>
           </ul>
         </div>
       </div>
       <div class="ec-footer-bottom">
-        <span>No endpoint, receipt, or verification result authorizes a transaction (<code>action_authorised: false</code>). Published terms cited, not legal advice.</span>
-        <span>Best-effort open-source maintenance · No implied commercial SLA</span>
+        <span>Apache License 2.0 · Copyright 2026 DWS Offshore Fund · Best-effort open-source maintenance, no warranty or SLA.</span>
+        <span>Open metadata sources: OpenAlex (CC0), ROR v2.17 (CC0), Crossref, ORCID, NCBI PMC OA, Retraction Watch (derived counts only).</span>
       </div>
     </div>
   </footer>

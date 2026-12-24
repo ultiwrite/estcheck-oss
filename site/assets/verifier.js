@@ -334,11 +334,18 @@
       }
       const headHash = claims ? claims.head_hash : anchor.head_hash;
       const headPresent = Object.prototype.hasOwnProperty.call(positions, headHash);
-      const headMatchesLength = Number(anchor.chain_head) === observations.length && observations[observations.length - 1].record_hash === headHash;
+      const maxAnchoredHead = Math.max(...anchors.map((x) => Number(x.chain_head || 0)));
+      const isLatestAnchor = Number(anchor.chain_head) === maxAnchoredHead;
+      const headPosOk = headPresent && positions[headHash] === Number(anchor.chain_head);
+      const headMatchesLength = isLatestAnchor
+        ? Number(anchor.chain_head) === observations.length && observations[observations.length - 1].record_hash === headHash
+        : headPosOk;
       if (!headPresent) {
         problems.push(`Anchored head ${headHash.slice(0, 12)}… missing from export (ledger truncation detected)`);
-      } else if (!headMatchesLength) {
-        problems.push(`Anchored chain_head (${anchor.chain_head}) disagrees with exported observation count (${observations.length})`);
+      } else if (!headPosOk) {
+        problems.push(`Anchored chain_head (${anchor.chain_head}) disagrees with record position (${positions[headHash]})`);
+      } else if (isLatestAnchor && !headMatchesLength) {
+        problems.push(`Latest anchored chain_head (${anchor.chain_head}) disagrees with exported observation count (${observations.length})`);
       }
       anchorResults.push({
         id: anchor.id,
@@ -351,7 +358,7 @@
         signature_valid: sigValid,
         head_present: headPresent,
         head_matches_length: headMatchesLength,
-        ok: claimsMatch && sigValid && headPresent && headMatchesLength
+        ok: claimsMatch && sigValid && headPresent && headPosOk && headMatchesLength
       });
     }
 

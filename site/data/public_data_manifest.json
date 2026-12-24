@@ -1,0 +1,79 @@
+{
+  "format": "estcheck.aletheia.public-data-release-manifest.v1",
+  "release_version": "0.5.0-aletheia",
+  "generated_at": "2026-12-24T22:10:39Z",
+  "reproducibility_instructions": {
+    "step_1_install": "pip install 'estcheck[aletheia]'",
+    "step_2_acquire": "estcheck-aletheia acquire --db aletheia.duckdb --cache-dir ./cache --openalex-partitions 4",
+    "step_3_analyze": "estcheck-aletheia analyze --db aletheia.duckdb --out report.json",
+    "step_4_verify_ledger": "estcheck-verify site/data/aletheia-ledger-export.json --public-key site/data/aletheia_public_key.pem"
+  },
+  "data_rights_compliance": {
+    "raw_retraction_watch_csv_mirrored": false,
+    "raw_copyrighted_fulltext_mirrored": false,
+    "private_ultiwrite_assets_included": false,
+    "attributions": [
+      "OpenAlex (CC0-1.0, snapshot 2026-10-14)",
+      "ROR v2.17 (CC0-1.0, DOI: 10.5281/zenodo.25205091)",
+      "Retraction Watch via Crossref Labs GitLab (derived counts & DOI joins only; raw CSV excluded)",
+      "Crossref REST API, ORCID Public API v3.0, NCBI PMC Open Access subset"
+    ]
+  },
+  "estcheck_verification": {
+    "ledger_export_file": "data/aletheia-ledger-export.json",
+    "public_key_file": "data/aletheia_public_key.pem",
+    "key_id": "563ab78d0b805f84",
+    "records_authenticated": 15,
+    "offline_verify_ok": true
+  },
+  "files": [
+    {
+      "file": "data/corpus_census.json",
+      "bytes": 7072,
+      "sha256": "5606f9cbff6259c83211db3074b00da97f26c3be75f50ad06fb4a9f1e29f670a",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
+    },
+    {
+      "file": "data/lead_packets.json",
+      "bytes": 1266265,
+      "sha256": "ca91ff35c73bff26f3703679901ddfa2e4949a5aacfebe5ddc6888e604591501",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
+    },
+    {
+      "file": "data/researcher_profiles.json",
+      "bytes": 107684,
+      "sha256": "4c18cee17675c1d1656ab053f2d973e0c112a07e665350574d0a90e819c8603e",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
+    },
+    {
+      "file": "data/institution_profiles.json",
+      "bytes": 72925,
+      "sha256": "0a6fc9430193b9cfa3e81e0e0d89ca9f73896c6224555ac7d39a08a092151dcb",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
+    },
+    {
+      "file": "data/ablation_results.json",
+      "bytes": 49337,
+      "sha256": "ddd1f91250f68a7a2efd0ec55617dba97ef1b601bd9d979a88b94db787645637",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
+    },
+    {
+      "file": "data/corrections.json",
+      "bytes": 807,
+      "sha256": "256a270ebccfc961fef0343cc4d5da4218377d3ea674cfaf2046bdaf05ca47d6",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
+    },
+    {
+      "file": "data/aletheia-ledger-export.json",
+      "bytes": 41115,
+      "sha256": "878205472fd6ec5928e61d07d688b1aa7d177caa59f0c41232c8db99ff8fd27d",
+      "license": "Apache-2.0 / CC0-1.0"
+    },
+    {
+      "file": "data/aletheia_public_key.pem",
+      "bytes": 113,
+      "sha256": "563ab78d0b805f844ab1ca9fc6871e5a4521fbb0528824a101b86ae62af5aee7",
+      "license": "Apache-2.0 / CC0-1.0"
+    }
+  ]
+}

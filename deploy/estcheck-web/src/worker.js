@@ -4,6 +4,15 @@
 // Reuses the existing estcheck-web Worker architecture with zero private dependencies.
 
 const CLEAN_ROUTES = new Set([
+  "/explorer",
+  "/researchers",
+  "/institutions",
+  "/investigations",
+  "/methods",
+  "/research",
+  "/data",
+  "/corrections",
+  "/funding",
   "/developers",
   "/protocol",
   "/verify",
