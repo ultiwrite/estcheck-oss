@@ -1,7 +1,34 @@
 {
-  "generated_at": "2026-12-24T22:10:39Z",
-  "count": 1,
+  "generated_at": "2026-12-25T01:20:07Z",
+  "methodology_version": "0.6.0-episteme",
+  "count": 3,
   "corrections": [
+    {
+      "correction_id": "corr_96d2fedc50a2b5ef",
+      "target_type": "methodology_scope",
+      "target_id": "aletheia_v0.5.0_methodology",
+      "correction_type": "analytical_error_correction",
+      "summary": "v0.6.0 methodological revision: Diagnosed two v0.5.0 validation defects. (1) Experimental E was a strict boolean superset of an already saturated Experimental D (D == E). (2) The 77/80 real-corpus Leiden hit rate was driven by 4-partition OpenAlex slice truncation (median slice citation coverage 1.41%, collapsing in-slice external ratio to 6.99% vs. 98.85% globally; 60/80 communities confirmed truncation artifacts). v0.6.0 introduces truncation-corrected global external citation ratios, orthogonal E-delta and F-delta channels, and Benjamini-Hochberg FDR calibration (q <= 0.10 -> 10/80 calibrated leads).",
+      "evidence_url": "https://estcheck.com/episteme",
+      "status": "applied",
+      "submitted_at": "2026-12-25T01:17:47Z",
+      "resolved_at": "2026-12-25T01:17:47Z",
+      "ledger_export": "data/episteme-ledger-export.json",
+      "estcheck_record_hash": "af250f2fa06b2d954910c7e013d1a2ac2505d8fa58961c250630f80ed2493e34"
+    },
+    {
+      "correction_id": "corr_288ee1ccb985990e",
+      "target_type": "methodology_scope",
+      "target_id": "aletheia_as_of_2020_snapshot",
+      "correction_type": "methodology_challenge",
+      "summary": "v0.6.0 temporal-leakage audit correction (Vector 5): While graph edge vectors 1-4 had 0 post-2020 leaks, OpenAlex snapshot tables retained retroactive is_retracted=TRUE flags on 61 pre-2020 works (retracted after 2020) and snapshot-date cited_by_count on 41,606 pre-2020 works. v0.6.0 historical snapshots mask both fields at the cutoff date.",
+      "evidence_url": "https://estcheck.com/episteme",
+      "status": "applied",
+      "submitted_at": "2026-12-25T01:17:47Z",
+      "resolved_at": "2026-12-25T01:17:47Z",
+      "ledger_export": "data/episteme-ledger-export.json",
+      "estcheck_record_hash": "807fca789c8a9235c4aa27de613afed23ab719315e2cd22f6d5cc370528a1898"
+    },
     {
       "correction_id": "corr_d7c1f7dba392c33f",
       "target_type": "methodology_scope",
@@ -12,6 +39,7 @@
       "status": "applied",
       "submitted_at": "2026-12-24T22:10:39Z",
       "resolved_at": "2026-12-24T22:10:39Z",
+      "ledger_export": "data/aletheia-ledger-export.json",
       "estcheck_record_hash": "15977ed702a898c5c1e11bca3f810263accca690953ad7f31430f145d5c479dd"
     }
   ]

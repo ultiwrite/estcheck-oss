@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project EPISTEME — Scientific Evidence Dependency Observatory | EstCheck</title>
+  <meta name="description" content="Open-source empirical observatory measuring effective evidence-origin diversity, apparent evidence inflation, meta-analysis trial overlap, AI benchmark single-point-of-failure collapse, and retraction citation propagation.">
+  <link rel="canonical" href="https://estcheck.com/episteme">
+  <meta property="og:title" content="Project EPISTEME — Scientific Evidence Dependency Observatory | EstCheck">
+  <meta property="og:description" content="Measure the structural gap between publication volume and independent underlying evidence origins with reproducible data and offline cryptographic verification.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/episteme">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/verifier.js" defer></script>
+  <script src="/assets/episteme-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+  <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+  <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+  <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+  <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+</svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.6.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/episteme.html" class="active">Episteme</a></li>
+          <li><a href="/explorer.html">Explorer</a></li>
+          <li><a href="/investigations.html">Investigations</a></li>
+          <li><a href="/methods.html">Methods</a></li>
+          <li><a href="/research.html">Research</a></li>
+          <li><a href="/data.html">Data</a></li>
+          <li><a href="/corrections.html">Corrections</a></li>
+          <li><a href="/funding.html">Funding</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/episteme.html" class="active">Project EPISTEME</a></li>
+        <li><a href="/explorer.html">Explorer</a></li>
+        <li><a href="/investigations.html">Investigations</a></li>
+        <li><a href="/researchers.html">Researchers</a></li>
+        <li><a href="/institutions.html">Institutions</a></li>
+        <li><a href="/methods.html">Methods</a></li>
+        <li><a href="/research.html">Research</a></li>
+        <li><a href="/data.html">Data</a></li>
+        <li><a href="/corrections.html">Corrections</a></li>
+        <li><a href="/funding.html">Funding</a></li>
+        <li><a href="/verify.html">Verify Ledger</a></li>
+        <li><a href="/open-source.html">Open Source</a></li>
+        <li><a href="/developers.html">Developers &amp; CLI</a></li>
+        <li><a href="/protocol.html">Protocol</a></li>
+        <li><a href="/docs.html">Documentation</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.6.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" data-episteme-observatory>
+    <section class="ec-hero" style="padding-bottom:36px">
+      <div class="ec-wrap">
+        <div class="ec-hero-frame">
+          <span class="ec-crosshair tl" aria-hidden="true">+</span>
+          <span class="ec-crosshair tr" aria-hidden="true">+</span>
+          <span class="ec-crosshair bl" aria-hidden="true">+</span>
+          <span class="ec-crosshair br" aria-hidden="true">+</span>
+          <div class="ec-hero-grid">
+            <div class="ec-hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Project EPISTEME · Scientific Evidence Dependency Observatory · Apache-2.0</div>
+              <h1>Publication count is not independent evidence.</h1>
+            </div>
+            <div class="ec-hero-side">
+              <p class="lead">Project EPISTEME maps scientific publications, meta-analyses, and AI evaluations back to their underlying cohorts, clinical trials, benchmarks, and institutional lineages — quantifying single-point-of-failure concentration without equating dependency with misconduct.</p>
+              <div class="ec-hero-actions">
+                <a class="ec-btn ec-btn-primary" href="#counterfactual">Run Counterfactual Removal ↓</a>
+                <button type="button" class="ec-btn ec-btn-secondary" data-verify-episteme-ledger>Verify EPISTEME Ledger (WebCrypto)</button>
+              </div>
+            </div>
+          </div>
+          <div class="ec-obs-kpi-strip" data-ep-kpis aria-label="Project EPISTEME empirical campaign metrics">
+            <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">…</span><span class="ec-obs-kpi-label">Loading live datasets</span></div>
+          </div>
+          <div data-verify-episteme-result></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ec-section" style="padding-top:24px">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:18px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Evidence-Origin Explorer · Campaigns H–M</div>
+            <h2 style="margin-top:6px">Empirical Dependency Across Biomedical, Synthesis &amp; AI Literatures</h2>
+          </div>
+        </div>
+
+        <div role="tablist" aria-label="Campaign views" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+          <button type="button" role="tab" aria-selected="true" class="ec-btn ec-btn-secondary active" data-ep-tab="cohorts">Cohorts &amp; Pipelines (Camp. H)</button>
+          <button type="button" role="tab" aria-selected="false" class="ec-btn ec-btn-secondary" data-ep-tab="meta">Meta-Analysis Overlap (Camp. I)</button>
+          <button type="button" role="tab" aria-selected="false" class="ec-btn ec-btn-secondary" data-ep-tab="ai">AI Benchmarks (Camp. J)</button>
+          <button type="button" role="tab" aria-selected="false" class="ec-btn ec-btn-secondary" data-ep-tab="retractions">Retraction Contexts (Camp. L)</button>
+          <button type="button" role="tab" aria-selected="false" class="ec-btn ec-btn-secondary" data-ep-tab="institutions">ROR &amp; Funding (Camp. M)</button>
+        </div>
+
+        <!-- Panel 1: Campaign H -->
+        <div data-ep-panel="cohorts">
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);margin-bottom:24px;overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Biomedical Ecosystem (NCBI PMC OA JATS)</th>
+                  <th>Articles Parsed</th>
+                  <th>Cohort S (Accession S)</th>
+                  <th>Effective D2 [95% CI]</th>
+                  <th>Inflation I2</th>
+                  <th>Top-1 / Top-3 Collapse</th>
+                  <th>RII</th>
+                </tr>
+              </thead>
+              <tbody data-ep-h-tbody>
+                <tr><td colspan="7" class="mono" style="color:var(--ink-3)">Loading /data/episteme_campaigns.json…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ec-panel">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-dot"></span>Temporal Dependency Accumulation</div>
+                <h3 style="margin-top:4px">Cumulative Publications vs. Effective Origin Diversity (D2)</h3>
+              </div>
+              <label style="font-size:12.5px;font-family:var(--font-mono);max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+                <span>Ecosystem:</span>
+                <select data-ep-h-select style="max-width:100%;padding:6px 10px;border:1px solid var(--border-strong);border-radius:3px;background:var(--surface)"></select>
+              </label>
+            </div>
+            <div class="ec-grid-2" style="align-items:start">
+              <div data-ep-h-chart></div>
+              <div data-ep-h-meta></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Campaign I -->
+        <div data-ep-panel="meta" style="display:none">
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);margin-bottom:18px;overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Clinical Synthesis Topic (PMC OA Meta-Analyses)</th>
+                  <th>Reviews (c)</th>
+                  <th>Unique Primary Studies (r)</th>
+                  <th>Pieper CCA (2014)</th>
+                  <th>Effective Indep. Reviews</th>
+                  <th>Top Single-Point-of-Failure Trial</th>
+                </tr>
+              </thead>
+              <tbody data-ep-i-tbody></tbody>
+            </table>
+          </div>
+          <div data-ep-i-retracted></div>
+        </div>
+
+        <!-- Panel 3: Campaign J -->
+        <div data-ep-panel="ai" style="display:none">
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>AI / ML Evaluation Subfield (arXiv CC0 Metadata)</th>
+                  <th>Papers Audited</th>
+                  <th>Benchmark D2 (Richness S)</th>
+                  <th>Inflation I2</th>
+                  <th>Top-1 / Top-3 SPOF Collapse</th>
+                  <th>Model-Family D2</th>
+                </tr>
+              </thead>
+              <tbody data-ep-j-tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel 4: Campaign L -->
+        <div data-ep-panel="retractions" style="display:none">
+          <div data-ep-l-box style="margin-bottom:18px"></div>
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Citing PMC OA Article</th>
+                  <th>Retracted Target DOI</th>
+                  <th>6-Class Context</th>
+                  <th>Extracted Citing Sentence Excerpt</th>
+                </tr>
+              </thead>
+              <tbody data-ep-l-samples></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel 5: Campaign M -->
+        <div data-ep-panel="institutions" style="display:none">
+          <div class="ec-callout" style="margin-bottom:16px">
+            <strong>Methodological Warning on ROR v2.17 Hierarchies:</strong> Naive root traversal collapses independent public universities and federal labs into national ministries (e.g., US Government, MEXT), creating artificial diversity shrinkage up to 66%. Project EPISTEME reports scientifically valid <em>non-government parent collapse</em> (university hospitals, medical schools, CNRS/CAS units) alongside naive root traversal so readers can audit the difference.
+          </div>
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Discipline (1.26M OpenAlex + ROR v2.17)</th>
+                  <th>Raw Inst. D2</th>
+                  <th>Non-Gov ROR Parent D2</th>
+                  <th>Naive Root Collapse (Warning)</th>
+                  <th>Funding D2 (Top-10 Share)</th>
+                </tr>
+              </thead>
+              <tbody data-ep-m-tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Counterfactual Origin-Removal Instrument -->
+    <section id="counterfactual" class="ec-section" style="background:var(--surface-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="ec-wrap">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Interactive Counterfactual Instrument · Zero Server Calls</div>
+            <h2 style="margin-top:6px">Single-Point-of-Failure Origin Removal Simulator</h2>
+            <p style="max-width:66ch;margin-top:6px">Select any empirical corpus below and remove one or more dominant cohorts or benchmarks to measure what share of the literature retains an alternative evidence origin.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%">
+            <select data-ep-cf-select aria-label="Select counterfactual corpus" style="max-width:100%;padding:8px 12px;border:1px solid var(--border-strong);border-radius:3px;background:var(--surface);font-family:var(--font-mono);font-size:12.5px"></select>
+            <button type="button" class="ec-btn ec-btn-secondary" data-ep-cf-reset>Reset</button>
+          </div>
+        </div>
+        <div data-ep-cf-checks style="margin-bottom:10px"></div>
+        <div data-ep-cf-out></div>
+      </div>
+    </section>
+
+    <!-- Five-Tier Validation & Temporal Leakage -->
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:18px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Separated Five-Tier Validation · Zero Tier Pooling</div>
+            <h2 style="margin-top:6px">Orthogonal Ablation, FDR Calibration &amp; Temporal Leakage Audit</h2>
+            <p>Diagnosing v0.5.0's saturated <code>D == E</code> and <code>77/80</code> slice-truncation artifacts, and separating Tier 1 synthetic holdout (N=48 with hard negatives) from real-world Tiers 2–4.</p>
+          </div>
+        </div>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);margin-bottom:20px;overflow-x:auto">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Tier 1 Independent Holdout Regime (24 Positives / 24 Hard Negatives)</th>
+                <th>TP</th>
+                <th>FP</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1</th>
+                <th>FPR</th>
+              </tr>
+            </thead>
+            <tbody data-ep-val-tbody></tbody>
+          </table>
+        </div>
+        <div data-ep-leakage-box></div>
+      </div>
+    </section>
+
+    <!-- Reproducible Downloads & Citation Metadata -->
+    <section class="ec-section" style="padding-top:10px">
+      <div class="ec-wrap">
+        <div class="ec-grid-2">
+          <div class="ec-panel">
+            <h3>Reproducible Machine-Readable Exports</h3>
+            <ul class="ec-checklist" style="margin-top:10px">
+              <li><a href="/data/episteme_campaigns.json" download><code>/data/episteme_campaigns.json</code></a> — Campaigns H–N derived results &amp; per-paper counterfactual origin vectors</li>
+              <li><a href="/data/episteme_validation.json" download><code>/data/episteme_validation.json</code></a> — 5-tier validation, 77/80 FDR calibration, 5-vector leakage audit</li>
+              <li><a href="/data/episteme-ledger-export.json" download><code>/data/episteme-ledger-export.json</code></a> — Ed25519 + RFC 6962 signed campaign ledger</li>
+              <li><a href="/data/episteme_public_key.pem" download><code>/data/episteme_public_key.pem</code></a> — Pinned Ed25519 verification key</li>
+            </ul>
+          </div>
+          <div class="ec-panel">
+            <h3>Cite EstCheck &amp; Reproduce Locally (Python / R / DuckDB)</h3>
+            <div class="ec-codebox" style="margin-top:10px">
+              <div class="ec-code-pane active">
+                <pre><code>pip install "estcheck[aletheia]"
+estcheck-aletheia episteme-schema
+estcheck-aletheia episteme-validate
+estcheck-verify site/data/episteme-ledger-export.json \
+  --public-key site/data/episteme_public_key.pem</code></pre>
+              </div>
+            </div>
+            <p style="font-size:12.5px;color:var(--ink-3);margin-top:10px">Machine-readable <code>CITATION.cff</code> (CFF 1.2.0) and Python/R/DuckDB recipes are published in <code>docs/episteme/REPRODUCIBILITY.md</code>. License: Apache-2.0 (Copyright 2026 DWS Offshore Fund).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/" style="margin-bottom:10px"><span>EstCheck · Project EPISTEME</span></a>
+          <p style="margin:8px 0 0;max-width:340px">Open-source scientific evidence-dependency observatory and tamper-evident ledger. Structural dependency measurements never equate to misconduct or invalidity.</p>
+        </div>
+        <div>
+          <h4>Observatory</h4>
+          <ul>
+            <li><a href="/episteme.html">Project EPISTEME</a></li>
+            <li><a href="/explorer.html">Network Explorer</a></li>
+            <li><a href="/investigations.html">Investigations</a></li>
+            <li><a href="/research.html">Empirical Research</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Verification &amp; Open Data</h4>
+          <ul>
+            <li><a href="/data.html">Open Data &amp; Manifests</a></li>
+            <li><a href="/verify.html">WebCrypto Verifier</a></li>
+            <li><a href="/corrections.html">Corrections Register</a></li>
+            <li><a href="/funding.html">Funding &amp; Mission</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -2581,7 +2581,7 @@
         "tree_size": 3,
         "content_sha256": "447c7c919c9c7c9212384fdb6768188b2347a66332ab5f83334e7ef9ada94e88",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -5152,7 +5152,7 @@
         "tree_size": 4,
         "content_sha256": "0c65c6030c0e76618a27abaeda9cf9b1985b4220dc65414db118c5811d5fdaf3",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -7549,7 +7549,7 @@
         "tree_size": 5,
         "content_sha256": "9f034656b712944a4827ed8b9c72904fab56b0037a6f583e3f0846e31a3c5bd6",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -13061,7 +13061,7 @@
         "tree_size": 6,
         "content_sha256": "69f6651d44d6ba5eddb498f596fb1bac95b8a23b23663663c0823dbed96557a1",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -14819,7 +14819,7 @@
         "tree_size": 7,
         "content_sha256": "fd216b8bb2bf74db4bbed628357cb060d765ba380c099bde90f4b13d314bd9d2",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -17497,7 +17497,7 @@
         "tree_size": 8,
         "content_sha256": "dc88bf4a3f61837f8ed60dc74ddaa6c0b367b95f85eb09b5c7114bcd2d48c806",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -19719,7 +19719,7 @@
         "tree_size": 9,
         "content_sha256": "ecfa128e1b9fe3307041a0f3385f8371e6c8546675f713b744479b75bae4c9e1",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -21646,7 +21646,7 @@
         "tree_size": 10,
         "content_sha256": "49a7fc5832623a25222058d555b0e8fc90f66ae56cc8061eab18b7c7afd5a9cb",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -25192,7 +25192,7 @@
         "tree_size": 11,
         "content_sha256": "68b856a576b0bcbe10644b0e3ee4969e1386f6299a2582c3c9f3d0386b2e7192",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -27253,7 +27253,7 @@
         "tree_size": 12,
         "content_sha256": "e44ac56d76d3584cf109d40c205762ed6c0be8cde103a236d0aed2c9cccbf4fe",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -30658,7 +30658,7 @@
         "tree_size": 13,
         "content_sha256": "1fe6be25610d914b81776f36512d3be4c168c3efaa5dbaf89d87ef7b2f7b9eaf",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {
@@ -35276,7 +35276,7 @@
         "tree_size": 14,
         "content_sha256": "f346b1e719797cde9bdf9a8131c7c3551c808b8a185cf5fa30413ea5839df194",
         "committed_at": "2026-12-24T22:29:36Z",
-        "verification_command": "estcheck --db /home/antigravity/aletheia-data/aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+        "verification_command": "estcheck --db aletheia_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
       },
       "historical_evolution_snapshots": [
         {

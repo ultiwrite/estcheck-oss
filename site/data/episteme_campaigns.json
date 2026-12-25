@@ -1,0 +1,6202 @@
+{
+  "format": "estcheck.episteme.public-campaigns.v1",
+  "generated_at": "2026-12-25T00:40:02Z",
+  "headline_stats": {
+    "pmc_oa_fulltexts_parsed": 300,
+    "meta_analyses_parsed": 47,
+    "arxiv_ai_papers_audited": 553,
+    "retraction_citing_contexts": 223,
+    "duckdb_dependency_edges": 3300,
+    "duckdb_evidence_origins": 1054
+  },
+  "campaign_h_ecosystems": [
+    {
+      "ecosystem_id": "H1_mendelian_randomization",
+      "label": "Two-Sample Mendelian Randomization",
+      "articles_parsed": 70,
+      "resolved_publications": 70,
+      "year_span": [
+        2017,
+        2026
+      ],
+      "confirmed_edges": 663,
+      "inferred_edges": 22,
+      "cohort_richness_S": 19,
+      "accession_richness_S": 292,
+      "cohort_D1": 6.4983,
+      "cohort_D2": 4.855,
+      "cohort_D2_ci": [
+        4.3848,
+        5.3115
+      ],
+      "inflation_I2": 14.418,
+      "inflation_I2_ci": [
+        13.179,
+        15.9643
+      ],
+      "hhi": 0.206,
+      "top1_collapse": 0.0429,
+      "top3_collapse": 0.3143,
+      "replication_independence_index": 0.4937,
+      "multi_origin_fraction": 0.9571,
+      "trend_classification": "moderate_dependency_accumulation",
+      "inflation_slope": 1.4825,
+      "diversity_elasticity": 0.3719,
+      "temporal_series": [
+        {
+          "year": 2017,
+          "annual_publications": 1,
+          "annual_effective_D2": 1.0,
+          "cumulative_publications": 1,
+          "cumulative_richness_S": 1,
+          "cumulative_effective_D2": 1.0,
+          "cumulative_inflation_I2": 1.0,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2019,
+          "annual_publications": 5,
+          "annual_effective_D2": 4.7872,
+          "cumulative_publications": 6,
+          "cumulative_richness_S": 7,
+          "cumulative_effective_D2": 3.7029,
+          "cumulative_inflation_I2": 1.62,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2020,
+          "annual_publications": 8,
+          "annual_effective_D2": 3.0695,
+          "cumulative_publications": 14,
+          "cumulative_richness_S": 14,
+          "cumulative_effective_D2": 3.571,
+          "cumulative_inflation_I2": 3.92,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2021,
+          "annual_publications": 1,
+          "annual_effective_D2": 2.0,
+          "cumulative_publications": 15,
+          "cumulative_richness_S": 14,
+          "cumulative_effective_D2": 3.5903,
+          "cumulative_inflation_I2": 4.178,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2023,
+          "annual_publications": 11,
+          "annual_effective_D2": 3.5516,
+          "cumulative_publications": 26,
+          "cumulative_richness_S": 16,
+          "cumulative_effective_D2": 4.8289,
+          "cumulative_inflation_I2": 5.384,
+          "cumulative_top1_share": 0.8462
+        },
+        {
+          "year": 2024,
+          "annual_publications": 21,
+          "annual_effective_D2": 4.4644,
+          "cumulative_publications": 47,
+          "cumulative_richness_S": 17,
+          "cumulative_effective_D2": 4.9535,
+          "cumulative_inflation_I2": 9.488,
+          "cumulative_top1_share": 0.8511
+        },
+        {
+          "year": 2025,
+          "annual_publications": 11,
+          "annual_effective_D2": 4.5753,
+          "cumulative_publications": 58,
+          "cumulative_richness_S": 18,
+          "cumulative_effective_D2": 4.9047,
+          "cumulative_inflation_I2": 11.825,
+          "cumulative_top1_share": 0.8793
+        },
+        {
+          "year": 2026,
+          "annual_publications": 12,
+          "annual_effective_D2": 4.371,
+          "cumulative_publications": 70,
+          "cumulative_richness_S": 19,
+          "cumulative_effective_D2": 4.855,
+          "cumulative_inflation_I2": 14.418,
+          "cumulative_top1_share": 0.9
+        }
+      ],
+      "top_origins": [
+        {
+          "origin_id": "cohort:uk_biobank",
+          "publication_mentions": 63,
+          "publication_share": 0.9,
+          "fractional_weight": 20.26,
+          "fractional_share": 0.2894
+        },
+        {
+          "origin_id": "cohort:finngen",
+          "publication_mentions": 57,
+          "publication_share": 0.8143,
+          "fractional_weight": 16.46,
+          "fractional_share": 0.2351
+        },
+        {
+          "origin_id": "iv:ieu_opengwas",
+          "publication_mentions": 55,
+          "publication_share": 0.7857,
+          "fractional_weight": 15.626,
+          "fractional_share": 0.2232
+        },
+        {
+          "origin_id": "iv:gwas_catalog",
+          "publication_mentions": 35,
+          "publication_share": 0.5,
+          "fractional_weight": 8.693,
+          "fractional_share": 0.1242
+        },
+        {
+          "origin_id": "cohort:cardiogram",
+          "publication_mentions": 7,
+          "publication_share": 0.1,
+          "fractional_weight": 1.683,
+          "fractional_share": 0.024
+        },
+        {
+          "origin_id": "cohort:gtex",
+          "publication_mentions": 5,
+          "publication_share": 0.0714,
+          "fractional_weight": 1.293,
+          "fractional_share": 0.0185
+        },
+        {
+          "origin_id": "cohort:biobank_japan",
+          "publication_mentions": 4,
+          "publication_share": 0.0571,
+          "fractional_weight": 0.85,
+          "fractional_share": 0.0121
+        },
+        {
+          "origin_id": "cohort:pgc",
+          "publication_mentions": 3,
+          "publication_share": 0.0429,
+          "fractional_weight": 0.617,
+          "fractional_share": 0.0088
+        }
+      ],
+      "pipeline_layer": {
+        "resolved_publications": 66,
+        "richness_S": 10,
+        "hill_D1": 4.5086,
+        "hill_D2": 3.7141,
+        "hhi": 0.2692,
+        "top1_share": 0.3133,
+        "top3_share": 0.8933,
+        "top_entities": [
+          {
+            "id": "pipe:twosamplemr",
+            "count": 47
+          },
+          {
+            "id": "pipe:mr_presso",
+            "count": 46
+          },
+          {
+            "id": "pipe:r_stats",
+            "count": 41
+          },
+          {
+            "id": "pipe:plink",
+            "count": 5
+          },
+          {
+            "id": "pipe:stata",
+            "count": 4
+          },
+          {
+            "id": "pipe:spss",
+            "count": 2
+          },
+          {
+            "id": "pipe:mendelianrandomization_r",
+            "count": 2
+          },
+          {
+            "id": "pipe:gepia",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "ecosystem_id": "H2_nhanes_biomarker_epi",
+      "label": "NHANES Cross-Sectional Biomarker Studies",
+      "articles_parsed": 62,
+      "resolved_publications": 62,
+      "year_span": [
+        2011,
+        2026
+      ],
+      "confirmed_edges": 114,
+      "inferred_edges": 16,
+      "cohort_richness_S": 13,
+      "accession_richness_S": 13,
+      "cohort_D1": 2.109,
+      "cohort_D2": 1.3559,
+      "cohort_D2_ci": [
+        1.2024,
+        1.5558
+      ],
+      "inflation_I2": 45.727,
+      "inflation_I2_ci": [
+        39.8519,
+        51.5647
+      ],
+      "hhi": 0.7375,
+      "top1_collapse": 0.7258,
+      "top3_collapse": 0.8065,
+      "replication_independence_index": 0.1371,
+      "multi_origin_fraction": 0.2742,
+      "trend_classification": "accelerating_dependency_concentration",
+      "inflation_slope": 2.5389,
+      "diversity_elasticity": 0.0738,
+      "temporal_series": [
+        {
+          "year": 2011,
+          "annual_publications": 1,
+          "annual_effective_D2": 1.0,
+          "cumulative_publications": 1,
+          "cumulative_richness_S": 1,
+          "cumulative_effective_D2": 1.0,
+          "cumulative_inflation_I2": 1.0,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2012,
+          "annual_publications": 1,
+          "annual_effective_D2": 1.0,
+          "cumulative_publications": 2,
+          "cumulative_richness_S": 1,
+          "cumulative_effective_D2": 1.0,
+          "cumulative_inflation_I2": 2.0,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2013,
+          "annual_publications": 1,
+          "annual_effective_D2": 1.0,
+          "cumulative_publications": 3,
+          "cumulative_richness_S": 1,
+          "cumulative_effective_D2": 1.0,
+          "cumulative_inflation_I2": 3.0,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2016,
+          "annual_publications": 2,
+          "annual_effective_D2": 1.6,
+          "cumulative_publications": 5,
+          "cumulative_richness_S": 2,
+          "cumulative_effective_D2": 1.2195,
+          "cumulative_inflation_I2": 4.1,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2017,
+          "annual_publications": 1,
+          "annual_effective_D2": 1.0,
+          "cumulative_publications": 6,
+          "cumulative_richness_S": 2,
+          "cumulative_effective_D2": 1.1803,
+          "cumulative_inflation_I2": 5.083,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2018,
+          "annual_publications": 3,
+          "annual_effective_D2": 1.3846,
+          "cumulative_publications": 9,
+          "cumulative_richness_S": 3,
+          "cumulative_effective_D2": 1.2558,
+          "cumulative_inflation_I2": 7.167,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2019,
+          "annual_publications": 7,
+          "annual_effective_D2": 1.1529,
+          "cumulative_publications": 16,
+          "cumulative_richness_S": 4,
+          "cumulative_effective_D2": 1.2133,
+          "cumulative_inflation_I2": 13.187,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2020,
+          "annual_publications": 2,
+          "annual_effective_D2": 2.0,
+          "cumulative_publications": 18,
+          "cumulative_richness_S": 6,
+          "cumulative_effective_D2": 1.2874,
+          "cumulative_inflation_I2": 13.981,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2021,
+          "annual_publications": 1,
+          "annual_effective_D2": 2.0,
+          "cumulative_publications": 19,
+          "cumulative_richness_S": 6,
+          "cumulative_effective_D2": 1.3445,
+          "cumulative_inflation_I2": 14.132,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2022,
+          "annual_publications": 2,
+          "annual_effective_D2": 2.6667,
+          "cumulative_publications": 21,
+          "cumulative_richness_S": 8,
+          "cumulative_effective_D2": 1.457,
+          "cumulative_inflation_I2": 14.413,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2023,
+          "annual_publications": 4,
+          "annual_effective_D2": 1.28,
+          "cumulative_publications": 25,
+          "cumulative_richness_S": 9,
+          "cumulative_effective_D2": 1.4318,
+          "cumulative_inflation_I2": 17.46,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2024,
+          "annual_publications": 8,
+          "annual_effective_D2": 1.2929,
+          "cumulative_publications": 33,
+          "cumulative_richness_S": 10,
+          "cumulative_effective_D2": 1.3997,
+          "cumulative_inflation_I2": 23.576,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2025,
+          "annual_publications": 24,
+          "annual_effective_D2": 1.205,
+          "cumulative_publications": 57,
+          "cumulative_richness_S": 11,
+          "cumulative_effective_D2": 1.3138,
+          "cumulative_inflation_I2": 43.387,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2026,
+          "annual_publications": 5,
+          "annual_effective_D2": 1.9231,
+          "cumulative_publications": 62,
+          "cumulative_richness_S": 13,
+          "cumulative_effective_D2": 1.3559,
+          "cumulative_inflation_I2": 45.727,
+          "cumulative_top1_share": 1.0
+        }
+      ],
+      "top_origins": [
+        {
+          "origin_id": "cohort:nhanes",
+          "publication_mentions": 62,
+          "publication_share": 1.0,
+          "fractional_weight": 53.167,
+          "fractional_share": 0.8575
+        },
+        {
+          "origin_id": "cohort:gbd",
+          "publication_mentions": 4,
+          "publication_share": 0.0645,
+          "fractional_weight": 1.833,
+          "fractional_share": 0.0296
+        },
+        {
+          "origin_id": "cohort:aric",
+          "publication_mentions": 2,
+          "publication_share": 0.0323,
+          "fractional_weight": 1.0,
+          "fractional_share": 0.0161
+        },
+        {
+          "origin_id": "cohort:whi",
+          "publication_mentions": 2,
+          "publication_share": 0.0323,
+          "fractional_weight": 0.833,
+          "fractional_share": 0.0134
+        },
+        {
+          "origin_id": "cohort:uk_biobank",
+          "publication_mentions": 2,
+          "publication_share": 0.0323,
+          "fractional_weight": 0.833,
+          "fractional_share": 0.0134
+        },
+        {
+          "origin_id": "cohort:mesa",
+          "publication_mentions": 2,
+          "publication_share": 0.0323,
+          "fractional_weight": 1.0,
+          "fractional_share": 0.0161
+        },
+        {
+          "origin_id": "cohort:finngen",
+          "publication_mentions": 1,
+          "publication_share": 0.0161,
+          "fractional_weight": 0.5,
+          "fractional_share": 0.0081
+        },
+        {
+          "origin_id": "cohort:nhs",
+          "publication_mentions": 1,
+          "publication_share": 0.0161,
+          "fractional_weight": 0.5,
+          "fractional_share": 0.0081
+        }
+      ],
+      "pipeline_layer": {
+        "resolved_publications": 39,
+        "richness_S": 6,
+        "hill_D1": 4.1354,
+        "hill_D2": 3.4949,
+        "hhi": 0.2861,
+        "top1_share": 0.4286,
+        "top3_share": 0.8367,
+        "top_entities": [
+          {
+            "id": "pipe:r_stats",
+            "count": 21
+          },
+          {
+            "id": "pipe:sas",
+            "count": 12
+          },
+          {
+            "id": "pipe:stata",
+            "count": 8
+          },
+          {
+            "id": "pipe:spss",
+            "count": 6
+          },
+          {
+            "id": "pipe:twosamplemr",
+            "count": 1
+          },
+          {
+            "id": "pipe:mr_presso",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "ecosystem_id": "H3_tcga_prognostic_signatures",
+      "label": "Cancer Transcriptomics & Prognostic Signatures",
+      "articles_parsed": 56,
+      "resolved_publications": 56,
+      "year_span": [
+        2017,
+        2026
+      ],
+      "confirmed_edges": 405,
+      "inferred_edges": 17,
+      "cohort_richness_S": 12,
+      "accession_richness_S": 147,
+      "cohort_D1": 2.8832,
+      "cohort_D2": 2.3546,
+      "cohort_D2_ci": [
+        2.1697,
+        2.578
+      ],
+      "inflation_I2": 23.783,
+      "inflation_I2_ci": [
+        21.7219,
+        25.8099
+      ],
+      "hhi": 0.4247,
+      "top1_collapse": 0.0,
+      "top3_collapse": 0.8571,
+      "replication_independence_index": 0.5,
+      "multi_origin_fraction": 1.0,
+      "trend_classification": "accelerating_dependency_concentration",
+      "inflation_slope": 3.002,
+      "diversity_elasticity": 0.0405,
+      "temporal_series": [
+        {
+          "year": 2017,
+          "annual_publications": 1,
+          "annual_effective_D2": 2.0,
+          "cumulative_publications": 1,
+          "cumulative_richness_S": 2,
+          "cumulative_effective_D2": 2.0,
+          "cumulative_inflation_I2": 0.5,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2018,
+          "annual_publications": 2,
+          "annual_effective_D2": 2.0,
+          "cumulative_publications": 3,
+          "cumulative_richness_S": 2,
+          "cumulative_effective_D2": 2.0,
+          "cumulative_inflation_I2": 1.5,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2019,
+          "annual_publications": 5,
+          "annual_effective_D2": 2.0,
+          "cumulative_publications": 8,
+          "cumulative_richness_S": 2,
+          "cumulative_effective_D2": 2.0,
+          "cumulative_inflation_I2": 4.0,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2020,
+          "annual_publications": 6,
+          "annual_effective_D2": 2.2268,
+          "cumulative_publications": 14,
+          "cumulative_richness_S": 3,
+          "cumulative_effective_D2": 2.0963,
+          "cumulative_inflation_I2": 6.679,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2021,
+          "annual_publications": 13,
+          "annual_effective_D2": 2.0,
+          "cumulative_publications": 27,
+          "cumulative_richness_S": 3,
+          "cumulative_effective_D2": 2.0497,
+          "cumulative_inflation_I2": 13.173,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2022,
+          "annual_publications": 12,
+          "annual_effective_D2": 2.3415,
+          "cumulative_publications": 39,
+          "cumulative_richness_S": 4,
+          "cumulative_effective_D2": 2.1407,
+          "cumulative_inflation_I2": 18.218,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2023,
+          "annual_publications": 7,
+          "annual_effective_D2": 2.3902,
+          "cumulative_publications": 46,
+          "cumulative_richness_S": 5,
+          "cumulative_effective_D2": 2.1824,
+          "cumulative_inflation_I2": 21.077,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2024,
+          "annual_publications": 2,
+          "annual_effective_D2": 2.6667,
+          "cumulative_publications": 48,
+          "cumulative_richness_S": 5,
+          "cumulative_effective_D2": 2.2051,
+          "cumulative_inflation_I2": 21.767,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2025,
+          "annual_publications": 4,
+          "annual_effective_D2": 3.5955,
+          "cumulative_publications": 52,
+          "cumulative_richness_S": 8,
+          "cumulative_effective_D2": 2.2863,
+          "cumulative_inflation_I2": 22.745,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2026,
+          "annual_publications": 4,
+          "annual_effective_D2": 3.5,
+          "cumulative_publications": 56,
+          "cumulative_richness_S": 12,
+          "cumulative_effective_D2": 2.3546,
+          "cumulative_inflation_I2": 23.783,
+          "cumulative_top1_share": 1.0
+        }
+      ],
+      "top_origins": [
+        {
+          "origin_id": "cohort:tcga",
+          "publication_mentions": 56,
+          "publication_share": 1.0,
+          "fractional_weight": 25.76,
+          "fractional_share": 0.46
+        },
+        {
+          "origin_id": "cohort:geo",
+          "publication_mentions": 56,
+          "publication_share": 1.0,
+          "fractional_weight": 25.76,
+          "fractional_share": 0.46
+        },
+        {
+          "origin_id": "cohort:cbioportal",
+          "publication_mentions": 5,
+          "publication_share": 0.0893,
+          "fractional_weight": 1.393,
+          "fractional_share": 0.0249
+        },
+        {
+          "origin_id": "cohort:gtex",
+          "publication_mentions": 5,
+          "publication_share": 0.0893,
+          "fractional_weight": 1.583,
+          "fractional_share": 0.0283
+        },
+        {
+          "origin_id": "accession:clinicaltrials.gov:NCT02160106",
+          "publication_mentions": 1,
+          "publication_share": 0.0179,
+          "fractional_weight": 0.2,
+          "fractional_share": 0.0036
+        },
+        {
+          "origin_id": "accession:clinicaltrials.gov:NCT01058785",
+          "publication_mentions": 1,
+          "publication_share": 0.0179,
+          "fractional_weight": 0.2,
+          "fractional_share": 0.0036
+        },
+        {
+          "origin_id": "accession:clinicaltrials.gov:NCT03620201",
+          "publication_mentions": 1,
+          "publication_share": 0.0179,
+          "fractional_weight": 0.2,
+          "fractional_share": 0.0036
+        },
+        {
+          "origin_id": "cohort:uk_biobank",
+          "publication_mentions": 1,
+          "publication_share": 0.0179,
+          "fractional_weight": 0.143,
+          "fractional_share": 0.0026
+        }
+      ],
+      "pipeline_layer": {
+        "resolved_publications": 54,
+        "richness_S": 11,
+        "hill_D1": 5.6503,
+        "hill_D2": 4.1184,
+        "hhi": 0.2428,
+        "top1_share": 0.3884,
+        "top3_share": 0.7769,
+        "top_entities": [
+          {
+            "id": "pipe:r_stats",
+            "count": 47
+          },
+          {
+            "id": "pipe:limma",
+            "count": 31
+          },
+          {
+            "id": "pipe:cibersort",
+            "count": 16
+          },
+          {
+            "id": "pipe:gepia",
+            "count": 6
+          },
+          {
+            "id": "pipe:spss",
+            "count": 6
+          },
+          {
+            "id": "pipe:deseq2",
+            "count": 5
+          },
+          {
+            "id": "pipe:seurat",
+            "count": 5
+          },
+          {
+            "id": "pipe:timer",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "ecosystem_id": "H4_icu_clinical_ml",
+      "label": "Critical Care Clinical ML / Sepsis Prediction",
+      "articles_parsed": 56,
+      "resolved_publications": 43,
+      "year_span": [
+        2016,
+        2026
+      ],
+      "confirmed_edges": 131,
+      "inferred_edges": 31,
+      "cohort_richness_S": 7,
+      "accession_richness_S": 7,
+      "cohort_D1": 4.4544,
+      "cohort_D2": 4.1442,
+      "cohort_D2_ci": [
+        3.6739,
+        4.346
+      ],
+      "inflation_I2": 10.376,
+      "inflation_I2_ci": [
+        9.8941,
+        11.7043
+      ],
+      "hhi": 0.2413,
+      "top1_collapse": 0.0,
+      "top3_collapse": 0.4419,
+      "replication_independence_index": 0.4956,
+      "multi_origin_fraction": 0.7907,
+      "trend_classification": "moderate_dependency_accumulation",
+      "inflation_slope": 0.8143,
+      "diversity_elasticity": 0.378,
+      "temporal_series": [
+        {
+          "year": 2016,
+          "annual_publications": 1,
+          "annual_effective_D2": 1.0,
+          "cumulative_publications": 1,
+          "cumulative_richness_S": 1,
+          "cumulative_effective_D2": 1.0,
+          "cumulative_inflation_I2": 1.0,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2018,
+          "annual_publications": 1,
+          "annual_effective_D2": 1.0,
+          "cumulative_publications": 2,
+          "cumulative_richness_S": 1,
+          "cumulative_effective_D2": 1.0,
+          "cumulative_inflation_I2": 2.0,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2019,
+          "annual_publications": 1,
+          "annual_effective_D2": 2.0,
+          "cumulative_publications": 3,
+          "cumulative_richness_S": 2,
+          "cumulative_effective_D2": 1.3846,
+          "cumulative_inflation_I2": 2.167,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2020,
+          "annual_publications": 4,
+          "annual_effective_D2": 2.1333,
+          "cumulative_publications": 7,
+          "cumulative_richness_S": 3,
+          "cumulative_effective_D2": 1.7818,
+          "cumulative_inflation_I2": 3.929,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2021,
+          "annual_publications": 3,
+          "annual_effective_D2": 3.5217,
+          "cumulative_publications": 10,
+          "cumulative_richness_S": 4,
+          "cumulative_effective_D2": 2.3226,
+          "cumulative_inflation_I2": 4.306,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2022,
+          "annual_publications": 3,
+          "annual_effective_D2": 3.9512,
+          "cumulative_publications": 13,
+          "cumulative_richness_S": 4,
+          "cumulative_effective_D2": 2.851,
+          "cumulative_inflation_I2": 4.56,
+          "cumulative_top1_share": 0.9231
+        },
+        {
+          "year": 2023,
+          "annual_publications": 2,
+          "annual_effective_D2": 2.6667,
+          "cumulative_publications": 15,
+          "cumulative_richness_S": 4,
+          "cumulative_effective_D2": 3.2847,
+          "cumulative_inflation_I2": 4.567,
+          "cumulative_top1_share": 0.8
+        },
+        {
+          "year": 2024,
+          "annual_publications": 5,
+          "annual_effective_D2": 4.0,
+          "cumulative_publications": 20,
+          "cumulative_richness_S": 4,
+          "cumulative_effective_D2": 3.5635,
+          "cumulative_inflation_I2": 5.612,
+          "cumulative_top1_share": 0.8
+        },
+        {
+          "year": 2025,
+          "annual_publications": 11,
+          "annual_effective_D2": 3.9243,
+          "cumulative_publications": 31,
+          "cumulative_richness_S": 6,
+          "cumulative_effective_D2": 4.0587,
+          "cumulative_inflation_I2": 7.638,
+          "cumulative_top1_share": 0.5806
+        },
+        {
+          "year": 2026,
+          "annual_publications": 12,
+          "annual_effective_D2": 4.0661,
+          "cumulative_publications": 43,
+          "cumulative_richness_S": 7,
+          "cumulative_effective_D2": 4.1442,
+          "cumulative_inflation_I2": 10.376,
+          "cumulative_top1_share": 0.6047
+        }
+      ],
+      "top_origins": [
+        {
+          "origin_id": "cohort:eicu",
+          "publication_mentions": 26,
+          "publication_share": 0.6047,
+          "fractional_weight": 9.567,
+          "fractional_share": 0.2225
+        },
+        {
+          "origin_id": "cohort:mimic_iv",
+          "publication_mentions": 26,
+          "publication_share": 0.6047,
+          "fractional_weight": 11.567,
+          "fractional_share": 0.269
+        },
+        {
+          "origin_id": "cohort:mimic_iii",
+          "publication_mentions": 25,
+          "publication_share": 0.5814,
+          "fractional_weight": 12.233,
+          "fractional_share": 0.2845
+        },
+        {
+          "origin_id": "cohort:physionet",
+          "publication_mentions": 22,
+          "publication_share": 0.5116,
+          "fractional_weight": 8.4,
+          "fractional_share": 0.1953
+        },
+        {
+          "origin_id": "cohort:gbd",
+          "publication_mentions": 2,
+          "publication_share": 0.0465,
+          "fractional_weight": 0.7,
+          "fractional_share": 0.0163
+        },
+        {
+          "origin_id": "accession:clinicaltrials.gov:NCT06326385",
+          "publication_mentions": 1,
+          "publication_share": 0.0233,
+          "fractional_weight": 0.333,
+          "fractional_share": 0.0078
+        },
+        {
+          "origin_id": "accession:zenodo:10.5281/zenodo.17733440",
+          "publication_mentions": 1,
+          "publication_share": 0.0233,
+          "fractional_weight": 0.2,
+          "fractional_share": 0.0047
+        }
+      ],
+      "pipeline_layer": {
+        "resolved_publications": 40,
+        "richness_S": 6,
+        "hill_D1": 3.4389,
+        "hill_D2": 2.8186,
+        "hhi": 0.3548,
+        "top1_share": 0.4915,
+        "top3_share": 0.9322,
+        "top_entities": [
+          {
+            "id": "pipe:python_ml",
+            "count": 29
+          },
+          {
+            "id": "pipe:r_stats",
+            "count": 18
+          },
+          {
+            "id": "pipe:spss",
+            "count": 8
+          },
+          {
+            "id": "pipe:pytorch",
+            "count": 2
+          },
+          {
+            "id": "pipe:tensorflow",
+            "count": 1
+          },
+          {
+            "id": "pipe:stata",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "ecosystem_id": "H5_multi_cohort_aging_cvd_control",
+      "label": "Multi-Cohort Aging & Cardiovascular Epidemiology (Comparator)",
+      "articles_parsed": 56,
+      "resolved_publications": 50,
+      "year_span": [
+        2016,
+        2026
+      ],
+      "confirmed_edges": 124,
+      "inferred_edges": 49,
+      "cohort_richness_S": 15,
+      "accession_richness_S": 15,
+      "cohort_D1": 7.1943,
+      "cohort_D2": 5.3349,
+      "cohort_D2_ci": [
+        4.2625,
+        6.2251
+      ],
+      "inflation_I2": 9.372,
+      "inflation_I2_ci": [
+        8.032,
+        11.7301
+      ],
+      "hhi": 0.1874,
+      "top1_collapse": 0.08,
+      "top3_collapse": 0.46,
+      "replication_independence_index": 0.5322,
+      "multi_origin_fraction": 0.76,
+      "trend_classification": "moderate_dependency_accumulation",
+      "inflation_slope": 0.6037,
+      "diversity_elasticity": 0.428,
+      "temporal_series": [
+        {
+          "year": 2016,
+          "annual_publications": 1,
+          "annual_effective_D2": 1.0,
+          "cumulative_publications": 1,
+          "cumulative_richness_S": 1,
+          "cumulative_effective_D2": 1.0,
+          "cumulative_inflation_I2": 1.0,
+          "cumulative_top1_share": 1.0
+        },
+        {
+          "year": 2017,
+          "annual_publications": 2,
+          "annual_effective_D2": 4.8,
+          "cumulative_publications": 3,
+          "cumulative_richness_S": 6,
+          "cumulative_effective_D2": 4.9091,
+          "cumulative_inflation_I2": 0.611,
+          "cumulative_top1_share": 0.3333
+        },
+        {
+          "year": 2018,
+          "annual_publications": 2,
+          "annual_effective_D2": 1.6,
+          "cumulative_publications": 5,
+          "cumulative_richness_S": 7,
+          "cumulative_effective_D2": 3.4091,
+          "cumulative_inflation_I2": 1.467,
+          "cumulative_top1_share": 0.6
+        },
+        {
+          "year": 2019,
+          "annual_publications": 1,
+          "annual_effective_D2": 1.0,
+          "cumulative_publications": 6,
+          "cumulative_richness_S": 8,
+          "cumulative_effective_D2": 4.32,
+          "cumulative_inflation_I2": 1.389,
+          "cumulative_top1_share": 0.5
+        },
+        {
+          "year": 2020,
+          "annual_publications": 5,
+          "annual_effective_D2": 5.0,
+          "cumulative_publications": 11,
+          "cumulative_richness_S": 10,
+          "cumulative_effective_D2": 5.2609,
+          "cumulative_inflation_I2": 2.091,
+          "cumulative_top1_share": 0.4545
+        },
+        {
+          "year": 2022,
+          "annual_publications": 1,
+          "annual_effective_D2": 4.0,
+          "cumulative_publications": 12,
+          "cumulative_richness_S": 11,
+          "cumulative_effective_D2": 5.4,
+          "cumulative_inflation_I2": 2.222,
+          "cumulative_top1_share": 0.5
+        },
+        {
+          "year": 2023,
+          "annual_publications": 1,
+          "annual_effective_D2": 2.0,
+          "cumulative_publications": 13,
+          "cumulative_richness_S": 12,
+          "cumulative_effective_D2": 5.3793,
+          "cumulative_inflation_I2": 2.417,
+          "cumulative_top1_share": 0.5385
+        },
+        {
+          "year": 2024,
+          "annual_publications": 6,
+          "annual_effective_D2": 3.8571,
+          "cumulative_publications": 19,
+          "cumulative_richness_S": 12,
+          "cumulative_effective_D2": 5.71,
+          "cumulative_inflation_I2": 3.327,
+          "cumulative_top1_share": 0.5263
+        },
+        {
+          "year": 2025,
+          "annual_publications": 9,
+          "annual_effective_D2": 4.6433,
+          "cumulative_publications": 28,
+          "cumulative_richness_S": 14,
+          "cumulative_effective_D2": 5.8268,
+          "cumulative_inflation_I2": 4.805,
+          "cumulative_top1_share": 0.5
+        },
+        {
+          "year": 2026,
+          "annual_publications": 22,
+          "annual_effective_D2": 4.5579,
+          "cumulative_publications": 50,
+          "cumulative_richness_S": 15,
+          "cumulative_effective_D2": 5.3349,
+          "cumulative_inflation_I2": 9.372,
+          "cumulative_top1_share": 0.62
+        }
+      ],
+      "top_origins": [
+        {
+          "origin_id": "cohort:charls",
+          "publication_mentions": 31,
+          "publication_share": 0.62,
+          "fractional_weight": 12.9,
+          "fractional_share": 0.258
+        },
+        {
+          "origin_id": "cohort:elsa",
+          "publication_mentions": 29,
+          "publication_share": 0.58,
+          "fractional_weight": 11.9,
+          "fractional_share": 0.238
+        },
+        {
+          "origin_id": "cohort:hrs",
+          "publication_mentions": 26,
+          "publication_share": 0.52,
+          "fractional_weight": 11.65,
+          "fractional_share": 0.233
+        },
+        {
+          "origin_id": "cohort:share",
+          "publication_mentions": 11,
+          "publication_share": 0.22,
+          "fractional_weight": 2.567,
+          "fractional_share": 0.0513
+        },
+        {
+          "origin_id": "cohort:gbd",
+          "publication_mentions": 7,
+          "publication_share": 0.14,
+          "fractional_weight": 2.417,
+          "fractional_share": 0.0483
+        },
+        {
+          "origin_id": "cohort:nhanes",
+          "publication_mentions": 6,
+          "publication_share": 0.12,
+          "fractional_weight": 2.5,
+          "fractional_share": 0.05
+        },
+        {
+          "origin_id": "cohort:uk_biobank",
+          "publication_mentions": 5,
+          "publication_share": 0.1,
+          "fractional_weight": 1.7,
+          "fractional_share": 0.034
+        },
+        {
+          "origin_id": "cohort:framingham",
+          "publication_mentions": 2,
+          "publication_share": 0.04,
+          "fractional_weight": 1.0,
+          "fractional_share": 0.02
+        }
+      ],
+      "pipeline_layer": {
+        "resolved_publications": 43,
+        "richness_S": 5,
+        "hill_D1": 3.2594,
+        "hill_D2": 2.5208,
+        "hhi": 0.3967,
+        "top1_share": 0.5833,
+        "top3_share": 0.8958,
+        "top_entities": [
+          {
+            "id": "pipe:r_stats",
+            "count": 28
+          },
+          {
+            "id": "pipe:stata",
+            "count": 8
+          },
+          {
+            "id": "pipe:sas",
+            "count": 7
+          },
+          {
+            "id": "pipe:spss",
+            "count": 4
+          },
+          {
+            "id": "pipe:python_ml",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "campaign_i_topics": [
+    {
+      "topic_id": "I1_sglt2_heart_failure",
+      "label": "SGLT2 Inhibitors & Heart Failure Outcomes",
+      "reviews_analyzed": 12,
+      "confirmed_table_reviews": 3,
+      "unique_primary_studies_r": 127,
+      "total_occurrences_N": 197,
+      "cca_percent": 5.01,
+      "cca_band": "moderate_6_10pct",
+      "cca_95ci": [
+        0.0598,
+        0.2056
+      ],
+      "mean_pairwise_jaccard": 0.089,
+      "effective_independent_reviews": 7.702,
+      "synthesis_inflation_ratio": 1.558,
+      "top_spof_trials": [
+        {
+          "primary_study_id": "doi:10.1056/nejmoa1911303",
+          "reviews_depending_on_study": 9,
+          "review_coverage_fraction": 0.75,
+          "title": "Dapagliflozin in patients with heart failure and reduced ejection fraction.",
+          "year": 2019,
+          "doi": "10.1056/nejmoa1911303"
+        },
+        {
+          "primary_study_id": "doi:10.1056/nejmoa1504720",
+          "reviews_depending_on_study": 7,
+          "review_coverage_fraction": 0.5833,
+          "title": "Empagliflozin, cardiovascular outcomes, and mortality in type 2 diabetes.",
+          "year": 2015,
+          "doi": "10.1056/nejmoa1504720"
+        },
+        {
+          "primary_study_id": "doi:10.1056/nejmoa2022190",
+          "reviews_depending_on_study": 7,
+          "review_coverage_fraction": 0.5833,
+          "title": "Cardiovascular and renal outcomes with empagliflozin in heart failure.",
+          "year": 2020,
+          "doi": "10.1056/nejmoa2022190"
+        },
+        {
+          "primary_study_id": "doi:10.1056/nejmoa2030183",
+          "reviews_depending_on_study": 6,
+          "review_coverage_fraction": 0.5,
+          "title": "Sotagliflozin in patients with diabetes and recent worsening heart failure.",
+          "year": 2021,
+          "doi": "10.1056/nejmoa2030183"
+        },
+        {
+          "primary_study_id": "doi:10.1056/nejmoa1812389",
+          "reviews_depending_on_study": 5,
+          "review_coverage_fraction": 0.4167,
+          "title": "Dapagliflozin and cardiovascular outcomes in type 2 diabetes.",
+          "year": 2019,
+          "doi": "10.1056/nejmoa1812389"
+        }
+      ]
+    },
+    {
+      "topic_id": "I2_glp1_cardiovascular",
+      "label": "GLP-1 Receptor Agonists & Cardiovascular Outcomes",
+      "reviews_analyzed": 11,
+      "confirmed_table_reviews": 8,
+      "unique_primary_studies_r": 152,
+      "total_occurrences_N": 242,
+      "cca_percent": 5.92,
+      "cca_band": "moderate_6_10pct",
+      "cca_95ci": [
+        0.0619,
+        0.2671
+      ],
+      "mean_pairwise_jaccard": 0.0989,
+      "effective_independent_reviews": 5.844,
+      "synthesis_inflation_ratio": 1.882,
+      "top_spof_trials": [
+        {
+          "primary_study_id": "doi:10.1056/nejmoa1607141",
+          "reviews_depending_on_study": 8,
+          "review_coverage_fraction": 0.7273,
+          "title": "Semaglutide and cardiovascular outcomes in patients with type 2 diabetes",
+          "year": 2016,
+          "doi": "10.1056/nejmoa1607141"
+        },
+        {
+          "primary_study_id": "doi:10.1056/nejmoa1901118",
+          "reviews_depending_on_study": 8,
+          "review_coverage_fraction": 0.7273,
+          "title": "Oral semaglutide and cardiovascular outcomes in patients with type 2 diabetes",
+          "year": 2019,
+          "doi": "10.1056/nejmoa1901118"
+        },
+        {
+          "primary_study_id": "doi:10.1056/nejmoa2307563",
+          "reviews_depending_on_study": 7,
+          "review_coverage_fraction": 0.6364,
+          "title": "Semaglutide and cardiovascular outcomes in obesity without diabetes",
+          "year": 2023,
+          "doi": "10.1056/nejmoa2307563"
+        },
+        {
+          "primary_study_id": "doi:10.1056/nejmoa2313917",
+          "reviews_depending_on_study": 5,
+          "review_coverage_fraction": 0.4545,
+          "title": "Semaglutide in patients with obesity-related heart failure and type 2 diabetes",
+          "year": 2024,
+          "doi": "10.1056/nejmoa2313917"
+        },
+        {
+          "primary_study_id": "doi:10.1001/jama.2021.1831",
+          "reviews_depending_on_study": 4,
+          "review_coverage_fraction": 0.3636,
+          "title": "Effect of subcutaneous semaglutide vs placebo as an adjunct to intensive behavioral therapy on body weight in adults wit",
+          "year": 2021,
+          "doi": "10.1001/jama.2021.1831"
+        }
+      ]
+    },
+    {
+      "topic_id": "I3_vitamin_d_respiratory_covid",
+      "label": "Vitamin D Supplementation & Respiratory / COVID-19 Outcomes",
+      "reviews_analyzed": 12,
+      "confirmed_table_reviews": 7,
+      "unique_primary_studies_r": 172,
+      "total_occurrences_N": 222,
+      "cca_percent": 2.64,
+      "cca_band": "slight_0_5pct",
+      "cca_95ci": [
+        0.0279,
+        0.148
+      ],
+      "mean_pairwise_jaccard": 0.0245,
+      "effective_independent_reviews": 9.334,
+      "synthesis_inflation_ratio": 1.286,
+      "top_spof_trials": [
+        {
+          "primary_study_id": "doi:10.1086/654881",
+          "reviews_depending_on_study": 4,
+          "review_coverage_fraction": 0.3333,
+          "title": "Vitamin D Supplementation for the Prevention of Acute Respiratory Tract Infection: A Randomized, Double-Blinded Trial am",
+          "year": 2010,
+          "doi": "10.1086/654881"
+        },
+        {
+          "primary_study_id": "doi:10.1017/s0950268809002404",
+          "reviews_depending_on_study": 3,
+          "review_coverage_fraction": 0.25,
+          "title": "A randomized controlled trial of vitamin D3 supplementation for the prevention of symptomatic upper respiratory tract in",
+          "year": 2009,
+          "doi": "10.1017/s0950268809002404"
+        },
+        {
+          "primary_study_id": "doi:10.1016/s0140-6736(11)61650-4",
+          "reviews_depending_on_study": 3,
+          "review_coverage_fraction": 0.25,
+          "title": "Effect on the incidence of pneumonia of vitamin D supplementation by quarterly bolus dose to infants in Kabul: a randomi",
+          "year": 2012,
+          "doi": "10.1016/s0140-6736(11)61650-4"
+        },
+        {
+          "primary_study_id": "doi:10.1542/peds.2011-3029",
+          "reviews_depending_on_study": 3,
+          "review_coverage_fraction": 0.25,
+          "title": "Randomized trial of vitamin D supplementation and risk of acute respiratory infection in Mongolia",
+          "year": 2012,
+          "doi": "10.1542/peds.2011-3029"
+        },
+        {
+          "primary_study_id": "doi:10.3945/ajcn.2009.29094",
+          "reviews_depending_on_study": 3,
+          "review_coverage_fraction": 0.25,
+          "title": "Randomized trial of vitamin D supplementation to prevent seasonal influenza A in schoolchildren",
+          "year": 2010,
+          "doi": "10.3945/ajcn.2009.29094"
+        }
+      ]
+    },
+    {
+      "topic_id": "I4_intermittent_fasting_cardiometabolic",
+      "label": "Intermittent Fasting / Time-Restricted Eating & Cardiometabolic Health",
+      "reviews_analyzed": 12,
+      "confirmed_table_reviews": 10,
+      "unique_primary_studies_r": 95,
+      "total_occurrences_N": 159,
+      "cca_percent": 6.12,
+      "cca_band": "moderate_6_10pct",
+      "cca_95ci": [
+        0.0616,
+        0.1908
+      ],
+      "mean_pairwise_jaccard": 0.0691,
+      "effective_independent_reviews": 7.041,
+      "synthesis_inflation_ratio": 1.704,
+      "top_spof_trials": [
+        {
+          "primary_study_id": "doi:10.1001/jamainternmed.2020.4153",
+          "reviews_depending_on_study": 6,
+          "review_coverage_fraction": 0.5,
+          "title": "Effects of Time-Restricted Eating on Weight Loss and Other Metabolic Parameters in Women and Men With Overweight and Obe",
+          "year": 2020,
+          "doi": "10.1001/jamainternmed.2020.4153"
+        },
+        {
+          "primary_study_id": "doi:10.1017/s0007114522001581",
+          "reviews_depending_on_study": 5,
+          "review_coverage_fraction": 0.4167,
+          "title": "Cardiometabolic effects of early vs. Delayed time-restricted eating plus caloric restriction in adults with overweight a",
+          "year": 2022,
+          "doi": "10.1017/s0007114522001581"
+        },
+        {
+          "primary_study_id": "doi:10.1001/jamainternmed.2022.3050",
+          "reviews_depending_on_study": 4,
+          "review_coverage_fraction": 0.3333,
+          "title": "Effectiveness of early time-restricted eating for weight loss, fat loss, and cardiometabolic health in adults with obesi",
+          "year": 2022,
+          "doi": "10.1001/jamainternmed.2022.3050"
+        },
+        {
+          "primary_study_id": "doi:10.1016/j.nut.2021.111504",
+          "reviews_depending_on_study": 4,
+          "review_coverage_fraction": 0.3333,
+          "title": "Effect of time-restricted feeding on body composition and cardio-metabolic risk in middle-aged women in Taiwan",
+          "year": 2022,
+          "doi": "10.1016/j.nut.2021.111504"
+        },
+        {
+          "primary_study_id": "doi:10.1186/s12967-016-1044-0",
+          "reviews_depending_on_study": 4,
+          "review_coverage_fraction": 0.3333,
+          "title": "Effects of eight weeks of time-restricted feeding (16/8) on basal metabolism, maximal strength, body composition, inflam",
+          "year": 2016,
+          "doi": "10.1186/s12967-016-1044-0"
+        }
+      ]
+    }
+  ],
+  "campaign_i_retracted_hits": [
+    {
+      "topic_id": "I4_intermittent_fasting_cardiometabolic",
+      "review_pmcid": "PMC10865403",
+      "review_doi": "10.1016/j.isci.2024.109000",
+      "review_year": 2024,
+      "review_extraction_mode": "results_section_bibr_xrefs",
+      "cited_retracted_doi": "10.1016/s0140-6736(21)01640-8",
+      "cited_study_title": "Pharmacotherapy for adults with overweight and obesity: a systematic review and network meta-analysis of randomised cont",
+      "notice_year": 2024,
+      "notice_type": "Retraction",
+      "reason_category": "methodological_or_data_reliability",
+      "cited_after_retraction": true
+    }
+  ],
+  "campaign_j_subfields": [
+    {
+      "subfield_id": "J1_llm_reasoning_eval",
+      "label": "LLM Reasoning & General Evaluation",
+      "papers_analyzed": 146,
+      "resolved_papers": 145,
+      "benchmark_S": 15,
+      "benchmark_D2": 3.2061,
+      "benchmark_D2_ci": [
+        2.7803,
+        3.6836
+      ],
+      "inflation_I2": 45.226,
+      "top1_collapse": 0.3724,
+      "top3_collapse": 0.6828,
+      "top_benchmarks": [
+        "gsm8k",
+        "mmlu",
+        "humaneval",
+        "hellaswag"
+      ],
+      "model_family_D2": 1.7422,
+      "eval_harness_mentions": {
+        "harness:vllm": 6,
+        "harness:lm_eval": 1,
+        "harness:hf_transformers": 1
+      }
+    },
+    {
+      "subfield_id": "J2_code_and_agent_benchmarks",
+      "label": "Code Generation & Software Agent Benchmarks",
+      "papers_analyzed": 143,
+      "resolved_papers": 139,
+      "benchmark_S": 9,
+      "benchmark_D2": 2.5921,
+      "benchmark_D2_ci": [
+        2.1779,
+        3.0948
+      ],
+      "inflation_I2": 53.625,
+      "top1_collapse": 0.5683,
+      "top3_collapse": 0.8129,
+      "top_benchmarks": [
+        "swe_bench",
+        "humaneval",
+        "livecodebench",
+        "mbpp"
+      ],
+      "model_family_D2": 1.6104,
+      "eval_harness_mentions": {
+        "harness:llm_judge": 2,
+        "harness:vllm": 2,
+        "harness:hf_transformers": 1
+      }
+    },
+    {
+      "subfield_id": "J3_computer_vision_benchmarks",
+      "label": "Computer Vision Benchmarks",
+      "papers_analyzed": 140,
+      "resolved_papers": 139,
+      "benchmark_S": 5,
+      "benchmark_D2": 2.7159,
+      "benchmark_D2_ci": [
+        2.3971,
+        3.0526
+      ],
+      "inflation_I2": 51.18,
+      "top1_collapse": 0.446,
+      "top3_collapse": 0.9065,
+      "top_benchmarks": [
+        "imagenet",
+        "coco",
+        "cifar",
+        "cityscapes"
+      ],
+      "model_family_D2": 1.7684,
+      "eval_harness_mentions": {
+        "harness:hf_transformers": 2
+      }
+    },
+    {
+      "subfield_id": "J4_clinical_medical_ai",
+      "label": "Clinical & Medical AI Evaluation",
+      "papers_analyzed": 140,
+      "resolved_papers": 133,
+      "benchmark_S": 13,
+      "benchmark_D2": 5.106,
+      "benchmark_D2_ci": [
+        4.4006,
+        5.5264
+      ],
+      "inflation_I2": 26.048,
+      "top1_collapse": 0.2556,
+      "top3_collapse": 0.6541,
+      "top_benchmarks": [
+        "medqa",
+        "mimic_cxr",
+        "brats",
+        "chexpert"
+      ],
+      "model_family_D2": 5.4529,
+      "eval_harness_mentions": {
+        "harness:vllm": 1
+      }
+    }
+  ],
+  "campaign_k_disciplines": [
+    {
+      "discipline": "Medicine",
+      "internal_citation_edges": 30805,
+      "citing_publications": 23494,
+      "unique_cited_foundational_works": 17076,
+      "foundational_D2": 3066.2016,
+      "foundational_hhi": 0.0003,
+      "top1_edge_share": 0.0119,
+      "counterfactual_removals": [
+        {
+          "top_k_foundational_removed": 1,
+          "edges_removed_share": 0.0119,
+          "citing_pubs_losing_all_internal_support": 193,
+          "citing_pubs_losing_all_share": 0.0082,
+          "citing_pubs_losing_ge50pct_support_share": 0.0132
+        },
+        {
+          "top_k_foundational_removed": 3,
+          "edges_removed_share": 0.0192,
+          "citing_pubs_losing_all_internal_support": 334,
+          "citing_pubs_losing_all_share": 0.0142,
+          "citing_pubs_losing_ge50pct_support_share": 0.0215
+        },
+        {
+          "top_k_foundational_removed": 10,
+          "edges_removed_share": 0.0335,
+          "citing_pubs_losing_all_internal_support": 608,
+          "citing_pubs_losing_all_share": 0.0259,
+          "citing_pubs_losing_ge50pct_support_share": 0.0369
+        }
+      ],
+      "top_foundational_nodes": [
+        {
+          "pub_id": "https://openalex.org/W3001118548",
+          "doi": "10.1016/s0140-6736(20)30183-5",
+          "year": 2020,
+          "title": "Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China",
+          "in_corpus_citations": 366,
+          "sole_internal_support_dependents": 193,
+          "global_cited_by_count": 48922
+        },
+        {
+          "pub_id": "https://openalex.org/W3111255098",
+          "doi": "10.1056/nejmoa2034577",
+          "year": 2020,
+          "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+          "in_corpus_citations": 121,
+          "sole_internal_support_dependents": 64,
+          "global_cited_by_count": 14546
+        },
+        {
+          "pub_id": "https://openalex.org/W2127951128",
+          "doi": "10.1164/rccm.201204-0596pp",
+          "year": 2012,
+          "title": "Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease",
+          "in_corpus_citations": 105,
+          "sole_internal_support_dependents": 72,
+          "global_cited_by_count": 15993
+        },
+        {
+          "pub_id": "https://openalex.org/W3012421327",
+          "doi": "10.1016/s0140-6736(20)30628-0",
+          "year": 2020,
+          "title": "COVID-19: consider cytokine storm syndromes and immunosuppression",
+          "in_corpus_citations": 82,
+          "sole_internal_support_dependents": 28,
+          "global_cited_by_count": 9659
+        },
+        {
+          "pub_id": "https://openalex.org/W2096410114",
+          "doi": "10.1126/science.1072994",
+          "year": 2002,
+          "title": "The Amyloid Hypothesis of Alzheimer's Disease: Progress and Problems on the Road to Therapeutics",
+          "in_corpus_citations": 78,
+          "sole_internal_support_dependents": 40,
+          "global_cited_by_count": 13834
+        },
+        {
+          "pub_id": "https://openalex.org/W2133589238",
+          "doi": "10.1093/oxfordjournals.eurheartj.a014868",
+          "year": 1996,
+          "title": "Heart rate variability: Standards of measurement, physiological interpretation, and clinical use",
+          "in_corpus_citations": 74,
+          "sole_internal_support_dependents": 52,
+          "global_cited_by_count": 15275
+        }
+      ]
+    },
+    {
+      "discipline": "Computer Science",
+      "internal_citation_edges": 11543,
+      "citing_publications": 9124,
+      "unique_cited_foundational_works": 4939,
+      "foundational_D2": 249.9062,
+      "foundational_hhi": 0.004,
+      "top1_edge_share": 0.0521,
+      "counterfactual_removals": [
+        {
+          "top_k_foundational_removed": 1,
+          "edges_removed_share": 0.0521,
+          "citing_pubs_losing_all_internal_support": 402,
+          "citing_pubs_losing_all_share": 0.0441,
+          "citing_pubs_losing_ge50pct_support_share": 0.0593
+        },
+        {
+          "top_k_foundational_removed": 3,
+          "edges_removed_share": 0.0694,
+          "citing_pubs_losing_all_internal_support": 527,
+          "citing_pubs_losing_all_share": 0.0578,
+          "citing_pubs_losing_ge50pct_support_share": 0.0794
+        },
+        {
+          "top_k_foundational_removed": 10,
+          "edges_removed_share": 0.118,
+          "citing_pubs_losing_all_internal_support": 922,
+          "citing_pubs_losing_all_share": 0.1011,
+          "citing_pubs_losing_ge50pct_support_share": 0.1345
+        }
+      ],
+      "top_foundational_nodes": [
+        {
+          "pub_id": "https://openalex.org/W2064675550",
+          "doi": "10.1162/neco.1997.9.8.1735",
+          "year": 1997,
+          "title": "Long Short-Term Memory",
+          "in_corpus_citations": 601,
+          "sole_internal_support_dependents": 402,
+          "global_cited_by_count": 100083
+        },
+        {
+          "pub_id": "https://openalex.org/W2559085405",
+          "doi": "10.1109/cvpr.2017.143",
+          "year": 2017,
+          "title": "Realtime Multi-person 2D Pose Estimation Using Part Affinity Fields",
+          "in_corpus_citations": 101,
+          "sole_internal_support_dependents": 63,
+          "global_cited_by_count": 7278
+        },
+        {
+          "pub_id": "https://openalex.org/W1885185971",
+          "doi": "10.1109/tpami.2015.2439281",
+          "year": 2015,
+          "title": "Image Super-Resolution Using Deep Convolutional Networks",
+          "in_corpus_citations": 99,
+          "sole_internal_support_dependents": 60,
+          "global_cited_by_count": 10027
+        },
+        {
+          "pub_id": "https://openalex.org/W2076063813",
+          "doi": "10.1016/j.neunet.2014.09.003",
+          "year": 2014,
+          "title": "Deep learning in neural networks: An overview",
+          "in_corpus_citations": 93,
+          "sole_internal_support_dependents": 59,
+          "global_cited_by_count": 18448
+        },
+        {
+          "pub_id": "https://openalex.org/W2736601468",
+          "doi": "10.4230/oasics.dx.2024.16",
+          "year": 2017,
+          "title": "Diagnosing Non-Intermittent Anomalies in Reinforcement Learning Policy Executions (Short Paper)",
+          "in_corpus_citations": 90,
+          "sole_internal_support_dependents": 56,
+          "global_cited_by_count": 10622
+        },
+        {
+          "pub_id": "https://openalex.org/W1570448133",
+          "doi": "10.1016/c2009-0-19715-5",
+          "year": 2011,
+          "title": "Data Mining: Practical Machine Learning Tools and Techniques",
+          "in_corpus_citations": 88,
+          "sole_internal_support_dependents": 64,
+          "global_cited_by_count": 25437
+        }
+      ]
+    },
+    {
+      "discipline": "Biochemistry, Genetics and Molecular Biology",
+      "internal_citation_edges": 15896,
+      "citing_publications": 11462,
+      "unique_cited_foundational_works": 7978,
+      "foundational_D2": 2373.2871,
+      "foundational_hhi": 0.0004,
+      "top1_edge_share": 0.005,
+      "counterfactual_removals": [
+        {
+          "top_k_foundational_removed": 1,
+          "edges_removed_share": 0.005,
+          "citing_pubs_losing_all_internal_support": 58,
+          "citing_pubs_losing_all_share": 0.0051,
+          "citing_pubs_losing_ge50pct_support_share": 0.0064
+        },
+        {
+          "top_k_foundational_removed": 3,
+          "edges_removed_share": 0.014,
+          "citing_pubs_losing_all_internal_support": 132,
+          "citing_pubs_losing_all_share": 0.0115,
+          "citing_pubs_losing_ge50pct_support_share": 0.0159
+        },
+        {
+          "top_k_foundational_removed": 10,
+          "edges_removed_share": 0.0298,
+          "citing_pubs_losing_all_internal_support": 295,
+          "citing_pubs_losing_all_share": 0.0257,
+          "citing_pubs_losing_ge50pct_support_share": 0.0356
+        }
+      ],
+      "top_foundational_nodes": [
+        {
+          "pub_id": "https://openalex.org/W2150926065",
+          "doi": "10.1073/pnas.95.25.14863",
+          "year": 1998,
+          "title": "Cluster analysis and display of genome-wide expression patterns",
+          "in_corpus_citations": 79,
+          "sole_internal_support_dependents": 58,
+          "global_cited_by_count": 16224
+        },
+        {
+          "pub_id": "https://openalex.org/W2102212449",
+          "doi": "10.1016/j.cell.2015.05.002",
+          "year": 2015,
+          "title": "Highly Parallel Genome-wide Expression Profiling of Individual Cells Using Nanoliter Droplets",
+          "in_corpus_citations": 76,
+          "sole_internal_support_dependents": 42,
+          "global_cited_by_count": 7073
+        },
+        {
+          "pub_id": "https://openalex.org/W2127322768",
+          "doi": "10.1038/msb.2011.75",
+          "year": 2011,
+          "title": "Fast, scalable generation of high\u2010quality protein multiple sequence alignments using Clustal Omega",
+          "in_corpus_citations": 68,
+          "sole_internal_support_dependents": 31,
+          "global_cited_by_count": 15355
+        },
+        {
+          "pub_id": "https://openalex.org/W2138345444",
+          "doi": "10.1086/521987",
+          "year": 2007,
+          "title": "Rapid and Accurate Haplotype Phasing and Missing-Data Inference for Whole-Genome Association Studies By Use of Localized Haplotype",
+          "in_corpus_citations": 47,
+          "sole_internal_support_dependents": 24,
+          "global_cited_by_count": 3210
+        },
+        {
+          "pub_id": "https://openalex.org/W2086561953",
+          "doi": "10.1186/1748-7188-6-26",
+          "year": 2011,
+          "title": "ViennaRNA Package 2.0",
+          "in_corpus_citations": 39,
+          "sole_internal_support_dependents": 24,
+          "global_cited_by_count": 5045
+        },
+        {
+          "pub_id": "https://openalex.org/W2045777307",
+          "doi": "10.1126/science.181.4096.223",
+          "year": 1973,
+          "title": "Principles that Govern the Folding of Protein Chains",
+          "in_corpus_citations": 34,
+          "sole_internal_support_dependents": 22,
+          "global_cited_by_count": 7091
+        }
+      ]
+    },
+    {
+      "discipline": "Physics and Astronomy",
+      "internal_citation_edges": 9850,
+      "citing_publications": 6711,
+      "unique_cited_foundational_works": 4663,
+      "foundational_D2": 225.3569,
+      "foundational_hhi": 0.0044,
+      "top1_edge_share": 0.0489,
+      "counterfactual_removals": [
+        {
+          "top_k_foundational_removed": 1,
+          "edges_removed_share": 0.0489,
+          "citing_pubs_losing_all_internal_support": 355,
+          "citing_pubs_losing_all_share": 0.0529,
+          "citing_pubs_losing_ge50pct_support_share": 0.0662
+        },
+        {
+          "top_k_foundational_removed": 3,
+          "edges_removed_share": 0.0608,
+          "citing_pubs_losing_all_internal_support": 415,
+          "citing_pubs_losing_all_share": 0.0618,
+          "citing_pubs_losing_ge50pct_support_share": 0.0796
+        },
+        {
+          "top_k_foundational_removed": 10,
+          "edges_removed_share": 0.0914,
+          "citing_pubs_losing_all_internal_support": 552,
+          "citing_pubs_losing_all_share": 0.0823,
+          "citing_pubs_losing_ge50pct_support_share": 0.1116
+        }
+      ],
+      "top_foundational_nodes": [
+        {
+          "pub_id": "https://openalex.org/W285749399",
+          "doi": "10.1103/physrev.136.b864",
+          "year": 1964,
+          "title": "Inhomogeneous Electron Gas",
+          "in_corpus_citations": 482,
+          "sole_internal_support_dependents": 355,
+          "global_cited_by_count": 53342
+        },
+        {
+          "pub_id": "https://openalex.org/W2037540720",
+          "doi": "10.1103/physrevlett.40.279",
+          "year": 1978,
+          "title": "Problem of Strong P and T Invariance in the Presence of Instantons",
+          "in_corpus_citations": 59,
+          "sole_internal_support_dependents": 25,
+          "global_cited_by_count": 4685
+        },
+        {
+          "pub_id": "https://openalex.org/W1485300768",
+          "doi": "10.1007/bf01303701",
+          "year": 1986,
+          "title": "Possible highT c superconductivity in the Ba?La?Cu?O system",
+          "in_corpus_citations": 58,
+          "sole_internal_support_dependents": 32,
+          "global_cited_by_count": 14288
+        },
+        {
+          "pub_id": "https://openalex.org/W2134803267",
+          "doi": "10.1103/physrevlett.81.1562",
+          "year": 1998,
+          "title": "Evidence for Oscillation of Atmospheric Neutrinos",
+          "in_corpus_citations": 57,
+          "sole_internal_support_dependents": 25,
+          "global_cited_by_count": 5067
+        },
+        {
+          "pub_id": "https://openalex.org/W1989972931",
+          "doi": "10.1103/physrev.124.925",
+          "year": 1961,
+          "title": "Mach's Principle and a Relativistic Theory of Gravitation",
+          "in_corpus_citations": 46,
+          "sole_internal_support_dependents": 27,
+          "global_cited_by_count": 5613
+        },
+        {
+          "pub_id": "https://openalex.org/W1919133474",
+          "doi": "10.1080/00018732.2016.1198134",
+          "year": 2016,
+          "title": "From quantum chaos and eigenstate thermalization to statistical mechanics and thermodynamics",
+          "in_corpus_citations": 42,
+          "sole_internal_support_dependents": 12,
+          "global_cited_by_count": 2330
+        }
+      ]
+    },
+    {
+      "discipline": "Materials Science",
+      "internal_citation_edges": 3173,
+      "citing_publications": 2600,
+      "unique_cited_foundational_works": 1947,
+      "foundational_D2": 687.359,
+      "foundational_hhi": 0.0015,
+      "top1_edge_share": 0.012,
+      "counterfactual_removals": [
+        {
+          "top_k_foundational_removed": 1,
+          "edges_removed_share": 0.012,
+          "citing_pubs_losing_all_internal_support": 22,
+          "citing_pubs_losing_all_share": 0.0085,
+          "citing_pubs_losing_ge50pct_support_share": 0.0123
+        },
+        {
+          "top_k_foundational_removed": 3,
+          "edges_removed_share": 0.0334,
+          "citing_pubs_losing_all_internal_support": 76,
+          "citing_pubs_losing_all_share": 0.0292,
+          "citing_pubs_losing_ge50pct_support_share": 0.0373
+        },
+        {
+          "top_k_foundational_removed": 10,
+          "edges_removed_share": 0.0769,
+          "citing_pubs_losing_all_internal_support": 178,
+          "citing_pubs_losing_all_share": 0.0685,
+          "citing_pubs_losing_ge50pct_support_share": 0.0846
+        }
+      ],
+      "top_foundational_nodes": [
+        {
+          "pub_id": "https://openalex.org/W2123510746",
+          "doi": "10.1126/science.1156965",
+          "year": 2008,
+          "title": "Fine Structure Constant Defines Visual Transparency of Graphene",
+          "in_corpus_citations": 38,
+          "sole_internal_support_dependents": 22,
+          "global_cited_by_count": 9060
+        },
+        {
+          "pub_id": "https://openalex.org/W2144081223",
+          "doi": "10.1107/s0907444904019158",
+          "year": 2004,
+          "title": "Coot : model-building tools for molecular graphics",
+          "in_corpus_citations": 37,
+          "sole_internal_support_dependents": 35,
+          "global_cited_by_count": 30418
+        },
+        {
+          "pub_id": "https://openalex.org/W2045293822",
+          "doi": "10.1016/j.physrep.2013.02.001",
+          "year": 2013,
+          "title": "The nitrogen-vacancy colour centre in diamond",
+          "in_corpus_citations": 31,
+          "sole_internal_support_dependents": 19,
+          "global_cited_by_count": 2828
+        },
+        {
+          "pub_id": "https://openalex.org/W2126421651",
+          "doi": "10.1126/science.1167130",
+          "year": 2009,
+          "title": "Control of Graphene's Properties by Reversible Hydrogenation: Evidence for Graphane",
+          "in_corpus_citations": 28,
+          "sole_internal_support_dependents": 18,
+          "global_cited_by_count": 4163
+        },
+        {
+          "pub_id": "https://openalex.org/W2140746165",
+          "doi": "10.1021/nn1006368",
+          "year": 2010,
+          "title": "Improved Synthesis of Graphene Oxide",
+          "in_corpus_citations": 27,
+          "sole_internal_support_dependents": 21,
+          "global_cited_by_count": 11989
+        },
+        {
+          "pub_id": "https://openalex.org/W2012492137",
+          "doi": "10.1039/b905604c",
+          "year": 2009,
+          "title": "Lanthanide luminescence for functional materials and bio-sciences",
+          "in_corpus_citations": 18,
+          "sole_internal_support_dependents": 12,
+          "global_cited_by_count": 3538
+        }
+      ]
+    },
+    {
+      "discipline": "Social Sciences",
+      "internal_citation_edges": 9809,
+      "citing_publications": 7708,
+      "unique_cited_foundational_works": 4888,
+      "foundational_D2": 822.9988,
+      "foundational_hhi": 0.0012,
+      "top1_edge_share": 0.0201,
+      "counterfactual_removals": [
+        {
+          "top_k_foundational_removed": 1,
+          "edges_removed_share": 0.0201,
+          "citing_pubs_losing_all_internal_support": 150,
+          "citing_pubs_losing_all_share": 0.0195,
+          "citing_pubs_losing_ge50pct_support_share": 0.024
+        },
+        {
+          "top_k_foundational_removed": 3,
+          "edges_removed_share": 0.0339,
+          "citing_pubs_losing_all_internal_support": 232,
+          "citing_pubs_losing_all_share": 0.0301,
+          "citing_pubs_losing_ge50pct_support_share": 0.0388
+        },
+        {
+          "top_k_foundational_removed": 10,
+          "edges_removed_share": 0.0683,
+          "citing_pubs_losing_all_internal_support": 445,
+          "citing_pubs_losing_all_share": 0.0577,
+          "citing_pubs_losing_ge50pct_support_share": 0.0758
+        }
+      ],
+      "top_foundational_nodes": [
+        {
+          "pub_id": "https://openalex.org/W1543166800",
+          "doi": "10.1515/9781503621749",
+          "year": 1990,
+          "title": "The Logic of Practice",
+          "in_corpus_citations": 197,
+          "sole_internal_support_dependents": 150,
+          "global_cited_by_count": 17206
+        },
+        {
+          "pub_id": "https://openalex.org/W1966114254",
+          "doi": "10.4324/9781912282432",
+          "year": 2017,
+          "title": "A Theory of Cognitive Dissonance",
+          "in_corpus_citations": 69,
+          "sole_internal_support_dependents": 48,
+          "global_cited_by_count": 18122
+        },
+        {
+          "pub_id": "https://openalex.org/W2045633722",
+          "doi": "10.1006/game.1995.1027",
+          "year": 1995,
+          "title": "Trust, Reciprocity, and Social History",
+          "in_corpus_citations": 67,
+          "sole_internal_support_dependents": 33,
+          "global_cited_by_count": 5511
+        },
+        {
+          "pub_id": "https://openalex.org/W3123190515",
+          "doi": "10.1162/003355302760193904",
+          "year": 2002,
+          "title": "Understanding Social Preferences with Simple Tests",
+          "in_corpus_citations": 58,
+          "sole_internal_support_dependents": 23,
+          "global_cited_by_count": 3958
+        },
+        {
+          "pub_id": "https://openalex.org/W177879470",
+          "doi": "10.1017/cbo9780511818462",
+          "year": 2006,
+          "title": "The Logic of Violence in Civil War",
+          "in_corpus_citations": 54,
+          "sole_internal_support_dependents": 30,
+          "global_cited_by_count": 3314
+        },
+        {
+          "pub_id": "https://openalex.org/W2129658695",
+          "doi": "10.2307/4134367",
+          "year": 2002,
+          "title": "Social Capital: Prospects for a New Concept",
+          "in_corpus_citations": 54,
+          "sole_internal_support_dependents": 36,
+          "global_cited_by_count": 9612
+        }
+      ]
+    }
+  ],
+  "campaign_l_summary": {
+    "extraction_protocol": "Retraction Watch DOI -> PubMed PMID -> NCBI ELink (pubmed_pmc_refs) -> PMC OA JATS XML (excluding retraction/erratum notices)",
+    "retracted_targets_with_oa_citers": 23,
+    "total_citing_contexts_extracted": 223,
+    "all_6class_counts": {
+      "uncritical_reliance": 122,
+      "pre_disclosure": 92,
+      "acknowledges_retraction": 1,
+      "ambiguous": 8
+    },
+    "post_disclosure_count": 131,
+    "post_disclosure_uncritical_reliance_rate": 0.9313,
+    "post_disclosure_acknowledges_retraction_rate": 0.0076,
+    "median_post_notice_lag_years_uncritical": 4.0,
+    "max_post_notice_lag_years_uncritical": 10,
+    "post_disclosure_by_retraction_reason": {
+      "data_or_image_misconduct": {
+        "uncritical_reliance": 38,
+        "acknowledges_retraction": 1,
+        "ambiguous": 7
+      },
+      "administrative_or_unspecified": {
+        "uncritical_reliance": 7
+      },
+      "methodological_or_data_reliability": {
+        "uncritical_reliance": 15
+      },
+      "misconduct_or_ethics_investigation": {
+        "uncritical_reliance": 6
+      },
+      "plagiarism_or_duplication": {
+        "uncritical_reliance": 28
+      },
+      "paper_mill_or_peer_review_manipulation": {
+        "uncritical_reliance": 23,
+        "ambiguous": 1
+      },
+      "honest_error_or_publisher_error": {
+        "uncritical_reliance": 5
+      }
+    },
+    "sample_contexts": [
+      {
+        "citing_pmcid": null,
+        "citing_year": 2024,
+        "target_doi": "10.1104/pp.106.079038",
+        "target_pmid": "16581874",
+        "notice_year": 2019,
+        "target_reason_category": "data_or_image_misconduct",
+        "context_class": "uncritical_reliance",
+        "section": "Introduction",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "23\u201325 In plants, G protein functions are well-defined in fungal defense, 26\u201328 seed germination, 29 , 30 stomatal opening and closing 31\u201333 oxidative stress, 34 , 35 and sugar precipitation."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2024,
+        "target_doi": "10.1104/pp.106.079038",
+        "target_pmid": "16581874",
+        "notice_year": 2019,
+        "target_reason_category": "data_or_image_misconduct",
+        "context_class": "uncritical_reliance",
+        "section": "1. Introduction",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "These heterotrimers play a crucial role in various aspects of plant growth, including cell division, maintenance of meristems, root morphogenesis, seed development and germination, nitrogen assimilati"
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2024,
+        "target_doi": "10.1104/pp.106.079038",
+        "target_pmid": "16581874",
+        "notice_year": 2019,
+        "target_reason_category": "data_or_image_misconduct",
+        "context_class": "uncritical_reliance",
+        "section": "1. Introduction",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "Plant G proteins are involved in a wide range of cellular processes, including innate immunity and multiple defense-related responses [ 18 , 19 , 20 , 21 , 22 , 23 , 24 , 25 , 26 ]."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2022,
+        "target_doi": "10.1104/pp.106.079038",
+        "target_pmid": "16581874",
+        "notice_year": 2019,
+        "target_reason_category": "data_or_image_misconduct",
+        "context_class": "uncritical_reliance",
+        "section": "Multiple seed development related pathways respond to thidiazuron treatments",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "AGB1 has been shown previously to function as a negative regulator in ABA responses ( Pandey et al., 2006 )."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2022,
+        "target_doi": "10.1104/pp.106.079038",
+        "target_pmid": "16581874",
+        "notice_year": 2019,
+        "target_reason_category": "data_or_image_misconduct",
+        "context_class": "uncritical_reliance",
+        "section": "Introduction",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "The agb1 allele is also hypersensitive to ABA during seed germination, suggesting that ABA may similarly be a mediator of general stress sensing by AGB1 ( Pandey et al., 2006 )."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2026,
+        "target_doi": "10.1002/14651858.cd008829.pub2",
+        "target_pmid": "22161438",
+        "notice_year": 2019,
+        "target_reason_category": "administrative_or_unspecified",
+        "context_class": "uncritical_reliance",
+        "section": "Interdental Cleaning",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "Limitations of floss are shedding and tearing, inefficient cleaning of larger embrasures, inaccessibility in areas with deeper pockets and furcation involvements [ 107 ]."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2026,
+        "target_doi": "10.1002/14651858.cd008829.pub2",
+        "target_pmid": "22161438",
+        "notice_year": 2019,
+        "target_reason_category": "administrative_or_unspecified",
+        "context_class": "uncritical_reliance",
+        "section": "Introduction",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "Flossing has long been recommended as the primary interdental modality, yet its effectiveness is highly technique-dependent and often limited by patient compliance [ 4 ]."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2026,
+        "target_doi": "10.1002/14651858.cd008829.pub2",
+        "target_pmid": "22161438",
+        "notice_year": 2019,
+        "target_reason_category": "administrative_or_unspecified",
+        "context_class": "uncritical_reliance",
+        "section": "Discussion",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "Systematic reviews and meta-analyses have reported limited and inconsistent additional benefit of flossing over toothbrushing alone in populations with variable adherence [ 4 , 12 ]."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2026,
+        "target_doi": "10.1002/14651858.cd008829.pub2",
+        "target_pmid": "22161438",
+        "notice_year": 2019,
+        "target_reason_category": "administrative_or_unspecified",
+        "context_class": "uncritical_reliance",
+        "section": "Introduction",
+        "trigger_cues": [
+          "reliance:demonstrated that"
+        ],
+        "sentence_excerpt": "A meta-analysis of the data included by Sambunjak et al.. demonstrated that flossing combined with brushing was an effective method for reducing gingivitis compared with brushing alone [ 18 ]."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2026,
+        "target_doi": "10.1002/14651858.cd008829.pub2",
+        "target_pmid": "22161438",
+        "notice_year": 2019,
+        "target_reason_category": "administrative_or_unspecified",
+        "context_class": "uncritical_reliance",
+        "section": "Oral Hygiene Practices",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "Flossing plays a crucial role in removing plaque and debris from the interdental spaces, which cannot be achieved by brushing alone [ 23 ]."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2025,
+        "target_doi": "10.1002/14651858.cd008829.pub2",
+        "target_pmid": "22161438",
+        "notice_year": 2019,
+        "target_reason_category": "administrative_or_unspecified",
+        "context_class": "uncritical_reliance",
+        "section": "AirFloss versus Dental Floss",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "[ 55 ] included various floss\u2010related products and concluded there was weak evidence suggesting that DF in addition to toothbrushing reduced gingivitis compared to toothbrushing alone."
+      },
+      {
+        "citing_pmcid": null,
+        "citing_year": 2025,
+        "target_doi": "10.1002/14651858.cd008829.pub2",
+        "target_pmid": "22161438",
+        "notice_year": 2019,
+        "target_reason_category": "administrative_or_unspecified",
+        "context_class": "uncritical_reliance",
+        "section": "Data Analysis",
+        "trigger_cues": [
+          "post_disclosure_declarative_without_caveat"
+        ],
+        "sentence_excerpt": "If there were less than four studies, a fixed\u2010effects model (FEM) analysis was conducted [ 19 , 27 ]."
+      }
+    ]
+  },
+  "campaign_m_disciplines": [
+    {
+      "discipline": "Medicine",
+      "pub_institution_links": 247346,
+      "raw_D2": 1186.67,
+      "nongov_ror_D2": 761.94,
+      "nongov_shrink_pct": 35.79,
+      "naive_root_D2": 601.58,
+      "naive_shrink_pct": 49.31,
+      "fund_D2": 49.83,
+      "fund_top10_share": 0.3637,
+      "top_collapsed_institutions": [
+        {
+          "id": "https://ror.org/00pjdza24",
+          "name": "University of California System",
+          "count": 3616
+        },
+        {
+          "id": "https://ror.org/04cw6st05",
+          "name": "University of London",
+          "count": 2810
+        },
+        {
+          "id": "https://ror.org/01gek1696",
+          "name": "The University of Texas System",
+          "count": 2196
+        }
+      ]
+    },
+    {
+      "discipline": "Computer Science",
+      "pub_institution_links": 74682,
+      "raw_D2": 926.3,
+      "nongov_ror_D2": 698.39,
+      "nongov_shrink_pct": 24.6,
+      "naive_root_D2": 569.99,
+      "naive_shrink_pct": 38.47,
+      "fund_D2": 19.22,
+      "fund_top10_share": 0.442,
+      "top_collapsed_institutions": [
+        {
+          "id": "https://ror.org/00pjdza24",
+          "name": "University of California System",
+          "count": 939
+        },
+        {
+          "id": "https://ror.org/034t30j35",
+          "name": "Chinese Academy of Sciences",
+          "count": 681
+        },
+        {
+          "id": "https://ror.org/02feahw73",
+          "name": "Centre National de la Recherche Scientifique",
+          "count": 610
+        }
+      ]
+    },
+    {
+      "discipline": "Biochemistry, Genetics and Molecular Biology",
+      "pub_institution_links": 91098,
+      "raw_D2": 899.53,
+      "nongov_ror_D2": 586.73,
+      "nongov_shrink_pct": 34.77,
+      "naive_root_D2": 429.55,
+      "naive_shrink_pct": 52.25,
+      "fund_D2": 44.45,
+      "fund_top10_share": 0.3827,
+      "top_collapsed_institutions": [
+        {
+          "id": "https://ror.org/00pjdza24",
+          "name": "University of California System",
+          "count": 1743
+        },
+        {
+          "id": "https://ror.org/02feahw73",
+          "name": "Centre National de la Recherche Scientifique",
+          "count": 938
+        },
+        {
+          "id": "https://ror.org/04cw6st05",
+          "name": "University of London",
+          "count": 776
+        }
+      ]
+    },
+    {
+      "discipline": "Physics and Astronomy",
+      "pub_institution_links": 288133,
+      "raw_D2": 1.62,
+      "nongov_ror_D2": 1.62,
+      "nongov_shrink_pct": 0.0,
+      "naive_root_D2": 1.61,
+      "naive_shrink_pct": 0.62,
+      "fund_D2": 43.78,
+      "fund_top10_share": 0.4079,
+      "top_collapsed_institutions": [
+        {
+          "id": "https://ror.org/055n47h92",
+          "name": "National Institutes of Natural Sciences",
+          "count": 226616
+        },
+        {
+          "id": "https://ror.org/02e16g702",
+          "name": "Hokkaido University",
+          "count": 1732
+        },
+        {
+          "id": "https://ror.org/04d139241",
+          "name": "Tokai National Higher Education and Research System",
+          "count": 1425
+        }
+      ]
+    },
+    {
+      "discipline": "Materials Science",
+      "pub_institution_links": 31569,
+      "raw_D2": 574.99,
+      "nongov_ror_D2": 519.82,
+      "nongov_shrink_pct": 9.59,
+      "naive_root_D2": 276.75,
+      "naive_shrink_pct": 51.87,
+      "fund_D2": 22.3,
+      "fund_top10_share": 0.3905,
+      "top_collapsed_institutions": [
+        {
+          "id": "https://ror.org/034t30j35",
+          "name": "Chinese Academy of Sciences",
+          "count": 744
+        },
+        {
+          "id": "https://ror.org/02feahw73",
+          "name": "Centre National de la Recherche Scientifique",
+          "count": 490
+        },
+        {
+          "id": "https://ror.org/05qrfxd25",
+          "name": "Russian Academy of Sciences",
+          "count": 310
+        }
+      ]
+    },
+    {
+      "discipline": "Engineering",
+      "pub_institution_links": 113410,
+      "raw_D2": 99.62,
+      "nongov_ror_D2": 97.61,
+      "nongov_shrink_pct": 2.02,
+      "naive_root_D2": 89.8,
+      "naive_shrink_pct": 9.86,
+      "fund_D2": 15.77,
+      "fund_top10_share": 0.4376,
+      "top_collapsed_institutions": [
+        {
+          "id": "https://ror.org/055n47h92",
+          "name": "National Institutes of Natural Sciences",
+          "count": 10846
+        },
+        {
+          "id": "https://ror.org/034t30j35",
+          "name": "Chinese Academy of Sciences",
+          "count": 1237
+        },
+        {
+          "id": "https://ror.org/00pjdza24",
+          "name": "University of California System",
+          "count": 929
+        }
+      ]
+    },
+    {
+      "discipline": "Social Sciences",
+      "pub_institution_links": 60452,
+      "raw_D2": 1108.36,
+      "nongov_ror_D2": 612.17,
+      "nongov_shrink_pct": 44.77,
+      "naive_root_D2": 579.73,
+      "naive_shrink_pct": 47.69,
+      "fund_D2": 65.42,
+      "fund_top10_share": 0.3242,
+      "top_collapsed_institutions": [
+        {
+          "id": "https://ror.org/04cw6st05",
+          "name": "University of London",
+          "count": 1065
+        },
+        {
+          "id": "https://ror.org/00pjdza24",
+          "name": "University of California System",
+          "count": 844
+        },
+        {
+          "id": "https://ror.org/05sqd3t97",
+          "name": "State University System of Florida",
+          "count": 503
+        }
+      ]
+    },
+    {
+      "discipline": "Environmental Science",
+      "pub_institution_links": 51219,
+      "raw_D2": 952.05,
+      "nongov_ror_D2": 763.27,
+      "nongov_shrink_pct": 19.83,
+      "naive_root_D2": 321.61,
+      "naive_shrink_pct": 66.22,
+      "fund_D2": 34.71,
+      "fund_top10_share": 0.356,
+      "top_collapsed_institutions": [
+        {
+          "id": "https://ror.org/034t30j35",
+          "name": "Chinese Academy of Sciences",
+          "count": 769
+        },
+        {
+          "id": "https://ror.org/00pjdza24",
+          "name": "University of California System",
+          "count": 601
+        },
+        {
+          "id": "https://ror.org/02feahw73",
+          "name": "Centre National de la Recherche Scientifique",
+          "count": 555
+        }
+      ]
+    }
+  ],
+  "campaign_n_discoveries": [
+    {
+      "discovery_id": "N1_retracted_primary_studies_in_meta_analyses",
+      "title": "Retracted Primary Studies Persisting in Published Systematic Reviews / Meta-Analyses",
+      "empirical_result": {
+        "total_retracted_primary_citations_detected": 1,
+        "cited_in_or_after_retraction_year": 1,
+        "cases": [
+          {
+            "topic_id": "I4_intermittent_fasting_cardiometabolic",
+            "review_pmcid": "PMC10865403",
+            "review_doi": "10.1016/j.isci.2024.109000",
+            "review_year": 2024,
+            "review_extraction_mode": "results_section_bibr_xrefs",
+            "cited_retracted_doi": "10.1016/s0140-6736(21)01640-8",
+            "cited_study_title": "Pharmacotherapy for adults with overweight and obesity: a systematic review and network meta-analysis of randomised cont",
+            "notice_year": 2024,
+            "notice_type": "Retraction",
+            "reason_category": "methodological_or_data_reliability",
+            "cited_after_retraction": true
+          }
+        ]
+      },
+      "status": "POSITIVE_EMPIRICAL_DISCOVERY"
+    },
+    {
+      "discovery_id": "N2_secondary_biobank_vs_multicohort_asymmetry",
+      "title": "Extreme Apparent Evidence Inflation Asymmetry: Biobank/NHANES Reanalysis vs. Multi-Cohort Epidemiology",
+      "empirical_result": {
+        "H1_MR_I2": 14.418,
+        "H1_MR_D2": 4.855,
+        "H2_NHANES_I2": 45.727,
+        "H2_NHANES_D2": 1.3559,
+        "H5_Control_I2": 9.372,
+        "H5_Control_D2": 5.3349,
+        "H1_single_origin_share_2022_plus": 0.0,
+        "H2_single_origin_share_2022_plus": 0.7209
+      },
+      "status": "POSITIVE_EMPIRICAL_DISCOVERY"
+    },
+    {
+      "discovery_id": "N3_ai_benchmark_spof_asymmetry",
+      "title": "Cross-Subfield AI Evaluation Benchmark Concentration & Top-3 Counterfactual Collapse",
+      "empirical_result": {
+        "subfields": [
+          {
+            "subfield_id": "J1_llm_reasoning_eval",
+            "label": "LLM Reasoning & General Evaluation",
+            "benchmark_D2": 3.2061,
+            "inflation_I2": 45.226,
+            "top1_benchmark_collapse": 0.3724,
+            "top3_benchmark_collapse": 0.6828,
+            "model_family_D2": 1.7422
+          },
+          {
+            "subfield_id": "J2_code_and_agent_benchmarks",
+            "label": "Code Generation & Software Agent Benchmarks",
+            "benchmark_D2": 2.5921,
+            "inflation_I2": 53.625,
+            "top1_benchmark_collapse": 0.5683,
+            "top3_benchmark_collapse": 0.8129,
+            "model_family_D2": 1.6104
+          },
+          {
+            "subfield_id": "J3_computer_vision_benchmarks",
+            "label": "Computer Vision Benchmarks",
+            "benchmark_D2": 2.7159,
+            "inflation_I2": 51.18,
+            "top1_benchmark_collapse": 0.446,
+            "top3_benchmark_collapse": 0.9065,
+            "model_family_D2": 1.7684
+          },
+          {
+            "subfield_id": "J4_clinical_medical_ai",
+            "label": "Clinical & Medical AI Evaluation",
+            "benchmark_D2": 5.106,
+            "inflation_I2": 26.048,
+            "top1_benchmark_collapse": 0.2556,
+            "top3_benchmark_collapse": 0.6541,
+            "model_family_D2": 5.4529
+          }
+        ]
+      },
+      "status": "POSITIVE_EMPIRICAL_DISCOVERY"
+    },
+    {
+      "discovery_id": "N4_ror_parent_lineage_diversity_shrinkage",
+      "title": "Nominal Institutional Diversity Shrinks Measurably Under ROR Parent-Organization Collapse",
+      "empirical_result": {
+        "largest_shrinkage_discipline": "Social Sciences",
+        "raw_D2": 1108.36,
+        "ror_collapsed_D2": 612.17,
+        "shrinkage_pct": 44.77
+      },
+      "status": "POSITIVE_EMPIRICAL_DISCOVERY"
+    }
+  ],
+  "counterfactual_datasets": [
+    {
+      "dataset_id": "H1_mendelian_randomization",
+      "label": "Cohort: Two-Sample Mendelian Randomization",
+      "ranked_origins": [
+        {
+          "origin_id": "cohort:uk_biobank",
+          "count": 63
+        },
+        {
+          "origin_id": "cohort:finngen",
+          "count": 57
+        },
+        {
+          "origin_id": "iv:ieu_opengwas",
+          "count": 55
+        },
+        {
+          "origin_id": "iv:gwas_catalog",
+          "count": 35
+        },
+        {
+          "origin_id": "cohort:cardiogram",
+          "count": 7
+        },
+        {
+          "origin_id": "cohort:gtex",
+          "count": 5
+        },
+        {
+          "origin_id": "cohort:biobank_japan",
+          "count": 4
+        },
+        {
+          "origin_id": "cohort:pgc",
+          "count": 3
+        },
+        {
+          "origin_id": "cohort:nhanes",
+          "count": 3
+        },
+        {
+          "origin_id": "cohort:tcga",
+          "count": 2
+        },
+        {
+          "origin_id": "cohort:giant",
+          "count": 2
+        },
+        {
+          "origin_id": "cohort:alspac",
+          "count": 2
+        }
+      ],
+      "paper_origins": [
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:biobank_japan",
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:gbd",
+          "cohort:gtex",
+          "cohort:pgc",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:eqtlgen",
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:cardiogram",
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:cardiogram",
+          "cohort:finngen",
+          "cohort:gtex",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:nhanes",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:biobank_japan",
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:nhanes",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:pgc",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog"
+        ],
+        [
+          "cohort:biobank_japan",
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:geo",
+          "cohort:gtex",
+          "cohort:tcga",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:cardiogram",
+          "cohort:finngen",
+          "cohort:mibiogen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:giant",
+          "cohort:pgc",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog"
+        ],
+        [
+          "cohort:cardiogram",
+          "cohort:ckb",
+          "cohort:finngen",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:biobank_japan",
+          "cohort:epic",
+          "cohort:finngen",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:decode",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:cardiogram",
+          "cohort:gtex",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog"
+        ],
+        [
+          "cohort:alspac",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:tcga",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:cardiogram",
+          "cohort:uk_biobank",
+          "iv:gwas_catalog"
+        ],
+        [
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:gtex",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:alspac",
+          "cohort:giant",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:cardiogram",
+          "cohort:nhanes",
+          "cohort:uk_biobank"
+        ]
+      ]
+    },
+    {
+      "dataset_id": "H2_nhanes_biomarker_epi",
+      "label": "Cohort: NHANES Cross-Sectional Biomarker Studies",
+      "ranked_origins": [
+        {
+          "origin_id": "cohort:nhanes",
+          "count": 62
+        },
+        {
+          "origin_id": "cohort:gbd",
+          "count": 4
+        },
+        {
+          "origin_id": "cohort:uk_biobank",
+          "count": 2
+        },
+        {
+          "origin_id": "cohort:mesa",
+          "count": 2
+        },
+        {
+          "origin_id": "cohort:whi",
+          "count": 2
+        },
+        {
+          "origin_id": "cohort:aric",
+          "count": 2
+        },
+        {
+          "origin_id": "cohort:charls",
+          "count": 1
+        },
+        {
+          "origin_id": "cohort:epic",
+          "count": 1
+        },
+        {
+          "origin_id": "iv:ieu_opengwas",
+          "count": 1
+        },
+        {
+          "origin_id": "cohort:nhs",
+          "count": 1
+        },
+        {
+          "origin_id": "cohort:finngen",
+          "count": 1
+        },
+        {
+          "origin_id": "cohort:seer",
+          "count": 1
+        }
+      ],
+      "paper_origins": [
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:mesa",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:gbd",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:charls",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:gbd",
+          "cohort:nhanes",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:epic",
+          "cohort:nhanes",
+          "cohort:whi"
+        ],
+        [
+          "cohort:nhanes",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:gbd",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes",
+          "cohort:whi"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes",
+          "cohort:nhs"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:finngen",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:gbd",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes",
+          "cohort:seer"
+        ],
+        [
+          "cohort:aric",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:mesa",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:aric",
+          "cohort:nhanes"
+        ]
+      ]
+    },
+    {
+      "dataset_id": "H3_tcga_prognostic_signatures",
+      "label": "Cohort: Cancer Transcriptomics & Prognostic Signatures",
+      "ranked_origins": [
+        {
+          "origin_id": "cohort:geo",
+          "count": 56
+        },
+        {
+          "origin_id": "cohort:tcga",
+          "count": 56
+        },
+        {
+          "origin_id": "cohort:gtex",
+          "count": 5
+        },
+        {
+          "origin_id": "cohort:cbioportal",
+          "count": 5
+        },
+        {
+          "origin_id": "cohort:uk_biobank",
+          "count": 1
+        },
+        {
+          "origin_id": "iv:ieu_opengwas",
+          "count": 1
+        },
+        {
+          "origin_id": "cohort:icgc",
+          "count": 1
+        }
+      ],
+      "paper_origins": [
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:gtex",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:cbioportal",
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:gtex",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:cbioportal",
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:cbioportal",
+          "cohort:geo",
+          "cohort:tcga",
+          "cohort:uk_biobank",
+          "iv:ieu_opengwas"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:gtex",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:cbioportal",
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:cbioportal",
+          "cohort:geo",
+          "cohort:gtex",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:icgc",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:gtex",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ],
+        [
+          "cohort:geo",
+          "cohort:tcga"
+        ]
+      ]
+    },
+    {
+      "dataset_id": "H4_icu_clinical_ml",
+      "label": "Cohort: Critical Care Clinical ML / Sepsis Prediction",
+      "ranked_origins": [
+        {
+          "origin_id": "cohort:eicu",
+          "count": 26
+        },
+        {
+          "origin_id": "cohort:mimic_iv",
+          "count": 26
+        },
+        {
+          "origin_id": "cohort:mimic_iii",
+          "count": 25
+        },
+        {
+          "origin_id": "cohort:physionet",
+          "count": 22
+        },
+        {
+          "origin_id": "cohort:gbd",
+          "count": 2
+        }
+      ],
+      "paper_origins": [
+        [
+          "cohort:eicu",
+          "cohort:gbd",
+          "cohort:mimic_iii",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:mimic_iii",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii"
+        ],
+        [
+          "cohort:mimic_iii",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:mimic_iii"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:mimic_iii"
+        ],
+        [
+          "cohort:mimic_iii",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:physionet"
+        ],
+        [
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:gbd",
+          "cohort:mimic_iv"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iv",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:mimic_iii"
+        ],
+        [
+          "cohort:mimic_iii"
+        ],
+        [
+          "cohort:mimic_iii",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:mimic_iii",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:eicu",
+          "cohort:mimic_iii"
+        ],
+        [
+          "cohort:mimic_iii",
+          "cohort:physionet"
+        ],
+        [
+          "cohort:mimic_iii"
+        ]
+      ]
+    },
+    {
+      "dataset_id": "H5_multi_cohort_aging_cvd_control",
+      "label": "Cohort: Multi-Cohort Aging & Cardiovascular Epidemiology (Comparator)",
+      "ranked_origins": [
+        {
+          "origin_id": "cohort:charls",
+          "count": 31
+        },
+        {
+          "origin_id": "cohort:elsa",
+          "count": 29
+        },
+        {
+          "origin_id": "cohort:hrs",
+          "count": 26
+        },
+        {
+          "origin_id": "cohort:share",
+          "count": 11
+        },
+        {
+          "origin_id": "cohort:gbd",
+          "count": 7
+        },
+        {
+          "origin_id": "cohort:nhanes",
+          "count": 6
+        },
+        {
+          "origin_id": "cohort:uk_biobank",
+          "count": 5
+        },
+        {
+          "origin_id": "cohort:rotterdam",
+          "count": 2
+        },
+        {
+          "origin_id": "cohort:framingham",
+          "count": 2
+        },
+        {
+          "origin_id": "cohort:knhanes",
+          "count": 1
+        },
+        {
+          "origin_id": "cohort:clhls",
+          "count": 1
+        },
+        {
+          "origin_id": "cohort:aric",
+          "count": 1
+        }
+      ],
+      "paper_origins": [
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs",
+          "cohort:rotterdam",
+          "cohort:share"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs",
+          "cohort:share"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs",
+          "cohort:share"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:elsa",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls",
+          "cohort:gbd",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs",
+          "cohort:share",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:elsa",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:gbd"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:gbd",
+          "cohort:share"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa"
+        ],
+        [
+          "cohort:charls",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:knhanes",
+          "cohort:nhanes",
+          "cohort:share",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs",
+          "cohort:share"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa"
+        ],
+        [
+          "cohort:elsa",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:hrs"
+        ],
+        [
+          "cohort:elsa",
+          "cohort:gbd"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs",
+          "cohort:share"
+        ],
+        [
+          "cohort:elsa"
+        ],
+        [
+          "cohort:charls"
+        ],
+        [
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs",
+          "cohort:share"
+        ],
+        [
+          "cohort:hrs",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:framingham"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa"
+        ],
+        [
+          "cohort:charls",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:hrs",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:charls",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:elsa",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:hrs"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs",
+          "cohort:share"
+        ],
+        [
+          "cohort:charls"
+        ],
+        [
+          "cohort:charls",
+          "cohort:elsa",
+          "cohort:hrs",
+          "cohort:share"
+        ],
+        [
+          "cohort:charls",
+          "cohort:gbd",
+          "cohort:uk_biobank"
+        ],
+        [
+          "cohort:charls",
+          "cohort:gbd",
+          "cohort:hrs"
+        ],
+        [
+          "cohort:hrs"
+        ],
+        [
+          "cohort:elsa"
+        ],
+        [
+          "cohort:elsa"
+        ],
+        [
+          "cohort:charls",
+          "cohort:clhls"
+        ],
+        [
+          "cohort:rotterdam"
+        ],
+        [
+          "cohort:elsa",
+          "cohort:gbd"
+        ],
+        [
+          "cohort:charls"
+        ],
+        [
+          "cohort:aric",
+          "cohort:nhanes"
+        ],
+        [
+          "cohort:framingham",
+          "cohort:nhanes"
+        ]
+      ]
+    },
+    {
+      "dataset_id": "J1_llm_reasoning_eval",
+      "label": "AI Benchmarks: LLM Reasoning & General Evaluation",
+      "ranked_origins": [
+        {
+          "origin_id": "bench:gsm8k",
+          "count": 84
+        },
+        {
+          "origin_id": "bench:mmlu",
+          "count": 62
+        },
+        {
+          "origin_id": "bench:humaneval",
+          "count": 12
+        },
+        {
+          "origin_id": "bench:hellaswag",
+          "count": 8
+        },
+        {
+          "origin_id": "bench:gpqa",
+          "count": 8
+        },
+        {
+          "origin_id": "bench:math",
+          "count": 8
+        },
+        {
+          "origin_id": "bench:bigbench",
+          "count": 7
+        },
+        {
+          "origin_id": "bench:truthfulqa",
+          "count": 4
+        },
+        {
+          "origin_id": "bench:medqa",
+          "count": 3
+        },
+        {
+          "origin_id": "bench:mbpp",
+          "count": 3
+        },
+        {
+          "origin_id": "bench:mt_bench",
+          "count": 3
+        },
+        {
+          "origin_id": "bench:arc",
+          "count": 3
+        }
+      ],
+      "paper_origins": [
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:bigbench",
+          "bench:gsm8k",
+          "bench:hellaswag"
+        ],
+        [
+          "bench:hellaswag",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gpqa",
+          "bench:livecodebench",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:math"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:medqa",
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gpqa",
+          "bench:math"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:truthfulqa"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:medqa",
+          "bench:mmlu"
+        ],
+        [
+          "bench:truthfulqa"
+        ],
+        [
+          "bench:hellaswag"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:math"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:math",
+          "bench:mt_bench"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mbpp",
+          "bench:mmlu"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:arc",
+          "bench:gsm8k",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gpqa"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:truthfulqa"
+        ],
+        [
+          "bench:bigbench",
+          "bench:gpqa",
+          "bench:mmlu"
+        ],
+        [
+          "bench:hellaswag"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:medqa",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:hellaswag",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:vqa"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:math",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:math",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:squad",
+          "bench:truthfulqa"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gpqa"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:arc",
+          "bench:gsm8k",
+          "bench:mmlu",
+          "bench:squad"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:livecodebench",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:math"
+        ],
+        [
+          "bench:gpqa",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:vqa"
+        ],
+        [
+          "bench:bigbench"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mt_bench"
+        ],
+        [
+          "bench:bigbench"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:bigbench"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu",
+          "bench:vqa"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:math"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mmlu"
+        ],
+        [
+          "bench:bigbench",
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mt_bench"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:bigbench"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:hellaswag",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gpqa",
+          "bench:gsm8k"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:hellaswag",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:mmlu"
+        ],
+        [
+          "bench:gpqa",
+          "bench:mmlu"
+        ],
+        [
+          "bench:arc",
+          "bench:hellaswag",
+          "bench:mmlu"
+        ]
+      ]
+    },
+    {
+      "dataset_id": "J2_code_and_agent_benchmarks",
+      "label": "AI Benchmarks: Code Generation & Software Agent Benchmarks",
+      "ranked_origins": [
+        {
+          "origin_id": "bench:swe_bench",
+          "count": 82
+        },
+        {
+          "origin_id": "bench:humaneval",
+          "count": 36
+        },
+        {
+          "origin_id": "bench:livecodebench",
+          "count": 22
+        },
+        {
+          "origin_id": "bench:mbpp",
+          "count": 15
+        },
+        {
+          "origin_id": "bench:gsm8k",
+          "count": 12
+        },
+        {
+          "origin_id": "bench:mmlu",
+          "count": 5
+        },
+        {
+          "origin_id": "bench:math",
+          "count": 4
+        },
+        {
+          "origin_id": "bench:gpqa",
+          "count": 1
+        },
+        {
+          "origin_id": "bench:mt_bench",
+          "count": 1
+        }
+      ],
+      "paper_origins": [
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval",
+          "bench:livecodebench"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:mbpp"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:mbpp"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval",
+          "bench:livecodebench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:livecodebench",
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval",
+          "bench:livecodebench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:gpqa",
+          "bench:livecodebench",
+          "bench:mmlu"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:math"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:math"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mbpp",
+          "bench:mmlu"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mmlu"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:mbpp"
+        ],
+        [
+          "bench:humaneval",
+          "bench:mt_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:livecodebench",
+          "bench:swe_bench"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:math",
+          "bench:mmlu"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:math",
+          "bench:swe_bench"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:mbpp"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mmlu"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:livecodebench"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:humaneval",
+          "bench:mbpp"
+        ],
+        [
+          "bench:swe_bench"
+        ],
+        [
+          "bench:humaneval"
+        ],
+        [
+          "bench:livecodebench"
+        ]
+      ]
+    },
+    {
+      "dataset_id": "J3_computer_vision_benchmarks",
+      "label": "AI Benchmarks: Computer Vision Benchmarks",
+      "ranked_origins": [
+        {
+          "origin_id": "bench:imagenet",
+          "count": 81
+        },
+        {
+          "origin_id": "bench:coco",
+          "count": 46
+        },
+        {
+          "origin_id": "bench:cifar",
+          "count": 25
+        },
+        {
+          "origin_id": "bench:cityscapes",
+          "count": 9
+        },
+        {
+          "origin_id": "bench:ade20k",
+          "count": 5
+        }
+      ],
+      "paper_origins": [
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:cityscapes"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cityscapes"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:cityscapes"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cityscapes"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:cityscapes"
+        ],
+        [
+          "bench:coco",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cityscapes",
+          "bench:coco"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar",
+          "bench:cityscapes",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:ade20k",
+          "bench:cityscapes",
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:ade20k",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar",
+          "bench:coco",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco",
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:cityscapes"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:ade20k",
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:ade20k",
+          "bench:coco",
+          "bench:imagenet"
+        ],
+        [
+          "bench:cifar"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:ade20k",
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:coco"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:coco"
+        ]
+      ]
+    },
+    {
+      "dataset_id": "J4_clinical_medical_ai",
+      "label": "AI Benchmarks: Clinical & Medical AI Evaluation",
+      "ranked_origins": [
+        {
+          "origin_id": "bench:medqa",
+          "count": 39
+        },
+        {
+          "origin_id": "bench:mimic_cxr",
+          "count": 33
+        },
+        {
+          "origin_id": "bench:brats",
+          "count": 30
+        },
+        {
+          "origin_id": "bench:chexpert",
+          "count": 22
+        },
+        {
+          "origin_id": "bench:isic",
+          "count": 16
+        },
+        {
+          "origin_id": "bench:chestxray14",
+          "count": 4
+        },
+        {
+          "origin_id": "bench:mmlu",
+          "count": 3
+        },
+        {
+          "origin_id": "bench:cifar",
+          "count": 2
+        },
+        {
+          "origin_id": "bench:imagenet",
+          "count": 2
+        },
+        {
+          "origin_id": "bench:coco",
+          "count": 2
+        },
+        {
+          "origin_id": "bench:gsm8k",
+          "count": 2
+        },
+        {
+          "origin_id": "bench:cityscapes",
+          "count": 1
+        }
+      ],
+      "paper_origins": [
+        [
+          "bench:chexpert",
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:cifar",
+          "bench:imagenet"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:chestxray14",
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa",
+          "bench:mmlu"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:cityscapes",
+          "bench:coco"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:chexpert",
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:chexpert",
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats",
+          "bench:chestxray14",
+          "bench:isic"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa",
+          "bench:mmlu"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:chexpert",
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:chexpert",
+          "bench:isic"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:chexpert",
+          "bench:cifar"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:medqa",
+          "bench:mmlu"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:chexpert",
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:chestxray14",
+          "bench:chexpert"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:chexpert",
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:imagenet"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:chestxray14",
+          "bench:chexpert"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:chexpert",
+          "bench:coco",
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:chexpert",
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:gsm8k",
+          "bench:medqa"
+        ],
+        [
+          "bench:isic"
+        ],
+        [
+          "bench:chexpert"
+        ],
+        [
+          "bench:medqa"
+        ],
+        [
+          "bench:mimic_cxr"
+        ],
+        [
+          "bench:brats"
+        ],
+        [
+          "bench:gpqa",
+          "bench:medqa"
+        ]
+      ]
+    }
+  ],
+  "ledger_receipts": {
+    "Campaign_H_Shared_Cohort_Dependency": {
+      "format": "estcheck.aletheia.verification-receipt.v1",
+      "object_type": "episteme_campaign",
+      "object_id": "Campaign_H_Shared_Cohort_Dependency",
+      "ledger_id": "a61766f86ab58c2b734c5378d04cae8d2b834fe3be176056b2a2a2c88c0c1deb",
+      "record_seq": 1,
+      "record_id": "0f89303662f343d7a15aef2cd31dc64a",
+      "record_hash": "128a24b269a18afa99433ca6cd39d1a7233863ab89efabbf286c28537d1d8c38",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "signature_version": 2,
+      "key_id": "60554d81e0b94b56",
+      "merkle_root_rfc6962": "10b2c7e1b94bc3752507985b0f760e42285af8a6b37c671bc3576d92ba418c7d",
+      "tree_size": 1,
+      "content_sha256": "174afa4479e1dd7c81a9b57ec02a597f1a928e13b34516032138cfd12bee6b06",
+      "committed_at": "2026-12-25T00:40:02Z",
+      "verification_command": "estcheck --db episteme_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+    },
+    "Campaign_I_Meta_Analysis_Overlap": {
+      "format": "estcheck.aletheia.verification-receipt.v1",
+      "object_type": "episteme_campaign",
+      "object_id": "Campaign_I_Meta_Analysis_Overlap",
+      "ledger_id": "a61766f86ab58c2b734c5378d04cae8d2b834fe3be176056b2a2a2c88c0c1deb",
+      "record_seq": 2,
+      "record_id": "11450e7c0e204535a6c894cd2f2116ee",
+      "record_hash": "83b7c6e45b078ad32312152a9cf0652a2e674e05411613255e7371ea25051328",
+      "prev_hash": "128a24b269a18afa99433ca6cd39d1a7233863ab89efabbf286c28537d1d8c38",
+      "signature_version": 2,
+      "key_id": "60554d81e0b94b56",
+      "merkle_root_rfc6962": "7e2d5ed828972c3c8619dacbb6fba86968225ae48ab0de173da0a7f813f56d4c",
+      "tree_size": 2,
+      "content_sha256": "ee55fdaa8e6e74e1d279129ee8469e68c2814389b5f37821ef4005d14ebdd140",
+      "committed_at": "2026-12-25T00:40:02Z",
+      "verification_command": "estcheck --db episteme_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+    },
+    "Campaign_J_AI_Benchmark_Dependency": {
+      "format": "estcheck.aletheia.verification-receipt.v1",
+      "object_type": "episteme_campaign",
+      "object_id": "Campaign_J_AI_Benchmark_Dependency",
+      "ledger_id": "a61766f86ab58c2b734c5378d04cae8d2b834fe3be176056b2a2a2c88c0c1deb",
+      "record_seq": 3,
+      "record_id": "a5d9475ca9294e51ab04ad7d2869dd9f",
+      "record_hash": "03f3bb2a9544e64f2c225930c962b5a839e1a7fa8b3474805aece925f58ace11",
+      "prev_hash": "83b7c6e45b078ad32312152a9cf0652a2e674e05411613255e7371ea25051328",
+      "signature_version": 2,
+      "key_id": "60554d81e0b94b56",
+      "merkle_root_rfc6962": "67a248e839c9daad5d059de3881c87078e31d6f9c54b30aef88df89bf5417554",
+      "tree_size": 3,
+      "content_sha256": "672f1f70dc89d8749a81e712e2d6a73607572a7126c933a2779f02e276ffb982",
+      "committed_at": "2026-12-25T00:40:02Z",
+      "verification_command": "estcheck --db episteme_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+    },
+    "Campaign_K_Foundational_Citation_Fragility": {
+      "format": "estcheck.aletheia.verification-receipt.v1",
+      "object_type": "episteme_campaign",
+      "object_id": "Campaign_K_Foundational_Citation_Fragility",
+      "ledger_id": "a61766f86ab58c2b734c5378d04cae8d2b834fe3be176056b2a2a2c88c0c1deb",
+      "record_seq": 4,
+      "record_id": "1e07226e0f954282a8f3f4c1c5249b37",
+      "record_hash": "f92235140cc67d9a73a88d0121564e47313c6874849bf8b7dcffeae42e5b665f",
+      "prev_hash": "03f3bb2a9544e64f2c225930c962b5a839e1a7fa8b3474805aece925f58ace11",
+      "signature_version": 2,
+      "key_id": "60554d81e0b94b56",
+      "merkle_root_rfc6962": "8114e62135cf1d55a9eeab80f811c1a849fe9bc37e3f0c4e5da2581f155f7f01",
+      "tree_size": 4,
+      "content_sha256": "e4b20ba165829c20b23dd05284e46642b4a5d347f77937355899ed002619dbd2",
+      "committed_at": "2026-12-25T00:40:02Z",
+      "verification_command": "estcheck --db episteme_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+    },
+    "Campaign_L_Temporal_Integrity_Propagation": {
+      "format": "estcheck.aletheia.verification-receipt.v1",
+      "object_type": "episteme_campaign",
+      "object_id": "Campaign_L_Temporal_Integrity_Propagation",
+      "ledger_id": "a61766f86ab58c2b734c5378d04cae8d2b834fe3be176056b2a2a2c88c0c1deb",
+      "record_seq": 5,
+      "record_id": "d28f64d20f3b4c5eb8bb9a89b5a288b8",
+      "record_hash": "0b42406573507802e4411b826d4f8aa7fdba4e57f19eaabb2562bb2a137d59db",
+      "prev_hash": "f92235140cc67d9a73a88d0121564e47313c6874849bf8b7dcffeae42e5b665f",
+      "signature_version": 2,
+      "key_id": "60554d81e0b94b56",
+      "merkle_root_rfc6962": "71af76aeb380516fba43347c6fa833396985f7d6d3c45f4695fe9b9759a70b2b",
+      "tree_size": 5,
+      "content_sha256": "5ad081ebe08fe5fba63f82112775388383df639ba689bc9d6da074a0f6645db6",
+      "committed_at": "2026-12-25T00:40:02Z",
+      "verification_command": "estcheck --db episteme_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+    },
+    "Campaign_M_Institutional_and_Methodological_Concentration": {
+      "format": "estcheck.aletheia.verification-receipt.v1",
+      "object_type": "episteme_campaign",
+      "object_id": "Campaign_M_Institutional_and_Methodological_Concentration",
+      "ledger_id": "a61766f86ab58c2b734c5378d04cae8d2b834fe3be176056b2a2a2c88c0c1deb",
+      "record_seq": 6,
+      "record_id": "ea0d972332874b11a282447d2d9e69d6",
+      "record_hash": "45eff935d2e5fea46f3e25baf5c48ec6c9e2f111ab02df196d1ea673f0d753e6",
+      "prev_hash": "0b42406573507802e4411b826d4f8aa7fdba4e57f19eaabb2562bb2a137d59db",
+      "signature_version": 2,
+      "key_id": "60554d81e0b94b56",
+      "merkle_root_rfc6962": "62683a0727d95d587229c66d9778c3c1de86be986d23e990c6f51d777c0b6588",
+      "tree_size": 6,
+      "content_sha256": "4391c2c673bc63ba8d79c45dd01d06798de38a14be524ce4b2d0b6a63e2922ae",
+      "committed_at": "2026-12-25T00:40:02Z",
+      "verification_command": "estcheck --db episteme_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+    },
+    "Campaign_N_Unexpected_Structural_Discoveries": {
+      "format": "estcheck.aletheia.verification-receipt.v1",
+      "object_type": "episteme_campaign",
+      "object_id": "Campaign_N_Unexpected_Structural_Discoveries",
+      "ledger_id": "a61766f86ab58c2b734c5378d04cae8d2b834fe3be176056b2a2a2c88c0c1deb",
+      "record_seq": 7,
+      "record_id": "beee539fc56240d4b0befd14c7361489",
+      "record_hash": "176138c12390ca9a1488cd966924ab20adbfb508816bc666bbf5d424571974b0",
+      "prev_hash": "45eff935d2e5fea46f3e25baf5c48ec6c9e2f111ab02df196d1ea673f0d753e6",
+      "signature_version": 2,
+      "key_id": "60554d81e0b94b56",
+      "merkle_root_rfc6962": "db108cf27bd09edcd1b2dd0de36b9b801dc87b3541f16b779660bb62c65b9a95",
+      "tree_size": 7,
+      "content_sha256": "2c984aac72e7d36f144e9585204bd37cbb77014fff5dbd150f35678a5e285a5c",
+      "committed_at": "2026-12-25T00:40:02Z",
+      "verification_command": "estcheck --db episteme_ledger.db export --out export.json && estcheck-verify export.json --public-key <pinned_public_key.pem>"
+    }
+  }
+}

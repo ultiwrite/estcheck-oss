@@ -311,7 +311,7 @@ def commit_batch_to_estcheck_ledger(
         "content_sha256": canonical_payload["content_sha256"],
         "committed_at": rec.get("observed_at"),
         "verification_command": (
-            f"estcheck --db {db_path} export --out export.json && "
+            f"estcheck --db {db_path.name} export --out export.json && "
             f"estcheck-verify export.json --public-key <pinned_public_key.pem>"
         ),
     }

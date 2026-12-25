@@ -54,10 +54,56 @@ def main(argv: list[str] | None = None) -> int:
     p_clist = sub.add_parser("corrections", help="List authoritative public corrections")
     p_clist.add_argument("--db", required=True)
 
+    sub.add_parser("episteme-schema", help="Print Project EPISTEME typed evidence-dependency schema JSON")
+
+    p_ev = sub.add_parser("episteme-validate", help="Run Project EPISTEME Tier 1 holdout, Tier 4 adjudicated, and sensitivity benchmarks")
+    p_ev.add_argument("--seed", type=int, default=20261224)
+    p_ev.add_argument("--out", help="Optional path to write JSON validation receipt")
+
+    p_lk = sub.add_parser("episteme-leakage-audit", help="Run 5-vector temporal leakage audit on a DuckDB snapshot")
+    p_lk.add_argument("--db", required=True)
+    p_lk.add_argument("--as-of-year", type=int, default=2020)
+    p_lk.add_argument("--out", help="Optional path to write JSON audit receipt")
+
     args = parser.parse_args(argv)
 
     if args.cmd == "schema":
         print(json.dumps(export_schema_spec(), indent=2))
+        return 0
+
+    if args.cmd == "episteme-schema":
+        from estcheck.aletheia.episteme.graph import export_dependency_schema
+
+        print(json.dumps(export_dependency_schema(), indent=2))
+        return 0
+
+    if args.cmd == "episteme-validate":
+        from estcheck.aletheia.episteme.validation import (
+            run_sensitivity_suite,
+            run_tier1_holdout_validation,
+            run_tier4_adjudicated_benchmarks,
+        )
+
+        res = {
+            "tier1_holdout": run_tier1_holdout_validation(seed=args.seed),
+            "tier4_adjudicated": run_tier4_adjudicated_benchmarks(),
+            "sensitivity": run_sensitivity_suite(seed=args.seed),
+        }
+        txt = json.dumps(res, indent=2)
+        if args.out:
+            Path(args.out).write_text(txt + "\n", encoding="utf-8")
+        print(txt)
+        return 0
+
+    if args.cmd == "episteme-leakage-audit":
+        from estcheck.aletheia.episteme.validation import run_temporal_leakage_audit
+
+        with AletheiaStore(args.db) as store:
+            res = run_temporal_leakage_audit(store, as_of_year=args.as_of_year)
+        txt = json.dumps(res, indent=2)
+        if args.out:
+            Path(args.out).write_text(txt + "\n", encoding="utf-8")
+        print(txt)
         return 0
 
     if args.cmd == "validate-benchmark":

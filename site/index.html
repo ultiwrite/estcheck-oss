@@ -30,18 +30,17 @@
   <circle cx="14" cy="14" r="1.5" fill="#141513"/>
 </svg>
           <span>EstCheck</span>
-          <span class="ec-brand-tag">v0.5.0</span>
+          <span class="ec-brand-tag">v0.6.0</span>
         </a>
         <ul class="ec-nav-links">
-          <li><a href="/explorer.html" class="">Explorer</a></li>
-          <li><a href="/investigations.html" class="">Investigations</a></li>
-          <li><a href="/researchers.html" class="">Researchers</a></li>
-          <li><a href="/institutions.html" class="">Institutions</a></li>
-          <li><a href="/methods.html" class="">Methods</a></li>
-          <li><a href="/research.html" class="">Research</a></li>
-          <li><a href="/data.html" class="">Data</a></li>
-          <li><a href="/corrections.html" class="">Corrections</a></li>
-          <li><a href="/funding.html" class="">Funding</a></li>
+          <li><a href="/episteme.html">Episteme</a></li>
+          <li><a href="/explorer.html">Explorer</a></li>
+          <li><a href="/investigations.html">Investigations</a></li>
+          <li><a href="/methods.html">Methods</a></li>
+          <li><a href="/research.html">Research</a></li>
+          <li><a href="/data.html">Data</a></li>
+          <li><a href="/corrections.html">Corrections</a></li>
+          <li><a href="/funding.html">Funding</a></li>
         </ul>
         <div class="ec-nav-actions">
           <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
@@ -51,21 +50,22 @@
     </div>
     <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
       <ul>
-        <li><a href="/explorer.html" class="">Explorer</a></li>
-        <li><a href="/investigations.html" class="">Investigations</a></li>
-        <li><a href="/researchers.html" class="">Researchers</a></li>
-        <li><a href="/institutions.html" class="">Institutions</a></li>
-        <li><a href="/methods.html" class="">Methods</a></li>
-        <li><a href="/research.html" class="">Research</a></li>
-        <li><a href="/data.html" class="">Data</a></li>
-        <li><a href="/corrections.html" class="">Corrections</a></li>
-        <li><a href="/funding.html" class="">Funding</a></li>
-        <li><a href="/verify.html" class="">Verify Ledger</a></li>
-        <li><a href="/open-source.html" class="">Open Source</a></li>
-        <li><a href="/developers.html" class="">Developers & CLI</a></li>
-        <li><a href="/protocol.html" class="">Protocol</a></li>
-        <li><a href="/docs.html" class="">Documentation</a></li>
-        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.5.0) →</a></li>
+        <li><a href="/episteme.html">Project EPISTEME</a></li>
+        <li><a href="/explorer.html">Explorer</a></li>
+        <li><a href="/investigations.html">Investigations</a></li>
+        <li><a href="/researchers.html">Researchers</a></li>
+        <li><a href="/institutions.html">Institutions</a></li>
+        <li><a href="/methods.html">Methods</a></li>
+        <li><a href="/research.html">Research</a></li>
+        <li><a href="/data.html">Data</a></li>
+        <li><a href="/corrections.html">Corrections</a></li>
+        <li><a href="/funding.html">Funding</a></li>
+        <li><a href="/verify.html">Verify Ledger</a></li>
+        <li><a href="/open-source.html">Open Source</a></li>
+        <li><a href="/developers.html">Developers &amp; CLI</a></li>
+        <li><a href="/protocol.html">Protocol</a></li>
+        <li><a href="/docs.html">Documentation</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.6.0) →</a></li>
       </ul>
     </div>
   </header>
@@ -117,6 +117,42 @@
           </div>
           <div data-home-status style="margin-top:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3)">
             Live metrics loaded dynamically from <code>/data/corpus_census.json</code> · Snapshot sources: OpenAlex CC0 S3 Parquet (2026-10-14), ROR v2.17 CC0, Crossref / Retraction Watch, ORCID Public API v3.0, NCBI PMC OA.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="ec-section" style="padding:36px 0;background:var(--surface-alt);border-bottom:1px solid var(--border)" data-home-episteme-banner>
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:18px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>New in v0.6.0 · Project EPISTEME (Campaigns H–N)</div>
+            <h2 style="margin-top:6px">Publication count is not independent evidence</h2>
+            <p>Project EPISTEME traces 300 PMC Open Access biomedical studies, 47 systematic reviews, 569 arXiv AI papers, and 223 unbiased retraction citations back to their underlying cohorts, clinical trials, and benchmarks—with live in-browser counterfactual SPOF removal and 5-tier validation.</p>
+          </div>
+          <a class="ec-btn ec-btn-primary" href="/episteme.html">Open EPISTEME Observatory →</a>
+        </div>
+        <div class="ec-rule-grid">
+          <div class="ec-rule-item">
+            <span class="ec-rule-num">CAMPAIGN H · BIOMEDICAL COHORTS</span>
+            <h3>45.7× inflation in NHANES</h3>
+            <p>62 PMC OA biomarker studies collapse to effective diversity <code>D2 = 1.36</code> (72.6% sole-origin collapse), vs. <code>D2 = 5.33</code> (9.4×) in multi-cohort aging studies.</p>
+          </div>
+          <div class="ec-rule-item">
+            <span class="ec-rule-num">CAMPAIGN I · META-ANALYSES</span>
+            <h3>75% trial SPOF &amp; retracted cite</h3>
+            <p><code>DAPA-HF</code> anchors 9/12 SGLT2 heart-failure reviews; <code>SUSTAIN-6</code> &amp; <code>PIONEER 6</code> anchor 8/11 GLP-1 reviews; caught a retracted 2022 Lancet synthesis inside a 2024 review.</p>
+          </div>
+          <div class="ec-rule-item">
+            <span class="ec-rule-num">CAMPAIGN J · AI BENCHMARKS</span>
+            <h3>53.6× inflation in Code Agents</h3>
+            <p><code>SWE-bench</code> alone drives 56.8% top-1 collapse (81.3% top-3); Vision hits 90.6% top-3 collapse, while Clinical AI reverses to <code>D2 = 5.11</code>.</p>
+          </div>
+          <div class="ec-rule-item">
+            <span class="ec-rule-num">CAMPAIGN L · RETRACTIONS</span>
+            <h3>93.1% uncritical post-notice</h3>
+            <p>Across 131 unbiased PubMed ELink post-retraction citations, 122 rely uncritically on retracted findings (median lag 4.0 years); only 1 (0.8%) acknowledges retraction.</p>
           </div>
         </div>
       </div>
@@ -284,6 +320,7 @@
           <h4>Scientific Observatory</h4>
           <ul>
             <li><a href="/">Observatory Home</a></li>
+            <li><a href="/episteme.html">Project EPISTEME (v0.6.0)</a></li>
             <li><a href="/explorer.html">Network Explorer</a></li>
             <li><a href="/investigations.html">Network Investigations</a></li>
             <li><a href="/researchers.html">Researcher Profiles</a></li>
