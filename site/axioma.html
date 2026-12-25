@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project AXIOMA — Scientific Evidence Independence &amp; EDX Standard | EstCheck</title>
+  <meta name="description" content="EstCheck v0.7.0 (Project AXIOMA): First-class scientific evidence independence engine, Evidence Dependency Exchange (EDX v0.1) open specification, pre-registered Campaigns O–T, and Phase VI falsification suite.">
+  <link rel="canonical" href="https://estcheck.com/axioma">
+  <meta property="og:title" content="Project AXIOMA — Scientific Evidence Independence &amp; EDX Standard | EstCheck">
+  <meta property="og:description" content="Measure how much independent scientific evidence actually exists beneath an apparently well-supported conclusion — with reproducible datasets, EDX v0.1 bundles, and offline WebCrypto verification.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estcheck.com/axioma">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/verifier.js" defer></script>
+  <script src="/assets/axioma-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+            <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+            <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+            <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+            <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+          </svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.7.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/axioma.html" class="active">Axioma</a></li>
+          <li><a href="/episteme.html">Episteme</a></li>
+          <li><a href="/explorer.html">Explorer</a></li>
+          <li><a href="/methods.html">Methods</a></li>
+          <li><a href="/research.html">Research</a></li>
+          <li><a href="/data.html">Data</a></li>
+          <li><a href="/corrections.html">Corrections</a></li>
+          <li><a href="/funding.html">Funding</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/axioma.html" class="active">Project AXIOMA (v0.7.0)</a></li>
+        <li><a href="/episteme.html">Project EPISTEME</a></li>
+        <li><a href="/explorer.html">Explorer</a></li>
+        <li><a href="/investigations.html">Investigations</a></li>
+        <li><a href="/researchers.html">Researchers</a></li>
+        <li><a href="/institutions.html">Institutions</a></li>
+        <li><a href="/methods.html">Methods</a></li>
+        <li><a href="/research.html">Research</a></li>
+        <li><a href="/data.html">Data</a></li>
+        <li><a href="/corrections.html">Corrections</a></li>
+        <li><a href="/funding.html">Funding</a></li>
+        <li><a href="/verify.html">Verify Ledger</a></li>
+        <li><a href="/open-source.html">Open Source</a></li>
+        <li><a href="/developers.html">Developers &amp; CLI</a></li>
+        <li><a href="/protocol.html">Protocol</a></li>
+        <li><a href="/docs.html">Documentation</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.7.0) →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" data-axioma-observatory>
+    <!-- Hero -->
+    <section class="ec-hero" style="padding-bottom:36px">
+      <div class="ec-wrap">
+        <div class="ec-hero-frame">
+          <span class="ec-crosshair tl" aria-hidden="true">+</span>
+          <span class="ec-crosshair tr" aria-hidden="true">+</span>
+          <span class="ec-crosshair bl" aria-hidden="true">+</span>
+          <span class="ec-crosshair br" aria-hidden="true">+</span>
+          <div class="ec-hero-grid">
+            <div class="ec-hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Project AXIOMA · EstCheck v0.7.0 · Evidence Independence Infrastructure</div>
+              <h1>How much independent evidence actually exists?</h1>
+            </div>
+            <div class="ec-hero-side">
+              <p class="lead">Project AXIOMA turns evidence independence into a first-class typed primitive — separating observed epistemic foundations from contextual ties, auditing v0.6.0 instruments mathematically, executing pre-registered Campaigns O–T (including falsified hypotheses), and defining the open <strong>EDX v0.1</strong> interchange standard.</p>
+              <div class="ec-hero-actions">
+                <a class="ec-btn ec-btn-primary" href="#edx-inspector">Inspect EDX v0.1 Bundle ↓</a>
+                <button type="button" class="ec-btn ec-btn-secondary" data-verify-axioma-ledger>Verify AXIOMA Ledger (WebCrypto)</button>
+              </div>
+            </div>
+          </div>
+          <div class="ec-obs-kpi-strip" data-ax-kpis aria-label="Project AXIOMA empirical metrics">
+            <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">…</span><span class="ec-obs-kpi-label">Loading live AXIOMA datasets</span></div>
+          </div>
+          <div data-verify-axioma-result></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Epistemic Status Taxonomy & Pre-Registered Hypothesis Ledger -->
+    <section class="ec-section" style="padding-top:24px">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:16px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Pre-Registered Hypothesis Ledger · Zero Cherry-Picking</div>
+            <h2 style="margin-top:6px">Campaigns O–T Outcomes: Supported Findings &amp; Falsified Hypotheses</h2>
+            <p style="max-width:72ch;margin-top:6px">Every hypothesis below was frozen prior to data execution. Negative and falsified outcomes are published permanently alongside supported findings, with explicit epistemic tier badges separating <strong>Validated</strong>, <strong>Negative Result</strong>, <strong>Exploratory</strong>, and <strong>Corrected</strong> claims.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px" aria-label="Epistemic classification legend">
+          <span class="al-tag" style="border-color:var(--accent);color:var(--accent)">VALIDATED — Pre-registered threshold met &amp; verified</span>
+          <span class="al-tag" style="border-color:var(--danger);color:var(--danger)">NEGATIVE RESULT — Pre-registered hypothesis falsified</span>
+          <span class="al-tag" style="border-color:var(--caution);color:var(--caution)">CORRECTED — Mathematical defect audited &amp; fixed</span>
+          <span class="al-tag">EXPLORATORY — Descriptive structural observation</span>
+        </div>
+
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Campaign</th>
+                <th>Pre-Registered Falsifiable Prediction</th>
+                <th>Observed Empirical Result</th>
+                <th>Epistemic Verdict</th>
+              </tr>
+            </thead>
+            <tbody data-ax-hypotheses-tbody>
+              <tr><td colspan="5" class="mono" style="color:var(--ink-3)">Loading /data/axioma_campaigns.json…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empirical Campaigns O-T Interactive Tabs -->
+    <section id="campaigns" class="ec-section" style="background:var(--surface-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:18px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Empirical Campaigns O–T · Live Public Data</div>
+            <h2 style="margin-top:6px">Inspect Supporting Datasets Across Six Domains</h2>
+          </div>
+        </div>
+
+        <div role="tablist" aria-label="AXIOMA Campaigns O through T" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+          <button type="button" role="tab" aria-selected="true" class="ec-btn ec-btn-secondary active" data-ax-tab="camp-o">Camp. O · AI Evals &amp; Judges</button>
+          <button type="button" role="tab" aria-selected="false" class="ec-btn ec-btn-secondary" data-ax-tab="camp-p">Camp. P · Clinical Meta-Analyses</button>
+          <button type="button" role="tab" aria-selected="false" class="ec-btn ec-btn-secondary" data-ax-tab="camp-q">Camp. Q · SPOF Perturbation</button>
+          <button type="button" role="tab" aria-selected="false" class="ec-btn ec-btn-secondary" data-ax-tab="camp-r">Camp. R · Retraction vs. Correction</button>
+          <button type="button" role="tab" aria-selected="false" class="ec-btn ec-btn-secondary" data-ax-tab="camp-s">Camp. S · Replication Independence</button>
+          <button type="button" role="tab" aria-selected="false" class="ec-btn ec-btn-secondary" data-ax-tab="camp-t">Camp. T · Cross-Disciplinary Map</button>
+        </div>
+
+        <div data-ax-panel="camp-o">
+          <div data-ax-o-summary style="margin-bottom:14px"></div>
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>AI Evaluation Subfield (arXiv CC0 Abstracts)</th>
+                  <th>Papers</th>
+                  <th>Bench D2 (Resolved)</th>
+                  <th>Judge D2 (Resolved)</th>
+                  <th>Kish N_eff (Comp.)</th>
+                  <th>Top-1 / Top-3 SPOF</th>
+                </tr>
+              </thead>
+              <tbody data-ax-o-tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div data-ax-panel="camp-p" style="display:none">
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);margin-bottom:16px;overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Fresh Clinical Synthesis Topic (PMC OA)</th>
+                  <th>Reviews (c)</th>
+                  <th>Unique Trials (r)</th>
+                  <th>Jackknife CCA [95% CI]</th>
+                  <th>Eff. Indep. Reviews</th>
+                  <th>Top-1 SPOF Trial Coverage</th>
+                </tr>
+              </thead>
+              <tbody data-ax-p-tbody></tbody>
+            </table>
+          </div>
+          <div data-ax-p-notices></div>
+        </div>
+
+        <div data-ax-panel="camp-q" style="display:none">
+          <div data-ax-q-summary style="margin-bottom:14px"></div>
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Empirical Corpus</th>
+                  <th>N Studies</th>
+                  <th>Hill D2</th>
+                  <th>Kish N_eff</th>
+                  <th>Base Top-1 Collapse</th>
+                  <th>20% Edge Del. Mean</th>
+                  <th>15% Spurious Ins. Mean</th>
+                  <th>Q6 +1 Orth. ΔD2</th>
+                </tr>
+              </thead>
+              <tbody data-ax-q-tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div data-ax-panel="camp-r" style="display:none">
+          <div data-ax-r-summary style="margin-bottom:14px"></div>
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);margin-bottom:16px;overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Hindsight-Free Dated Citation Cohort</th>
+                  <th>Works</th>
+                  <th>Pre-Notice Cites</th>
+                  <th>Post-Notice Cites</th>
+                  <th>Aggregate Post Share</th>
+                  <th>Mean Per-Work Post Share</th>
+                </tr>
+              </thead>
+              <tbody data-ax-r-tbody></tbody>
+            </table>
+          </div>
+          <div data-ax-r-contexts></div>
+        </div>
+
+        <div data-ax-panel="camp-s" style="display:none">
+          <div class="ec-callout" style="margin-bottom:16px;border-left-color:var(--danger)">
+            <strong>Falsified Pre-Registered Hypothesis (H_S1):</strong> We predicted ML reproducibility studies would exhibit higher data concentration than biomedical replication studies. Live PMC OA extraction refuted this in the opposite direction: biomedical replication studies showed <code>0.0%</code> cross-study data independence (all resolved studies reusing Biobank Japan), whereas clinical/biomedical ML reproducibility studies achieved <code>79.1%</code> cross-study data independence (<code>D2 = 7.06</code>) with <code>[19.8%, 40.7%]</code> strict data+pipeline independence bounds.
+          </div>
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Replication Subdomain (PMC OA JATS)</th>
+                  <th>Parsed (Resolved)</th>
+                  <th>Hill D2 [95% CI]</th>
+                  <th>Cross-Study Data Indep.</th>
+                  <th>Strict Data+Pipeline Bounds</th>
+                  <th>Top Reused Origin</th>
+                </tr>
+              </thead>
+              <tbody data-ax-s-tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div data-ax-panel="camp-t" style="display:none">
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Scientific Domain</th>
+                  <th>Sample N</th>
+                  <th>Hill D2 / I2</th>
+                  <th>Recommended Instruments</th>
+                  <th>Domain Qualification / Failure Mode</th>
+                </tr>
+              </thead>
+              <tbody data-ax-t-tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive In-Browser EDX v0.1 Bundle Inspector, WebCrypto Hash Verifier & Perturbation Simulator -->
+    <section id="edx-inspector" class="ec-section">
+      <div class="ec-wrap">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:18px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Evidence Dependency Exchange (EDX v0.1) · Client-Side Only (0 Bytes Uploaded)</div>
+            <h2 style="margin-top:6px">Interactive EDX Bundle Validator &amp; Counterfactual Explorer</h2>
+            <p style="max-width:68ch;margin-top:6px">Inspect a live empirical EDX v0.1 JSON-LD / W3C PROV bundle — or load your own local <code>.edx.json</code> file strictly in browser memory. Computes real WebCrypto SHA-256 canonical digest verification, enforces contextual non-conflation, and simulates live foundation removal.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <label class="ec-btn ec-btn-secondary" style="cursor:pointer">
+              Load Local .edx.json
+              <input type="file" accept=".json,application/json" data-edx-file-input style="display:none">
+            </label>
+            <button type="button" class="ec-btn ec-btn-secondary" data-edx-tamper-btn>Simulate 1-Field Tamper</button>
+            <button type="button" class="ec-btn ec-btn-secondary" data-edx-reset-btn>Reset Live Bundle</button>
+          </div>
+        </div>
+
+        <div data-edx-status-box style="margin-bottom:16px"></div>
+
+        <div class="ec-grid-2" style="align-items:start">
+          <div class="ec-panel">
+            <h3>Foundation Perturbation Simulator</h3>
+            <p style="font-size:13px;color:var(--ink-2);margin:6px 0 12px">Toggle foundations below to remove them from the loaded EDX graph and inspect real-time surviving vs. collapsed study counts:</p>
+            <div data-edx-foundations-list></div>
+            <div data-edx-cf-result style="margin-top:14px"></div>
+          </div>
+          <div class="ec-panel">
+            <h3>EDX Structural &amp; Ontology Audit</h3>
+            <div data-edx-ontology-summary style="margin-top:10px"></div>
+            <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+              <a class="ec-btn ec-btn-secondary" href="/data/campaign_o_ai_eval.edx.json" download>Download Campaign O EDX (.json)</a>
+              <a class="ec-btn ec-btn-secondary" href="/schemas/edx/v0.1.schema.json" target="_blank" rel="noopener">JSON Schema (Draft 2020-12)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase II Mathematical Self-Corrections + Phase VI Falsification & Null Models -->
+    <section id="falsification" class="ec-section" style="background:var(--surface-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:18px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Phase II Mathematical Audit &amp; Phase VI Adversarial Falsification</div>
+            <h2 style="margin-top:6px">Proven v0.6.0 Fixes, Pure-Stdlib Cross-Checks &amp; Degree-Preserving Nulls</h2>
+            <p style="max-width:72ch;margin-top:6px">EstCheck actively attempts to falsify its own instruments. Three edge-case v0.6.0 mathematical defects were proven, corrected in v0.7.0, and permanently recorded in the signed <a href="/corrections.html">Corrections Register</a>.</p>
+          </div>
+        </div>
+
+        <div data-ax-defects-grid class="ec-grid-3" style="margin-bottom:22px"></div>
+
+        <div class="ec-grid-2" style="align-items:start">
+          <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+            <table class="al-table">
+              <thead>
+                <tr>
+                  <th>Degree-Preserving Null Test (200 Maslov–Sneppen Swaps)</th>
+                  <th>Obs. Overlap</th>
+                  <th>Null Mean</th>
+                  <th>BH-FDR q</th>
+                </tr>
+              </thead>
+              <tbody data-ax-null-tbody></tbody>
+            </table>
+          </div>
+          <div class="ec-panel" data-ax-crosscheck-box></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Distribution, PEP 503 Index & Researcher CLI -->
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-grid-2">
+          <div class="ec-panel">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Verified Release Artifacts · PEP 503 Index + SBOM</div>
+            <h3 style="margin-top:6px">Install EstCheck v0.7.0 in 60 Seconds</h3>
+            <div class="ec-codebox" style="margin-top:10px">
+              <div class="ec-code-pane active">
+                <pre><code>pip install --extra-index-url https://estcheck.com/releases/simple/ "estcheck[aletheia]==0.7.0"
+
+# Validate &amp; assess an EDX bundle offline
+estcheck edx validate campaign_o_ai_eval.edx.json
+estcheck analyze simulate campaign_o_ai_eval.edx.json --remove benchmark:mmlu
+
+# Analyze a DOI or BibTeX/RIS/CSL-JSON bibliography
+estcheck analyze doi 10.1056/NEJMoa1911303
+estcheck analyze bib references.bib --out-edx my_review.edx.json</code></pre>
+              </div>
+            </div>
+            <ul class="ec-checklist" style="margin-top:12px">
+              <li><a href="/releases/simple/estcheck/"><code>/releases/simple/estcheck/</code></a> — Immutable PEP 503 Simple Repository Index (v0.6.0 &amp; v0.7.0 with <code>#sha256=</code>)</li>
+              <li><a href="/releases/v0.7.0/sbom.cdx.json" download><code>/releases/v0.7.0/sbom.cdx.json</code></a> — CycloneDX 1.5 JSON Software Bill of Materials</li>
+              <li><a href="/releases/v0.7.0/SHA256SUMS.txt" download><code>/releases/v0.7.0/SHA256SUMS.txt</code></a> — Release checksums</li>
+            </ul>
+          </div>
+          <div class="ec-panel">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Machine-Readable Artifacts &amp; Cryptographic Receipts</div>
+            <h3 style="margin-top:6px">Reproducible Downloads</h3>
+            <ul class="ec-checklist" style="margin-top:10px">
+              <li><a href="/data/axioma_campaigns.json" download><code>/data/axioma_campaigns.json</code></a> — Pre-registered Campaigns O–T complete outputs</li>
+              <li><a href="/data/axioma_validation.json" download><code>/data/axioma_validation.json</code></a> — Phase II audit + Phase VI falsification &amp; null-model receipts</li>
+              <li><a href="/data/campaign_o_ai_eval.edx.json" download><code>/data/campaign_o_ai_eval.edx.json</code></a> — Live Campaign O portable EDX v0.1 bundle</li>
+              <li><a href="/data/axioma-ledger-export.json" download><code>/data/axioma-ledger-export.json</code></a> — Ed25519 + RFC 6962 signed AXIOMA ledger (8/8 records)</li>
+              <li><a href="/data/axioma_public_key.pem" download><code>/data/axioma_public_key.pem</code></a> — Pinned AXIOMA Ed25519 public verification key</li>
+              <li><a href="/data/corrections.json" download><code>/data/corrections.json</code></a> — Permanent append-only public corrections register</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-grid">
+        <div>
+          <a class="ec-brand" href="/" style="margin-bottom:10px"><span>EstCheck · Project AXIOMA</span></a>
+          <p style="margin:8px 0 0;max-width:340px">Apache-2.0 open-source scientific evidence independence infrastructure and tamper-evident ledger. Structural dependency metrics never equate to misconduct or invalidity.</p>
+        </div>
+        <div>
+          <h4>Observatory</h4>
+          <ul>
+            <li><a href="/axioma.html">Project AXIOMA (v0.7.0)</a></li>
+            <li><a href="/episteme.html">Project EPISTEME</a></li>
+            <li><a href="/explorer.html">Network Explorer</a></li>
+            <li><a href="/research.html">Empirical Research</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Standards &amp; Releases</h4>
+          <ul>
+            <li><a href="/schemas/edx/v0.1.schema.json">EDX v0.1 JSON Schema</a></li>
+            <li><a href="/releases/simple/estcheck/">PEP 503 Release Index</a></li>
+            <li><a href="/corrections.html">Corrections Register</a></li>
+            <li><a href="/verify.html">WebCrypto Verifier</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

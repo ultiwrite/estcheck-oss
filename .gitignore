@@ -38,6 +38,11 @@ execution-receipts.jsonl
 !site/assets/collector_public_key.pem
 !site/data/aletheia_public_key.pem
 !site/data/episteme_public_key.pem
+!site/data/axioma_public_key.pem
+
+# Wrangler local cache
+.wrangler/
+deploy/**/.wrangler/
 
 # Environment & secrets
 .env

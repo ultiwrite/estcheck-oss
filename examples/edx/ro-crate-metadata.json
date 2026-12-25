@@ -1,0 +1,60 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "ro-crate-metadata.json",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Synthetic demonstration of 4 clinical studies sharing 2 underlying trial cohorts plus 1 contextual funding link",
+      "datePublished": "2026-12-25T20:01:04Z",
+      "license": "CC0-1.0",
+      "hasPart": [
+        {
+          "@id": "sample_clinical_overlap.edx.json"
+        }
+      ]
+    },
+    {
+      "@id": "sample_clinical_overlap.edx.json",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "EDX v0.1.0 Evidence Dependency Bundle",
+      "encodingFormat": "application/ld+json",
+      "sha256": "affdd5618ec40dc6ddf53fff514a9235fce1fee86cf270726049fd49864d373b",
+      "conformsTo": {
+        "@id": "https://estcheck.com/schemas/edx/v0.1.schema.json"
+      }
+    },
+    {
+      "@id": "https://doi.org/10.5555/estcheck.demo.1",
+      "@type": "ScholarlyArticle",
+      "name": "Synthetic Biomarker Study 1"
+    },
+    {
+      "@id": "https://doi.org/10.5555/estcheck.demo.2",
+      "@type": "ScholarlyArticle",
+      "name": "Synthetic Biomarker Study 2"
+    },
+    {
+      "@id": "https://doi.org/10.5555/estcheck.demo.3",
+      "@type": "ScholarlyArticle",
+      "name": "Synthetic Biomarker Study 3"
+    },
+    {
+      "@id": "https://doi.org/10.5555/estcheck.demo.4",
+      "@type": "ScholarlyArticle",
+      "name": "Synthetic Biomarker Study 4"
+    }
+  ]
+}

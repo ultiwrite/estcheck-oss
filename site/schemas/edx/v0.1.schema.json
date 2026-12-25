@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://estcheck.com/schemas/edx/v0.1.schema.json",
+  "title": "Evidence Dependency Exchange (EDX) Bundle v0.1",
+  "description": "Lightweight JSON-LD / W3C PROV compatible format for exchanging typed scientific evidence-dependency graphs, epistemic uncertainty, corrections, retractions, and cryptographic verification envelopes.",
+  "type": "object",
+  "required": [
+    "@context",
+    "edx_version",
+    "id",
+    "type",
+    "created_at",
+    "epistemic_contract",
+    "evidence_items",
+    "foundations",
+    "relations",
+    "retractions",
+    "corrections",
+    "integrity"
+  ],
+  "properties": {
+    "@context": {
+      "type": ["object", "string", "array"]
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "edx_version": {
+      "type": "string",
+      "pattern": "^0\\.1\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "license": {
+      "type": "string"
+    },
+    "epistemic_tier": {
+      "type": "string",
+      "enum": [
+        "PUBLISHED",
+        "VALIDATED",
+        "EXPLORATORY",
+        "NEGATIVE_RESULT",
+        "UNRESOLVED_HYPOTHESIS",
+        "CORRECTED"
+      ]
+    },
+    "claim_context": {
+      "type": "string"
+    },
+    "epistemic_contract": {
+      "type": "object",
+      "required": [
+        "is_misconduct_determination",
+        "dependency_equated_with_invalidity",
+        "contextual_ties_non_sufficient"
+      ],
+      "properties": {
+        "is_misconduct_determination": { "const": false },
+        "dependency_equated_with_invalidity": { "const": false },
+        "contextual_ties_non_sufficient": { "const": true }
+      }
+    },
+    "evidence_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id"],
+        "properties": {
+          "evidence_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string" },
+          "doi": { "type": ["string", "null"] },
+          "pub_year": { "type": ["integer", "null"] },
+          "domain": { "type": "string" },
+          "study_type": { "type": "string" },
+          "is_retracted": { "type": "boolean" },
+          "retraction_year": { "type": ["integer", "null"] },
+          "is_corrected": { "type": "boolean" },
+          "correction_year": { "type": ["integer", "null"] },
+          "metadata": { "type": "object" }
+        }
+      }
+    },
+    "foundations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["foundation_id", "foundation_type"],
+        "properties": {
+          "foundation_id": { "type": "string", "minLength": 1 },
+          "foundation_type": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "canonical_uri": { "type": ["string", "null"] },
+          "parent_foundation_id": { "type": ["string", "null"] },
+          "metadata": { "type": "object" }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "target_id",
+          "relation_type",
+          "epistemic_status",
+          "dependency_strength",
+          "uncertainty",
+          "provenance"
+        ],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "target_id": { "type": "string", "minLength": 1 },
+          "relation_type": {
+            "type": "string",
+            "enum": [
+              "SHARED_DATASET",
+              "SHARED_COHORT",
+              "SHARED_EXPERIMENTAL_INFRASTRUCTURE",
+              "SHARED_ANALYTICAL_PIPELINE",
+              "SHARED_FUNDING",
+              "SHARED_INSTITUTIONAL_LINEAGE",
+              "SHARED_AUTHORSHIP",
+              "REUSED_METHOD_ASSUMPTION",
+              "REUSED_BENCHMARK",
+              "SHARED_FOUNDATIONAL_REF",
+              "DIRECT_REPLICATION",
+              "CONCEPTUAL_REPLICATION",
+              "INDEPENDENT_CORROBORATION",
+              "DERIVATIVE_EVIDENCE",
+              "CIRCULAR_SUPPORT",
+              "RETRACTION_DEPENDENCY",
+              "CORRECTION_DEPENDENCY"
+            ]
+          },
+          "epistemic_status": {
+            "type": "string",
+            "enum": ["OBSERVED", "INFERRED", "UNRESOLVED"]
+          },
+          "dependency_strength": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "uncertainty": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "provenance": { "type": "string", "minLength": 1 },
+          "extraction_method": { "type": "string" },
+          "valid_from": { "type": ["integer", "null"] },
+          "valid_to": { "type": ["integer", "null"] },
+          "disclosed_year": { "type": ["integer", "null"] },
+          "evidence_excerpt": { "type": "string" }
+        }
+      }
+    },
+    "retractions": { "type": "array", "items": { "type": "object" } },
+    "corrections": { "type": "array", "items": { "type": "object" } },
+    "assessment_summary": { "type": "object" },
+    "integrity": {
+      "type": "object",
+      "required": ["canonicalization", "content_sha256"],
+      "properties": {
+        "canonicalization": { "type": "string" },
+        "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "estcheck_ledger_commitment": { "type": ["object", "null"] }
+      }
+    }
+  }
+}

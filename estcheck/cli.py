@@ -7,8 +7,15 @@ Delegates directly to the canonical ``ledger.main`` entry point so both
 """
 from __future__ import annotations
 
+import sys
+
 
 def main() -> None:
+    if len(sys.argv) >= 2 and sys.argv[1] in ("analyze", "edx"):
+        from estcheck.aletheia.axioma.workflows import cli_dispatch
+
+        raise SystemExit(cli_dispatch(sys.argv[1:]))
+
     import ledger
 
     ledger.main()

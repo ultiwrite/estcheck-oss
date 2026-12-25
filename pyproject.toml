@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "estcheck"
-version = "0.6.0"
-description = "Open-source scientific evidence-dependency observatory (Project EPISTEME & Project Aletheia) and tamper-evident verification infrastructure: append-only signed ledgers, RFC 6962 Merkle proofs, multilayer bibliometric auditing, and offline verification."
+version = "0.7.0"
+description = "Open-source scientific evidence-independence infrastructure (Project AXIOMA, EPISTEME & Aletheia), EDX v0.1 exchange standard, and tamper-evident cryptographic ledger: Ed25519 signing, RFC 6962 Merkle proofs, and offline verification."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

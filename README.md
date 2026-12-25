@@ -2,15 +2,22 @@
 
 **Evidence should outlive the system that created it.**
 
-Open-source **scientific evidence-dependency observatory (Project EPISTEME & Project Aletheia)** and **evidence verification infrastructure** — [estcheck.com](https://estcheck.com) · [Project EPISTEME](https://estcheck.com/episteme) · [Network Explorer](https://estcheck.com/explorer) · [Interactive Verifier](https://estcheck.com/verify) · [Documentation](https://estcheck.com/docs) · Apache-2.0.
+Open-source **scientific evidence-independence infrastructure (Project AXIOMA, Project EPISTEME & Project Aletheia)**, **`EDX v0.1` exchange standard**, and **cryptographic verification ledger** — [estcheck.com](https://estcheck.com) · [Project AXIOMA (v0.7.0)](https://estcheck.com/axioma) · [Project EPISTEME](https://estcheck.com/episteme) · [Network Explorer](https://estcheck.com/explorer) · [PEP 503 Releases](https://estcheck.com/releases/simple/estcheck/) · Apache-2.0.
 
-EstCheck combines three tightly integrated open-source layers:
+Install `v0.7.0` directly from EstCheck's SHA-256-verified PEP 503 index (zero account required):
 
-- **Project EPISTEME (`estcheck.aletheia.episteme`, new in v0.6.0)** — typed scientific evidence-dependency graph (17 edge classes, 8 quantitative instruments including Effective Evidence Origin Diversity `D2`, Apparent Evidence Inflation `I2`, Pieper `CCA`, Counterfactual SPOF Collapse, and 5-tier non-pooled validation) measuring how much apparently independent literature relies on shared cohorts, clinical trials, AI benchmarks, or institutional lineages. See [`docs/episteme/REPRODUCIBILITY.md`](docs/episteme/REPRODUCIBILITY.md) and [`CITATION.cff`](CITATION.cff).
-- **Project Aletheia (`estcheck[aletheia]`) — Scientific Network Integrity & Credibility Dependency Auditing** — longitudinal, multilayer structural auditing over open bibliographic registries (OpenAlex CC0 Parquet, ROR v2.17 CC0, Crossref / Retraction Watch, ORCID Public API v3.0, NCBI PMC Open Access, arXiv CC0) producing reproducible, non-adjudicative investigative lead packets backed by signed ledger commitments. See [`docs/aletheia/README.md`](docs/aletheia/README.md).
+```bash
+pip install --extra-index-url https://estcheck.com/releases/simple/ "estcheck[aletheia]==0.7.0"
+```
+
+EstCheck combines four tightly integrated open-source layers:
+
+- **Project AXIOMA & `EDX v0.1` (`estcheck.aletheia.axioma`, `estcheck.aletheia.edx`, new in v0.7.0)** — canonical 17-class typed evidence-independence graph with strict contextual non-conflation (funding/authorship/institution ties segregated from primary epistemic dependence), `PlausibleGraphEnsemble` uncertainty bounds, 7-question dependency-adjusted assessment, researcher CLI (`estcheck analyze doi|bib|compare|simulate`), Phase VI Maslov–Sneppen null & falsification suite, and the open JSON-LD / W3C PROV / RO-Crate 1.1 **Evidence Dependency Exchange (`EDX v0.1`)** standard. See [`docs/RESEARCHER_QUICKSTART.md`](docs/RESEARCHER_QUICKSTART.md), [`docs/edx/SPECIFICATION.md`](docs/edx/SPECIFICATION.md), and [`docs/INSTITUTIONAL_EVALUATION_GUIDE.md`](docs/INSTITUTIONAL_EVALUATION_GUIDE.md).
+- **Project EPISTEME (`estcheck.aletheia.episteme`)** — quantitative evidence-dependency instruments (`Hill D2`, `I2`, Jackknife `CCA`, `SPOF` ablation, temporal elasticity) across biomedical cohorts, clinical meta-analyses, AI benchmarks, and retraction citing contexts. See [`docs/episteme/REPRODUCIBILITY.md`](docs/episteme/REPRODUCIBILITY.md) and [`CITATION.cff`](CITATION.cff).
+- **Project Aletheia (`estcheck[aletheia]`)** — longitudinal, multilayer structural auditing over open bibliographic registries (OpenAlex CC0 Parquet, ROR v2.17 CC0, Crossref / Retraction Watch, ORCID Public API v3.0, NCBI PMC Open Access, arXiv CC0) backed by signed ledger commitments. See [`docs/aletheia/README.md`](docs/aletheia/README.md).
 - **Core Evidence Ledger (`estcheck`)** — cryptographic primitives to record, sign, preserve, export, verify, and independently recover digital evidence without requiring relying parties to trust the evidence producer (SHA-256 hash chain, Ed25519 v2 signatures, RFC 6962 Merkle proofs, RFC 3161 / OpenTimestamps external anchoring, AES-256-GCM encrypted off-box custody, REST API, and 16 native MCP tools).
 
-EstCheck records **what was observed, when it was observed, what was authenticated, what remained unknown, which versioned rules were applied, and what a relying party decided** — while explicitly printing what the record does **not** establish. No endpoint, receipt, lead packet, or tool ever adjudicates misconduct, equates dependency with invalidity, certifies safety, or authorizes a transaction (`is_misconduct_determination: false`, `action_authorised: false`).
+EstCheck records **what was observed, when it was observed, what was authenticated, what remained unknown, which versioned rules were applied, and what a relying party decided** — while explicitly printing what the record does **not** establish. No endpoint, receipt, lead packet, or tool ever adjudicates misconduct, equates dependency with invalidity, certifies safety, or authorizes a transaction (`is_universal_truth_score: false`, `is_misconduct_determination: false`, `action_authorised: false`).
 
 ---
 

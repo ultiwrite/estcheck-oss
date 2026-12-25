@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use EstCheck, Project Aletheia, or Project EPISTEME in research or audits, please cite this software using the metadata below."
-title: "EstCheck: Cryptographic Evidence Integrity & Project Aletheia / EPISTEME Scientific Dependency Observatory"
+message: "If you use EstCheck, Project AXIOMA, Project EPISTEME, Project Aletheia, or EDX v0.1 in research or audits, please cite this software using the metadata below."
+title: "EstCheck: Scientific Evidence Independence Infrastructure, EDX v0.1 Standard & Cryptographic Verification Ledger"
 type: software
-version: "0.6.0"
-date-released: "2026-12-24"
+version: "0.7.0"
+date-released: "2026-12-25"
 license: Apache-2.0
 repository-code: "https://github.com/ultiwrite/estcheck-oss"
 url: "https://estcheck.com"
@@ -12,17 +12,18 @@ authors:
 keywords:
   - metascience
   - research-integrity
+  - evidence-independence
   - epistemic-dependency
+  - edx-standard
   - evidence-integrity
   - cryptographic-ledger
   - merkle-tree
-  - citation-networks
   - meta-analysis-overlap
   - reproducibility
 abstract: >-
-  EstCheck is open-source evidence integrity and independent verification
-  infrastructure featuring Project Aletheia (temporal multilayer scientific
-  network integrity auditing) and Project EPISTEME (quantitative instruments for
-  measuring effective evidence-origin diversity, apparent evidence inflation,
-  meta-analysis primary-study overlap, counterfactual single-point-of-failure
-  resilience, and retraction citation-context propagation).
+  EstCheck is open-source scientific evidence-independence and tamper-evident
+  verification infrastructure featuring Project AXIOMA (canonical 17-class
+  typed evidence-independence graphs, contextual non-conflation, PlausibleGraphEnsemble
+  bounds, 7-question dependency-adjusted assessment, and the EDX v0.1 JSON-LD /
+  W3C PROV / RO-Crate 1.1 exchange standard), Project EPISTEME, Project Aletheia,
+  and an Ed25519 + RFC 6962 offline-verifiable cryptographic ledger.

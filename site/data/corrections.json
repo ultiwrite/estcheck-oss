@@ -1,8 +1,21 @@
 {
-  "generated_at": "2026-12-25T01:20:07Z",
-  "methodology_version": "0.6.0-episteme",
-  "count": 3,
+  "generated_at": "2026-12-25T20:35:57Z",
+  "methodology_version": "0.7.0-axioma",
+  "count": 4,
   "corrections": [
+    {
+      "correction_id": "corr_v070_axioma_phase2_math",
+      "target_type": "methodology_scope",
+      "target_id": "episteme_v0.6.0_instruments",
+      "correction_type": "analytical_error_correction",
+      "summary": "v0.7.0 (Project AXIOMA) mathematical instrument audit self-correction: Independently audited all 8 v0.6.0 EPISTEME instruments and documented/fixed 3 edge-case defects: (1) multi-origin DAEG credit summed to 1.25 instead of S=2 on asymmetric overlap and gave unresolved studies 1.0 credit (fixed via mass-conserving credit with 0.0 conservation error and [lower, upper] unresolved bounds); (2) column-bootstrap CCA CI produced spurious [0.0204, 0.1429] overlap on 8 disjoint reviews (fixed via unbiased leave-one-review-out jackknife yielding exact [0.0, 0.0]); (3) RII 0.5/0.5 composite equated 10 independent single-cohort studies with 10 shared dual-cohort studies and assumed unobserved pipelines were independent (fixed via decomposed cross-study independence with [lower, upper] pipeline bounds).",
+      "evidence_url": "https://estcheck.com/axioma",
+      "status": "applied",
+      "submitted_at": "2026-12-25T20:35:57Z",
+      "resolved_at": "2026-12-25T20:35:57Z",
+      "ledger_export": "data/axioma-ledger-export.json",
+      "estcheck_record_hash": "9ccb7509da395c8414f6a47fc4a7f0e2615afbfff2ce4b9a1a90f68a6b9fe6f2"
+    },
     {
       "correction_id": "corr_96d2fedc50a2b5ef",
       "target_type": "methodology_scope",

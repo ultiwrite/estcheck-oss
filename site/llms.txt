@@ -1,33 +1,42 @@
-# EstCheck — Project Aletheia & Project EPISTEME (v0.6.0)
-> Open-source scientific evidence-dependency observatory, multilayer scholarly network auditor, and tamper-evident evidence ledger (Apache-2.0, Copyright 2026 DWS Offshore Fund).
+# EstCheck — Project AXIOMA, Project EPISTEME & Project Aletheia (v0.7.0)
+> Open-source scientific evidence-independence infrastructure, Evidence Dependency Exchange (EDX v0.1) specification, multilayer scholarly network auditor, and tamper-evident cryptographic ledger (Apache-2.0, Copyright 2026 DWS Offshore Fund).
 
 ## Flagship Scientific Observatory Surfaces
 - Home & Live Corpus Coverage: https://estcheck.com/
+- Project AXIOMA Evidence-Independence Observatory & EDX Inspector (Campaigns O-T): https://estcheck.com/axioma
 - Project EPISTEME Evidence-Dependency Observatory (Campaigns H-N & Counterfactual Simulator): https://estcheck.com/episteme
 - Interactive Multilayer Network Explorer: https://estcheck.com/explorer
 - Reproducible Network Investigation Lead Packets: https://estcheck.com/investigations
 - Resolved Researcher Profiles (ORCID / 5-State Identity): https://estcheck.com/researchers
 - Resolved Institution Profiles (ROR v2.17 Lineage): https://estcheck.com/institutions
-- Methodology, 10 Dimensions, EPISTEME Metrics & Version History: https://estcheck.com/methods
-- Empirical Research, Five-Tier Validation & Ablation: https://estcheck.com/research
+- Methodology, 17-Class Ontology, Calibrated Instruments & Version History: https://estcheck.com/methods
+- Empirical Research, Five-Tier Validation & Phase VI Falsification: https://estcheck.com/research
 - Open Data, Manifests & Browser WebCrypto Ledger Verification: https://estcheck.com/data
-- Public Corrections Register (Ledger-Committed): https://estcheck.com/corrections
+- Public Corrections Register (Ledger-Committed, Append-Only): https://estcheck.com/corrections
 - Public-Interest Mission & Funding: https://estcheck.com/funding
 
-## Machine-Readable Derived Datasets (CC0 / CC-BY / Apache-2.0)
+## Verified Package Distribution (PEP 503 Simple Index & SBOM)
+- PEP 503 Simple Repository Index: https://estcheck.com/releases/simple/
+- Package Links (v0.6.0 & v0.7.0 with #sha256): https://estcheck.com/releases/simple/estcheck/
+- Machine-Readable Release Catalog: https://estcheck.com/releases/index.json
+- CycloneDX 1.5 SBOM (v0.7.0): https://estcheck.com/releases/v0.7.0/sbom.cdx.json
+- Release SHA-256 Checksums (v0.7.0): https://estcheck.com/releases/v0.7.0/SHA256SUMS.txt
+
+## Evidence Dependency Exchange (EDX v0.1) & Derived Datasets (CC0 / CC-BY / Apache-2.0)
+- EDX v0.1 JSON Schema (Draft 2020-12): https://estcheck.com/schemas/edx/v0.1.schema.json
+- Live Campaign O Portable EDX v0.1 Bundle: https://estcheck.com/data/campaign_o_ai_eval.edx.json
+- Project AXIOMA Campaigns O-T Results: https://estcheck.com/data/axioma_campaigns.json
+- Project AXIOMA Phase II Audit & Phase VI Falsification Receipts: https://estcheck.com/data/axioma_validation.json
+- Signed Project AXIOMA Ledger Export (8/8 Authenticated): https://estcheck.com/data/axioma-ledger-export.json
+- Pinned Ed25519 Public Key (AXIOMA): https://estcheck.com/data/axioma_public_key.pem
 - Project EPISTEME Campaigns H-N & Counterfactual Vectors: https://estcheck.com/data/episteme_campaigns.json
 - Project EPISTEME Five-Tier Validation, BH-FDR & Leakage Audit: https://estcheck.com/data/episteme_validation.json
 - Signed Project EPISTEME Ledger Export (9/9 Authenticated): https://estcheck.com/data/episteme-ledger-export.json
 - Pinned Ed25519 Public Key (EPISTEME): https://estcheck.com/data/episteme_public_key.pem
-- Corpus Census: https://estcheck.com/data/corpus_census.json
-- Lead Packets: https://estcheck.com/data/lead_packets.json
-- Researcher Profiles: https://estcheck.com/data/researcher_profiles.json
-- Institution Profiles: https://estcheck.com/data/institution_profiles.json
-- Ablation Results (v0.5.0 Baseline): https://estcheck.com/data/ablation_results.json
-- Corrections Register (Ledger-Committed): https://estcheck.com/data/corrections.json
-- Public Data Release Manifest (SHA-256 checksums): https://estcheck.com/data/public_data_manifest.json
 - Signed EstCheck Aletheia Ledger Export (15/15 Authenticated): https://estcheck.com/data/aletheia-ledger-export.json
 - Pinned Ed25519 Public Key (Aletheia): https://estcheck.com/data/aletheia_public_key.pem
+- Corrections Register (Ledger-Committed): https://estcheck.com/data/corrections.json
+- Public Data Release Manifest (SHA-256 checksums): https://estcheck.com/data/public_data_manifest.json
 
 ## Core Cryptographic Ledger & Developer Surfaces
 - Interactive WebCrypto Verifier: https://estcheck.com/verify
@@ -39,8 +48,8 @@
 
 ## Installation & Independent Verification
 ```bash
-pip install "estcheck[aletheia]"
-estcheck-aletheia episteme-schema
-estcheck-aletheia episteme-validate
-estcheck-verify site/data/episteme-ledger-export.json --public-key site/data/episteme_public_key.pem
+pip install --extra-index-url https://estcheck.com/releases/simple/ "estcheck[aletheia]==0.7.0"
+estcheck edx validate campaign_o_ai_eval.edx.json
+estcheck analyze audit-instruments
+estcheck-verify site/data/axioma-ledger-export.json --public-key site/data/axioma_public_key.pem
 ```

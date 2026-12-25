@@ -1,0 +1,3164 @@
+{
+  "schema_version": "estcheck.axioma.campaigns-o-t.v1",
+  "generated_at": "2026-12-25T20:35:57Z",
+  "duration_seconds": 50.55,
+  "cache_telemetry": {
+    "cache_hits": 210,
+    "network_fetches": 0,
+    "errors": 0
+  },
+  "ledger_commitments": [
+    {
+      "campaign": "O",
+      "object_type": "axioma_campaign",
+      "record_hash": "7c10aca6282e11aca743abc673c88de98e37054514cd224ce803ec0ed58fd063",
+      "record_seq": 1,
+      "merkle_root_rfc6962": "bd729aa2abce210dcf056b5eaf3fe778c06ee9bd3e7fb69bb1fb2a00f414e990"
+    },
+    {
+      "campaign": "P",
+      "object_type": "axioma_campaign",
+      "record_hash": "fc70b52e9dbda31a9788fc217a315e464034c133e7b32df4b54da5bd6feec392",
+      "record_seq": 2,
+      "merkle_root_rfc6962": "eed83463baf4aa0f847deb37622e140c23c4af7f0de65c2d094fb8e3769054c2"
+    },
+    {
+      "campaign": "Q",
+      "object_type": "axioma_campaign",
+      "record_hash": "79d8a8876d9fa357801ac10b97b8608db19c009c766957aa5af1d6bc32cfb55f",
+      "record_seq": 3,
+      "merkle_root_rfc6962": "628fe9c9d1341d3b6064dd6840500fe9e08ead26aed73d69dea864be5728c540"
+    },
+    {
+      "campaign": "R",
+      "object_type": "axioma_campaign",
+      "record_hash": "e8f8f6b5fbf92384047e3963f4030517fd9d83dc386d50ef4e4431da72902c7d",
+      "record_seq": 4,
+      "merkle_root_rfc6962": "6b01a816a89c0e3d1e40f66d704012ee1d4186a405d4c9479ab4ca48cf34ddae"
+    },
+    {
+      "campaign": "S",
+      "object_type": "axioma_campaign",
+      "record_hash": "60468cc502a6a512bee570ee2f67c67c0f4142452f07e23ac24ffbbc54348bdb",
+      "record_seq": 5,
+      "merkle_root_rfc6962": "84a95ba1c51477a6d59264ab989502a7c8770716dab222cc34db5f4879aefb5f"
+    },
+    {
+      "campaign": "T",
+      "object_type": "axioma_campaign",
+      "record_hash": "c2905cee55ce6ed49a9bcc493d9304fe44c3b7c34b7dc8902eaae19c8eefdf9c",
+      "record_seq": 6,
+      "merkle_root_rfc6962": "17727b7a8ff4ac169f0e69bc4ae676a3eeda43c6ac88717e38f3f2cbe2561c4e"
+    },
+    {
+      "campaign": "CORRECTION_V070",
+      "object_type": "axioma_methodology_correction",
+      "record_hash": "9ccb7509da395c8414f6a47fc4a7f0e2615afbfff2ce4b9a1a90f68a6b9fe6f2",
+      "record_seq": 7,
+      "merkle_root_rfc6962": "394a441e9844e9eaf5999e85783f607b3f620b62da19bba2b60df31027cb17a9"
+    },
+    {
+      "campaign": "FALSIFICATION_V070",
+      "object_type": "axioma_falsification_audit",
+      "record_hash": "7485e82439356ecc03124b91488571a0a3d78dc91780b6871b8a4291b6af118a",
+      "record_seq": 8,
+      "merkle_root_rfc6962": "e8d5176c169a606cd025770fae0ec6334d9e52f47567d2532fd0069a974cb295"
+    }
+  ],
+  "campaign_o_ai_eval": {
+    "campaign": "O",
+    "title": "AI Benchmark, Evaluation Harness & LLM-as-a-Judge Dependency",
+    "total_unique_papers": 324,
+    "subfields": [
+      {
+        "subfield_id": "O1_llm_as_judge_alignment",
+        "label": "LLM-as-a-Judge & Alignment Evaluation",
+        "papers_audited": 110,
+        "benchmark_resolved": 31,
+        "benchmark_D2": 5.3045,
+        "benchmark_D2_ci": [
+          3.3731,
+          6.3414
+        ],
+        "benchmark_I2": 5.844,
+        "judge_resolved": 72,
+        "judge_D2": 1.1505,
+        "judge_top": [
+          {
+            "origin_id": "judge:generic_llm_judge",
+            "publication_mentions": 67,
+            "publication_share": 0.9306,
+            "fractional_weight": 67.0,
+            "fractional_share": 0.9306
+          },
+          {
+            "origin_id": "judge:gpt4_family",
+            "publication_mentions": 4,
+            "publication_share": 0.0556,
+            "fractional_weight": 4.0,
+            "fractional_share": 0.0556
+          },
+          {
+            "origin_id": "judge:prometheus_open",
+            "publication_mentions": 1,
+            "publication_share": 0.0139,
+            "fractional_weight": 1.0,
+            "fractional_share": 0.0139
+          }
+        ],
+        "harness_resolved": 4,
+        "kish_N_eff": 5.3225,
+        "kish_compression": 20.667,
+        "top_benchmarks": [
+          {
+            "origin_id": "benchmark:rewardbench",
+            "publication_mentions": 11,
+            "publication_share": 0.3548,
+            "fractional_weight": 9.833,
+            "fractional_share": 0.3172
+          },
+          {
+            "origin_id": "benchmark:alpacaeval",
+            "publication_mentions": 8,
+            "publication_share": 0.2581,
+            "fractional_weight": 6.167,
+            "fractional_share": 0.1989
+          },
+          {
+            "origin_id": "benchmark:mt_bench",
+            "publication_mentions": 6,
+            "publication_share": 0.1935,
+            "fractional_weight": 4.0,
+            "fractional_share": 0.129
+          },
+          {
+            "origin_id": "benchmark:arena_hard",
+            "publication_mentions": 6,
+            "publication_share": 0.1935,
+            "fractional_weight": 4.167,
+            "fractional_share": 0.1344
+          },
+          {
+            "origin_id": "benchmark:gsm8k",
+            "publication_mentions": 3,
+            "publication_share": 0.0968,
+            "fractional_weight": 1.167,
+            "fractional_share": 0.0376
+          },
+          {
+            "origin_id": "benchmark:humaneval",
+            "publication_mentions": 3,
+            "publication_share": 0.0968,
+            "fractional_weight": 1.333,
+            "fractional_share": 0.043
+          }
+        ],
+        "joint_top1_collapse": 0.6531,
+        "joint_top3_collapse": 0.7755,
+        "cf_remove_gpt4_and_top2_benchmarks": {
+          "removed_foundations": [
+            "benchmark:alpacaeval",
+            "benchmark:rewardbench",
+            "judge:gpt4_family"
+          ],
+          "weakened_foundations": {},
+          "resolved_studies_before": 99,
+          "surviving_full_strength": 83,
+          "weakened_only_studies": 0,
+          "collapsed_zero_foundation_studies": 16,
+          "collapse_fraction": 0.1616,
+          "weakened_or_collapsed_fraction": 0.1616,
+          "kish_n_eff_before": 5.3225,
+          "kish_n_eff_after": 4.1362,
+          "delta_kish_n_eff": -1.1863
+        },
+        "paper_origins_vector": [
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:arena_hard",
+            "benchmark:gsm8k",
+            "benchmark:humaneval"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:swe_bench",
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:rewardbench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:alpacaeval",
+            "benchmark:arena_hard"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:arena_hard",
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:alpacaeval"
+          ],
+          [
+            "judge:gpt4_family"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:mt_bench"
+          ],
+          [
+            "benchmark:alpacaeval"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:ifeval",
+            "benchmark:mt_bench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:arena_hard"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:alpacaeval",
+            "benchmark:gsm8k",
+            "benchmark:ifeval"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:rewardbench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:swe_bench",
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:humaneval",
+            "benchmark:mt_bench"
+          ],
+          [
+            "benchmark:alpacaeval",
+            "judge:prometheus_open"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:mmlu",
+            "benchmark:rewardbench"
+          ],
+          [
+            "benchmark:rewardbench"
+          ],
+          [
+            "benchmark:rewardbench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:rewardbench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:gpt4_family"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:alpacaeval",
+            "benchmark:arena_hard",
+            "benchmark:rewardbench"
+          ],
+          [
+            "benchmark:rewardbench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:rewardbench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:humaneval",
+            "benchmark:mt_bench"
+          ],
+          [
+            "benchmark:rewardbench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:gpt4_family"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:mt_bench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:arena_hard"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:rewardbench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:mt_bench"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:alpacaeval",
+            "judge:gpt4_family"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:alpacaeval"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ],
+          [
+            "judge:generic_llm_judge"
+          ]
+        ]
+      },
+      {
+        "subfield_id": "O2_agent_tool_coding_eval",
+        "label": "Agentic Tool-Use & Coding Benchmarks",
+        "papers_audited": 110,
+        "benchmark_resolved": 110,
+        "benchmark_D2": 2.9744,
+        "benchmark_D2_ci": [
+          2.4592,
+          3.5493
+        ],
+        "benchmark_I2": 36.983,
+        "judge_resolved": 2,
+        "judge_D2": 1.0,
+        "judge_top": [
+          {
+            "origin_id": "judge:generic_llm_judge",
+            "publication_mentions": 2,
+            "publication_share": 1.0,
+            "fractional_weight": 2.0,
+            "fractional_share": 1.0
+          }
+        ],
+        "harness_resolved": 2,
+        "kish_N_eff": 3.3396,
+        "kish_compression": 32.9377,
+        "top_benchmarks": [
+          {
+            "origin_id": "benchmark:swe_bench",
+            "publication_mentions": 57,
+            "publication_share": 0.5182,
+            "fractional_weight": 55.5,
+            "fractional_share": 0.5045
+          },
+          {
+            "origin_id": "benchmark:webarena",
+            "publication_mentions": 25,
+            "publication_share": 0.2273,
+            "fractional_weight": 24.5,
+            "fractional_share": 0.2227
+          },
+          {
+            "origin_id": "benchmark:bfcl",
+            "publication_mentions": 19,
+            "publication_share": 0.1727,
+            "fractional_weight": 18.0,
+            "fractional_share": 0.1636
+          },
+          {
+            "origin_id": "benchmark:livecodebench",
+            "publication_mentions": 11,
+            "publication_share": 0.1,
+            "fractional_weight": 7.667,
+            "fractional_share": 0.0697
+          },
+          {
+            "origin_id": "benchmark:math",
+            "publication_mentions": 3,
+            "publication_share": 0.0273,
+            "fractional_weight": 1.333,
+            "fractional_share": 0.0121
+          },
+          {
+            "origin_id": "benchmark:humaneval",
+            "publication_mentions": 3,
+            "publication_share": 0.0273,
+            "fractional_weight": 1.5,
+            "fractional_share": 0.0136
+          }
+        ],
+        "joint_top1_collapse": 0.4727,
+        "joint_top3_collapse": 0.8545,
+        "cf_remove_gpt4_and_top2_benchmarks": {
+          "removed_foundations": [
+            "benchmark:swe_bench",
+            "benchmark:webarena",
+            "judge:gpt4_family"
+          ],
+          "weakened_foundations": {},
+          "resolved_studies_before": 110,
+          "surviving_full_strength": 35,
+          "weakened_only_studies": 0,
+          "collapsed_zero_foundation_studies": 75,
+          "collapse_fraction": 0.6818,
+          "weakened_or_collapsed_fraction": 0.6818,
+          "kish_n_eff_before": 3.3396,
+          "kish_n_eff_after": 3.0413,
+          "delta_kish_n_eff": -0.2983
+        },
+        "paper_origins_vector": [
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:livecodebench",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:livecodebench",
+            "benchmark:math",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:humaneval",
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench",
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:humaneval",
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:livecodebench",
+            "benchmark:math"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:humaneval",
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:livecodebench",
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:bfcl",
+            "benchmark:gsm8k"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:bfcl",
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:math",
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:bfcl"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench",
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:webarena"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:swe_bench"
+          ],
+          [
+            "benchmark:bfcl"
+          ]
+        ]
+      },
+      {
+        "subfield_id": "O3_general_llm_eval_harnesses",
+        "label": "General LLM Evaluation Frameworks & Reasoning",
+        "papers_audited": 110,
+        "benchmark_resolved": 107,
+        "benchmark_D2": 4.3345,
+        "benchmark_D2_ci": [
+          3.6729,
+          4.8875
+        ],
+        "benchmark_I2": 24.685,
+        "judge_resolved": 1,
+        "judge_D2": 1.0,
+        "judge_top": [
+          {
+            "origin_id": "judge:generic_llm_judge",
+            "publication_mentions": 1,
+            "publication_share": 1.0,
+            "fractional_weight": 1.0,
+            "fractional_share": 1.0
+          }
+        ],
+        "harness_resolved": 6,
+        "kish_N_eff": 3.4383,
+        "kish_compression": 31.9928,
+        "top_benchmarks": [
+          {
+            "origin_id": "benchmark:mmlu",
+            "publication_mentions": 53,
+            "publication_share": 0.4953,
+            "fractional_weight": 38.483,
+            "fractional_share": 0.3597
+          },
+          {
+            "origin_id": "benchmark:gpqa",
+            "publication_mentions": 35,
+            "publication_share": 0.3271,
+            "fractional_weight": 22.7,
+            "fractional_share": 0.2121
+          },
+          {
+            "origin_id": "benchmark:ifeval",
+            "publication_mentions": 35,
+            "publication_share": 0.3271,
+            "fractional_weight": 23.033,
+            "fractional_share": 0.2153
+          },
+          {
+            "origin_id": "benchmark:gsm8k",
+            "publication_mentions": 23,
+            "publication_share": 0.215,
+            "fractional_weight": 9.067,
+            "fractional_share": 0.0847
+          },
+          {
+            "origin_id": "benchmark:humaneval",
+            "publication_mentions": 12,
+            "publication_share": 0.1121,
+            "fractional_weight": 4.233,
+            "fractional_share": 0.0396
+          },
+          {
+            "origin_id": "benchmark:livecodebench",
+            "publication_mentions": 6,
+            "publication_share": 0.0561,
+            "fractional_weight": 2.367,
+            "fractional_share": 0.0221
+          }
+        ],
+        "joint_top1_collapse": 0.2617,
+        "joint_top3_collapse": 0.5794,
+        "cf_remove_gpt4_and_top2_benchmarks": {
+          "removed_foundations": [
+            "benchmark:gpqa",
+            "benchmark:mmlu",
+            "judge:gpt4_family"
+          ],
+          "weakened_foundations": {},
+          "resolved_studies_before": 108,
+          "surviving_full_strength": 67,
+          "weakened_only_studies": 0,
+          "collapsed_zero_foundation_studies": 41,
+          "collapse_fraction": 0.3796,
+          "weakened_or_collapsed_fraction": 0.3796,
+          "kish_n_eff_before": 3.4383,
+          "kish_n_eff_after": 3.8528,
+          "delta_kish_n_eff": 0.4145
+        },
+        "paper_origins_vector": [
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:humaneval",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:livecodebench",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:ifeval",
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:humaneval",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:ifeval",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:ifeval",
+            "benchmark:mt_bench"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:livecodebench",
+            "benchmark:math"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:alpacaeval",
+            "benchmark:gsm8k",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:humaneval",
+            "benchmark:ifeval",
+            "benchmark:mbpp",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:ifeval",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:bigbench",
+            "benchmark:gpqa",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu",
+            "benchmark:rewardbench"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:humaneval",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:ifeval",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:gsm8k"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:hellaswag",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:math"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:humaneval",
+            "benchmark:ifeval",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:hellaswag",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:humaneval",
+            "benchmark:ifeval",
+            "benchmark:mbpp"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:bigbench",
+            "benchmark:gpqa",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu",
+            "judge:generic_llm_judge"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:gsm8k",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:bigbench",
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:humaneval",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:alpacaeval",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:bigbench",
+            "benchmark:gpqa",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:ifeval",
+            "benchmark:mbpp"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:hellaswag",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:humaneval"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:gsm8k",
+            "benchmark:math"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:gsm8k"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:livecodebench"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:humaneval",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:humaneval",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:ifeval"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:gsm8k",
+            "benchmark:humaneval",
+            "benchmark:livecodebench",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gsm8k",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa",
+            "benchmark:humaneval"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa"
+          ],
+          [
+            "benchmark:bigbench",
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:mmlu"
+          ],
+          [
+            "benchmark:gpqa"
+          ]
+        ]
+      }
+    ],
+    "pooled_judge_analysis": {
+      "judge_resolved_papers": 73,
+      "judge_D2": 1.1482,
+      "gpt4_judge_share_among_resolved": 0.0548,
+      "top_judges": [
+        {
+          "origin_id": "judge:generic_llm_judge",
+          "publication_mentions": 68,
+          "publication_share": 0.9315,
+          "fractional_weight": 68.0,
+          "fractional_share": 0.9315
+        },
+        {
+          "origin_id": "judge:gpt4_family",
+          "publication_mentions": 4,
+          "publication_share": 0.0548,
+          "fractional_weight": 4.0,
+          "fractional_share": 0.0548
+        },
+        {
+          "origin_id": "judge:prometheus_open",
+          "publication_mentions": 1,
+          "publication_share": 0.0137,
+          "fractional_weight": 1.0,
+          "fractional_share": 0.0137
+        }
+      ]
+    },
+    "preregistered_tests": {
+      "H_O1_judge_concentration": {
+        "supported": false,
+        "observed_gpt4_share": 0.0548,
+        "observed_judge_D2": 1.1482
+      },
+      "H_O2_kish_4x_compression_O1_O2": {
+        "supported": true,
+        "O1_compression": 20.667,
+        "O2_compression": 32.9377
+      }
+    }
+  },
+  "campaign_p_meta_overlap": {
+    "campaign": "P",
+    "title": "Fresh Clinical & Public-Health Meta-Analysis Primary-Study Overlap",
+    "total_reviews_analyzed": 35,
+    "topics": [
+      {
+        "topic_id": "P1_statins_primary_prevention",
+        "label": "Statins for Primary Cardiovascular Prevention",
+        "reviews_analyzed": 11,
+        "confirmed_table_reviews": 6,
+        "unique_primary_studies_r": 187,
+        "jackknife_cca_percent": 2.78,
+        "jackknife_cca_95ci": [
+          0.0039,
+          0.0517
+        ],
+        "cca_band": "slight_0_5pct",
+        "effective_independent_reviews": 8.342,
+        "kish_N_eff": 6.7005,
+        "mass_conserving_credit_sum": 187.0,
+        "top_spof_trials": [
+          {
+            "origin_id": "doi:10.1016/s0140-6736(02)11600-x",
+            "affected_publications": 6,
+            "affected_fraction": 0.5455,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 6
+          },
+          {
+            "origin_id": "doi:10.1056/nejmoa0807646",
+            "affected_publications": 5,
+            "affected_fraction": 0.4545,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 5
+          },
+          {
+            "origin_id": "doi:10.1001/jama.279.20.1615",
+            "affected_publications": 4,
+            "affected_fraction": 0.3636,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 4
+          },
+          {
+            "origin_id": "doi:10.1016/s0140-6736(04)16895-5",
+            "affected_publications": 4,
+            "affected_fraction": 0.3636,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 4
+          },
+          {
+            "origin_id": "doi:10.1016/s0140-6736(06)69472-5",
+            "affected_publications": 4,
+            "affected_fraction": 0.3636,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 4
+          }
+        ],
+        "top1_trial_coverage": 0.5455,
+        "paper_origins_vector": [
+          [
+            "doi:10.1001/jama.279.20.1615",
+            "doi:10.1001/jama.288.23.2998",
+            "doi:10.1016/j.atherosclerosissup.2004.08.029",
+            "doi:10.1016/s0140-6736(02)11600-x",
+            "doi:10.1016/s0140-6736(03)13638-0",
+            "doi:10.1016/s0140-6736(04)16895-5",
+            "doi:10.1016/s0140-6736(06)69472-5",
+            "doi:10.1056/nejmoa043545",
+            "doi:10.1056/nejmoa0807646",
+            "doi:10.1056/nejmoa0810177",
+            "doi:10.1056/nejmoa1600176",
+            "doi:10.2165/00003495-200464002-00005",
+            "doi:10.2337/dc05-2415"
+          ],
+          [
+            "bib:fulcher:2015:17765ametaanalysisofoutcomesattwoand",
+            "bib:o\u2019riordan:2011:legacyeffectsofstatins14reductioninm",
+            "bib:o\u2019riordan:2014:woscopsat20yearsstudyshowslifetimebe",
+            "doi:10.1001/jama.2018.2525",
+            "doi:10.1001/jama.279.20.1615",
+            "doi:10.1001/jama.287.24.3215",
+            "doi:10.1001/jama.288.23.2998",
+            "doi:10.1002/14651858.cd004289.pub5",
+            "doi:10.1002/14651858.cd007784.pub2",
+            "doi:10.1002/sim.1752",
+            "doi:10.1007/s00380-013-0387-1",
+            "doi:10.1016/j.jacc.2004.07.053",
+            "doi:10.1016/j.jacc.2013.11.005",
+            "doi:10.1016/j.jacc.2014.01.082",
+            "doi:10.1016/j.jacc.2014.04.009",
+            "doi:10.1016/j.jacl.2011.01.006",
+            "doi:10.1016/j.phrs.2014.02.006",
+            "doi:10.1016/j.vph.2015.03.008",
+            "doi:10.1016/s0140-6736(02)11600-x",
+            "doi:10.1016/s0140-6736(03)12948-0",
+            "doi:10.1016/s0140-6736(03)13638-0",
+            "doi:10.1016/s0140-6736(04)16895-5",
+            "doi:10.1016/s0140-6736(05)67394-1",
+            "doi:10.1016/s0140-6736(06)69472-5",
+            "doi:10.1016/s0140-6736(08)61240-4",
+            "doi:10.1016/s0140-6736(12)60367-5",
+            "doi:10.1016/s0140-6736(16)31357-5",
+            "doi:10.1056/nejm199511163332001",
+            "doi:10.1056/nejm199610033351401",
+            "doi:10.1056/nejm199811053391902",
+            "doi:10.1056/nejme0807625",
+            "doi:10.1056/nejmoa043545",
+            "doi:10.1056/nejmoa0706201",
+            "doi:10.1056/nejmoa0807646",
+            "doi:10.1056/nejmoa0810177",
+            "doi:10.1093/eurheartj/ehr333",
+            "doi:10.1093/ndt/gft016",
+            "doi:10.1097/hjh.0000000000001233",
+            "doi:10.1097/mol.0000000000000230",
+            "doi:10.1136/ebmed-2015-110170",
+            "doi:10.1161/01.cir.0000437738.63853.7a",
+            "doi:10.1161/circulationaha.115.019014",
+            "doi:10.1542/peds.2009-2107c",
+            "doi:10.2337/dc05-2415",
+            "doi:10.7326/m16-2052",
+            "doi:10.7326/m17-0855",
+            "pmid:11302109",
+            "pmid:7968073",
+            "pmid:9732337"
+          ],
+          [
+            "doi:10.1001/archinte.162.12.1395",
+            "doi:10.1001/jama.2020.7848",
+            "doi:10.1016/j.amjmed.2018.12.032",
+            "doi:10.1016/j.amjmed.2020.09.058",
+            "doi:10.1016/j.atherosclerosis.2019.01.030",
+            "doi:10.1016/j.atherosclerosis.2019.02.026",
+            "doi:10.1016/j.jacc.2020.05.016",
+            "doi:10.1093/eurjpc/zwaa126",
+            "doi:10.1111/jgs.14993",
+            "doi:10.1136/bmj.h2335",
+            "doi:10.1136/bmj.k3359",
+            "doi:10.1371/journal.pone.0166847"
+          ],
+          [
+            "doi:10.1001/jama.2016.11004",
+            "doi:10.1001/jama.2017.9924",
+            "doi:10.1007/s12471-010-0061-5",
+            "doi:10.1007/s40273-019-00820-6",
+            "doi:10.1016/j.clinthera.2008.08.002",
+            "doi:10.1016/j.hlc.2017.05.139",
+            "doi:10.1016/j.ijcard.2017.10.080",
+            "doi:10.1016/j.kint.2019.01.028",
+            "doi:10.1016/j.vph.2019.106566",
+            "doi:10.1053/j.ajkd.2015.09.020",
+            "doi:10.1080/13696998.2017.1320559",
+            "doi:10.1093/ehjcvp/pvx010",
+            "doi:10.1093/ehjqcco/qcaa072",
+            "doi:10.1111/j.1524-4733.2010.00742.x",
+            "doi:10.1161/jaha.116.004648",
+            "doi:10.1185/03007990903422620",
+            "doi:10.2147/dddt.s213968",
+            "doi:10.2165/00019053-200624080-00007",
+            "doi:10.2165/0129784-200808060-00005",
+            "doi:10.3111/13696998.2015.1031794",
+            "doi:10.3310/hta12210",
+            "doi:10.7326/m18-1776"
+          ],
+          [
+            "doi:10.1001/jama.279.20.1615",
+            "doi:10.1001/jama.287.24.3215",
+            "doi:10.1001/jama.288.23.2998",
+            "doi:10.1001/jama.293.23.2884",
+            "doi:10.1001/jama.294.19.2437",
+            "doi:10.1001/jama.295.22.2613",
+            "doi:10.1001/jamainternmed.2014.328",
+            "doi:10.1016/j.ijcard.2003.11.002",
+            "doi:10.1016/j.jacc.2004.07.053",
+            "doi:10.1016/j.jacc.2012.11.021",
+            "doi:10.1016/s0002-9149(99)80472-x",
+            "doi:10.1016/s0021-9150(99)00062-3",
+            "doi:10.1016/s0140-6736(02)11600-x",
+            "doi:10.1016/s0140-6736(04)16895-5",
+            "doi:10.1016/s0140-6736(06)69472-5",
+            "doi:10.1016/s0140-6736(07)60527-3",
+            "doi:10.1016/s0140-6736(08)61239-8",
+            "doi:10.1016/s0140-6736(08)61240-4",
+            "doi:10.1016/s0140-6736(10)62174-5",
+            "doi:10.1016/s0735-1097(01)01783-1",
+            "doi:10.1016/s1474-4422(17)30040-6",
+            "doi:10.1053/euhj.2002.3291",
+            "doi:10.1056/nejm199811053391902",
+            "doi:10.1056/nejmoa043545",
+            "doi:10.1056/nejmoa0706201",
+            "doi:10.1056/nejmoa0807646",
+            "doi:10.1056/nejmoa0810177",
+            "doi:10.1056/nejmoa1003603",
+            "doi:10.1056/nejmoa1203859",
+            "doi:10.1056/nejmoa1205409",
+            "doi:10.1056/nejmoa1600176",
+            "doi:10.1056/nejmoa1804989",
+            "doi:10.1056/nejmoa1811403",
+            "doi:10.1056/nejmoa1812792",
+            "doi:10.1093/ajcn/74.1.50",
+            "doi:10.1093/aje/kwr265",
+            "doi:10.1093/oxfordjournals.eurheartj.a015224",
+            "doi:10.1097/hjr.0b013e328339cc70",
+            "doi:10.1111/j.1559-4572.2008.07967.x",
+            "doi:10.1136/bmj.c6273",
+            "doi:10.1161/01.cir.0000146378.65439.7a",
+            "doi:10.1161/01.cir.102.15.1748",
+            "doi:10.1161/01.cir.90.4.1679",
+            "doi:10.1161/circulationaha.109.900027",
+            "doi:10.1161/circulationaha.110.948562",
+            "doi:10.1161/circulationaha.115.019014",
+            "doi:10.1185/030079902125000787",
+            "doi:10.1186/1745-6215-11-61",
+            "doi:10.1253/circj.69.636",
+            "doi:10.1253/circj.69.875",
+            "doi:10.1253/circj.cj-12-1062",
+            "doi:10.2165/00003495-200464002-00005",
+            "doi:10.2337/dc05-2415",
+            "doi:10.3945/ajcn.2009.29121",
+            "doi:10.7326/0003-4819-119-10-199311150-00002",
+            "pmid:10465168"
+          ],
+          [
+            "doi:10.1001/jama.287.24.3215",
+            "doi:10.1001/jamainternmed.2017.1442",
+            "doi:10.1002/clc.20448",
+            "doi:10.1016/j.amjcard.2008.10.029",
+            "doi:10.1016/s0140-6736(02)11600-x",
+            "doi:10.1016/s0140-6736(03)13636-7",
+            "doi:10.1053/euhj.1998.1150",
+            "doi:10.1056/nejmc073536",
+            "doi:10.1059/0003-4819-152-8-201004200-00005",
+            "doi:10.1097/hjh.0b013e328342c8f7",
+            "doi:10.1136/bmj.315.7109.629",
+            "doi:10.1161/01.cir.0000437738.63853.7a",
+            "doi:10.1161/01.cir.96.12.4211",
+            "doi:10.1161/circulationaha.106.654756",
+            "doi:10.1212/01.wnl.0000327339.55844.1a",
+            "doi:10.2165/11595620-000000000-00000",
+            "doi:10.2337/dc06-0872",
+            "doi:10.7326/0003-4819-129-9-199811010-00002",
+            "doi:10.7326/0003-4819-134-10-200105150-00007"
+          ],
+          [
+            "bib:fareeda serwaa brobbey:2020:statintherapyprescribingpatternsforp",
+            "bib:tsegaye:2019:statinutilizationpatternsamongtype2d",
+            "doi:10.1016/j.jns.2020.116838",
+            "doi:10.1186/s12902-020-0516-7",
+            "doi:10.1186/s13104-019-4423-9",
+            "doi:10.2147/dmso.s283993",
+            "doi:10.2147/dmso.s347765",
+            "doi:10.2147/dmso.s446711",
+            "doi:10.2147/vhrm.s435036",
+            "doi:10.3389/fcdhc.2023.1061628"
+          ],
+          [
+            "doi:10.1001/jama.2023.9696",
+            "doi:10.1016/j.amjcard.2022.03.020",
+            "doi:10.1056/nejmoa2215024",
+            "doi:10.1161/jaha.118.011662"
+          ],
+          [
+            "doi:10.1001/archinte.162.12.1395",
+            "doi:10.1001/jama.2020.7848",
+            "doi:10.1016/j.amjmed.2018.12.032",
+            "doi:10.1016/j.atherosclerosis.2019.01.030",
+            "doi:10.1016/j.atherosclerosis.2019.02.026",
+            "doi:10.1016/j.jacc.2020.05.016",
+            "doi:10.1111/jgs.14993",
+            "doi:10.1136/bmj.h2335",
+            "doi:10.1136/bmj.k3359",
+            "doi:10.1371/journal.pone.0166847"
+          ],
+          [
+            "bib:higgins:2011:cochranehandbookforsystematicreviews",
+            "doi:10.1001/jama.2013.281348",
+            "doi:10.1001/jama.2016.15212",
+            "doi:10.1001/jama.288.4.462",
+            "doi:10.1002/clc.22338",
+            "doi:10.1002/jrsm.12",
+            "doi:10.1007/s11883-012-0291-7",
+            "doi:10.1016/0197-2456(86)90046-2",
+            "doi:10.1016/j.amjcard.2005.12.013",
+            "doi:10.1016/j.atherosclerosis.2011.06.012",
+            "doi:10.1016/j.atherosclerosis.2011.06.028",
+            "doi:10.1016/j.cjca.2012.05.007",
+            "doi:10.1016/j.cjca.2016.01.003",
+            "doi:10.1016/j.clinthera.2006.01.005",
+            "doi:10.1016/j.jclinepi.2007.11.010",
+            "doi:10.1016/j.jclinepi.2010.04.026",
+            "doi:10.1016/j.pcad.2016.07.009",
+            "doi:10.1016/s0140-6736(02)11600-x",
+            "doi:10.1056/nejmoa0807646",
+            "doi:10.1093/eurheartj/ehv043",
+            "doi:10.1111/bcp.12687",
+            "doi:10.1136/bmj.315.7109.629",
+            "doi:10.1136/bmj.327.7414.557",
+            "doi:10.1136/bmj.a2286",
+            "doi:10.1161/01.cir.0000437738.63853.7a",
+            "doi:10.1161/cir.0b013e31823ac046",
+            "doi:10.1186/2046-4053-4-1",
+            "doi:10.1186/cvm-2-5-205",
+            "doi:10.1345/aph.1p150",
+            "doi:10.1371/journal.pone.0033559",
+            "doi:10.18773/austprescr.2013.034"
+          ],
+          [
+            "doi:10.1001/jama.279.20.1615",
+            "doi:10.1001/jamainternmed.2017.1442",
+            "doi:10.1002/art.40892",
+            "doi:10.1016/j.atherosclerosis.2004.08.033",
+            "doi:10.1016/s0140-6736(02)11600-x",
+            "doi:10.1016/s0140-6736(04)16895-5",
+            "doi:10.1016/s0140-6736(06)69472-5",
+            "doi:10.1056/nejmoa0807646",
+            "doi:10.1056/nejmoa1600176",
+            "doi:10.1093/eurheartj/ehq238",
+            "doi:10.1136/bmj.l4898",
+            "doi:10.1161/01.cir.0000146378.65439.7a",
+            "doi:10.2337/diacare.27.12.2887"
+          ]
+        ]
+      },
+      {
+        "topic_id": "P2_ssri_antidepressant_mdd",
+        "label": "Antidepressants / SSRIs in Major Depressive Disorder",
+        "reviews_analyzed": 12,
+        "confirmed_table_reviews": 5,
+        "unique_primary_studies_r": 207,
+        "jackknife_cca_percent": 0.31,
+        "jackknife_cca_95ci": [
+          0.0,
+          0.0096
+        ],
+        "cca_band": "slight_0_5pct",
+        "effective_independent_reviews": 11.157,
+        "kish_N_eff": 10.718,
+        "mass_conserving_credit_sum": 207.0,
+        "top_spof_trials": [
+          {
+            "origin_id": "bib:chen:2002:effectsofparoxetineonfunctionrecover",
+            "affected_publications": 2,
+            "affected_fraction": 0.1667,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 2
+          },
+          {
+            "origin_id": "doi:10.1001/jamapsychiatry.2021.4313",
+            "affected_publications": 2,
+            "affected_fraction": 0.1667,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 2
+          },
+          {
+            "origin_id": "doi:10.1007/s00415-003-1014-3",
+            "affected_publications": 2,
+            "affected_fraction": 0.1667,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 2
+          },
+          {
+            "origin_id": "doi:10.1016/s0140-6736(17)32802-7",
+            "affected_publications": 2,
+            "affected_fraction": 0.1667,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 2
+          },
+          {
+            "origin_id": "doi:10.1016/s0140-6736(84)90356-8",
+            "affected_publications": 2,
+            "affected_fraction": 0.1667,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 2
+          }
+        ],
+        "top1_trial_coverage": 0.1667,
+        "paper_origins_vector": [
+          [
+            "doi:10.1016/j.clinph.2009.05.008",
+            "doi:10.1016/j.clinph.2015.05.032",
+            "doi:10.1016/j.euroneuro.2010.03.007",
+            "doi:10.1016/j.jpsychires.2011.09.006",
+            "doi:10.1016/j.pscychresns.2009.04.011",
+            "doi:10.1038/srep45187",
+            "doi:10.1055/s-2000-8356",
+            "doi:10.1176/appi.ajp.2018.1760101",
+            "doi:10.1177/070674371005500303",
+            "doi:10.1177/1550059414532443",
+            "doi:10.31887/dcns.2009.11.4/afleuchter",
+            "pmid:21603045"
+          ],
+          [
+            "doi:10.1002/npr2.12048",
+            "doi:10.1016/j.brainresbull.2017.07.021",
+            "doi:10.1016/j.jpsychires.2016.02.003",
+            "doi:10.1038/npp.2008.76",
+            "doi:10.1038/npp.2014.176",
+            "doi:10.1038/npp.2014.73",
+            "doi:10.1038/sj.npp.1301497",
+            "doi:10.1038/tp.2015.145",
+            "doi:10.1186/s13041-017-0288-9",
+            "doi:10.1371/journal.pone.0085136",
+            "doi:10.3389/fnmol.2017.00248"
+          ],
+          [
+            "bib:beck:1988:psychometricpropertiesofthebeckdepre",
+            "doi:10.1001/archpsyc.1991.01810330075011",
+            "doi:10.1002/cpt.2903",
+            "doi:10.1007/s10571-021-01064-9",
+            "doi:10.1007/s12035-015-9152-z",
+            "doi:10.1016/j.ajhg.2010.11.011",
+            "doi:10.1016/j.bpsgos.2021.07.008",
+            "doi:10.1016/j.bpsgos.2025.100502",
+            "doi:10.1016/j.cell.2022.08.004",
+            "doi:10.1016/j.cell.2024.12.002",
+            "doi:10.1016/j.cels.2015.12.004",
+            "doi:10.1016/j.jad.2016.10.019",
+            "doi:10.1016/j.jad.2020.11.006",
+            "doi:10.1016/j.jpsychires.2004.03.007",
+            "doi:10.1016/j.jpsychires.2008.05.002",
+            "doi:10.1016/j.jpsychires.2018.11.016",
+            "doi:10.1016/j.xhgg.2025.100482",
+            "doi:10.1016/s0006-3223(02)01866-8",
+            "doi:10.1016/s0140-6736(17)32802-7",
+            "doi:10.1016/s0140-6736(18)31948-2",
+            "doi:10.1017/s0033291725000388",
+            "doi:10.1017/s1092852900019726",
+            "doi:10.1038/ng1847",
+            "doi:10.1038/npp.2015.266",
+            "doi:10.1038/s41380-021-01062-9",
+            "doi:10.1038/s41380-023-02149-1",
+            "doi:10.1038/s41380-025-03357-7",
+            "doi:10.1038/s41398-020-01035-6",
+            "doi:10.1038/s41398-024-02981-1",
+            "doi:10.1038/s41431-021-01004-7",
+            "doi:10.1038/s41586-022-04434-5",
+            "doi:10.1038/s41586-024-08468-9",
+            "doi:10.1038/s41588-018-0101-4",
+            "doi:10.1038/s41588-019-0344-8",
+            "doi:10.1038/s41588-019-0439-2",
+            "doi:10.1038/s41588-022-01285-8",
+            "doi:10.1038/s41588-024-01704-y",
+            "doi:10.1038/s41588-024-01707-9",
+            "doi:10.1038/s41588-025-02189-z",
+            "doi:10.1038/s41588-025-02485-8",
+            "doi:10.1038/s41591-023-02352-1",
+            "doi:10.1038/tp.2015.127",
+            "doi:10.1038/tp.2015.47",
+            "doi:10.1038/tpj.2017.44",
+            "doi:10.1056/nejmms1604593",
+            "doi:10.1073/pnas.0506580102",
+            "doi:10.1093/bioinformatics/btae551",
+            "doi:10.1093/bioinformatics/btq340",
+            "doi:10.1093/bioinformatics/bty982",
+            "doi:10.1093/bioinformatics/btz633",
+            "doi:10.1093/hmg/ddx280",
+            "doi:10.1093/ijnp/pyv060",
+            "doi:10.1093/nar/28.1.27",
+            "doi:10.1093/nar/gkae909",
+            "doi:10.1111/j.1600-0447.2000.tb10944.x",
+            "doi:10.1176/appi.ajp.163.1.148",
+            "doi:10.1176/appi.ajp.163.1.28",
+            "doi:10.1176/appi.ajp.2009.09070932",
+            "doi:10.1176/appi.ajp.2012.12020237",
+            "doi:10.1186/s13742-015-0047-8",
+            "doi:10.1242/jcs.186148",
+            "doi:10.1371/journal.pcbi.1004219",
+            "doi:10.1371/journal.pgen.1004269",
+            "doi:10.1371/journal.pmed.1001326",
+            "doi:10.2147/ndt.s514514",
+            "doi:10.4088/jcp.14m09688",
+            "doi:10.7573/dic.212290"
+          ],
+          [
+            "doi:10.1001/archpsyc.1997.01830230069010",
+            "doi:10.1001/jama.290.8.1033",
+            "doi:10.1007/s40272-018-0290-4",
+            "doi:10.1016/s2215-0366(19)30215-9",
+            "doi:10.1016/s2215-0366(20)30060-2",
+            "doi:10.1016/s2215-0366(21)00390-4",
+            "doi:10.1080/10503307.2020.1747657",
+            "doi:10.1089/cap.2006.16.59",
+            "doi:10.1089/cap.2012.0023",
+            "doi:10.1089/cap.2017.0099",
+            "doi:10.1089/cap.2017.0100",
+            "doi:10.1089/cap.2019.0176",
+            "doi:10.1097/00004583-200210000-00010",
+            "doi:10.1097/01.chi.0000214189.73240.63",
+            "doi:10.1097/chi.0b013e3181a2b304"
+          ],
+          [
+            "doi:10.1007/s00210-018-1466-8",
+            "doi:10.1007/s002130100746",
+            "doi:10.1007/s11064-022-03529-9",
+            "doi:10.1016/j.bbr.2008.06.030",
+            "doi:10.1016/j.bbr.2011.07.039",
+            "doi:10.1016/j.bbr.2013.10.034",
+            "doi:10.1016/j.bbr.2018.05.021",
+            "doi:10.1016/j.euroneuro.2019.11.004",
+            "doi:10.1016/j.jchemneu.2019.101711",
+            "doi:10.1016/j.jchemneu.2020.101799",
+            "doi:10.1016/j.jchemneu.2022.102170",
+            "doi:10.1016/j.neuropharm.2012.08.012",
+            "doi:10.1016/j.neuroscience.2010.08.005",
+            "doi:10.1016/j.pnpbp.2009.03.022",
+            "doi:10.1016/j.pnpbp.2017.06.006",
+            "doi:10.1016/j.psyneuen.2008.12.012",
+            "doi:10.1016/s0306-4522(98)00742-8",
+            "doi:10.1021/acschemneuro.8b00225",
+            "doi:10.1080/21691401.2018.1451873",
+            "doi:10.1093/ijnp/pyv038",
+            "doi:10.1371/journal.pone.0222818",
+            "doi:10.15419/bmrat.v6i6.550",
+            "doi:10.21307/ane-2019-002",
+            "doi:10.2147/ndt.s87089",
+            "doi:10.3389/fphar.2021.586788"
+          ],
+          [
+            "bib:chen:2002:effectsofparoxetineonfunctionrecover",
+            "doi:10.1007/s00415-003-1014-3",
+            "doi:10.1016/s0140-6736(84)90356-8",
+            "doi:10.1161/01.str.25.6.1099",
+            "doi:10.1176/appi.neuropsych.11110325",
+            "doi:10.1176/jnp.2008.20.2.178"
+          ],
+          [
+            "doi:10.1001/archpsyc.62.7.792",
+            "doi:10.1001/jama.2018.9422",
+            "doi:10.1001/jama.288.6.701",
+            "doi:10.1001/jama.289.23.3106",
+            "doi:10.1016/j.ejim.2018.12.003",
+            "doi:10.1016/j.jpsychores.2012.08.015",
+            "doi:10.1097/00006842-200011000-00007",
+            "doi:10.1097/psy.0b013e31814b260d",
+            "doi:10.1111/j.0924-2708.2006.00110.x",
+            "doi:10.1161/circulationaha.116.025140",
+            "doi:10.1192/bjp.bp.106.028647"
+          ],
+          [
+            "bib:tibshirani:1996:regressionselectionandshrinkageviath",
+            "doi:10.1001/archpsyc.63.11.1217",
+            "doi:10.1002/da.21993",
+            "doi:10.1002/jcph.710",
+            "doi:10.1007/s00406-005-0579-5",
+            "doi:10.1016/j.eurpsy.2012.11.004",
+            "doi:10.1016/j.jaac.2015.05.004",
+            "doi:10.1016/j.jad.2012.12.001",
+            "doi:10.1016/j.jad.2013.06.035",
+            "doi:10.1016/j.jad.2016.02.039",
+            "doi:10.1016/j.jpsychires.2017.07.003",
+            "doi:10.1016/s0006-3223(98)00235-2",
+            "doi:10.1016/s0140-6736(17)32802-7",
+            "doi:10.1016/s0924-9338(98)80137-5",
+            "doi:10.1016/s2215-0366(15)00471-x",
+            "doi:10.1017/s0033291711001905",
+            "doi:10.1038/npp.2011.306",
+            "doi:10.1038/tp.2016.104",
+            "doi:10.1097/yic.0b013e328339fbbd",
+            "doi:10.1159/000477770",
+            "doi:10.1176/appi.ajp.2008.08071027",
+            "doi:10.1186/s12916-015-0325-4",
+            "doi:10.1192/bjp.bp.105.018325",
+            "doi:10.4088/jcp.07m03780",
+            "doi:10.4088/jcp.10m06098",
+            "doi:10.4088/jcp.10m06419",
+            "doi:10.4088/jcp.14m09201",
+            "doi:10.4088/jcp.14r09204",
+            "doi:10.4088/jcp.15m10573",
+            "doi:10.4088/jcp.16r10749",
+            "doi:10.4088/jcp.v68n0805",
+            "pmid:20808728"
+          ],
+          [
+            "bib:chen:2002:effectsofparoxetineonfunctionrecover",
+            "bib:ponzio:2001:theefficacyofparoxetineinsomekindsof",
+            "bib:ye:2006:effectofpaxilandberhomineonpoststrok",
+            "doi:10.1001/archneur.1986.00520080011011",
+            "doi:10.1007/s00415-003-1014-3",
+            "doi:10.1016/0167-4943(96)86939-1",
+            "doi:10.1016/s0140-6736(84)90356-8",
+            "doi:10.1016/s0924-977x(10)70549-6",
+            "doi:10.1089/acm.2008.0010",
+            "doi:10.1161/01.str.25.6.1099",
+            "doi:10.1161/01.str.31.8.1829",
+            "doi:10.1176/appi.ajp.157.3.351",
+            "doi:10.1176/appi.neuropsych.11110325",
+            "doi:10.4088/jcp.v66n0606"
+          ],
+          [
+            "doi:10.1001/jamapsychiatry.2021.4313",
+            "doi:10.1001/jamapsychiatry.2022.1388",
+            "doi:10.1001/jamapsychiatry.2022.1394",
+            "doi:10.1017/s1092852900024020",
+            "doi:10.1186/s12916-018-1096-5"
+          ],
+          [
+            "bib:dong:2017:clinicalstudyonpoststrokedepressiont",
+            "bib:du:2017:clinicalstudyonacupuncturetreatmentf",
+            "bib:guo:2011:effectsofelectricacupuntureandfluoxe",
+            "bib:huang:2014:combinationofelectroacupunctureonshe",
+            "bib:liu:2015:effectsoftreatmentofpoststrokedepres",
+            "bib:song:2014:acupuncturetreatmentofstrokedepressi",
+            "bib:song:2015:interventionandsafetyevaluationoftho",
+            "bib:xu:2015:therapeuticeffectofelectroacupunctur",
+            "bib:zhao:2012:acupuncturetreatmentofpoststrokedepr",
+            "doi:10.1080/15622975.2017.1379609",
+            "pmid:17585663",
+            "pmid:21355143"
+          ],
+          [
+            "doi:10.1001/jamapsychiatry.2021.4313",
+            "doi:10.1097/jcp.0000000000000988",
+            "doi:10.1177/0706743715620411",
+            "doi:10.3389/fpsyt.2022.1053530"
+          ]
+        ]
+      },
+      {
+        "topic_id": "P3_mediterranean_omega3_cvd",
+        "label": "Omega-3 / Mediterranean Diet Cardiovascular Prevention",
+        "reviews_analyzed": 12,
+        "confirmed_table_reviews": 7,
+        "unique_primary_studies_r": 227,
+        "jackknife_cca_percent": 2.88,
+        "jackknife_cca_95ci": [
+          0.0,
+          0.0588
+        ],
+        "cca_band": "slight_0_5pct",
+        "effective_independent_reviews": 9.293,
+        "kish_N_eff": 7.1544,
+        "mass_conserving_credit_sum": 227.0,
+        "top_spof_trials": [
+          {
+            "origin_id": "doi:10.1001/jama.295.22.2613",
+            "affected_publications": 5,
+            "affected_fraction": 0.4167,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 5
+          },
+          {
+            "origin_id": "doi:10.1016/s0140-6736(07)60527-3",
+            "affected_publications": 5,
+            "affected_fraction": 0.4167,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 5
+          },
+          {
+            "origin_id": "doi:10.1016/s0140-6736(08)61239-8",
+            "affected_publications": 5,
+            "affected_fraction": 0.4167,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 5
+          },
+          {
+            "origin_id": "doi:10.1093/ajcn/74.1.50",
+            "affected_publications": 5,
+            "affected_fraction": 0.4167,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 5
+          },
+          {
+            "origin_id": "doi:10.1001/jama.293.23.2884",
+            "affected_publications": 4,
+            "affected_fraction": 0.3333,
+            "sole_origin_publications": 0,
+            "sole_origin_collapse_fraction": 0.0,
+            "multi_origin_buffered_publications": 4
+          }
+        ],
+        "top1_trial_coverage": 0.4167,
+        "paper_origins_vector": [
+          [
+            "doi:10.1001/archinte.165.8.929",
+            "doi:10.1007/s10654-007-9190-6",
+            "doi:10.1016/j.ijcard.2018.11.117",
+            "doi:10.1038/sj.ejcn.1601575",
+            "doi:10.1097/01.hjr.0000201517.36214.ba",
+            "doi:10.1161/jaha.117.008078",
+            "doi:10.3945/ajcn.113.068106"
+          ],
+          [
+            "doi:10.1001/archinte.167.22.2461",
+            "doi:10.1001/jama.292.12.1433",
+            "doi:10.1002/ejhf.750",
+            "doi:10.1007/s00394-018-1689-y",
+            "doi:10.1007/s10654-007-9190-6",
+            "doi:10.1007/s11357-010-9193-1",
+            "doi:10.1007/s12603-013-0334-y",
+            "doi:10.1007/s12603-016-0808-9",
+            "doi:10.1016/j.amepre.2020.06.014",
+            "doi:10.1016/j.numecd.2019.08.002",
+            "doi:10.1016/j.nut.2020.110868",
+            "doi:10.1017/s0007114512001821",
+            "doi:10.1017/s0007114513001931",
+            "doi:10.1017/s0007114599001129",
+            "doi:10.1017/s1368980020002979",
+            "doi:10.1056/nejmoa1800389",
+            "doi:10.1093/ajh/hpu195",
+            "doi:10.1093/ije/26.1.155",
+            "doi:10.1097/01.hjr.0000201517.36214.ba",
+            "doi:10.1136/bmj.38415.644155.8f",
+            "doi:10.1212/01.wnl.0000277320.50685.7c",
+            "doi:10.3945/ajcn.110.008250",
+            "doi:10.3945/ajcn.111.012799",
+            "doi:10.3945/ajcn.112.056135",
+            "doi:10.3945/ajcn.113.068106",
+            "doi:10.3945/ajcn.2010.29345",
+            "doi:10.3945/jn.111.148692",
+            "doi:10.3945/jn.116.241919"
+          ],
+          [
+            "doi:10.1001/jama.1995.03530170043030",
+            "doi:10.1016/j.atherosclerosis.2016.06.049",
+            "doi:10.1016/j.atherosclerosis.2017.12.004",
+            "doi:10.1016/j.jacl.2018.02.010",
+            "doi:10.1056/nejmoa012918",
+            "doi:10.1093/ajcn/78.1.65",
+            "doi:10.1159/000322952",
+            "doi:10.1371/journal.pone.0041046",
+            "doi:10.3945/jn.108.096446",
+            "doi:10.7326/0003-4819-158-7-201304020-00003"
+          ],
+          [
+            "doi:10.1001/jama.279.20.1615",
+            "doi:10.1001/jama.287.24.3215",
+            "doi:10.1001/jama.288.23.2998",
+            "doi:10.1001/jama.293.23.2884",
+            "doi:10.1001/jama.294.19.2437",
+            "doi:10.1001/jama.295.22.2613",
+            "doi:10.1001/jamainternmed.2014.328",
+            "doi:10.1016/j.ijcard.2003.11.002",
+            "doi:10.1016/j.jacc.2004.07.053",
+            "doi:10.1016/j.jacc.2012.11.021",
+            "doi:10.1016/s0002-9149(99)80472-x",
+            "doi:10.1016/s0021-9150(99)00062-3",
+            "doi:10.1016/s0140-6736(02)11600-x",
+            "doi:10.1016/s0140-6736(04)16895-5",
+            "doi:10.1016/s0140-6736(06)69472-5",
+            "doi:10.1016/s0140-6736(07)60527-3",
+            "doi:10.1016/s0140-6736(08)61239-8",
+            "doi:10.1016/s0140-6736(08)61240-4",
+            "doi:10.1016/s0140-6736(10)62174-5",
+            "doi:10.1016/s0735-1097(01)01783-1",
+            "doi:10.1016/s1474-4422(17)30040-6",
+            "doi:10.1053/euhj.2002.3291",
+            "doi:10.1056/nejm199811053391902",
+            "doi:10.1056/nejmoa043545",
+            "doi:10.1056/nejmoa0706201",
+            "doi:10.1056/nejmoa0807646",
+            "doi:10.1056/nejmoa0810177",
+            "doi:10.1056/nejmoa1003603",
+            "doi:10.1056/nejmoa1203859",
+            "doi:10.1056/nejmoa1205409",
+            "doi:10.1056/nejmoa1600176",
+            "doi:10.1056/nejmoa1804989",
+            "doi:10.1056/nejmoa1811403",
+            "doi:10.1056/nejmoa1812792",
+            "doi:10.1093/ajcn/74.1.50",
+            "doi:10.1093/aje/kwr265",
+            "doi:10.1093/oxfordjournals.eurheartj.a015224",
+            "doi:10.1097/hjr.0b013e328339cc70",
+            "doi:10.1111/j.1559-4572.2008.07967.x",
+            "doi:10.1136/bmj.c6273",
+            "doi:10.1161/01.cir.0000146378.65439.7a",
+            "doi:10.1161/01.cir.102.15.1748",
+            "doi:10.1161/01.cir.90.4.1679",
+            "doi:10.1161/circulationaha.109.900027",
+            "doi:10.1161/circulationaha.110.948562",
+            "doi:10.1161/circulationaha.115.019014",
+            "doi:10.1185/030079902125000787",
+            "doi:10.1186/1745-6215-11-61",
+            "doi:10.1253/circj.69.636",
+            "doi:10.1253/circj.69.875",
+            "doi:10.1253/circj.cj-12-1062",
+            "doi:10.2165/00003495-200464002-00005",
+            "doi:10.2337/dc05-2415",
+            "doi:10.3945/ajcn.2009.29121",
+            "doi:10.7326/0003-4819-119-10-199311150-00002",
+            "pmid:10465168"
+          ],
+          [
+            "doi:10.1001/jamanetworkopen.2023.50301",
+            "doi:10.1002/clc.70160",
+            "doi:10.1007/s00392-018-1360-x",
+            "doi:10.1016/j.acvd.2018.11.008",
+            "doi:10.1016/j.amjcard.2017.10.002",
+            "doi:10.1016/j.amjcard.2019.10.017",
+            "doi:10.1016/j.amjmed.2017.01.043",
+            "doi:10.1016/j.atherosclerosis.2025.120559",
+            "doi:10.1016/j.cjca.2024.11.025",
+            "doi:10.1016/j.ijcard.2020.05.019",
+            "doi:10.1016/j.ijcard.2025.133513",
+            "doi:10.1016/j.ijcrp.2025.200452",
+            "doi:10.1016/j.jacc.2017.08.017",
+            "doi:10.1016/j.numecd.2019.11.014",
+            "doi:10.1016/j.rec.2020.03.029",
+            "doi:10.1016/j.rec.2025.05.012",
+            "doi:10.1016/s0140-6736(22)00122-2",
+            "doi:10.1038/ejcn.2017.122",
+            "doi:10.1093/ajh/hpu195",
+            "doi:10.1093/eurheartj/ehw125",
+            "doi:10.1093/eurjpc/zwab191",
+            "doi:10.1093/eurjpc/zwae069",
+            "doi:10.1097/md.0000000000002494",
+            "doi:10.1136/bjsports-2024-108923",
+            "doi:10.1136/bmjopen-2016-011125",
+            "doi:10.1161/jaha.116.005354",
+            "doi:10.1161/jaha.117.008078",
+            "doi:10.1161/jaha.118.011228",
+            "doi:10.1161/jaha.123.030583",
+            "doi:10.1161/jaha.124.035803",
+            "doi:10.1177/2047487316658570",
+            "doi:10.1177/2047487319871217",
+            "doi:10.1186/s12986-025-00966-5",
+            "doi:10.1186/s42444-022-00082-y",
+            "doi:10.1249/mss.0000000000002309",
+            "doi:10.1253/circj.cj-23-0668",
+            "doi:10.2147/cia.s474811",
+            "doi:10.31083/j.rcm2403067",
+            "doi:10.3390/nu14153203",
+            "doi:10.3390/nu15143150"
+          ],
+          [
+            "bib:polonsky:2000:understandingandassessingdiabetesspe",
+            "doi:10.1016/s0140-6736(02)11472-3",
+            "doi:10.1016/s0140-6736(05)67006-7",
+            "doi:10.1016/s0140-6736(94)92580-1",
+            "doi:10.1038/sj.ejcn.1601539",
+            "doi:10.1056/nejmoa1200303",
+            "doi:10.1071/sh09065",
+            "doi:10.1097/00005650-198807000-00007",
+            "doi:10.2337/diacare.26.8.2288"
+          ],
+          [
+            "doi:10.1001/jama.2015.9677",
+            "doi:10.1001/jama.2020.22258",
+            "doi:10.1001/jama.293.23.2884",
+            "doi:10.1001/jama.295.22.2613",
+            "doi:10.1001/jama.299.14.1690",
+            "doi:10.1002/biof.1277",
+            "doi:10.1007/s11745-001-0661-4",
+            "doi:10.1007/s11745-001-0689-5",
+            "doi:10.1016/0735-1097(95)00095-l",
+            "doi:10.1016/j.hrthm.2011.11.034",
+            "doi:10.1016/j.ijcard.2012.01.060",
+            "doi:10.1016/j.ijcard.2016.11.105",
+            "doi:10.1016/j.jacc.2012.11.021",
+            "doi:10.1016/j.jacc.2014.07.956",
+            "doi:10.1016/s0002-9149(97)89130-8",
+            "doi:10.1016/s0140-6736(07)60527-3",
+            "doi:10.1016/s0140-6736(08)61239-8",
+            "doi:10.1016/s1474-4422(17)30040-6",
+            "doi:10.1017/s0007114515002718",
+            "doi:10.1053/j.gastro.2014.04.046",
+            "doi:10.1056/nejmoa1003603",
+            "doi:10.1056/nejmoa1203859",
+            "doi:10.1056/nejmoa1205409",
+            "doi:10.1056/nejmoa1804989",
+            "doi:10.1056/nejmoa1811403",
+            "doi:10.1056/nejmoa1812792",
+            "doi:10.1080/07853890600852880",
+            "doi:10.1093/ajcn/74.1.50",
+            "doi:10.1093/gerona/gly277",
+            "doi:10.1097/01.hjr.0000209817.28444.fb",
+            "doi:10.1111/j.1445-5994.1990.tb01311.x",
+            "doi:10.1136/annrheumdis-2014-207169",
+            "doi:10.1161/circulationaha.105.549527",
+            "doi:10.1161/circulationaha.120.052209",
+            "doi:10.1161/jaha.117.006981",
+            "doi:10.3233/jad-130722",
+            "doi:10.4088/jcp.13m08453",
+            "pmid:10465168"
+          ],
+          [
+            "doi:10.1001/jama.2010.1510",
+            "doi:10.1001/jama.293.23.2884",
+            "doi:10.1001/jama.295.22.2613",
+            "doi:10.1001/jamainternmed.2014.328",
+            "doi:10.1016/j.amjcard.2008.01.038",
+            "doi:10.1016/j.ijcard.2014.08.055",
+            "doi:10.1016/j.jacc.2012.11.021",
+            "doi:10.1016/j.jacc.2014.07.956",
+            "doi:10.1016/s0002-9149(97)89130-8",
+            "doi:10.1016/s0140-6736(07)60527-3",
+            "doi:10.1016/s0140-6736(08)61239-8",
+            "doi:10.1016/s0140-6736(89)90828-3",
+            "doi:10.1038/sj.ejcn.1601539",
+            "doi:10.1056/nejmoa1003603",
+            "doi:10.1056/nejmoa1203859",
+            "doi:10.1056/nejmoa1205409",
+            "doi:10.1056/nejmoa1804989",
+            "doi:10.1056/nejmoa1812792",
+            "doi:10.1093/ajcn/74.1.50",
+            "doi:10.1093/ajcn/75.2.221",
+            "doi:10.1093/gerona/gly277",
+            "doi:10.1097/hjr.0b013e328339cc70",
+            "doi:10.1136/bmj.c6273",
+            "doi:10.1161/circulationaha.105.549527",
+            "doi:10.1161/circulationaha.110.948562",
+            "doi:10.1161/jaha.117.006981",
+            "pmid:10465168",
+            "pmid:7786990"
+          ],
+          [
+            "doi:10.1001/jama.293.23.2884",
+            "doi:10.1001/jama.295.22.2613",
+            "doi:10.1002/ccd.1810280407",
+            "doi:10.1016/0002-9149(89)90522-5",
+            "doi:10.1016/0167-5273(92)90059-c",
+            "doi:10.1016/0735-1097(89)90609-8",
+            "doi:10.1016/0735-1097(95)00095-l",
+            "doi:10.1016/j.jacc.2005.02.079",
+            "doi:10.1016/s0002-9149(97)89130-8",
+            "doi:10.1016/s0140-6736(07)60527-3",
+            "doi:10.1016/s0140-6736(08)61239-8",
+            "doi:10.1016/s0140-6736(66)92474-3",
+            "doi:10.1016/s0140-6736(89)90370-x",
+            "doi:10.1016/s0735-1097(99)00054-6",
+            "doi:10.1038/sj.ejcn.1601539",
+            "doi:10.1056/nejm198809223191201",
+            "doi:10.1067/mhj.2002.121805",
+            "doi:10.1093/ajcn/74.1.50",
+            "doi:10.1093/oxfordjournals.eurheartj.a060115",
+            "doi:10.1111/j.1445-5994.1990.tb01311.x",
+            "doi:10.1136/bmj.38755.366331.2f",
+            "doi:10.1136/heart.85.5.544",
+            "doi:10.1161/01.cir.0000014682.14181.f2",
+            "doi:10.1161/01.cir.85.3.950",
+            "doi:10.1161/01.cir.90.5.2248",
+            "doi:10.1161/01.cir.94.7.1553",
+            "doi:10.1161/circulationaha.105.549527",
+            "doi:10.2337/diacare.19.11.1214",
+            "doi:10.7326/0003-4819-130-7-199904060-00003"
+          ],
+          [
+            "doi:10.1053/j.ajkd.2011.03.017",
+            "doi:10.1053/j.jrn.2008.08.007",
+            "doi:10.1053/j.jrn.2025.02.001",
+            "doi:10.1056/nejmoa2513032",
+            "doi:10.1093/ndt/gfs132",
+            "doi:10.1111/hdi.12128",
+            "doi:10.1159/000322952",
+            "doi:10.1159/000351764",
+            "doi:10.2215/cjn.00630206"
+          ],
+          [
+            "doi:10.1016/j.amjcard.2012.05.031",
+            "doi:10.1016/j.amjcard.2019.05.057",
+            "doi:10.1016/j.atherosclerosis.2010.05.022",
+            "doi:10.1016/j.jacc.2022.02.035",
+            "doi:10.1016/j.jacc.2024.02.016",
+            "doi:10.1016/j.jacl.2012.07.001",
+            "doi:10.1016/j.medj.2024.03.009",
+            "doi:10.1017/s0007114519000552",
+            "doi:10.1093/cvr/cvaa184",
+            "doi:10.1093/ehjcvp/pvac045",
+            "doi:10.1093/eurheartj/ehaa652",
+            "doi:10.1093/eurheartj/ehad889",
+            "doi:10.1161/circulationaha.119.044440",
+            "doi:10.1161/circulationaha.120.050276",
+            "doi:10.1161/circulationaha.121.056290",
+            "doi:10.1161/jaha.117.006981",
+            "doi:10.1161/jaha.121.022937",
+            "doi:10.1161/jaha.121.024176",
+            "doi:10.1161/jaha.121.024999",
+            "doi:10.1161/jaha.121.026756",
+            "doi:10.1186/s12944-023-01838-8",
+            "doi:10.1253/circj.cj-18-0764",
+            "doi:10.1681/asn.v10102177",
+            "doi:10.5551/jat.64063"
+          ],
+          [
+            "doi:10.1001/jama.2020.22258",
+            "doi:10.1001/jama.295.22.2613",
+            "doi:10.1001/jamainternmed.2014.328",
+            "doi:10.1007/s10557-022-07379-z",
+            "doi:10.1016/j.ijcard.2016.11.105",
+            "doi:10.1016/j.jacc.2012.11.021",
+            "doi:10.1016/j.phrs.2020.105060",
+            "doi:10.1016/s0140-6736(07)60527-3",
+            "doi:10.1016/s0140-6736(08)61239-8",
+            "doi:10.1056/nejmoa1003603",
+            "doi:10.1056/nejmoa1203859",
+            "doi:10.1056/nejmoa1205409",
+            "doi:10.1056/nejmoa1804989",
+            "doi:10.1056/nejmoa1812792",
+            "doi:10.1093/ajcn/74.1.50",
+            "doi:10.1097/hjr.0b013e328339cc70",
+            "doi:10.1136/bmj.c6273",
+            "doi:10.1161/circulationaha.110.948562",
+            "doi:10.1161/circulationaha.120.052209",
+            "doi:10.2215/cjn.00630206",
+            "pmid:10465168"
+          ]
+        ]
+      }
+    ],
+    "integrity_notices_inside_reviews": [
+      {
+        "topic_id": "P3_mediterranean_omega3_cvd",
+        "review_pmcid": "PMC4980102",
+        "review_year": 2016,
+        "cited_doi": "10.1056/nejmoa1200303",
+        "notice_year": 2018,
+        "notice_nature": "Retraction",
+        "reason_category": "honest_error_or_publisher_error"
+      },
+      {
+        "topic_id": "P3_mediterranean_omega3_cvd",
+        "review_pmcid": "PMC4980102",
+        "review_year": 2016,
+        "cited_doi": "10.1016/s0140-6736(02)11472-3",
+        "notice_year": 2005,
+        "notice_nature": "Expression of concern",
+        "reason_category": "misconduct_or_ethics_investigation"
+      }
+    ],
+    "preregistered_tests": {
+      "H_P1_spof_ge_35pct_under_cca_le_10pct": {
+        "supported": true,
+        "topics_matching": 2,
+        "topics_total": 3
+      }
+    }
+  },
+  "campaign_q_spof_robustness": {
+    "campaign": "Q",
+    "title": "Scientific Single Points of Failure & Perturbation Robustness",
+    "corpora_stress_tested": 11,
+    "rows": [
+      {
+        "corpus_id": "H1_mendelian_randomization",
+        "label": "Cohort: Two-Sample Mendelian Randomization",
+        "N_studies": 70,
+        "hill_D2": 4.855,
+        "kish_N_eff": 1.4941,
+        "plausible_ensemble_interval": [
+          1.4941,
+          1.4941
+        ],
+        "base_top1_collapse": 0.0429,
+        "del20_mean_top1_collapse": 0.0513,
+        "ins15_mean_top1_collapse": 0.0257,
+        "weaken50_affected_frac": 0.0429,
+        "kish_del20_90ci": [
+          1.7735,
+          1.9921
+        ],
+        "kish_ins15_90ci": [
+          1.5353,
+          1.5796
+        ],
+        "q6_delta_D2_orthogonal": 0.1348
+      },
+      {
+        "corpus_id": "H2_nhanes_biomarker_epi",
+        "label": "Cohort: NHANES Cross-Sectional Biomarker Studies",
+        "N_studies": 62,
+        "hill_D2": 1.3309,
+        "kish_N_eff": 1.2132,
+        "plausible_ensemble_interval": [
+          1.2132,
+          1.2132
+        ],
+        "base_top1_collapse": 0.7419,
+        "del20_mean_top1_collapse": 0.7452,
+        "ins15_mean_top1_collapse": 0.6239,
+        "weaken50_affected_frac": 0.7419,
+        "kish_del20_90ci": [
+          1.5334,
+          2.437
+        ],
+        "kish_ins15_90ci": [
+          1.2691,
+          1.2929
+        ],
+        "q6_delta_D2_orthogonal": 0.0428
+      },
+      {
+        "corpus_id": "H3_tcga_prognostic_signatures",
+        "label": "Cohort: Cancer Transcriptomics & Prognostic Signatures",
+        "N_studies": 56,
+        "hill_D2": 2.2908,
+        "kish_N_eff": 1.1146,
+        "plausible_ensemble_interval": [
+          1.1146,
+          1.1146
+        ],
+        "base_top1_collapse": 0.0,
+        "del20_mean_top1_collapse": 0.1677,
+        "ins15_mean_top1_collapse": 0.0,
+        "weaken50_affected_frac": 0.0,
+        "kish_del20_90ci": [
+          1.3125,
+          1.6213
+        ],
+        "kish_ins15_90ci": [
+          1.1432,
+          1.1613
+        ],
+        "q6_delta_D2_orthogonal": 0.0808
+      },
+      {
+        "corpus_id": "H5_multi_cohort_aging_cvd_control",
+        "label": "Cohort: Multi-Cohort Aging & Cardiovascular Epidemiology (Comparator)",
+        "N_studies": 50,
+        "hill_D2": 5.2227,
+        "kish_N_eff": 2.3603,
+        "plausible_ensemble_interval": [
+          2.3603,
+          2.3603
+        ],
+        "base_top1_collapse": 0.08,
+        "del20_mean_top1_collapse": 0.097,
+        "ins15_mean_top1_collapse": 0.056,
+        "weaken50_affected_frac": 0.08,
+        "kish_del20_90ci": [
+          2.8007,
+          3.4783
+        ],
+        "kish_ins15_90ci": [
+          2.3527,
+          2.4762
+        ],
+        "q6_delta_D2_orthogonal": 0.1996
+      },
+      {
+        "corpus_id": "J4_clinical_medical_ai",
+        "label": "AI Benchmarks: Clinical & Medical AI Evaluation",
+        "N_studies": 133,
+        "hill_D2": 5.106,
+        "kish_N_eff": 5.2669,
+        "plausible_ensemble_interval": [
+          5.2669,
+          5.2669
+        ],
+        "base_top1_collapse": 0.2556,
+        "del20_mean_top1_collapse": 0.2559,
+        "ins15_mean_top1_collapse": 0.215,
+        "weaken50_affected_frac": 0.2556,
+        "kish_del20_90ci": [
+          7.3437,
+          9.6029
+        ],
+        "kish_ins15_90ci": [
+          5.0633,
+          5.2938
+        ],
+        "q6_delta_D2_orthogonal": 0.0756
+      },
+      {
+        "corpus_id": "O1_llm_as_judge_alignment",
+        "label": "LLM-as-a-Judge & Alignment Evaluation",
+        "N_studies": 98,
+        "hill_D2": 2.1516,
+        "kish_N_eff": 2.4177,
+        "plausible_ensemble_interval": [
+          2.4177,
+          2.4177
+        ],
+        "base_top1_collapse": 0.6531,
+        "del20_mean_top1_collapse": 0.6423,
+        "ins15_mean_top1_collapse": 0.5559,
+        "weaken50_affected_frac": 0.6531,
+        "kish_del20_90ci": [
+          3.1501,
+          4.7778
+        ],
+        "kish_ins15_90ci": [
+          2.4003,
+          2.4916
+        ],
+        "q6_delta_D2_orthogonal": 0.0436
+      },
+      {
+        "corpus_id": "O2_agent_tool_coding_eval",
+        "label": "Agentic Tool-Use & Coding Benchmarks",
+        "N_studies": 110,
+        "hill_D2": 3.0562,
+        "kish_N_eff": 3.3592,
+        "plausible_ensemble_interval": [
+          3.3592,
+          3.3592
+        ],
+        "base_top1_collapse": 0.4727,
+        "del20_mean_top1_collapse": 0.4705,
+        "ins15_mean_top1_collapse": 0.4018,
+        "weaken50_affected_frac": 0.4727,
+        "kish_del20_90ci": [
+          4.4892,
+          6.1777
+        ],
+        "kish_ins15_90ci": [
+          3.2433,
+          3.4162
+        ],
+        "q6_delta_D2_orthogonal": 0.0551
+      },
+      {
+        "corpus_id": "O3_general_llm_eval_harnesses",
+        "label": "General LLM Evaluation Frameworks & Reasoning",
+        "N_studies": 107,
+        "hill_D2": 4.3978,
+        "kish_N_eff": 3.2373,
+        "plausible_ensemble_interval": [
+          3.2373,
+          3.2373
+        ],
+        "base_top1_collapse": 0.2617,
+        "del20_mean_top1_collapse": 0.2663,
+        "ins15_mean_top1_collapse": 0.2108,
+        "weaken50_affected_frac": 0.2617,
+        "kish_del20_90ci": [
+          4.1461,
+          5.4196
+        ],
+        "kish_ins15_90ci": [
+          3.2485,
+          3.3473
+        ],
+        "q6_delta_D2_orthogonal": 0.0809
+      },
+      {
+        "corpus_id": "P1_statins_primary_prevention",
+        "label": "Statins for Primary Cardiovascular Prevention",
+        "N_studies": 11,
+        "hill_D2": 95.1461,
+        "kish_N_eff": 6.7005,
+        "plausible_ensemble_interval": [
+          6.7005,
+          9.4342
+        ],
+        "base_top1_collapse": 0.0,
+        "del20_mean_top1_collapse": 0.0,
+        "ins15_mean_top1_collapse": 0.0,
+        "weaken50_affected_frac": 0.0,
+        "kish_del20_90ci": [
+          7.013,
+          7.7751
+        ],
+        "kish_ins15_90ci": [
+          5.8521,
+          6.2256
+        ],
+        "q6_delta_D2_orthogonal": -31.7582
+      },
+      {
+        "corpus_id": "P2_ssri_antidepressant_mdd",
+        "label": "Antidepressants / SSRIs in Major Depressive Disorder",
+        "N_studies": 12,
+        "hill_D2": 102.1709,
+        "kish_N_eff": 10.718,
+        "plausible_ensemble_interval": [
+          10.718,
+          12.0
+        ],
+        "base_top1_collapse": 0.0,
+        "del20_mean_top1_collapse": 0.0,
+        "ins15_mean_top1_collapse": 0.0,
+        "weaken50_affected_frac": 0.0,
+        "kish_del20_90ci": [
+          10.5965,
+          11.4686
+        ],
+        "kish_ins15_90ci": [
+          8.8719,
+          9.2701
+        ],
+        "q6_delta_D2_orthogonal": -32.029
+      },
+      {
+        "corpus_id": "P3_mediterranean_omega3_cvd",
+        "label": "Omega-3 / Mediterranean Diet Cardiovascular Prevention",
+        "N_studies": 12,
+        "hill_D2": 136.4884,
+        "kish_N_eff": 7.1544,
+        "plausible_ensemble_interval": [
+          7.1544,
+          8.5198
+        ],
+        "base_top1_collapse": 0.0,
+        "del20_mean_top1_collapse": 0.0,
+        "ins15_mean_top1_collapse": 0.0,
+        "weaken50_affected_frac": 0.0,
+        "kish_del20_90ci": [
+          7.5329,
+          8.1997
+        ],
+        "kish_ins15_90ci": [
+          6.2852,
+          6.5344
+        ],
+        "q6_delta_D2_orthogonal": -54.2513
+      }
+    ],
+    "rank_stability": {
+      "spearman_rho_base_vs_del20": 0.9297,
+      "spearman_rho_base_vs_ins15": 0.9905
+    },
+    "preregistered_tests": {
+      "H_Q1_spof_rank_stability_ge_0_85": {
+        "supported": true,
+        "rho_del20": 0.9297,
+        "rho_ins15": 0.9905
+      }
+    }
+  },
+  "campaign_r_integrity_propagation": {
+    "campaign": "R",
+    "title": "Hindsight-Free Retraction vs. Expression of Concern vs. Correction Propagation",
+    "temporal_leakage_free_guarantee": "Uses strictly dated edges_citation.citing_year vs. notice_year; zero snapshot cited_by_count or snapshot is_retracted used.",
+    "dated_citation_cohorts": {
+      "Retraction": {
+        "works_with_dated_citations": 14,
+        "total_pre_notice_citations": 14,
+        "total_post_notice_citations": 11,
+        "aggregate_post_share": 0.44,
+        "mean_per_work_post_share": 0.381,
+        "median_rate_normalized_post_to_pre_ratio": 0.0,
+        "n_works_with_pre_ge_1": 10
+      },
+      "Expression of concern": {
+        "works_with_dated_citations": 0,
+        "total_pre_notice_citations": 0,
+        "total_post_notice_citations": 0,
+        "aggregate_post_share": 0.0,
+        "mean_per_work_post_share": 0.0,
+        "median_rate_normalized_post_to_pre_ratio": null,
+        "n_works_with_pre_ge_1": 0
+      },
+      "Correction": {
+        "works_with_dated_citations": 3,
+        "total_pre_notice_citations": 6,
+        "total_post_notice_citations": 7,
+        "aggregate_post_share": 0.5385,
+        "mean_per_work_post_share": 0.5152,
+        "median_rate_normalized_post_to_pre_ratio": 0.3333,
+        "n_works_with_pre_ge_1": 2
+      },
+      "Matched_Control": {
+        "works_with_dated_citations": 2060,
+        "total_pre_notice_citations": 1961,
+        "total_post_notice_citations": 2628,
+        "aggregate_post_share": 0.5727,
+        "mean_per_work_post_share": 0.5562,
+        "median_rate_normalized_post_to_pre_ratio": 0.0,
+        "n_works_with_pre_ge_1": 1098
+      }
+    },
+    "live_oa_correction_citing_contexts": {
+      "corrected_targets_with_oa_citers": 10,
+      "total_contexts_extracted": 73,
+      "post_disclosure_contexts": 64,
+      "class_counts": {
+        "uncritical_reliance": 62,
+        "pre_disclosure": 9,
+        "ambiguous": 1,
+        "historical_or_methodological": 1
+      },
+      "post_notice_acknowledges_correction_rate": 0.0,
+      "post_notice_uncritical_reliance_rate": 0.9688,
+      "sample_contexts": [
+        {
+          "citing_pmcid": null,
+          "citing_doi": "10.1093/pnasnexus/pgae582",
+          "citing_year": 2025,
+          "citing_journal": "PNAS Nexus",
+          "target_doi": "10.1038/sdata.2016.120",
+          "notice_year": 2017,
+          "section": "Discussion",
+          "sentence_excerpt": "Firstly, the results of Piff et al. have been cast into doubt based on their methodology and failed replications ( 20 , 26 , 27 , 29 , 30 , 49 , 50 ).",
+          "context_class": "uncritical_reliance",
+          "confidence": 0.68,
+          "trigger_cues": [
+            "post_disclosure_declarative_without_caveat"
+          ],
+          "notice_nature": "Correction",
+          "reason_category": "honest_error_or_publisher_error"
+        },
+        {
+          "citing_pmcid": null,
+          "citing_doi": "10.1093/pnasnexus/pgae582",
+          "citing_year": 2025,
+          "citing_journal": "PNAS Nexus",
+          "target_doi": "10.1038/sdata.2016.120",
+          "notice_year": 2017,
+          "section": "Discussion",
+          "sentence_excerpt": "Together, this pattern of results could help to explain some of the conflicting previous findings on whether higher SES is associated with increased or decreased prosocial behavior ( 20 , 26 , 27 , 29 ).",
+          "context_class": "uncritical_reliance",
+          "confidence": 0.68,
+          "trigger_cues": [
+            "post_disclosure_declarative_without_caveat"
+          ],
+          "notice_nature": "Correction",
+          "reason_category": "honest_error_or_publisher_error"
+        },
+        {
+          "citing_pmcid": null,
+          "citing_doi": "10.1038/s41467-023-41007-0",
+          "citing_year": 2023,
+          "citing_journal": "Nature Communications",
+          "target_doi": "10.1038/sdata.2016.120",
+          "notice_year": 2017,
+          "section": "Introduction",
+          "sentence_excerpt": "Second, statistical conclusion validity is also limited in the literature as many extant studies rely on underpowered laboratory experiments 53 \u2013 58 .",
+          "context_class": "uncritical_reliance",
+          "confidence": 0.68,
+          "trigger_cues": [
+            "post_disclosure_declarative_without_caveat"
+          ],
+          "notice_nature": "Correction",
+          "reason_category": "honest_error_or_publisher_error"
+        },
+        {
+          "citing_pmcid": null,
+          "citing_doi": "10.1038/s41598-023-36948-x",
+          "citing_year": 2023,
+          "citing_journal": "Scientific Reports",
+          "target_doi": "10.1038/sdata.2016.120",
+          "notice_year": 2017,
+          "section": "Introduction",
+          "sentence_excerpt": "Additionally, although individuals described as upper-class can be perceived as more unethical or selfish 17 , 18 , individuals of high prestige status tend to be perceived as more ethical and trustworthy 19 .",
+          "context_class": "uncritical_reliance",
+          "confidence": 0.68,
+          "trigger_cues": [
+            "post_disclosure_declarative_without_caveat"
+          ],
+          "notice_nature": "Correction",
+          "reason_category": "honest_error_or_publisher_error"
+        },
+        {
+          "citing_pmcid": null,
+          "citing_doi": "10.1038/s41598-022-14800-y",
+          "citing_year": 2022,
+          "citing_journal": "Scientific Reports",
+          "target_doi": "10.1038/sdata.2016.120",
+          "notice_year": 2017,
+          "section": "Introduction",
+          "sentence_excerpt": "As replication attempts failed 6 , 7 and studies which demonstrate a positive relationship between SES and prosocial behavior 3 \u2013 5 , 8 \u2013 12 amassed, scholars started to explore in what relevant ways SES groups might differ above and beyond their social outlooks.",
+          "context_class": "uncritical_reliance",
+          "confidence": 0.68,
+          "trigger_cues": [
+            "post_disclosure_declarative_without_caveat"
+          ],
+          "notice_nature": "Correction",
+          "reason_category": "honest_error_or_publisher_error"
+        },
+        {
+          "citing_pmcid": null,
+          "citing_doi": "10.3389/fpsyg.2022.883137",
+          "citing_year": 2022,
+          "citing_journal": "Frontiers in Psychology",
+          "target_doi": "10.1038/sdata.2016.120",
+          "notice_year": 2017,
+          "section": "Introduction",
+          "sentence_excerpt": "At the same time, some\u2014but not all\u2014evidence suggests that working class individuals tend to be more generous and empathetic than more affluent individuals ( Kraus et al., 2010 ; Piff et al., 2010 ; Balakrishnan et al., 2017 ; Macchia and Whillans, 2022 ), and such kindness toward",
+          "context_class": "uncritical_reliance",
+          "confidence": 0.84,
+          "trigger_cues": [
+            "reliance:suggests that"
+          ],
+          "notice_nature": "Correction",
+          "reason_category": "honest_error_or_publisher_error"
+        }
+      ]
+    },
+    "comparison_vs_retraction_contexts_campaign_L": {
+      "retraction_post_disclosure_uncritical_rate": 0.9313,
+      "retraction_post_disclosure_acknowledge_rate": 0.0076,
+      "correction_post_disclosure_uncritical_rate": 0.9688,
+      "correction_post_disclosure_acknowledge_rate": 0.0
+    },
+    "preregistered_tests": {
+      "H_R1_retraction_drops_more_than_control_and_correction": {
+        "supported": true,
+        "retraction_post_share": 0.44,
+        "correction_post_share": 0.5385,
+        "matched_control_post_share": 0.5727
+      },
+      "H_R2_high_uncritical_reliance_and_low_correction_ack": {
+        "supported": true,
+        "retraction_uncritical_rate": 0.9313,
+        "correction_ack_rate": 0.0
+      }
+    }
+  },
+  "campaign_s_replication_independence": {
+    "campaign": "S",
+    "title": "Replication Independence Audit (Nominal Replications in NCBI PMC OA)",
+    "subdomains": [
+      {
+        "subdomain_id": "S1_biomedical_replication_studies",
+        "label": "Biomedical & Epidemiological Replication Studies",
+        "articles_parsed": 35,
+        "resolved_publications": 4,
+        "cohort_richness_S": 1,
+        "cohort_D2": 1.0,
+        "cohort_D2_ci": [
+          1.0,
+          1.0
+        ],
+        "inflation_I2": 4.0,
+        "kish_N_eff": 12.924,
+        "decomposed_replication_independence": {
+          "resolved_publications": 4,
+          "pair_count": 6,
+          "cross_study_data_independent_pair_fraction": 0.0,
+          "strict_data_and_pipeline_independent_bounds": [
+            0.0,
+            0.0
+          ],
+          "pipeline_metadata_coverage_pair_fraction": 1.0,
+          "overlapping_data_and_pipeline_pair_fraction": 0.5,
+          "within_study_multi_origin_fraction": 0.0,
+          "interpretation_note": "Separates cross-study pairwise independence from within-study multi-origin design and bounds unobserved pipeline pairs via [lower, upper] rather than assuming independence."
+        },
+        "top_origins": [
+          {
+            "origin_id": "cohort:biobank_japan",
+            "publication_mentions": 4,
+            "publication_share": 1.0,
+            "fractional_weight": 4.0,
+            "fractional_share": 1.0
+          }
+        ],
+        "top1_collapse": 1.0
+      },
+      {
+        "subdomain_id": "S2_ml_clinical_reproducibility",
+        "label": "Clinical & Biomedical ML Reproducibility / Replication Studies",
+        "articles_parsed": 35,
+        "resolved_publications": 14,
+        "cohort_richness_S": 10,
+        "cohort_D2": 7.056,
+        "cohort_D2_ci": [
+          3.5223,
+          7.3592
+        ],
+        "inflation_I2": 1.984,
+        "kish_N_eff": 6.4259,
+        "decomposed_replication_independence": {
+          "resolved_publications": 14,
+          "pair_count": 91,
+          "cross_study_data_independent_pair_fraction": 0.7912,
+          "strict_data_and_pipeline_independent_bounds": [
+            0.1978,
+            0.4066
+          ],
+          "pipeline_metadata_coverage_pair_fraction": 0.7253,
+          "overlapping_data_and_pipeline_pair_fraction": 0.0879,
+          "within_study_multi_origin_fraction": 0.5,
+          "interpretation_note": "Separates cross-study pairwise independence from within-study multi-origin design and bounds unobserved pipeline pairs via [lower, upper] rather than assuming independence."
+        },
+        "top_origins": [
+          {
+            "origin_id": "cohort:mimic_iv",
+            "publication_mentions": 4,
+            "publication_share": 0.2857,
+            "fractional_weight": 2.833,
+            "fractional_share": 0.2024
+          },
+          {
+            "origin_id": "cohort:nhanes",
+            "publication_mentions": 4,
+            "publication_share": 0.2857,
+            "fractional_weight": 3.0,
+            "fractional_share": 0.2143
+          },
+          {
+            "origin_id": "cohort:tcga",
+            "publication_mentions": 3,
+            "publication_share": 0.2143,
+            "fractional_weight": 2.0,
+            "fractional_share": 0.1429
+          },
+          {
+            "origin_id": "cohort:eicu",
+            "publication_mentions": 3,
+            "publication_share": 0.2143,
+            "fractional_weight": 1.167,
+            "fractional_share": 0.0833
+          },
+          {
+            "origin_id": "cohort:physionet",
+            "publication_mentions": 3,
+            "publication_share": 0.2143,
+            "fractional_weight": 1.667,
+            "fractional_share": 0.119
+          },
+          {
+            "origin_id": "cohort:knhanes",
+            "publication_mentions": 2,
+            "publication_share": 0.1429,
+            "fractional_weight": 1.0,
+            "fractional_share": 0.0714
+          }
+        ],
+        "top1_collapse": 0.1429
+      }
+    ],
+    "preregistered_tests": {
+      "H_S1_ml_reproducibility_more_data_concentrated_than_biomedical_replication": {
+        "supported": false,
+        "S1_biomedical_data_indep_pair_frac": 0.0,
+        "S2_ml_repro_data_indep_pair_frac": 0.7912
+      }
+    }
+  },
+  "campaign_t_cross_disciplinary": {
+    "campaign": "T",
+    "title": "Cross-Disciplinary Generalization & Instrument Failure-Mode Map",
+    "domains_evaluated": 6,
+    "domain_matrix": [
+      {
+        "domain": "Biomedical Cohort Epidemiology (NHANES H2)",
+        "sample_N": 62,
+        "hill_D2": 1.3559,
+        "inflation_I2": 45.727,
+        "top1_collapse": 0.7258,
+        "best_instruments": [
+          "Hill D2",
+          "Kish N_eff",
+          "SPOF Top-1",
+          "Temporal Elasticity"
+        ],
+        "failure_or_qualification": "Open-access PMC JATS XML only; closed clinical journals unobserved (MNAR sampling caveat)."
+      },
+      {
+        "domain": "Biomedical Multi-Cohort Aging Comparator (H5)",
+        "sample_N": 50,
+        "hill_D2": 5.3349,
+        "inflation_I2": 9.372,
+        "top1_collapse": 0.08,
+        "best_instruments": [
+          "Hill D2",
+          "Decomposed Replication Independence"
+        ],
+        "failure_or_qualification": "v0.6.0 RII unfairly penalized single-cohort independent designs; fixed by v0.7.0 decomposed metric."
+      },
+      {
+        "domain": "Clinical Systematic Reviews / Meta-Analyses (Campaign P)",
+        "sample_N": 35,
+        "hill_D2": null,
+        "inflation_I2": null,
+        "top1_collapse": 0.5455,
+        "best_instruments": [
+          "Jackknife Pieper CCA",
+          "Top-1 Trial SPOF Coverage",
+          "Mass-Conserving Credit"
+        ],
+        "failure_or_qualification": "CCA alone understates landmark-trial bottlenecks when rare unique studies inflate r*c-r denominator; v0.6.0 bootstrap CCA was upward-biased."
+      },
+      {
+        "domain": "AI Evaluation, Benchmarks & LLM-as-a-Judge (Campaign O)",
+        "sample_N": 324,
+        "hill_D2": 5.3045,
+        "inflation_I2": 5.844,
+        "top1_collapse": 0.6531,
+        "best_instruments": [
+          "Kish N_eff (multi-layer benchmark + judge)",
+          "SPOF Counterfactual Removal"
+        ],
+        "failure_or_qualification": "Raw I2 scales with N (confounding N=110 vs N=50 comparisons); must always pair with D2 and HHI."
+      },
+      {
+        "domain": "Replication & Reproducibility Literature (Campaign S)",
+        "sample_N": 18,
+        "hill_D2": 7.056,
+        "inflation_I2": 1.984,
+        "top1_collapse": 0.1429,
+        "best_instruments": [
+          "Decomposed Replication Independence [lo, hi] pipeline bounds",
+          "Kish N_eff"
+        ],
+        "failure_or_qualification": "Pipeline metadata is incomplete in abstracts/XML; missing pipelines MUST be reported as [lower, upper] bounds, never assumed independent."
+      },
+      {
+        "domain": "Institutional & Funding Concentration (OpenAlex + ROR v2.17, Camp. M)",
+        "sample_N": 1260453,
+        "hill_D2": 761.94,
+        "inflation_I2": null,
+        "top1_collapse": null,
+        "best_instruments": [
+          "Non-Government ROR Parent D2",
+          "Funding D2"
+        ],
+        "failure_or_qualification": "Naive ROR root traversal FAILS catastrophically (+42 to +46 pp spurious collapse into US Gov / MEXT); contextual institutional ties must never be conflated with data dependence."
+      }
+    ],
+    "preregistered_tests": {
+      "H_T1_no_single_scalar_dominates_all_domains": {
+        "supported": true,
+        "scale_confounding_example_detected": true
+      }
+    }
+  }
+}
