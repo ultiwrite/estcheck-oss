@@ -4,6 +4,7 @@
 // Reuses the existing estcheck-web Worker architecture with zero private dependencies.
 
 const CLEAN_ROUTES = new Set([
+  "/axioma",
   "/episteme",
   "/explorer",
   "/researchers",
@@ -35,7 +36,9 @@ function withSecurityHeaders(resp, pathname) {
     "permissions-policy",
     "camera=(), microphone=(), geolocation=(), interest-cohort=()"
   );
-  if (pathname.startsWith("/assets/")) {
+  if (pathname.startsWith("/releases/v") && (pathname.endsWith(".whl") || pathname.endsWith(".tar.gz"))) {
+    headers.set("cache-control", "public, max-age=31536000, immutable");
+  } else if (pathname.startsWith("/assets/")) {
     headers.set("cache-control", "public, max-age=3600");
   } else {
     headers.set("cache-control", "public, max-age=300");

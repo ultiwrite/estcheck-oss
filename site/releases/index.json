@@ -1,0 +1,55 @@
+{
+  "schema_version": "estcheck.releases.catalog.v1",
+  "generated_at": "2026-12-25T20:47:17Z",
+  "pep503_simple_index": "https://estcheck.com/releases/simple/",
+  "install_command": "pip install --extra-index-url https://estcheck.com/releases/simple/ estcheck==0.7.0",
+  "releases": [
+    {
+      "version": "0.6.0",
+      "tag": "v0.6.0",
+      "files": [
+        {
+          "filename": "SHA256SUMS.txt",
+          "bytes": 186,
+          "sha256": "1a5ac85de9ed05f71da7d389f8455fe7f3a31ba2409944f0918508f2e18f0008"
+        },
+        {
+          "filename": "estcheck-0.6.0-py3-none-any.whl",
+          "bytes": 391930,
+          "sha256": "8c4674c9cd6754556546e1a5a3eace5fe345b9ab2b44b8f9582991c9c19ac44a"
+        },
+        {
+          "filename": "estcheck-0.6.0.tar.gz",
+          "bytes": 515384,
+          "sha256": "88be6ca6d0f4699b797549ec15dd199d06e96113840b071fb9a14581eff9680e"
+        }
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "tag": "v0.7.0",
+      "files": [
+        {
+          "filename": "SHA256SUMS.txt",
+          "bytes": 266,
+          "sha256": "4d137a60f2040037b19b4fe7a6fd16b7b83912cfd0d2b2bccbb22375521eb92d"
+        },
+        {
+          "filename": "estcheck-0.7.0-py3-none-any.whl",
+          "bytes": 435831,
+          "sha256": "e168e115f2855fdf83325bb5d46197149d767b3a092fb05d8116a19db26ca38f"
+        },
+        {
+          "filename": "estcheck-0.7.0.tar.gz",
+          "bytes": 574055,
+          "sha256": "7fc650aa32a36e0271a26f8ec536922218b36a37ee055e18f09181e9a415f50f"
+        },
+        {
+          "filename": "sbom.cdx.json",
+          "bytes": 4532,
+          "sha256": "3ae19c30b4a414b8fb2ff1e8afd076a36f6a722dcc6594b083f29e1af4b008b6"
+        }
+      ]
+    }
+  ]
+}

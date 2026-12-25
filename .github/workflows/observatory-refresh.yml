@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 DWS Offshore Fund
+# Weekly bounded observatory health, freshness, and cryptographic integrity check.
+# Fail-closed: NEVER auto-publishes scientific claims or modifies public tags.
+
+name: Observatory Integrity & Freshness Check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      offline_only:
+        description: "Run offline cryptographic and manifest verification only"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  observatory-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install EstCheck core dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e .
+
+      - name: Run bounded observatory monitor
+        run: |
+          if [ "${{ inputs.offline_only }}" = "true" ]; then
+            python ops/maintain_observatory.py --offline --out observatory-health-receipt.json
+          else
+            python ops/maintain_observatory.py --max-dois 8 --out observatory-health-receipt.json
+          fi
+
+      - name: Run asset-boundary check
+        run: python ops/check_asset_boundary.py --json
+
+      - name: Upload maintenance receipt artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: observatory-health-receipt
+          path: observatory-health-receipt.json
+          retention-days: 30

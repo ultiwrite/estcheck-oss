@@ -2,6 +2,26 @@
 
 All notable changes to EstCheck are documented in this file.
 
+## [0.7.0] — 2026-12-25
+
+**Project AXIOMA — First-Class Evidence Independence, EDX v0.1 Standard, Pre-Registered Campaigns O–T & Verified PEP 503 Distribution** (Apache-2.0).
+
+### Added
+- **First-Class Evidence Independence Engine (`estcheck/aletheia/axioma/`)**:
+  - **Canonical 17-Class Ontology (`__init__.py`, `model.py`)**: Strictly separates 11 primary epistemic dependence classes (`SHARED_DATASET`, `SHARED_COHORT`, `REUSED_BENCHMARK`, `DERIVATIVE_EVIDENCE`, `RETRACTION_DEPENDENCY`, etc.), 3 non-sufficient contextual classes (`SHARED_FUNDING`, `SHARED_INSTITUTIONAL_LINEAGE`, `SHARED_AUTHORSHIP` defaulting to weight `0.0` in primary kernels), and 3 corroboration classes (`DIRECT_REPLICATION`, `CONCEPTUAL_REPLICATION`, `INDEPENDENT_CORROBORATION`), with `OBSERVED`/`INFERRED`/`UNRESOLVED` states, hindsight-free `slice_as_of(year)`, and 4-scenario `PlausibleGraphEnsemble` uncertainty bounds.
+  - **Canonical 7-Question Assessment (`assessment.py`)**: `assess_evidence_independence`, `compare_evidence_collections`, `simulate_foundation_perturbation` (hard removal + partial weakening), Kish structural $N_{\text{eff}}$ + spectral $M_{\text{eff}}$ + connected-component floor (with explicit non-ESS contract), mass-conserving bipartite origin credit, unbiased leave-one-review-out jackknife CCA, and decomposed replication independence with `[lower, upper]` pipeline bounds.
+  - **Phase II Mathematical Audit & Phase VI Adversarial Falsification (`audit.py`, `falsification.py`)**: Independent pure-stdlib cross-checks (`5/5` exact checks, `max_abs_error: 0.0`), Maslov–Sneppen bipartite degree-preserving null models (`200` permutations + Benjamini–Hochberg FDR), edge deletion/insertion sweeps, MCAR vs. MNAR missingness bias simulations, temporal zero-leakage controls, and domain-transfer stress tests.
+- **Evidence Dependency Exchange (`EDX v0.1`) Open Specification (`estcheck/aletheia/edx.py`, `docs/edx/`, `site/schemas/edx/v0.1.schema.json`, `examples/edx/`)**: JSON-LD 1.1 / W3C PROV-O / RO-Crate 1.1 interoperable evidence-dependency bundles with Draft 2020-12 JSON Schema, lossless round-trip serialization, and canonical UTF-8 SHA-256 tamper-evident integrity envelopes.
+- **Researcher-Facing CLI & Reproducible Examples (`estcheck/aletheia/axioma/workflows.py`, `estcheck/cli.py`, `examples/axioma_research_walkthrough.py`, `examples/axioma_research_walkthrough.ipynb`)**: `estcheck analyze doi|papers|bib|review|compare|simulate|audit-instruments` (supporting BibTeX `.bib`, RIS `.ris`, CSL-JSON `.json`) and `estcheck edx validate|to-ro-crate|assess`.
+- **Observatory Evolution & Immutable Distribution (`site/axioma.html`, `site/assets/axioma-ui.js`, `ops/build_release_artifacts.py`, `ops/maintain_observatory.py`, `.github/workflows/publish-pypi.yml`, `.github/workflows/observatory-refresh.yml`)**: Live pre-registered hypothesis ledger (6 supported & 2 falsified across Campaigns O–T), client-side WebCrypto `EDX v0.1` validator & perturbation explorer, immutable static PEP 503 Simple Repository Index (`https://estcheck.com/releases/simple/`) with CycloneDX 1.5 SBOM, and bounded autonomous observatory health monitor.
+
+### Fixed
+- **Signed `v0.7.0` Phase II Methodology Self-Corrections (recorded in `site/data/corrections.json` & `site/data/axioma-ledger-export.json`)**:
+  1. Fixed v0.6.0 multi-origin DAEG credit non-conservation (`1.25` vs. `S=2`) and silent `1.0` credit for unresolved publications via `compute_mass_conserving_origin_credit`.
+  2. Fixed v0.6.0 column-bootstrap CCA upward bias (`[0.0204, 0.1429]` on 8 disjoint reviews) via unbiased `compute_jackknife_cca` (`[0.0, 0.0]`).
+  3. Fixed v0.6.0 RII single-origin paradox and missing-pipeline optimism via `compute_decomposed_replication_independence`.
+- Included arXiv CC0 abstract text (`summary`) in `search_arxiv_ai_papers` (`estcheck/aletheia/episteme/extractors.py`) so downstream extractors evaluate titles and abstracts together.
+
 ## [0.6.0] — 2026-12-25
 
 **Project EPISTEME — Scientific Evidence Dependency, Five-Tier Validation & Reproducible Observatory** (Apache-2.0).

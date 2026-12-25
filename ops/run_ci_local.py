@@ -243,12 +243,54 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
                         )
                         steps.append(
                             _run_step(
+                                "clean_venv_verify_axioma_ledger",
+                                [
+                                    vverify,
+                                    "site/data/axioma-ledger-export.json",
+                                    "--public-key",
+                                    "site/data/axioma_public_key.pem",
+                                ],
+                                repo_root,
+                                env=env,
+                            )
+                        )
+                        steps.append(
+                            _run_step(
+                                "clean_venv_edx_validate_campaign_o",
+                                [
+                                    str(venv_dir / "bin" / "estcheck"),
+                                    "edx",
+                                    "validate",
+                                    "site/data/campaign_o_ai_eval.edx.json",
+                                ],
+                                repo_root,
+                                env=env,
+                            )
+                        )
+                        steps.append(
+                            _run_step(
                                 "clean_venv_episteme_schema_cli",
                                 [valetheia, "episteme-schema"],
                                 repo_root,
                                 env=env,
                             )
                         )
+    steps.append(
+        _run_step(
+            "axioma_research_walkthrough",
+            [sys.executable, "examples/axioma_research_walkthrough.py"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "observatory_offline_integrity_monitor",
+            [sys.executable, "ops/maintain_observatory.py", "--offline"],
+            repo_root,
+            env=env,
+        )
+    )
 
     overall_ok = all(s["ok"] for s in steps)
     return {

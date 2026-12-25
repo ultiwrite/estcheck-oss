@@ -1,0 +1,6 @@
+include LICENSE NOTICE README.md CHANGELOG.md CITATION.cff SECURITY.md
+include docs/edx/edx-v0.1.schema.json docs/edx/SPECIFICATION.md
+recursive-include examples/edx *.json
+prune site/releases
+prune deploy/estcheck-web/.wrangler
+global-exclude *.pyc __pycache__ .DS_Store

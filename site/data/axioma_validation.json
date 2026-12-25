@@ -1,0 +1,862 @@
+{
+  "schema_version": "estcheck.axioma.validation.v1",
+  "generated_at": "2026-12-25T20:35:51Z",
+  "instrument_mathematical_audit": {
+    "schema_version": "estcheck.axioma.instrument-audit.v1",
+    "crosscheck": {
+      "all_crosschecks_passed": true,
+      "checks": [
+        {
+          "check": "hill_D1_D2_I2_uniform_k4_exact_and_stdlib",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        {
+          "check": "hill_D1_D2_I2_asymmetric_multiorigin_stdlib",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        {
+          "check": "cca_exact_boundaries_and_stdlib",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        {
+          "check": "kish_N_eff_closed_form_block_identity",
+          "computed": 3.1169,
+          "analytical": 3.1169,
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        {
+          "check": "mass_conserving_origin_credit_exact_sum",
+          "conservation_error_abs": 0.0,
+          "ok": true
+        }
+      ]
+    },
+    "v060_defects_proven_and_fixed": {
+      "finding_1_multi_origin_mass_conservation": {
+        "test_case": "p1={A}, p2={A,B} (true distinct origins S = 2)",
+        "v060_adjusted_support": 1.25,
+        "v060_shortfall_from_S": 0.75,
+        "v070_mass_conserving_sum": 2.0,
+        "v070_conservation_error": 0.0
+      },
+      "finding_2_cca_bootstrap_with_replacement_upward_bias": {
+        "test_case": "8 completely disjoint systematic reviews (true CCA = 0.0000)",
+        "v060_point_cca": 0.0,
+        "v060_bootstrap_95ci_spurious_upper_bias": [
+          0.0204,
+          0.1429
+        ],
+        "v070_jackknife_95ci_unbiased": [
+          0.0,
+          0.0
+        ]
+      },
+      "finding_3_rii_single_origin_paradox_and_missing_pipeline_optimism": {
+        "test_case": "10 totally independent single-cohort studies vs. 10 studies sharing identical {UKB, FinnGen}",
+        "v060_rii_10_independent_cohorts": 0.5,
+        "v060_rii_10_shared_dual_cohort": 0.5,
+        "v060_paradox_equal_scores": true,
+        "v070_decomposed_independent_data_pair_frac": 1.0,
+        "v070_decomposed_shared_data_pair_frac": 0.0,
+        "v070_missing_pipeline_bounds_independent": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "instruments": [
+      {
+        "id": "I1_effective_origin_diversity",
+        "name": "Effective Evidence Origin Diversity (Hill D1, D2)",
+        "novelty_classification": "ADAPTATION_OF_ESTABLISHED_MATH",
+        "prior_art": "Hill (1973) diversity numbers; Jost (2006) true diversity; Simpson (1949); Shannon (1948).",
+        "formula": "p_o = (1/N_res) * sum_{p: o in O(p)} (1/|O(p)|); D2 = 1 / sum_o p_o^2; D1 = exp(-sum_o p_o ln p_o).",
+        "assumptions": "Fractional equal allocation across multi-origin studies; canonicalized origin IDs without alias splits.",
+        "boundary_conditions": "1 <= D2 <= D1 <= S <= N_res when N_res > 0; 0 when N_res == 0.",
+        "identifiability": "Fully identified up to origin taxonomy granularity (e.g., UKB vs. UKB sub-cohorts).",
+        "complexity": "O(N + E) point estimate; O(B * (N + E)) bootstrap.",
+        "when_misleading": "Misleading if origin granularity is inconsistent across compared corpora, if unresolved fraction is high and non-random (MNAR), or if interpreted as proving studies on a shared cohort add zero methodological value."
+      },
+      {
+        "id": "I2_apparent_evidence_inflation",
+        "name": "Apparent Evidence Inflation Ratio (I2 = N_res / D2)",
+        "novelty_classification": "INTEGRATION_AND_OPERATIONALIZATION",
+        "prior_art": "Inverse of effective-to-nominal ratio (cf. Kish 1965 design effect DEFF = N / N_eff).",
+        "formula": "I2 = N_res / D2; I1 = N_res / D1.",
+        "assumptions": "Comparable corpus selection rules across ecosystems; does NOT measure statistical Type-I error inflation directly.",
+        "boundary_conditions": "1 <= I2 <= N_res; grows linearly with N_res if origin diversity D2 saturates.",
+        "identifiability": "Scale-dependent on sample size N_res: two corpora with identical concentration HHI have different I2 if N differs!",
+        "complexity": "O(N + E).",
+        "when_misleading": "CRITICAL BOUNDARY: Because I2 = N_res * HHI, comparing raw I2 across corpora with wildly different N_res confounds corpus size with concentration. Always report D2, HHI, and N_res alongside I2."
+      },
+      {
+        "id": "I3_epistemic_concentration_index",
+        "name": "Multi-Layer Epistemic Concentration Index (ECI)",
+        "novelty_classification": "INTEGRATION_OF_ESTABLISHED_METHODS",
+        "prior_art": "Herfindahl-Hirschman Index (1950); multiplex concentration indices.",
+        "formula": "ECI = sqrt((1/L) * sum_{l=1..L} HHI_l^2) across observed layers (data, pipeline, institution, funder).",
+        "assumptions": "Equal RMS weighting across available layers; layer metadata completeness comparable.",
+        "boundary_conditions": "0 <= ECI <= 1 (1 when every observed layer collapses to 1 entity).",
+        "identifiability": "Composite depends on which layers L are populated \u2014 never compare ECI across graphs with different layer sets L.",
+        "complexity": "O(sum_l (N + E_l)).",
+        "when_misleading": "Misleading when comparing 2-layer vs. 4-layer corpora or conflating benign software standardization (e.g., Python/R) with single-cohort data reuse; always inspect per-layer HHI."
+      },
+      {
+        "id": "I4_dependency_adjusted_credit",
+        "name": "Dependency-Adjusted Evidence Credit & Kish Structural N_eff",
+        "novelty_classification": "ORIGINAL_INTEGRATION_AND_REFINEMENT",
+        "prior_art": "Kish (1965) effective sample size; Li & Ji (2005) spectral Meff; Hedges/Tipton (2010) RVE.",
+        "formula": "Mass-conserving credit w_mc(p) = sum_{o in O(p)} (1/|O(p)|)/M_o (exact sum = S); Kish N_eff = N^2 / sum_{i,j} R_ij.",
+        "assumptions": "Pairwise structural kernel R_ij specifies coupling strength by relation class; contextual ties excluded by default.",
+        "boundary_conditions": "1 <= N_eff <= N; conservation error |sum w_mc - S| == 0; unresolved studies bounded by [S, S + N_unres].",
+        "identifiability": "Sensitivity to coupling weights w(relation_type) must be inspected via PlausibleGraphEnsemble.",
+        "complexity": "O(N + E) for mass-conserving credit; O(N^2 + N^3 eig) for Kish/spectral (fast up to N~1,500).",
+        "when_misleading": "Misleading if presented as a statistically validated inverse-variance ESS or if contextual ties (shared funding/authorship) are conflated with evidentiary dependence."
+      },
+      {
+        "id": "I5_I6_spof_and_counterfactual_resilience",
+        "name": "Scientific Single-Point-of-Failure (SPOF) & Counterfactual Perturbation",
+        "novelty_classification": "ADAPTATION_FROM_NETWORK_ROBUSTNESS",
+        "prior_art": "Albert, Jeong & Barabasi (2000) attack tolerance; percolation/ablation robustness in complex networks.",
+        "formula": "Sole-origin collapse(O_rem) = (1/N_res) * |{p : O(p) subseteq O_rem}|; AXIOMA adds partial weakening delta in (0,1).",
+        "assumptions": "Observed origin set O(p) is complete for each resolved paper; unobserved backup cohorts would overstate collapse.",
+        "boundary_conditions": "0 <= collapse <= 1; monotone non-decreasing in |O_rem|.",
+        "identifiability": "Sensitive to false-negative origin extraction (missing a second cohort inflates sole-origin collapse).",
+        "complexity": "O(N + E + S log S).",
+        "when_misleading": "Misleading if interpreted as proving that a dominant reference resource (e.g., UK Biobank, ImageNet) is flawed; high SPOF measures systemic exposure, not defect."
+      },
+      {
+        "id": "I7_temporal_dependency_accumulation",
+        "name": "Temporal Dependency Accumulation (Elasticity & Inflation Slope)",
+        "novelty_classification": "ORIGINAL_OPERATIONALIZATION",
+        "prior_art": "Heaps' law / sublinear vocabulary-growth elasticity; longitudinal scientometrics.",
+        "formula": "Elasticity = (ln D2(t_end) - ln D2(t_0)) / ln(N(t_end) / N(t_0)); linear slope of I2(t).",
+        "assumptions": "No retrospective selection bias across publication years; strict as_of_year temporal slicing.",
+        "boundary_conditions": "Elasticity in (-inf, 1]; near 0 means publication growth adds negligible new origin diversity.",
+        "identifiability": "Sensitive to small early-year denominators (t_0 with N=1..2) and open-access recency bias in PMC.",
+        "complexity": "O(Y * (N + E)) over Y distinct years.",
+        "when_misleading": "Misleading when early years have tiny counts (noisy D2(t_0)) or when OA mandates change sampling composition over time."
+      },
+      {
+        "id": "I8_replication_independence_and_cca",
+        "name": "Decomposed Replication Independence & Jackknife Pieper CCA",
+        "novelty_classification": "METHODOLOGICAL_CORRECTION_OF_PRIOR_ART",
+        "prior_art": "Pieper et al. (2014) CCA; Hennessy & Johnson (2020) overlap matrices; Nosek & Errington (2020) replication taxonomy.",
+        "formula": "CCA = (N_occ - r)/(r*c - r) with leave-one-review-out jackknife SE; decomposed pairwise data-independence + [lo, hi] pipeline bounds.",
+        "assumptions": "Primary-study identifiers canonicalized (DOI/PMID); systematic review inclusion tables complete.",
+        "boundary_conditions": "0 <= CCA <= 1; pairwise data independence in [0, 1].",
+        "identifiability": "Fixes v0.6.0's upward-biased bootstrap-with-replacement CCA and single-origin RII paradox.",
+        "complexity": "O(N^2) pairwise (exact for N <= 1000); O(c * N_occ) jackknife CCA.",
+        "when_misleading": "CCA underestimates risk when a single landmark trial dominates 75% of reviews while 100 smaller unique trials dilute the denominator r*c - r \u2014 therefore ALWAYS pair CCA with top-1 SPOF trial coverage."
+      }
+    ]
+  },
+  "falsification_suite": {
+    "schema_version": "estcheck.axioma.falsification.v1",
+    "all_core_invariants_passed": true,
+    "analytic_synthetic_benchmarks": {
+      "all_passed": true,
+      "cases_passed": 4,
+      "cases_total": 4,
+      "checks": [
+        {
+          "case": "uniform_5_blocks_of_4",
+          "expected": {
+            "D2": 5.0,
+            "I2": 4.0,
+            "mc_sum": 5.0,
+            "kish_N_eff": 5.1948
+          },
+          "observed": {
+            "D2": 5.0,
+            "I2": 4.0,
+            "mc_sum": 5.0,
+            "kish_N_eff": 5.1948
+          },
+          "passed": true
+        },
+        {
+          "case": "star_single_origin_N16",
+          "expected": {
+            "D2": 1.0,
+            "I2": 16.0,
+            "top1_collapse": 1.0
+          },
+          "observed": {
+            "D2": 1.0,
+            "I2": 16.0,
+            "top1_collapse": 1.0
+          },
+          "passed": true
+        },
+        {
+          "case": "cca_disjoint_and_identical_boundaries",
+          "expected": {
+            "disjoint_cca": 0.0,
+            "disjoint_ci": [
+              0.0,
+              0.0
+            ],
+            "identical_cca": 1.0,
+            "identical_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "observed": {
+            "disjoint_cca": 0.0,
+            "disjoint_ci": [
+              0.0,
+              0.0
+            ],
+            "identical_cca": 1.0,
+            "identical_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case": "asymmetric_multi_origin_mass_conservation",
+          "expected": {
+            "S": 3,
+            "mc_sum": 3.0
+          },
+          "observed": {
+            "S": 3,
+            "mc_sum": 3.0,
+            "abs_error": 0.0
+          },
+          "passed": true
+        }
+      ]
+    },
+    "temporal_leakage_and_negative_controls": {
+      "all_passed": true,
+      "temporal_zero_leakage_as_of_2020": {
+        "passed": true,
+        "visible_studies": [
+          "paper_2018",
+          "paper_2019"
+        ],
+        "visible_relations": 1,
+        "paper_2018_retracted_visible_in_2020": false
+      },
+      "negative_control_non_conflation": {
+        "passed": true,
+        "primary_kish_N_eff_with_100pct_shared_funding_and_institution": 12.0,
+        "contextual_sensitivity_kish_N_eff": 3.2
+      },
+      "domain_transfer_multi_benchmark_qualification": {
+        "passed": true,
+        "sole_origin_collapse_fraction": 0.0,
+        "affected_fraction": 1.0,
+        "kish_structural_N_eff": 1.1628,
+        "qualification_rule": "In high-degree multi-benchmark domains (mean origins per paper >= 2), top-1 sole-origin collapse equals 0.0 even under 100% shared evaluation suites; researchers MUST pair affected_fraction, top-k removal, and Kish N_eff rather than relying on sole-origin collapse alone."
+      }
+    },
+    "independent_stdlib_crosscheck": {
+      "all_crosschecks_passed": true,
+      "checks": [
+        {
+          "check": "hill_D1_D2_I2_uniform_k4_exact_and_stdlib",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        {
+          "check": "hill_D1_D2_I2_asymmetric_multiorigin_stdlib",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        {
+          "check": "cca_exact_boundaries_and_stdlib",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        {
+          "check": "kish_N_eff_closed_form_block_identity",
+          "computed": 3.1169,
+          "analytical": 3.1169,
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        {
+          "check": "mass_conserving_origin_credit_exact_sum",
+          "conservation_error_abs": 0.0,
+          "ok": true
+        }
+      ]
+    },
+    "degree_preserving_null_models": {
+      "campaign_o_ai_eval": {
+        "ok": true,
+        "resolved_publications": 311,
+        "total_bipartite_edges": 422,
+        "n_permutations": 200,
+        "observed": {
+          "top1_sole_collapse": 0.2026,
+          "pairwise_overlap_fraction": 0.1566,
+          "multi_foundation_cooverlap_fraction": 0.0049
+        },
+        "degree_preserving_null_mean": {
+          "top1_sole_collapse": 0.1278,
+          "pairwise_overlap_fraction": 0.1585,
+          "multi_foundation_cooverlap_fraction": 0.0034
+        },
+        "degree_preserving_null_95_interval": {
+          "top1_sole_collapse": [
+            0.1061,
+            0.148
+          ],
+          "pairwise_overlap_fraction": [
+            0.1575,
+            0.1594
+          ],
+          "multi_foundation_cooverlap_fraction": [
+            0.0026,
+            0.0043
+          ]
+        },
+        "empirical_p_values": {
+          "top1_sole_collapse_ge_null": 0.00498,
+          "pairwise_overlap_ge_null": 0.99502,
+          "multi_foundation_cooverlap_ge_null": 0.0199
+        },
+        "methodological_note": "In single-origin-per-paper graphs (all |O(p)| == 1), degree-preserving rewiring is exact relabeling and leaves pairwise overlap invariant; non-trivial clustering above the degree-matched null manifests specifically in multi-foundation ecosystems (meta-analyses, AI benchmark suites, multi-cohort GWAS)."
+      },
+      "campaign_p_P1_statins_primary_prevention": {
+        "ok": true,
+        "resolved_publications": 11,
+        "total_bipartite_edges": 239,
+        "n_permutations": 200,
+        "observed": {
+          "top1_sole_collapse": 0.0,
+          "pairwise_overlap_fraction": 0.2909,
+          "multi_foundation_cooverlap_fraction": 0.2727
+        },
+        "degree_preserving_null_mean": {
+          "top1_sole_collapse": 0.0,
+          "pairwise_overlap_fraction": 0.6785,
+          "multi_foundation_cooverlap_fraction": 0.3919
+        },
+        "degree_preserving_null_95_interval": {
+          "top1_sole_collapse": [
+            0.0,
+            0.0
+          ],
+          "pairwise_overlap_fraction": [
+            0.5818,
+            0.7818
+          ],
+          "multi_foundation_cooverlap_fraction": [
+            0.3273,
+            0.4545
+          ]
+        },
+        "empirical_p_values": {
+          "top1_sole_collapse_ge_null": 1.0,
+          "pairwise_overlap_ge_null": 1.0,
+          "multi_foundation_cooverlap_ge_null": 1.0
+        },
+        "methodological_note": "In single-origin-per-paper graphs (all |O(p)| == 1), degree-preserving rewiring is exact relabeling and leaves pairwise overlap invariant; non-trivial clustering above the degree-matched null manifests specifically in multi-foundation ecosystems (meta-analyses, AI benchmark suites, multi-cohort GWAS)."
+      },
+      "campaign_p_P2_ssri_antidepressant_mdd": {
+        "ok": true,
+        "resolved_publications": 12,
+        "total_bipartite_edges": 214,
+        "n_permutations": 200,
+        "observed": {
+          "top1_sole_collapse": 0.0,
+          "pairwise_overlap_fraction": 0.0455,
+          "multi_foundation_cooverlap_fraction": 0.0152
+        },
+        "degree_preserving_null_mean": {
+          "top1_sole_collapse": 0.0,
+          "pairwise_overlap_fraction": 0.0956,
+          "multi_foundation_cooverlap_fraction": 0.0096
+        },
+        "degree_preserving_null_95_interval": {
+          "top1_sole_collapse": [
+            0.0,
+            0.0
+          ],
+          "pairwise_overlap_fraction": [
+            0.0758,
+            0.1061
+          ],
+          "multi_foundation_cooverlap_fraction": [
+            0.0,
+            0.0303
+          ]
+        },
+        "empirical_p_values": {
+          "top1_sole_collapse_ge_null": 1.0,
+          "pairwise_overlap_ge_null": 1.0,
+          "multi_foundation_cooverlap_ge_null": 0.55224
+        },
+        "methodological_note": "In single-origin-per-paper graphs (all |O(p)| == 1), degree-preserving rewiring is exact relabeling and leaves pairwise overlap invariant; non-trivial clustering above the degree-matched null manifests specifically in multi-foundation ecosystems (meta-analyses, AI benchmark suites, multi-cohort GWAS)."
+      },
+      "campaign_p_P3_mediterranean_omega3_cvd": {
+        "ok": true,
+        "resolved_publications": 12,
+        "total_bipartite_edges": 299,
+        "n_permutations": 200,
+        "observed": {
+          "top1_sole_collapse": 0.0,
+          "pairwise_overlap_fraction": 0.2879,
+          "multi_foundation_cooverlap_fraction": 0.1667
+        },
+        "degree_preserving_null_mean": {
+          "top1_sole_collapse": 0.0,
+          "pairwise_overlap_fraction": 0.7499,
+          "multi_foundation_cooverlap_fraction": 0.4902
+        },
+        "degree_preserving_null_95_interval": {
+          "top1_sole_collapse": [
+            0.0,
+            0.0
+          ],
+          "pairwise_overlap_fraction": [
+            0.6511,
+            0.8337
+          ],
+          "multi_foundation_cooverlap_fraction": [
+            0.4091,
+            0.5758
+          ]
+        },
+        "empirical_p_values": {
+          "top1_sole_collapse_ge_null": 1.0,
+          "pairwise_overlap_ge_null": 1.0,
+          "multi_foundation_cooverlap_ge_null": 1.0
+        },
+        "methodological_note": "In single-origin-per-paper graphs (all |O(p)| == 1), degree-preserving rewiring is exact relabeling and leaves pairwise overlap invariant; non-trivial clustering above the degree-matched null manifests specifically in multi-foundation ecosystems (meta-analyses, AI benchmark suites, multi-cohort GWAS)."
+      }
+    },
+    "benjamini_hochberg_fdr_correction": [
+      {
+        "graph": "campaign_o_ai_eval",
+        "statistic": "top1_sole_collapse_ge_null",
+        "raw_p_value": 0.00498,
+        "bh_fdr_q_value": 0.05976,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_o_ai_eval",
+        "statistic": "pairwise_overlap_ge_null",
+        "raw_p_value": 0.99502,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_o_ai_eval",
+        "statistic": "multi_foundation_cooverlap_ge_null",
+        "raw_p_value": 0.0199,
+        "bh_fdr_q_value": 0.1194,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_p_P1_statins_primary_prevention",
+        "statistic": "top1_sole_collapse_ge_null",
+        "raw_p_value": 1.0,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_p_P1_statins_primary_prevention",
+        "statistic": "pairwise_overlap_ge_null",
+        "raw_p_value": 1.0,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_p_P1_statins_primary_prevention",
+        "statistic": "multi_foundation_cooverlap_ge_null",
+        "raw_p_value": 1.0,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_p_P2_ssri_antidepressant_mdd",
+        "statistic": "top1_sole_collapse_ge_null",
+        "raw_p_value": 1.0,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_p_P2_ssri_antidepressant_mdd",
+        "statistic": "pairwise_overlap_ge_null",
+        "raw_p_value": 1.0,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_p_P2_ssri_antidepressant_mdd",
+        "statistic": "multi_foundation_cooverlap_ge_null",
+        "raw_p_value": 0.55224,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_p_P3_mediterranean_omega3_cvd",
+        "statistic": "top1_sole_collapse_ge_null",
+        "raw_p_value": 1.0,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_p_P3_mediterranean_omega3_cvd",
+        "statistic": "pairwise_overlap_ge_null",
+        "raw_p_value": 1.0,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      },
+      {
+        "graph": "campaign_p_P3_mediterranean_omega3_cvd",
+        "statistic": "multi_foundation_cooverlap_ge_null",
+        "raw_p_value": 1.0,
+        "bh_fdr_q_value": 1.0,
+        "significant_fdr_0_05": false
+      }
+    ],
+    "perturbation_and_missingness_sweeps": {
+      "campaign_o_ai_eval": {
+        "baseline": {
+          "hill_D2": 8.7773,
+          "kish_N_eff": 10.7066
+        },
+        "edge_deletion_sweep": [
+          {
+            "deletion_rate": 0.05,
+            "kish_N_eff_mean": 11.7458,
+            "kish_N_eff_iqr": [
+              11.5835,
+              11.998
+            ],
+            "hill_D2_mean": 8.8702,
+            "delta_kish_vs_base": 1.0392
+          },
+          {
+            "deletion_rate": 0.1,
+            "kish_N_eff_mean": 12.8288,
+            "kish_N_eff_iqr": [
+              12.4434,
+              13.1667
+            ],
+            "hill_D2_mean": 8.9785,
+            "delta_kish_vs_base": 2.1222
+          },
+          {
+            "deletion_rate": 0.2,
+            "kish_N_eff_mean": 15.904,
+            "kish_N_eff_iqr": [
+              15.2611,
+              16.6357
+            ],
+            "hill_D2_mean": 9.1856,
+            "delta_kish_vs_base": 5.1974
+          },
+          {
+            "deletion_rate": 0.4,
+            "kish_N_eff_mean": 26.1878,
+            "kish_N_eff_iqr": [
+              24.3705,
+              28.7173
+            ],
+            "hill_D2_mean": 9.4459,
+            "delta_kish_vs_base": 15.4812
+          }
+        ],
+        "spurious_edge_insertion_sweep": [
+          {
+            "insertion_rate": 0.05,
+            "kish_N_eff_mean": 10.5292,
+            "kish_N_eff_iqr": [
+              10.4462,
+              10.5994
+            ],
+            "delta_kish_vs_base": -0.1774
+          },
+          {
+            "insertion_rate": 0.15,
+            "kish_N_eff_mean": 10.1373,
+            "kish_N_eff_iqr": [
+              10.0678,
+              10.2414
+            ],
+            "delta_kish_vs_base": -0.5693
+          },
+          {
+            "insertion_rate": 0.3,
+            "kish_N_eff_mean": 9.6364,
+            "kish_N_eff_iqr": [
+              9.5401,
+              9.6976
+            ],
+            "delta_kish_vs_base": -1.0702
+          }
+        ],
+        "missingness_bias_comparison_30pct": {
+          "mcar_hill_D2_mean": 9.4128,
+          "mnar_tail_undercount_hill_D2_mean": 6.3568,
+          "mnar_bias_vs_baseline": -2.4205,
+          "interpretation": "MNAR tail under-extraction (where well-known dominant benchmarks/cohorts are extracted reliably while obscure local cohorts are missed) systematically depresses Hill D2 and inflates I2; this motivates AXIOMA's explicit unresolved bounds and PlausibleGraphEnsemble."
+        }
+      },
+      "campaign_p_P1_statins_primary_prevention": {
+        "baseline": {
+          "hill_D2": 95.1461,
+          "kish_N_eff": 6.7005
+        },
+        "edge_deletion_sweep": [
+          {
+            "deletion_rate": 0.05,
+            "kish_N_eff_mean": 6.8209,
+            "kish_N_eff_iqr": [
+              6.7716,
+              6.8901
+            ],
+            "hill_D2_mean": 91.0282,
+            "delta_kish_vs_base": 0.1204
+          },
+          {
+            "deletion_rate": 0.1,
+            "kish_N_eff_mean": 6.9757,
+            "kish_N_eff_iqr": [
+              6.8635,
+              7.0261
+            ],
+            "hill_D2_mean": 87.3077,
+            "delta_kish_vs_base": 0.2752
+          },
+          {
+            "deletion_rate": 0.2,
+            "kish_N_eff_mean": 7.1659,
+            "kish_N_eff_iqr": [
+              6.9892,
+              7.3085
+            ],
+            "hill_D2_mean": 78.3734,
+            "delta_kish_vs_base": 0.4654
+          },
+          {
+            "deletion_rate": 0.4,
+            "kish_N_eff_mean": 8.015,
+            "kish_N_eff_iqr": [
+              7.8153,
+              8.2492
+            ],
+            "hill_D2_mean": 61.2858,
+            "delta_kish_vs_base": 1.3145
+          }
+        ],
+        "spurious_edge_insertion_sweep": [
+          {
+            "insertion_rate": 0.05,
+            "kish_N_eff_mean": 6.4443,
+            "kish_N_eff_iqr": [
+              6.4012,
+              6.5102
+            ],
+            "delta_kish_vs_base": -0.2562
+          },
+          {
+            "insertion_rate": 0.15,
+            "kish_N_eff_mean": 5.9954,
+            "kish_N_eff_iqr": [
+              5.9226,
+              6.0583
+            ],
+            "delta_kish_vs_base": -0.7051
+          },
+          {
+            "insertion_rate": 0.3,
+            "kish_N_eff_mean": 5.5471,
+            "kish_N_eff_iqr": [
+              5.4803,
+              5.6044
+            ],
+            "delta_kish_vs_base": -1.1534
+          }
+        ],
+        "missingness_bias_comparison_30pct": {
+          "mcar_hill_D2_mean": 71.6316,
+          "mnar_tail_undercount_hill_D2_mean": 41.6088,
+          "mnar_bias_vs_baseline": -53.5373,
+          "interpretation": "MNAR tail under-extraction (where well-known dominant benchmarks/cohorts are extracted reliably while obscure local cohorts are missed) systematically depresses Hill D2 and inflates I2; this motivates AXIOMA's explicit unresolved bounds and PlausibleGraphEnsemble."
+        }
+      },
+      "campaign_p_P2_ssri_antidepressant_mdd": {
+        "baseline": {
+          "hill_D2": 102.1709,
+          "kish_N_eff": 10.718
+        },
+        "edge_deletion_sweep": [
+          {
+            "deletion_rate": 0.05,
+            "kish_N_eff_mean": 10.7456,
+            "kish_N_eff_iqr": [
+              10.6883,
+              10.7574
+            ],
+            "hill_D2_mean": 96.8973,
+            "delta_kish_vs_base": 0.0276
+          },
+          {
+            "deletion_rate": 0.1,
+            "kish_N_eff_mean": 10.8169,
+            "kish_N_eff_iqr": [
+              10.6785,
+              10.9655
+            ],
+            "hill_D2_mean": 91.9277,
+            "delta_kish_vs_base": 0.0989
+          },
+          {
+            "deletion_rate": 0.2,
+            "kish_N_eff_mean": 10.9387,
+            "kish_N_eff_iqr": [
+              10.7063,
+              11.1598
+            ],
+            "hill_D2_mean": 81.1363,
+            "delta_kish_vs_base": 0.2207
+          },
+          {
+            "deletion_rate": 0.4,
+            "kish_N_eff_mean": 11.3524,
+            "kish_N_eff_iqr": [
+              11.2139,
+              11.6515
+            ],
+            "hill_D2_mean": 61.3462,
+            "delta_kish_vs_base": 0.6344
+          }
+        ],
+        "spurious_edge_insertion_sweep": [
+          {
+            "insertion_rate": 0.05,
+            "kish_N_eff_mean": 10.1301,
+            "kish_N_eff_iqr": [
+              10.0649,
+              10.189
+            ],
+            "delta_kish_vs_base": -0.5879
+          },
+          {
+            "insertion_rate": 0.15,
+            "kish_N_eff_mean": 9.2591,
+            "kish_N_eff_iqr": [
+              9.1161,
+              9.3902
+            ],
+            "delta_kish_vs_base": -1.4589
+          },
+          {
+            "insertion_rate": 0.3,
+            "kish_N_eff_mean": 8.0682,
+            "kish_N_eff_iqr": [
+              7.9907,
+              8.1378
+            ],
+            "delta_kish_vs_base": -2.6498
+          }
+        ],
+        "missingness_bias_comparison_30pct": {
+          "mcar_hill_D2_mean": 71.2569,
+          "mnar_tail_undercount_hill_D2_mean": 40.246,
+          "mnar_bias_vs_baseline": -61.9249,
+          "interpretation": "MNAR tail under-extraction (where well-known dominant benchmarks/cohorts are extracted reliably while obscure local cohorts are missed) systematically depresses Hill D2 and inflates I2; this motivates AXIOMA's explicit unresolved bounds and PlausibleGraphEnsemble."
+        }
+      },
+      "campaign_p_P3_mediterranean_omega3_cvd": {
+        "baseline": {
+          "hill_D2": 136.4884,
+          "kish_N_eff": 7.1544
+        },
+        "edge_deletion_sweep": [
+          {
+            "deletion_rate": 0.05,
+            "kish_N_eff_mean": 7.306,
+            "kish_N_eff_iqr": [
+              7.2472,
+              7.3566
+            ],
+            "hill_D2_mean": 131.0615,
+            "delta_kish_vs_base": 0.1516
+          },
+          {
+            "deletion_rate": 0.1,
+            "kish_N_eff_mean": 7.4539,
+            "kish_N_eff_iqr": [
+              7.3493,
+              7.4904
+            ],
+            "hill_D2_mean": 126.8146,
+            "delta_kish_vs_base": 0.2995
+          },
+          {
+            "deletion_rate": 0.2,
+            "kish_N_eff_mean": 7.7697,
+            "kish_N_eff_iqr": [
+              7.6259,
+              7.9109
+            ],
+            "hill_D2_mean": 116.352,
+            "delta_kish_vs_base": 0.6153
+          },
+          {
+            "deletion_rate": 0.4,
+            "kish_N_eff_mean": 8.6776,
+            "kish_N_eff_iqr": [
+              8.4244,
+              8.8963
+            ],
+            "hill_D2_mean": 86.8022,
+            "delta_kish_vs_base": 1.5232
+          }
+        ],
+        "spurious_edge_insertion_sweep": [
+          {
+            "insertion_rate": 0.05,
+            "kish_N_eff_mean": 6.9015,
+            "kish_N_eff_iqr": [
+              6.8673,
+              6.9446
+            ],
+            "delta_kish_vs_base": -0.2529
+          },
+          {
+            "insertion_rate": 0.15,
+            "kish_N_eff_mean": 6.4752,
+            "kish_N_eff_iqr": [
+              6.4261,
+              6.5308
+            ],
+            "delta_kish_vs_base": -0.6792
+          },
+          {
+            "insertion_rate": 0.3,
+            "kish_N_eff_mean": 5.8951,
+            "kish_N_eff_iqr": [
+              5.8533,
+              5.9978
+            ],
+            "delta_kish_vs_base": -1.2593
+          }
+        ],
+        "missingness_bias_comparison_30pct": {
+          "mcar_hill_D2_mean": 100.8961,
+          "mnar_tail_undercount_hill_D2_mean": 58.7056,
+          "mnar_bias_vs_baseline": -77.7828,
+          "interpretation": "MNAR tail under-extraction (where well-known dominant benchmarks/cohorts are extracted reliably while obscure local cohorts are missed) systematically depresses Hill D2 and inflates I2; this motivates AXIOMA's explicit unresolved bounds and PlausibleGraphEnsemble."
+        }
+      }
+    }
+  }
+}

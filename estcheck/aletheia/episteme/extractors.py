@@ -787,6 +787,7 @@ def search_arxiv_ai_papers(
             {
                 "arxiv_id": arxiv_id,
                 "title": title,
+                "summary": summary,
                 "pub_year": pub_year,
                 "published": pub,
                 "categories": cats,

@@ -1,0 +1,527 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "edx": "https://estcheck.com/ns/edx/v0.1#",
+    "id": "@id",
+    "type": "@type",
+    "evidence_items": "edx:evidenceItems",
+    "foundations": "edx:foundations",
+    "relations": "edx:dependencyRelations",
+    "corrections": "edx:corrections",
+    "retractions": "edx:retractions",
+    "source_id": {
+      "@id": "prov:entity",
+      "@type": "@id"
+    },
+    "target_id": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "provenance": "prov:wasAttributedTo",
+    "created_at": "prov:generatedAtTime"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.1.schema.json",
+  "edx_version": "0.1.0",
+  "id": "urn:estcheck:edx:sample_clinical_overlap",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-25T20:01:04Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "claim_context": "Synthetic demonstration of 4 clinical studies sharing 2 underlying trial cohorts plus 1 contextual funding link",
+  "epistemic_contract": {
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "type": [
+        "prov:Entity",
+        "schema:ScholarlyArticle"
+      ],
+      "evidence_id": "study_1",
+      "title": "Synthetic Biomarker Study 1",
+      "doi": "10.5555/estcheck.demo.1",
+      "pub_year": 2021,
+      "domain": "clinical_epidemiology",
+      "study_type": "primary_study",
+      "is_retracted": false,
+      "retraction_year": null,
+      "is_corrected": false,
+      "correction_year": null,
+      "metadata": {}
+    },
+    {
+      "type": [
+        "prov:Entity",
+        "schema:ScholarlyArticle"
+      ],
+      "evidence_id": "study_2",
+      "title": "Synthetic Biomarker Study 2",
+      "doi": "10.5555/estcheck.demo.2",
+      "pub_year": 2022,
+      "domain": "clinical_epidemiology",
+      "study_type": "primary_study",
+      "is_retracted": false,
+      "retraction_year": null,
+      "is_corrected": false,
+      "correction_year": null,
+      "metadata": {}
+    },
+    {
+      "type": [
+        "prov:Entity",
+        "schema:ScholarlyArticle"
+      ],
+      "evidence_id": "study_3",
+      "title": "Synthetic Biomarker Study 3",
+      "doi": "10.5555/estcheck.demo.3",
+      "pub_year": 2023,
+      "domain": "clinical_epidemiology",
+      "study_type": "primary_study",
+      "is_retracted": false,
+      "retraction_year": null,
+      "is_corrected": false,
+      "correction_year": null,
+      "metadata": {}
+    },
+    {
+      "type": [
+        "prov:Entity",
+        "schema:ScholarlyArticle"
+      ],
+      "evidence_id": "study_4",
+      "title": "Synthetic Biomarker Study 4",
+      "doi": "10.5555/estcheck.demo.4",
+      "pub_year": 2024,
+      "domain": "clinical_epidemiology",
+      "study_type": "primary_study",
+      "is_retracted": true,
+      "retraction_year": 2025,
+      "is_corrected": false,
+      "correction_year": null,
+      "metadata": {}
+    }
+  ],
+  "foundations": [
+    {
+      "type": [
+        "prov:Entity",
+        "edx:EvidenceFoundation"
+      ],
+      "foundation_id": "cohort:framingham",
+      "foundation_type": "cohort",
+      "label": "Framingham Heart Study",
+      "canonical_uri": null,
+      "parent_foundation_id": null,
+      "metadata": {}
+    },
+    {
+      "type": [
+        "prov:Entity",
+        "edx:EvidenceFoundation"
+      ],
+      "foundation_id": "cohort:uk_biobank",
+      "foundation_type": "cohort",
+      "label": "UK Biobank",
+      "canonical_uri": null,
+      "parent_foundation_id": null,
+      "metadata": {}
+    },
+    {
+      "type": [
+        "prov:Entity",
+        "edx:EvidenceFoundation"
+      ],
+      "foundation_id": "funder:demo_nih",
+      "foundation_type": "funder_program",
+      "label": "Demo NIH Grant",
+      "canonical_uri": null,
+      "parent_foundation_id": null,
+      "metadata": {}
+    }
+  ],
+  "relations": [
+    {
+      "type": [
+        "prov:Derivation",
+        "edx:DependencyRelation"
+      ],
+      "source_id": "study_1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "demo_jats_xml",
+      "extraction_method": "deterministic",
+      "valid_from": 2021,
+      "valid_to": null,
+      "disclosed_year": null,
+      "is_primary_epistemic": true,
+      "is_contextual_only": false,
+      "evidence_excerpt": ""
+    },
+    {
+      "type": [
+        "prov:Derivation",
+        "edx:DependencyRelation"
+      ],
+      "source_id": "study_2",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "demo_jats_xml",
+      "extraction_method": "deterministic",
+      "valid_from": 2021,
+      "valid_to": null,
+      "disclosed_year": null,
+      "is_primary_epistemic": true,
+      "is_contextual_only": false,
+      "evidence_excerpt": ""
+    },
+    {
+      "type": [
+        "prov:Derivation",
+        "edx:DependencyRelation"
+      ],
+      "source_id": "study_3",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "demo_jats_xml",
+      "extraction_method": "deterministic",
+      "valid_from": 2021,
+      "valid_to": null,
+      "disclosed_year": null,
+      "is_primary_epistemic": true,
+      "is_contextual_only": false,
+      "evidence_excerpt": ""
+    },
+    {
+      "type": [
+        "prov:Derivation",
+        "edx:DependencyRelation"
+      ],
+      "source_id": "study_3",
+      "target_id": "cohort:framingham",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "demo_jats_xml",
+      "extraction_method": "deterministic",
+      "valid_from": 2023,
+      "valid_to": null,
+      "disclosed_year": null,
+      "is_primary_epistemic": true,
+      "is_contextual_only": false,
+      "evidence_excerpt": ""
+    },
+    {
+      "type": [
+        "prov:Derivation",
+        "edx:DependencyRelation"
+      ],
+      "source_id": "study_4",
+      "target_id": "cohort:framingham",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.8,
+      "uncertainty": 0.2,
+      "provenance": "demo_abstract",
+      "extraction_method": "deterministic",
+      "valid_from": 2024,
+      "valid_to": null,
+      "disclosed_year": null,
+      "is_primary_epistemic": true,
+      "is_contextual_only": false,
+      "evidence_excerpt": ""
+    },
+    {
+      "type": [
+        "prov:Derivation",
+        "edx:DependencyRelation"
+      ],
+      "source_id": "study_1",
+      "target_id": "funder:demo_nih",
+      "relation_type": "SHARED_FUNDING",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "crossref_funder",
+      "extraction_method": "deterministic",
+      "valid_from": null,
+      "valid_to": null,
+      "disclosed_year": null,
+      "is_primary_epistemic": false,
+      "is_contextual_only": true,
+      "evidence_excerpt": ""
+    },
+    {
+      "type": [
+        "prov:Derivation",
+        "edx:DependencyRelation"
+      ],
+      "source_id": "study_4",
+      "target_id": "funder:demo_nih",
+      "relation_type": "SHARED_FUNDING",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "crossref_funder",
+      "extraction_method": "deterministic",
+      "valid_from": null,
+      "valid_to": null,
+      "disclosed_year": null,
+      "is_primary_epistemic": false,
+      "is_contextual_only": true,
+      "evidence_excerpt": ""
+    }
+  ],
+  "retractions": [
+    {
+      "evidence_id": "study_4",
+      "doi": "10.5555/estcheck.demo.4",
+      "retraction_year": 2025,
+      "notice_type": "retraction"
+    }
+  ],
+  "corrections": [],
+  "assessment_summary": {
+    "schema_version": "estcheck.axioma.assessment.v1",
+    "graph_summary": {
+      "graph_id": "sample_clinical_overlap",
+      "evidence_count": 4,
+      "foundation_count": 3,
+      "relation_count": 7,
+      "observed_relations": 6,
+      "inferred_relations": 1,
+      "unresolved_relations": 0,
+      "relations_by_type": {
+        "SHARED_COHORT": 5,
+        "SHARED_FUNDING": 2
+      },
+      "non_conflation_rule": "SHARED_FUNDING, SHARED_AUTHORSHIP, and SHARED_INSTITUTIONAL_LINEAGE are tracked as contextual edges and excluded from primary epistemic coupling unless explicitly enabled."
+    },
+    "epistemic_contract": {
+      "is_universal_truth_score": false,
+      "is_misconduct_determination": false,
+      "dependency_equated_with_invalidity": false,
+      "observed_vs_inferred_separated": true,
+      "contextual_ties_excluded_from_primary": true
+    },
+    "q1_apparent_supporting_studies": {
+      "total_studies_N": 4,
+      "studies_with_observed_foundation": 3,
+      "studies_with_observed_or_inferred_foundation": 4,
+      "unresolved_studies": 0
+    },
+    "q2_independent_evidence_foundations": {
+      "distinct_foundations_S": 2,
+      "hill_D2_effective_origins": 1.8824,
+      "hill_D2_bootstrap_95ci": [
+        1.0,
+        2.0
+      ],
+      "hill_D1_effective_origins": 1.9378,
+      "apparent_inflation_ratio_I2": 2.125,
+      "mass_conserving_credit_interval": [
+        2.0,
+        2.0
+      ],
+      "kish_structural_N_eff": 1.6228,
+      "kish_observed_only_N_eff": 1.8331,
+      "spectral_effective_rank": 2.1523,
+      "connected_component_floor": 1,
+      "plausible_ensemble_N_eff_by_scenario": {
+        "observed_only": 1.8331,
+        "observed_plus_inferred": 1.6228,
+        "unresolved_clustered": 1.6228,
+        "contextual_sensitivity": 1.6164
+      },
+      "plausible_ensemble_interval": [
+        1.6164,
+        1.8331
+      ],
+      "ess_equivalence_warning": "Structural coupling-adjusted count under an explicit typed dependency kernel R_ij; NOT equivalent to a statistically validated inverse-variance effective sample size (ESS) unless empirical study effect covariances equal R_ij."
+    },
+    "q3_most_reused_foundations": [
+      {
+        "origin_id": "cohort:uk_biobank",
+        "affected_publications": 3,
+        "affected_fraction": 0.75,
+        "sole_origin_publications": 2,
+        "sole_origin_collapse_fraction": 0.5,
+        "multi_origin_buffered_publications": 1
+      },
+      {
+        "origin_id": "cohort:framingham",
+        "affected_publications": 2,
+        "affected_fraction": 0.5,
+        "sole_origin_publications": 1,
+        "sole_origin_collapse_fraction": 0.25,
+        "multi_origin_buffered_publications": 1
+      }
+    ],
+    "q4_disproportionate_single_source_dependence": {
+      "top1_sole_origin_collapse_fraction": 0.5,
+      "top1_affected_fraction": 0.75,
+      "counterfactual_removals_top_k": [
+        {
+          "top_k_removed": 1,
+          "removed_origins": [
+            "cohort:uk_biobank"
+          ],
+          "surviving_with_alt_origin": 2,
+          "surviving_fraction": 0.5,
+          "collapse_fraction": 0.5,
+          "fully_unaffected_fraction": 0.25
+        },
+        {
+          "top_k_removed": 2,
+          "removed_origins": [
+            "cohort:framingham",
+            "cohort:uk_biobank"
+          ],
+          "surviving_with_alt_origin": 0,
+          "surviving_fraction": 0.0,
+          "collapse_fraction": 1.0,
+          "fully_unaffected_fraction": 0.0
+        },
+        {
+          "top_k_removed": 3,
+          "removed_origins": [
+            "cohort:framingham",
+            "cohort:uk_biobank"
+          ],
+          "surviving_with_alt_origin": 0,
+          "surviving_fraction": 0.0,
+          "collapse_fraction": 1.0,
+          "fully_unaffected_fraction": 0.0
+        },
+        {
+          "top_k_removed": 5,
+          "removed_origins": [
+            "cohort:framingham",
+            "cohort:uk_biobank"
+          ],
+          "surviving_with_alt_origin": 0,
+          "surviving_fraction": 0.0,
+          "collapse_fraction": 1.0,
+          "fully_unaffected_fraction": 0.0
+        }
+      ],
+      "decomposed_replication_independence": {
+        "resolved_publications": 4,
+        "pair_count": 6,
+        "cross_study_data_independent_pair_fraction": 0.3333,
+        "strict_data_and_pipeline_independent_bounds": [
+          0.0,
+          0.3333
+        ],
+        "pipeline_metadata_coverage_pair_fraction": 0.0,
+        "overlapping_data_and_pipeline_pair_fraction": 0.0,
+        "within_study_multi_origin_fraction": 0.25,
+        "interpretation_note": "Separates cross-study pairwise independence from within-study multi-origin design and bounds unobserved pipeline pairs via [lower, upper] rather than assuming independence."
+      }
+    },
+    "q5_removal_weakening_and_integrity_impact": {
+      "remove_top1_foundation": {
+        "removed_foundations": [
+          "cohort:uk_biobank"
+        ],
+        "weakened_foundations": {},
+        "resolved_studies_before": 4,
+        "surviving_full_strength": 2,
+        "weakened_only_studies": 0,
+        "collapsed_zero_foundation_studies": 2,
+        "collapse_fraction": 0.5,
+        "weakened_or_collapsed_fraction": 0.5,
+        "kish_n_eff_before": 1.6228,
+        "kish_n_eff_after": 1.2438,
+        "delta_kish_n_eff": -0.379
+      },
+      "weaken_top1_foundation_50pct": {
+        "removed_foundations": [],
+        "weakened_foundations": {
+          "cohort:uk_biobank": 0.5
+        },
+        "resolved_studies_before": 4,
+        "surviving_full_strength": 2,
+        "weakened_only_studies": 2,
+        "collapsed_zero_foundation_studies": 0,
+        "collapse_fraction": 0.0,
+        "weakened_or_collapsed_fraction": 0.5,
+        "kish_n_eff_before": 1.6228,
+        "kish_n_eff_after": 1.9836,
+        "delta_kish_n_eff": 0.3608
+      },
+      "remove_top3_foundations": {
+        "removed_foundations": [
+          "cohort:framingham",
+          "cohort:uk_biobank"
+        ],
+        "weakened_foundations": {},
+        "resolved_studies_before": 4,
+        "surviving_full_strength": 0,
+        "weakened_only_studies": 0,
+        "collapsed_zero_foundation_studies": 4,
+        "collapse_fraction": 1.0,
+        "weakened_or_collapsed_fraction": 1.0,
+        "kish_n_eff_before": 1.6228,
+        "kish_n_eff_after": 0.0,
+        "delta_kish_n_eff": -1.6228
+      },
+      "retracted_evidence_nodes": [
+        "study_4"
+      ],
+      "corrected_evidence_nodes": [],
+      "retraction_dependency_edges": 0,
+      "correction_dependency_edges": 0
+    },
+    "q6_marginal_information_value": {
+      "dominant_bottleneck_to_diversify_away_from": "cohort:uk_biobank",
+      "marginal_gain_adding_1_orthogonal_study": {
+        "delta_hill_D2": 0.7492,
+        "delta_kish_N_eff": 0.6793,
+        "delta_inflation_I2": -0.225
+      },
+      "marginal_gain_adding_1_study_on_dominant_foundation": {
+        "delta_hill_D2": -0.1583,
+        "delta_inflation_I2": 0.775
+      },
+      "recommended_next_observations": [
+        "Independent primary study using a dataset/cohort disjoint from `cohort:uk_biobank`",
+        "Independent analytical pipeline / evaluation harness not shared with existing studies",
+        "Pre-registered direct replication on an independent population"
+      ]
+    },
+    "q7_sensitivity_envelope": {
+      "edge_deletion_20pct_kish_N_eff_90pct_envelope": [
+        1.6228,
+        3.1181
+      ],
+      "spurious_edge_insertion_15pct_kish_N_eff_90pct_envelope": [
+        1.4369,
+        1.7376
+      ],
+      "contextual_tie_sensitivity_delta_N_eff": -0.0064,
+      "n_perturbations": 20
+    }
+  },
+  "integrity": {
+    "canonicalization": "utf8-sorted-keys-compact-jcs-numbers",
+    "content_sha256": "affdd5618ec40dc6ddf53fff514a9235fce1fee86cf270726049fd49864d373b",
+    "estcheck_ledger_commitment": null
+  }
+}

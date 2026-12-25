@@ -1,12 +1,12 @@
 {
-  "format": "estcheck.aletheia.public-data-release-manifest.v2",
-  "release_version": "0.6.0-episteme",
-  "generated_at": "2026-12-25T01:21:59Z",
+  "format": "estcheck.aletheia.public-data-release-manifest.v3",
+  "release_version": "0.7.0-axioma",
+  "generated_at": "2026-12-25T20:38:27Z",
   "reproducibility_instructions": {
-    "step_1_install": "pip install 'estcheck[aletheia]'",
-    "step_2_acquire": "estcheck-aletheia acquire --db aletheia.duckdb --cache-dir ./cache --openalex-partitions 4",
-    "step_3_episteme_schema": "estcheck-aletheia episteme-schema",
-    "step_4_episteme_validate": "estcheck-aletheia episteme-validate",
+    "step_1_install": "pip install --extra-index-url https://estcheck.com/releases/simple/ \"estcheck[aletheia]==0.7.0\"",
+    "step_2_validate_edx": "estcheck edx validate site/data/campaign_o_ai_eval.edx.json",
+    "step_3_audit_instruments": "estcheck analyze audit-instruments",
+    "step_4_verify_axioma_ledger": "estcheck-verify site/data/axioma-ledger-export.json --public-key site/data/axioma_public_key.pem",
     "step_5_verify_episteme_ledger": "estcheck-verify site/data/episteme-ledger-export.json --public-key site/data/episteme_public_key.pem",
     "step_6_verify_aletheia_ledger": "estcheck-verify site/data/aletheia-ledger-export.json --public-key site/data/aletheia_public_key.pem"
   },
@@ -23,29 +23,79 @@
     ]
   },
   "estcheck_verification": {
+    "axioma_ledger_export_file": "data/axioma-ledger-export.json",
+    "axioma_public_key_file": "data/axioma_public_key.pem",
+    "axioma_records_authenticated": 8,
+    "axioma_head_hash": "7485e82439356ecc03124b91488571a0a3d78dc91780b6871b8a4291b6af118a",
     "episteme_ledger_export_file": "data/episteme-ledger-export.json",
     "episteme_public_key_file": "data/episteme_public_key.pem",
-    "episteme_key_id": "60554d81e0b94b56",
     "episteme_records_authenticated": 9,
     "episteme_head_hash": "807fca789c8a9235c4aa27de613afed23ab719315e2cd22f6d5cc370528a1898",
     "aletheia_ledger_export_file": "data/aletheia-ledger-export.json",
     "aletheia_public_key_file": "data/aletheia_public_key.pem",
-    "aletheia_key_id": "563ab78d0b805f84",
     "aletheia_records_authenticated": 15,
     "offline_verify_ok": true
   },
   "files": [
     {
-      "file": "data/episteme_campaigns.json",
-      "bytes": 156777,
-      "sha256": "f95a433b6c2d1d242221a9f8470d0cb2597cee29934424f89b8c37bd2ecc1b8d",
-      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural evidence-dependency counts from NCBI PMC OA, arXiv CC0 metadata, OpenAlex CC0, ROR v2.17 CC0, PubMed ELink; Retraction Watch attribution included; zero full text or raw CSV redistributed)"
+      "file": "data/ablation_results.json",
+      "bytes": 49337,
+      "sha256": "ddd1f91250f68a7a2efd0ec55617dba97ef1b601bd9d979a88b94db787645637",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
     },
     {
-      "file": "data/episteme_validation.json",
-      "bytes": 14055,
-      "sha256": "99704c97399d426f88eb156e99079343eeca7a115ae7d17f902f8ccafb1e0874",
-      "license": "Apache-2.0 / CC0-1.0 (5-tier validation, 77/80 FDR calibration, 5-vector temporal leakage audit)"
+      "file": "data/aletheia-ledger-export.json",
+      "bytes": 41115,
+      "sha256": "878205472fd6ec5928e61d07d688b1aa7d177caa59f0c41232c8db99ff8fd27d",
+      "license": "Apache-2.0 / CC0-1.0 (Ed25519 v2 + RFC 6962 signed Project Aletheia ledger)"
+    },
+    {
+      "file": "data/aletheia_public_key.pem",
+      "bytes": 113,
+      "sha256": "563ab78d0b805f844ab1ca9fc6871e5a4521fbb0528824a101b86ae62af5aee7",
+      "license": "Apache-2.0 / CC0-1.0 (pinned Ed25519 verification key for Project Aletheia)"
+    },
+    {
+      "file": "data/axioma-ledger-export.json",
+      "bytes": 21354,
+      "sha256": "7115e5efee24c53479bea3bb835035d1ae16803434db6845eb5cd1dc40bc9382",
+      "license": "Apache-2.0 / CC0-1.0 (Ed25519 v2 + RFC 6962 signed Project AXIOMA campaign, correction & falsification ledger)"
+    },
+    {
+      "file": "data/axioma_campaigns.json",
+      "bytes": 101432,
+      "sha256": "ed284c26cac78af569861733b31f4518932b29c29d7e678e0a9778bff3e3d2b9",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural evidence-independence metrics from arXiv CC0, NCBI PMC OA, OpenAlex CC0, ROR v2.17 CC0, Retraction Watch DOI joins; zero raw CSV or copyrighted full text redistributed)"
+    },
+    {
+      "file": "data/axioma_public_key.pem",
+      "bytes": 113,
+      "sha256": "d57977287bef05a889f547b9bdafab509f4f207a524d25e70c5b7ab579fe82f5",
+      "license": "Apache-2.0 / CC0-1.0 (pinned Ed25519 verification key for Project AXIOMA)"
+    },
+    {
+      "file": "data/axioma_validation.json",
+      "bytes": 32250,
+      "sha256": "ad13058fdbf1cbe0a6776a82dab5b542eea30cc5fc4992f941de7bfc92ee2d9c",
+      "license": "Apache-2.0 / CC0-1.0 (Phase II mathematical audit, pure-stdlib cross-checks, Phase VI Maslov-Sneppen degree-preserving null models, BH-FDR, and missingness sweeps)"
+    },
+    {
+      "file": "data/campaign_o_ai_eval.edx.json",
+      "bytes": 449302,
+      "sha256": "f718400b6312644ab70e5616304e7f944c375a9852cacb2a48a1b041c787424e",
+      "license": "CC0-1.0 (EDX v0.1 JSON-LD / W3C PROV portable evidence-dependency bundle for Campaign O AI Evaluation corpus)"
+    },
+    {
+      "file": "data/corpus_census.json",
+      "bytes": 7072,
+      "sha256": "5606f9cbff6259c83211db3074b00da97f26c3be75f50ad06fb4a9f1e29f670a",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
+    },
+    {
+      "file": "data/corrections.json",
+      "bytes": 4336,
+      "sha256": "1bb9fb1e281be391aa0cb62c9151b0e133c44f01ed2ba6ca99018c54d9a17c42",
+      "license": "Apache-2.0 / CC0-1.0 (authoritative append-only ledger-committed corrections register)"
     },
     {
       "file": "data/episteme-ledger-export.json",
@@ -54,15 +104,27 @@
       "license": "Apache-2.0 / CC0-1.0 (Ed25519 v2 + RFC 6962 signed Project EPISTEME campaign & correction ledger)"
     },
     {
+      "file": "data/episteme_campaigns.json",
+      "bytes": 156777,
+      "sha256": "f95a433b6c2d1d242221a9f8470d0cb2597cee29934424f89b8c37bd2ecc1b8d",
+      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural evidence-dependency counts; Campaigns H-N)"
+    },
+    {
       "file": "data/episteme_public_key.pem",
       "bytes": 113,
       "sha256": "60554d81e0b94b560636097623cc52b1549750e7529a2db34ec6675cc4250f52",
       "license": "Apache-2.0 / CC0-1.0 (pinned Ed25519 verification key for Project EPISTEME)"
     },
     {
-      "file": "data/corpus_census.json",
-      "bytes": 7072,
-      "sha256": "5606f9cbff6259c83211db3074b00da97f26c3be75f50ad06fb4a9f1e29f670a",
+      "file": "data/episteme_validation.json",
+      "bytes": 14055,
+      "sha256": "99704c97399d426f88eb156e99079343eeca7a115ae7d17f902f8ccafb1e0874",
+      "license": "Apache-2.0 / CC0-1.0 (5-tier validation, 77/80 FDR calibration, 5-vector temporal leakage audit)"
+    },
+    {
+      "file": "data/institution_profiles.json",
+      "bytes": 72925,
+      "sha256": "0a6fc9430193b9cfa3e81e0e0d89ca9f73896c6224555ac7d39a08a092151dcb",
       "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
     },
     {
@@ -76,36 +138,6 @@
       "bytes": 107684,
       "sha256": "4c18cee17675c1d1656ab053f2d973e0c112a07e665350574d0a90e819c8603e",
       "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
-    },
-    {
-      "file": "data/institution_profiles.json",
-      "bytes": 72925,
-      "sha256": "0a6fc9430193b9cfa3e81e0e0d89ca9f73896c6224555ac7d39a08a092151dcb",
-      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
-    },
-    {
-      "file": "data/ablation_results.json",
-      "bytes": 49337,
-      "sha256": "ddd1f91250f68a7a2efd0ec55617dba97ef1b601bd9d979a88b94db787645637",
-      "license": "CC0-1.0 / CC-BY-4.0 (derived public structural metadata; Retraction Watch attribution included)"
-    },
-    {
-      "file": "data/corrections.json",
-      "bytes": 2974,
-      "sha256": "557d516c82f774a1abbc2087c93edec1a3896913235a358c5bab400c1053a6e5",
-      "license": "Apache-2.0 / CC0-1.0 (authoritative ledger-committed corrections register)"
-    },
-    {
-      "file": "data/aletheia-ledger-export.json",
-      "bytes": 41115,
-      "sha256": "878205472fd6ec5928e61d07d688b1aa7d177caa59f0c41232c8db99ff8fd27d",
-      "license": "Apache-2.0 / CC0-1.0"
-    },
-    {
-      "file": "data/aletheia_public_key.pem",
-      "bytes": 113,
-      "sha256": "563ab78d0b805f844ab1ca9fc6871e5a4521fbb0528824a101b86ae62af5aee7",
-      "license": "Apache-2.0 / CC0-1.0"
     }
   ]
 }
