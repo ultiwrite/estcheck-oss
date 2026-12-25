@@ -1982,9 +1982,47 @@ table.ec-table {
   }
   .ec-btn {
     width: 100%;
+    white-space: normal;
+    text-align: center;
   }
   .ec-hero-actions .ec-btn {
-    width: auto;
-    flex: 1 1 auto;
+    width: 100%;
+    flex: 1 1 100%;
   }
 }
+
+/* v0.6.0 Responsive Containment Guards (Zero Horizontal Overflow) */
+.ec-hero-grid > *,
+.ec-grid-2 > *,
+.ec-rule-grid > *,
+.al-metric-grid-4 > *,
+.ec-section-header > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ec-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+select,
+.al-table-pane {
+  max-width: 100%;
+}
+
+.al-table-pane {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ec-panel,
+.ec-panel-alt,
+.ec-callout {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+

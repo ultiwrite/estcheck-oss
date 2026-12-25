@@ -2,14 +2,15 @@
 
 **Evidence should outlive the system that created it.**
 
-Open-source **scientific network integrity observatory (Project Aletheia)** and **evidence verification infrastructure** — [estcheck.com](https://estcheck.com) · [Network Explorer](https://estcheck.com/explorer) · [Interactive Verifier](https://estcheck.com/verify) · [Documentation](https://estcheck.com/docs) · Apache-2.0.
+Open-source **scientific evidence-dependency observatory (Project EPISTEME & Project Aletheia)** and **evidence verification infrastructure** — [estcheck.com](https://estcheck.com) · [Project EPISTEME](https://estcheck.com/episteme) · [Network Explorer](https://estcheck.com/explorer) · [Interactive Verifier](https://estcheck.com/verify) · [Documentation](https://estcheck.com/docs) · Apache-2.0.
 
-EstCheck combines two tightly integrated open-source layers:
+EstCheck combines three tightly integrated open-source layers:
 
-- **Project Aletheia (`estcheck[aletheia]`) — Scientific Network Integrity & Credibility Dependency Auditing** — longitudinal, multilayer structural auditing over open bibliographic registries (OpenAlex CC0 Parquet, ROR v2.17 CC0, Crossref / Retraction Watch, ORCID Public API v3.0, NCBI PMC Open Access) producing reproducible, non-adjudicative investigative lead packets backed by signed ledger commitments. See [`docs/aletheia/README.md`](docs/aletheia/README.md).
+- **Project EPISTEME (`estcheck.aletheia.episteme`, new in v0.6.0)** — typed scientific evidence-dependency graph (17 edge classes, 8 quantitative instruments including Effective Evidence Origin Diversity `D2`, Apparent Evidence Inflation `I2`, Pieper `CCA`, Counterfactual SPOF Collapse, and 5-tier non-pooled validation) measuring how much apparently independent literature relies on shared cohorts, clinical trials, AI benchmarks, or institutional lineages. See [`docs/episteme/REPRODUCIBILITY.md`](docs/episteme/REPRODUCIBILITY.md) and [`CITATION.cff`](CITATION.cff).
+- **Project Aletheia (`estcheck[aletheia]`) — Scientific Network Integrity & Credibility Dependency Auditing** — longitudinal, multilayer structural auditing over open bibliographic registries (OpenAlex CC0 Parquet, ROR v2.17 CC0, Crossref / Retraction Watch, ORCID Public API v3.0, NCBI PMC Open Access, arXiv CC0) producing reproducible, non-adjudicative investigative lead packets backed by signed ledger commitments. See [`docs/aletheia/README.md`](docs/aletheia/README.md).
 - **Core Evidence Ledger (`estcheck`)** — cryptographic primitives to record, sign, preserve, export, verify, and independently recover digital evidence without requiring relying parties to trust the evidence producer (SHA-256 hash chain, Ed25519 v2 signatures, RFC 6962 Merkle proofs, RFC 3161 / OpenTimestamps external anchoring, AES-256-GCM encrypted off-box custody, REST API, and 16 native MCP tools).
 
-EstCheck records **what was observed, when it was observed, what was authenticated, what remained unknown, which versioned rules were applied, and what a relying party decided** — while explicitly printing what the record does **not** establish. No endpoint, receipt, lead packet, or tool ever adjudicates misconduct, certifies safety, or authorizes a transaction (`is_misconduct_determination: false`, `action_authorised: false`).
+EstCheck records **what was observed, when it was observed, what was authenticated, what remained unknown, which versioned rules were applied, and what a relying party decided** — while explicitly printing what the record does **not** establish. No endpoint, receipt, lead packet, or tool ever adjudicates misconduct, equates dependency with invalidity, certifies safety, or authorizes a transaction (`is_misconduct_determination: false`, `action_authorised: false`).
 
 ---
 

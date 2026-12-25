@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use EstCheck, Project Aletheia, or Project EPISTEME in research or audits, please cite this software using the metadata below."
+title: "EstCheck: Cryptographic Evidence Integrity & Project Aletheia / EPISTEME Scientific Dependency Observatory"
+type: software
+version: "0.6.0"
+date-released: "2026-12-24"
+license: Apache-2.0
+repository-code: "https://github.com/ultiwrite/estcheck-oss"
+url: "https://estcheck.com"
+authors:
+  - name: "DWS Offshore Fund"
+keywords:
+  - metascience
+  - research-integrity
+  - epistemic-dependency
+  - evidence-integrity
+  - cryptographic-ledger
+  - merkle-tree
+  - citation-networks
+  - meta-analysis-overlap
+  - reproducibility
+abstract: >-
+  EstCheck is open-source evidence integrity and independent verification
+  infrastructure featuring Project Aletheia (temporal multilayer scientific
+  network integrity auditing) and Project EPISTEME (quantitative instruments for
+  measuring effective evidence-origin diversity, apparent evidence inflation,
+  meta-analysis primary-study overlap, counterfactual single-point-of-failure
+  resilience, and retraction citation-context propagation).

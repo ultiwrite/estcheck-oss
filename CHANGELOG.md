@@ -2,6 +2,23 @@
 
 All notable changes to EstCheck are documented in this file.
 
+## [0.6.0] — 2026-12-25
+
+**Project EPISTEME — Scientific Evidence Dependency, Five-Tier Validation & Reproducible Observatory** (Apache-2.0).
+
+### Added
+- **`estcheck.aletheia.episteme` Package (`estcheck/aletheia/episteme/`)**: Open-source scientific evidence-dependency engine quantifying the gap between publication count and independent underlying evidence origins.
+  - **Typed Evidence-Dependency Graph (`graph.py`, `__init__.py`)**: 17 typed dependency edge classes (`SHARES_COHORT`, `SHARES_BENCHMARK`, `SHARES_PRIMARY_STUDY`, `SHARES_PIPELINE`, `DERIVATIVE_ANALYSIS`, `RETRACTED_RELIANCE`, etc.), 3 explicit epistemic states (`CONFIRMED`, `INFERRED`, `UNRESOLVED`), 13 origin types, 6 retraction citation-context classes, and 4 DuckDB tables (`episteme_evidence_origins`, `episteme_dependency_edges`, `episteme_citation_contexts`, `episteme_campaign_runs`).
+  - **Eight Quantitative Instruments (`metrics.py`)**: Effective Evidence Origin Diversity (`D2` / `D1` with deterministic bootstrap 95% CIs), Apparent Evidence Inflation Ratio (`I2`), Epistemic Concentration Index (`HHI`, top-k collapse), Dependency-Adjusted Evidence Graph / Effective Independent Reviews (alongside Pieper et al. 2014 Corrected Covered Area `CCA`), Single-Point-of-Failure (`SPOF`) Removal Analysis, Counterfactual Evidence Resilience, Temporal Dependency Accumulation (elasticity & slope), and Replication Independence Index (`RII`).
+  - **Cached Public-Registry Extractors (`extractors.py`)**: Disk-cached (`EpistemeCache`) extractors for NCBI PMC Open Access JATS XML cohorts/accessions/pipelines, systematic-review `<table-wrap>`/`<ref-list>` primary-study overlap, arXiv Atom API (CC0) AI benchmarks/model families, and unbiased PubMed ELink (`pubmed_pmc_refs`) 6-class retraction citing contexts (explicitly excluding publisher retraction/erratum notices themselves).
+  - **Separated Five-Tier Validation & Temporal Leakage Audit (`validation.py`)**: Independent `N=48` Tier 1 holdout with 24 hard negatives, orthogonal `EΔ` (temporal/integrity) and `FΔ` (evidence-origin) ablation, real-corpus truncation-corrected global external citation ratios (`publications.cited_by_count`) with Benjamini–Hochberg FDR (`q <= 0.10`), Tier 4 adjudicated extraction benchmarks, 5-vector `as_of_year` temporal-leakage audit (masking retroactive OpenAlex `is_retracted` and snapshot-date `cited_by_count`), and edge-dropout / false-merge sensitivity sweeps.
+  - **CLI & Local Reproducible CI (`estcheck/aletheia/cli.py`, `ops/run_ci_local.py`)**: Added `estcheck-aletheia episteme-schema`, `episteme-validate`, and `episteme-leakage-audit`, plus deterministic local CI mirroring `.github/workflows/ci.yml` and full reachable Git-history boundary auditing (`ops/check_asset_boundary.py --check-history`).
+- **Observatory Surface & Research Metadata (`site/episteme.html`, `site/assets/episteme-ui.js`, `CITATION.cff`, `docs/episteme/REPRODUCIBILITY.md`)**: Interactive Evidence-Origin Explorer for Campaigns H–N, live in-browser Counterfactual SPOF Origin Removal Simulator over real per-paper origin vectors, live Browser WebCrypto verification of the 9-record signed EPISTEME ledger (`site/data/episteme-ledger-export.json`), `CITATION.cff` (CFF 1.2.0), Python/DuckDB/R reproducibility recipes, and methodology version history.
+
+### Fixed
+- Diagnosed and superseded v0.5.0's saturated `Experimental D == E` condition and `77/80` slice-truncation firing artifact (recorded as ledger-committed corrections in `site/data/corrections.json`).
+- Sanitized local path strings in `estcheck/aletheia/packets.py` and `site/data/lead_packets.json`, and fixed homepage lead-table hydration in `site/assets/aletheia-ui.js`.
+
 ## [0.5.0] — 2026-12-24
 
 **Project Aletheia — Scientific Network Integrity & Credibility Dependency Auditing** (Apache-2.0).

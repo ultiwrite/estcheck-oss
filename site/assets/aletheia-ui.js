@@ -82,7 +82,7 @@
       setTxt("[data-kpi-notices]", fmtNum(dc.integrity_notices_total_retraction_watch));
       setTxt("[data-kpi-communities]", fmtNum((abDoc.real_corpus_ablation || {}).communities_analyzed));
 
-      const tbody = root.querySelector("[data-home-leads-body]");
+      const tbody = root.querySelector("[data-home-leads-body]") || document.querySelector("[data-home-leads-body]");
       if (tbody) {
         const leads = (leadsDoc.leads || []).slice(0, 5);
         tbody.innerHTML = leads

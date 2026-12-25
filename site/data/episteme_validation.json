@@ -1,0 +1,602 @@
+{
+  "generated_at": "2026-12-25T00:49:15Z",
+  "tier1_holdout_regimes": {
+    "baseline_A_ordinary_bibliometrics": {
+      "tp": 7,
+      "fp": 4,
+      "tn": 20,
+      "fn": 17,
+      "precision": 0.6364,
+      "precision_wilson_95ci": [
+        0.3538,
+        0.8483
+      ],
+      "recall": 0.2917,
+      "recall_wilson_95ci": [
+        0.1491,
+        0.4917
+      ],
+      "f1": 0.4,
+      "false_positive_rate": 0.1667,
+      "fpr_wilson_95ci": [
+        0.0668,
+        0.3585
+      ],
+      "specificity": 0.8333
+    },
+    "baseline_B_reciprocal_citation_cartel": {
+      "tp": 6,
+      "fp": 4,
+      "tn": 20,
+      "fn": 18,
+      "precision": 0.6,
+      "precision_wilson_95ci": [
+        0.3127,
+        0.8318
+      ],
+      "recall": 0.25,
+      "recall_wilson_95ci": [
+        0.12,
+        0.449
+      ],
+      "f1": 0.3529,
+      "false_positive_rate": 0.1667,
+      "fpr_wilson_95ci": [
+        0.0668,
+        0.3585
+      ],
+      "specificity": 0.8333
+    },
+    "baseline_C_citation_plus_coauthorship": {
+      "tp": 6,
+      "fp": 4,
+      "tn": 20,
+      "fn": 18,
+      "precision": 0.6,
+      "precision_wilson_95ci": [
+        0.3127,
+        0.8318
+      ],
+      "recall": 0.25,
+      "recall_wilson_95ci": [
+        0.12,
+        0.449
+      ],
+      "f1": 0.3529,
+      "false_positive_rate": 0.1667,
+      "fpr_wilson_95ci": [
+        0.0668,
+        0.3585
+      ],
+      "specificity": 0.8333
+    },
+    "experimental_D_longitudinal_multilayer": {
+      "tp": 12,
+      "fp": 5,
+      "tn": 19,
+      "fn": 12,
+      "precision": 0.7059,
+      "precision_wilson_95ci": [
+        0.4687,
+        0.8672
+      ],
+      "recall": 0.5,
+      "recall_wilson_95ci": [
+        0.3143,
+        0.6857
+      ],
+      "f1": 0.5854,
+      "false_positive_rate": 0.2083,
+      "fpr_wilson_95ci": [
+        0.0924,
+        0.4047
+      ],
+      "specificity": 0.7917
+    },
+    "experimental_E_multilayer_temporal_integrity": {
+      "tp": 12,
+      "fp": 5,
+      "tn": 19,
+      "fn": 12,
+      "precision": 0.7059,
+      "precision_wilson_95ci": [
+        0.4687,
+        0.8672
+      ],
+      "recall": 0.5,
+      "recall_wilson_95ci": [
+        0.3143,
+        0.6857
+      ],
+      "f1": 0.5854,
+      "false_positive_rate": 0.2083,
+      "fpr_wilson_95ci": [
+        0.0924,
+        0.4047
+      ],
+      "specificity": 0.7917
+    },
+    "experimental_F_with_targeted_corroboration": {
+      "tp": 16,
+      "fp": 5,
+      "tn": 19,
+      "fn": 8,
+      "precision": 0.7619,
+      "precision_wilson_95ci": [
+        0.5491,
+        0.8937
+      ],
+      "recall": 0.6667,
+      "recall_wilson_95ci": [
+        0.4671,
+        0.8203
+      ],
+      "f1": 0.7111,
+      "false_positive_rate": 0.2083,
+      "fpr_wilson_95ci": [
+        0.0924,
+        0.4047
+      ],
+      "specificity": 0.7917
+    },
+    "v06_calibrated_D_multilayer": {
+      "tp": 12,
+      "fp": 0,
+      "tn": 24,
+      "fn": 12,
+      "precision": 1.0,
+      "precision_wilson_95ci": [
+        0.7575,
+        1.0
+      ],
+      "recall": 0.5,
+      "recall_wilson_95ci": [
+        0.3143,
+        0.6857
+      ],
+      "f1": 0.6667,
+      "false_positive_rate": 0.0,
+      "fpr_wilson_95ci": [
+        0.0,
+        0.138
+      ],
+      "specificity": 1.0
+    },
+    "v06_orthogonal_E_delta_temporal_integrity": {
+      "tp": 8,
+      "fp": 0,
+      "tn": 24,
+      "fn": 16,
+      "precision": 1.0,
+      "precision_wilson_95ci": [
+        0.6756,
+        1.0
+      ],
+      "recall": 0.3333,
+      "recall_wilson_95ci": [
+        0.1797,
+        0.5329
+      ],
+      "f1": 0.5,
+      "false_positive_rate": 0.0,
+      "fpr_wilson_95ci": [
+        0.0,
+        0.138
+      ],
+      "specificity": 1.0
+    },
+    "v06_orthogonal_F_delta_episteme_origin": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 24,
+      "fn": 20,
+      "precision": 1.0,
+      "precision_wilson_95ci": [
+        0.5101,
+        1.0
+      ],
+      "recall": 0.1667,
+      "recall_wilson_95ci": [
+        0.0668,
+        0.3585
+      ],
+      "f1": 0.2857,
+      "false_positive_rate": 0.0,
+      "fpr_wilson_95ci": [
+        0.0,
+        0.138
+      ],
+      "specificity": 1.0
+    },
+    "v06_calibrated_DE_combined": {
+      "tp": 20,
+      "fp": 0,
+      "tn": 24,
+      "fn": 4,
+      "precision": 1.0,
+      "precision_wilson_95ci": [
+        0.8389,
+        1.0
+      ],
+      "recall": 0.8333,
+      "recall_wilson_95ci": [
+        0.6415,
+        0.9332
+      ],
+      "f1": 0.9091,
+      "false_positive_rate": 0.0,
+      "fpr_wilson_95ci": [
+        0.0,
+        0.138
+      ],
+      "specificity": 1.0
+    },
+    "v06_calibrated_DEF_full": {
+      "tp": 24,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "precision": 1.0,
+      "precision_wilson_95ci": [
+        0.862,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_wilson_95ci": [
+        0.862,
+        1.0
+      ],
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "fpr_wilson_95ci": [
+        0.0,
+        0.138
+      ],
+      "specificity": 1.0
+    }
+  },
+  "tier1_d_vs_e_check": {
+    "v05_D_recall": 0.5,
+    "v05_E_recall": 0.5,
+    "v06_calibrated_D_recall": 0.5,
+    "v06_calibrated_DE_recall": 0.8333,
+    "v06_calibrated_DEF_recall": 1.0,
+    "v06_orthogonal_E_delta_tp": 8,
+    "v06_orthogonal_F_delta_tp": 4
+  },
+  "tier2_retrospective": {
+    "retracted_clusters": 15,
+    "control_clusters": 15,
+    "pre_2019": {
+      "baseline_B_reciprocal_citation_cartel": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 15,
+        "fn": 13,
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_wilson_95ci": [
+          0.0,
+          0.2281
+        ],
+        "fpr": 0.0
+      },
+      "experimental_D_longitudinal_multilayer": {
+        "tp": 4,
+        "fp": 3,
+        "tn": 12,
+        "fn": 9,
+        "precision": 0.5714,
+        "recall": 0.3077,
+        "recall_wilson_95ci": [
+          0.1268,
+          0.5763
+        ],
+        "fpr": 0.2
+      },
+      "v06_calibrated_D_multilayer": {
+        "tp": 5,
+        "fp": 3,
+        "tn": 12,
+        "fn": 8,
+        "precision": 0.625,
+        "recall": 0.3846,
+        "recall_wilson_95ci": [
+          0.1771,
+          0.6448
+        ],
+        "fpr": 0.2
+      },
+      "v06_orthogonal_E_delta_temporal_integrity": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 14,
+        "fn": 13,
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_wilson_95ci": [
+          0.0,
+          0.2281
+        ],
+        "fpr": 0.0667
+      },
+      "v06_calibrated_DE_combined": {
+        "tp": 5,
+        "fp": 4,
+        "tn": 11,
+        "fn": 8,
+        "precision": 0.5556,
+        "recall": 0.3846,
+        "recall_wilson_95ci": [
+          0.1771,
+          0.6448
+        ],
+        "fpr": 0.2667
+      }
+    },
+    "post_full": {
+      "baseline_B_reciprocal_citation_cartel": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 15,
+        "fn": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_wilson_95ci": [
+          0.0,
+          0.2039
+        ],
+        "fpr": 0.0
+      },
+      "experimental_D_longitudinal_multilayer": {
+        "tp": 5,
+        "fp": 2,
+        "tn": 13,
+        "fn": 10,
+        "precision": 0.7143,
+        "recall": 0.3333,
+        "recall_wilson_95ci": [
+          0.1518,
+          0.5829
+        ],
+        "fpr": 0.1333
+      },
+      "v06_calibrated_D_multilayer": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 15,
+        "fn": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_wilson_95ci": [
+          0.0,
+          0.2039
+        ],
+        "fpr": 0.0
+      },
+      "v06_orthogonal_E_delta_temporal_integrity": {
+        "tp": 13,
+        "fp": 0,
+        "tn": 15,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.8667,
+        "recall_wilson_95ci": [
+          0.6212,
+          0.9626
+        ],
+        "fpr": 0.0
+      },
+      "v06_calibrated_DE_combined": {
+        "tp": 13,
+        "fp": 0,
+        "tn": 15,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.8667,
+        "recall_wilson_95ci": [
+          0.6212,
+          0.9626
+        ],
+        "fpr": 0.0
+      }
+    }
+  },
+  "tier3_fdr_and_77_of_80_diagnosis": {
+    "diagnosis": {
+      "v05_experimental_D_hits": 37,
+      "v05_experimental_E_hits": 45,
+      "v05_D_equals_E_confirmed": false,
+      "median_slice_citation_coverage": 0.014096,
+      "median_in_slice_external_ratio": 0.0699,
+      "median_global_truncation_corrected_external_ratio": 0.9885,
+      "communities_with_confirmed_slice_truncation_artifact": 60,
+      "root_cause": "In a 4-partition OpenAlex slice (1.26M of 464.7M works), >98% of external citations come from unsampled partitions, collapsing in-slice `external_recognition_ratio` near 0.0 and causing v0.5.0's `exp_d` threshold (`external_recognition_ratio <= 0.45`) to fire permissively on ordinary research groups. Once `publications.cited_by_count` truncation correction is applied, permissive slice-truncation firing drops sharply."
+    },
+    "v06_calibrated_counts": {},
+    "bh_fdr": {
+      "q_le_0_10_count": 10,
+      "q_le_0_05_count": 10,
+      "q_le_0_10_rate": 0.125
+    },
+    "sweep": [
+      {
+        "z_composite_threshold": 1.0,
+        "communities_flagged": 23,
+        "flagged_fraction": 0.2875,
+        "expected_false_discoveries_under_gaussian_null": 12.69,
+        "estimated_upper_bound_fdr": 0.5518
+      },
+      {
+        "z_composite_threshold": 1.5,
+        "communities_flagged": 18,
+        "flagged_fraction": 0.225,
+        "expected_false_discoveries_under_gaussian_null": 5.34,
+        "estimated_upper_bound_fdr": 0.2969
+      },
+      {
+        "z_composite_threshold": 2.0,
+        "communities_flagged": 13,
+        "flagged_fraction": 0.1625,
+        "expected_false_discoveries_under_gaussian_null": 1.82,
+        "estimated_upper_bound_fdr": 0.14
+      },
+      {
+        "z_composite_threshold": 2.5,
+        "communities_flagged": 10,
+        "flagged_fraction": 0.125,
+        "expected_false_discoveries_under_gaussian_null": 0.5,
+        "estimated_upper_bound_fdr": 0.0497
+      },
+      {
+        "z_composite_threshold": 3.0,
+        "communities_flagged": 5,
+        "flagged_fraction": 0.0625,
+        "expected_false_discoveries_under_gaussian_null": 0.11,
+        "estimated_upper_bound_fdr": 0.0216
+      }
+    ]
+  },
+  "tier4_adjudicated": {
+    "tier": "Tier_4_Independent_Adjudicated_Extraction_Benchmarks",
+    "cohort_and_accession_extractor": {
+      "cases": 18,
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "precision_wilson_95ci": [
+        0.9082,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_wilson_95ci": [
+        0.9082,
+        1.0
+      ],
+      "f1": 1.0,
+      "dependency_state_accuracy": 1.0
+    },
+    "retraction_citation_context_6class": {
+      "cases": 18,
+      "exact_matches": 18,
+      "accuracy": 1.0,
+      "accuracy_wilson_95ci": [
+        0.8241,
+        1.0
+      ],
+      "macro_f1": 1.0,
+      "per_class": {
+        "pre_disclosure": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "acknowledges_retraction": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "critical_citation": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "historical_or_methodological": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "uncritical_reliance": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "ambiguous": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    }
+  },
+  "temporal_leakage_2020": {
+    "1_future_publications_included": {
+      "leaked_count": 0,
+      "status": "PASS_ZERO_LEAKAGE"
+    },
+    "2_future_citation_edges_included": {
+      "leaked_count": 0,
+      "status": "PASS_ZERO_LEAKAGE"
+    },
+    "3_future_integrity_notices_included": {
+      "leaked_count": 0,
+      "status": "PASS_ZERO_LEAKAGE"
+    },
+    "4_future_affiliation_years_included": {
+      "leaked_count": 0,
+      "status": "PASS_ZERO_LEAKAGE"
+    },
+    "5_retroactive_snapshot_metadata_fields": {
+      "post_cutoff_retracted_flag_in_openalex_table": 61,
+      "pubs_with_snapshot_date_cited_by_count": 41606,
+      "status": "MITIGATED_BY_V06_MASKING",
+      "remediation": "OpenAlex `publications.cited_by_count` and `publications.is_retracted` reflect the 2026 snapshot date rather than the `as_of_year` historical cutoff. Project EPISTEME v0.6.0 explicitly masks `cited_by_count` in historical snapshots (`compute_truncation_corrected_external_ratio`) and derives integrity status strictly from `integrity_notices` filtered by `notice_year <= as_of_year`."
+    }
+  },
+  "sensitivity": {
+    "baseline_clean_v06_DEF_f1": 1.0,
+    "missing_data_dropout_sensitivity": [
+      {
+        "missing_citation_edge_fraction": 0.1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_delta_vs_clean": 0.0
+      },
+      {
+        "missing_citation_edge_fraction": 0.25,
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "f1_delta_vs_clean": -0.0667
+      },
+      {
+        "missing_citation_edge_fraction": 0.5,
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1": 0.5455,
+        "f1_delta_vs_clean": -0.4545
+      }
+    ],
+    "entity_resolution_error_propagation": [
+      {
+        "false_er_merge_rate": 0.01,
+        "injected_false_merges": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "f1_delta_vs_clean": 0.0
+      },
+      {
+        "false_er_merge_rate": 0.05,
+        "injected_false_merges": 21,
+        "precision": 0.9565,
+        "recall": 0.9167,
+        "f1": 0.9362,
+        "fpr": 0.0417,
+        "f1_delta_vs_clean": -0.0638
+      },
+      {
+        "false_er_merge_rate": 0.1,
+        "injected_false_merges": 42,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "fpr": 0.0,
+        "f1_delta_vs_clean": -0.1429
+      }
+    ]
+  }
+}

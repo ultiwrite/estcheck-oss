@@ -37,6 +37,7 @@ execution-receipts.jsonl
 !offers/samples/dossier/collector_public_key.pem
 !site/assets/collector_public_key.pem
 !site/data/aletheia_public_key.pem
+!site/data/episteme_public_key.pem
 
 # Environment & secrets
 .env
