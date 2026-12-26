@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use EstCheck, Project THEOREMA, EDX v0.2.0, EDBench v1.0, Project AXIOMA, Project EPISTEME, or Project Aletheia in research or audits, please cite this software using the metadata below."
-title: "EstCheck: Computable Scientific Evidence Dependency Infrastructure, EDX v0.2.0 Standard, EDBench v1.0 & Cryptographic Verification Ledger"
+message: "If you use EstCheck, Project ARCHĒ, EDX v0.3.0, EDBench v2.0, Project THEOREMA, Project AXIOMA, Project EPISTEME, or Project Aletheia in research or audits, please cite this software using the metadata below."
+title: "EstCheck: Computable Scientific Evidence Dependency Infrastructure, EDX v0.3.0 Standard, EDBench v2.0 & Cryptographic Verification Ledger"
 type: software
-version: "0.8.0"
-date-released: "2026-12-25"
+version: "0.9.0"
+date-released: "2026-12-26"
 license: Apache-2.0
 repository-code: "https://github.com/ultiwrite/estcheck-oss"
 url: "https://estcheck.com"
@@ -16,15 +16,18 @@ keywords:
   - epistemic-dependency
   - edx-standard
   - edbench
+  - partial-identification
   - evidence-integrity
   - cryptographic-ledger
   - merkle-tree
-  - meta-analysis-overlap
+  - rfc3161
   - reproducibility
 abstract: >-
-  EstCheck v0.8.0 (Project THEOREMA) provides open-source scientific evidence-dependency
-  and independent verification infrastructure featuring the normative EDX v0.2.0
-  specification (verified 26/26 across independent Python, Node.js ESM, and Go stdlib
-  validators), transitive AI benchmark and biomedical dataset ancestry DAGs, the
-  EDBench v1.0 reasoning benchmark, pre-registered Campaigns H-Z, a client-side
-  Scientific Workspace, and Ed25519 + RFC 6962 offline-verifiable cryptographic ledgers.
+  EstCheck v0.9.0 (Project ARCHĒ) provides open-source scientific evidence-dependency
+  and independent verification infrastructure featuring the normative EDX v0.3.0
+  specification (RFC 8785 JCS; verified 286/286 across independent Python, Node.js ESM,
+  and Go stdlib validators plus 200 differential fuzz trials), guaranteed-PSD Gram-factor
+  Kish N_eff with Manski partial-identification bounds, the equal-information EDBench v2.0
+  benchmark (60 isolated-author cases), preregistered Directions A-D across 400 OpenAlex
+  works, a 100% browser-side Scientific Workspace, and Ed25519 + RFC 6962 + RFC 3161 TSA
+  offline-verifiable cryptographic ledgers.

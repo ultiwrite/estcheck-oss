@@ -295,6 +295,19 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
                         )
                         steps.append(
                             _run_step(
+                                "clean_venv_verify_arche_ledger",
+                                [
+                                    vverify,
+                                    "site/data/arche-ledger-export.json",
+                                    "--public-key",
+                                    "site/data/arche_public_key.pem",
+                                ],
+                                repo_root,
+                                env=env,
+                            )
+                        )
+                        steps.append(
+                            _run_step(
                                 "clean_venv_episteme_schema_cli",
                                 [valetheia, "episteme-schema"],
                                 repo_root,
@@ -313,6 +326,22 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
         _run_step(
             "edbench_v1_eval_suite",
             [sys.executable, "-m", "estcheck.cli", "benchmark", "run", "--split", "eval"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "edbench_v2_eval_suite",
+            [sys.executable, "-m", "estcheck.cli", "benchmark", "run", "--bench-dir", "benchmarks/edbench-v2", "--split", "eval"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "ai_rag_and_quickstart_examples",
+            [sys.executable, "examples/ai_rag_corroboration/rag_dependency_check.py"],
             repo_root,
             env=env,
         )

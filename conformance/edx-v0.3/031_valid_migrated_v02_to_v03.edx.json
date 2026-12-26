@@ -1,0 +1,77 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.3#",
+    "cito": "http://purl.org/spar/cito/",
+    "datacite": "http://purl.org/spar/datacite/",
+    "ancestry_edges": "edx:foundationAncestryEdges",
+    "withdrawals": "edx:withdrawals",
+    "missingness_bounds": "edx:missingnessBounds",
+    "conflicts": "edx:reconciliationConflicts"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.3.schema.json",
+  "edx_version": "0.3.0",
+  "min_compatible_reader": "0.3.0",
+  "id": "urn:edx:01",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-25T22:00:00Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "graph_completeness": "complete",
+  "claim_context": "Conformance fixture",
+  "epistemic_contract": {
+    "is_universal_truth_score": false,
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "doi:10.1000/study1",
+      "title": "Study 1",
+      "pub_year": 2024
+    },
+    {
+      "evidence_id": "doi:10.1000/study2",
+      "title": "Study 2",
+      "pub_year": 2025
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "cohort:ukb",
+      "foundation_type": "cohort",
+      "label": "UK Biobank"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:0001",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:ukb",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "pmc_jats_xml",
+      "observed_at": "2026-12-25T22:00:00Z",
+      "valid_from": 2024,
+      "valid_to": 2025
+    }
+  ],
+  "retractions": [],
+  "corrections": [],
+  "integrity": {
+    "canonicalization": "rfc8785-jcs",
+    "content_sha256": "25866a29e05d26b11dad87b7ae651db4900db5a74016d5dadac1ad0cabb4c2c2",
+    "estcheck_ledger_commitment": null
+  },
+  "migration_provenance": {
+    "migrated_from_version": "0.2.0",
+    "source_sha256": "ad12eaa72fbc3b4b59609d5418ba32297761c86e3988cf4b5d2f071f4b989f4a",
+    "migration_rule": "edx.to_v03.lossless.v1"
+  }
+}

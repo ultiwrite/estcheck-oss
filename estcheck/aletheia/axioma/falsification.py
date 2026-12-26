@@ -43,8 +43,22 @@ from estcheck.aletheia.episteme.metrics import (
 )
 
 
+def format_p_value(p: float, *, n_permutations: int | None = None) -> str:
+    """Format p/q values with scientific notation or permutation resolution floor (never literal 0.000000)."""
+    val = max(0.0, min(1.0, float(p)))
+    if n_permutations is not None and n_permutations > 0:
+        floor = 1.0 / (n_permutations + 1)
+        if val <= floor + 1e-15:
+            return f"<= {floor:.3e} (1/{n_permutations + 1} permutation floor)"
+    if val == 0.0:
+        return "< 1e-300 (float underflow)"
+    if val < 1e-3:
+        return f"{val:.3e}"
+    return f"{val:.4f}"
+
+
 def benjamini_hochberg_fdr(p_values: list[float]) -> list[float]:
-    """Compute Benjamini-Hochberg FDR-adjusted q-values preserving input order."""
+    """Compute Benjamini-Hochberg FDR-adjusted q-values preserving full IEEE-754 precision and input order."""
     m = len(p_values)
     if m == 0:
         return []
@@ -56,7 +70,7 @@ def benjamini_hochberg_fdr(p_values: list[float]) -> list[float]:
         p = max(0.0, min(1.0, float(indexed[rank_rev][1])))
         q = min(running_min, (p * m) / rank)
         running_min = q
-        q_sorted[rank_rev] = round(q, 6)
+        q_sorted[rank_rev] = float(q)
     out = [0.0] * m
     for pos, (orig_idx, _p) in enumerate(indexed):
         out[orig_idx] = q_sorted[pos]

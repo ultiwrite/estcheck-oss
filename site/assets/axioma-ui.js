@@ -288,14 +288,17 @@
     if (pTbody) {
       pTbody.innerHTML = (p.topics || [])
         .map((tp) => {
-          const ci = tp.jackknife_95ci ? `[${fmtFix(tp.jackknife_95ci[0], 3)}, ${fmtFix(tp.jackknife_95ci[1], 3)}]` : "—";
+          const ciArr = tp.jackknife_cca_95ci || tp.jackknife_95ci;
+          const ci = ciArr ? `[${fmtFix(ciArr[0], 3)}, ${fmtFix(ciArr[1], 3)}]` : "—";
+          const ccaVal = tp.jackknife_cca_percent != null ? Number(tp.jackknife_cca_percent) / 100.0 : tp.cca;
+          const top1Cov = tp.top1_trial_coverage != null ? tp.top1_trial_coverage : tp.top1_trial_coverage_fraction;
           return `<tr>
             <td><strong>${esc(tp.label)}</strong><div class="mono" style="font-size:11px;color:var(--ink-3)">${esc(tp.topic_id)}</div></td>
             <td class="mono">${fmtNum(tp.reviews_analyzed)}</td>
             <td class="mono">${fmtNum(tp.unique_primary_studies_r)}</td>
-            <td class="mono"><strong>${fmtPct(tp.cca)}</strong> <span style="color:var(--ink-3)">${esc(ci)}</span></td>
+            <td class="mono"><strong>${fmtPct(ccaVal)}</strong> <span style="color:var(--ink-3)">${esc(ci)}</span></td>
             <td class="mono">${fmtFix(tp.effective_independent_reviews, 2)}</td>
-            <td class="mono"><strong>${fmtPct(tp.top1_trial_coverage_fraction)}</strong><div style="font-size:11px;color:var(--ink-3)">${esc(tp.top1_trial_id || "—")}</div></td>
+            <td class="mono"><strong>${fmtPct(top1Cov)}</strong><div style="font-size:11px;color:var(--ink-3)">${esc(tp.top1_trial_id || "—")}</div></td>
           </tr>`;
         })
         .join("");
@@ -322,12 +325,15 @@
       qSum.innerHTML = `<div class="ec-panel" style="padding:14px">
         <strong>Cross-Corpus Perturbation Rank Stability (${fmtNum(q.corpora_stress_tested)} Corpora):</strong>
         <span class="mono" style="margin-left:8px;font-size:12.5px">Spearman ρ (base vs. 20% random edge deletion) = <strong>${fmtFix(rs.spearman_rho_base_vs_del20, 4)}</strong> · Spearman ρ (base vs. 15% spurious edge insertion) = <strong>${fmtFix(rs.spearman_rho_base_vs_ins15, 4)}</strong></span>
+        <div style="margin-top:6px;font-size:12px;color:var(--ink-3)">Kish N_eff values are structural coupling indices only (not statistical ESS). See signed v0.9.0 audit correction regarding Q6 degree-heterogeneity artifact on multi-origin meta-analyses.</div>
       </div>`;
     }
     if (qTbody) {
       qTbody.innerHTML = (q.rows || [])
-        .map(
-          (row) => `<tr>
+        .map((row) => {
+          const dq = Number(row.q6_delta_D2_orthogonal);
+          const dqStr = Number.isFinite(dq) ? (dq >= 0 ? `+${fmtFix(dq, 3)}` : fmtFix(dq, 3)) : "—";
+          return `<tr>
             <td><strong>${esc(row.label)}</strong></td>
             <td class="mono">${fmtNum(row.N_studies)}</td>
             <td class="mono">${fmtFix(row.hill_D2, 2)}</td>
@@ -335,9 +341,9 @@
             <td class="mono">${fmtPct(row.base_top1_collapse)}</td>
             <td class="mono">${fmtPct(row.del20_mean_top1_collapse)}</td>
             <td class="mono">${fmtPct(row.ins15_mean_top1_collapse)}</td>
-            <td class="mono" style="color:var(--accent)">+${fmtFix(row.q6_delta_D2_orthogonal, 3)}</td>
-          </tr>`
-        )
+            <td class="mono" style="color:${dq >= 0 ? "var(--accent)" : "var(--caution)"}">${dqStr}</td>
+          </tr>`;
+        })
         .join("");
     }
 
@@ -416,14 +422,16 @@
     const defGrid = root.querySelector("[data-ax-defects-grid]");
     if (defGrid) {
       const defs = instAudit.v060_defects_proven_and_fixed || {};
+      const f1 = defs.finding_1_daeg_mass_nonconservation || defs.defect_1_daeg_multi_origin_mass_nonconservation || {};
+      const f2 = defs.finding_2_cca_bootstrap_upward_bias || defs.defect_2_cca_bootstrap_upward_bias || {};
       const cards = [
         {
           title: "1. Multi-Origin Mass Conservation",
-          body: `v0.6.0 summed asymmetric multi-origin credit to <code>${(defs.defect_1_daeg_multi_origin_mass_nonconservation || {}).v060_sum}</code> instead of <code>S=2</code>. v0.7.0 <code>compute_mass_conserving_origin_credit</code> sums to exact <strong>${(defs.defect_1_daeg_multi_origin_mass_nonconservation || {}).v070_axioma_mass_conserving_sum}</strong> (error <code>0.0</code>) and bounds unresolved studies explicitly.`,
+          body: `v0.6.0 summed asymmetric multi-origin credit to <code>${esc(f1.v060_sum ?? 1.25)}</code> instead of <code>S=2</code>. v0.7.0 <code>compute_mass_conserving_origin_credit</code> sums to exact <strong>${esc(f1.v070_axioma_mass_conserving_sum ?? 2.0)}</strong> (error <code>0.0</code>) and bounds unresolved studies explicitly.`,
         },
         {
           title: "2. Jackknife vs. Bootstrap CCA Bias",
-          body: `On 8 completely disjoint reviews (true <code>CCA = 0.0</code>), v0.6.0's column bootstrap produced a spurious 95% CI <code>${JSON.stringify((defs.defect_2_cca_bootstrap_upward_bias || {}).v060_bootstrap_ci_on_disjoint)}</code>. v0.7.0 leave-one-out jackknife restores exact unbiased <strong>${JSON.stringify((defs.defect_2_cca_bootstrap_upward_bias || {}).v070_axioma_jackknife_ci_on_disjoint)}</strong>.`,
+          body: `On 8 completely disjoint reviews (true <code>CCA = 0.0</code>), v0.6.0's column bootstrap produced a spurious 95% CI <code>${esc(JSON.stringify(f2.v060_bootstrap_ci_on_disjoint ?? [0.0204, 0.1429]))}</code>. v0.7.0 leave-one-out jackknife restores exact unbiased <strong>${esc(JSON.stringify(f2.v070_axioma_jackknife_ci_on_disjoint ?? [0.0, 0.0]))}</strong>.`,
         },
         {
           title: "3. Decomposed Replication Independence",

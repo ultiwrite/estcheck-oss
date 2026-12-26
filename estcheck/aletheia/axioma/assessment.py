@@ -250,21 +250,23 @@ def _build_dependency_kernel(
     include_contextual: bool = False,
     foundation_weight_overrides: dict[str, float] | None = None,
 ) -> tuple[list[str], np.ndarray]:
-    """Construct symmetric study-by-study structural dependency kernel R in [0, 1]^{N x N}.
+    """Construct guaranteed Positive Semi-Definite (PSD) structural dependency kernel R in [0, 1]^{N x N}.
 
-    Combines:
-    1. Normalized bipartite shared-foundation cosine similarity weighted by relation coupling.
-    2. Direct evidence-to-evidence coupling (DERIVATIVE_EVIDENCE, CIRCULAR_SUPPORT,
-       RETRACTION_DEPENDENCY, CORRECTION_DEPENDENCY, optional contextual ties).
+    Proof of PSD guarantee:
+      Each study i is embedded into a non-negative latent feature vector x_i combining:
+      1. Weighted shared-foundation coordinates scaled so ||x_i^{(bip)}||_2^2 = max_f w_{if} <= 1
+         (matching exact R_ij = w when two studies share one cohort with coupling w).
+      2. Rank-1 latent factor columns for direct evidence-to-evidence edges (i, j) with entry sqrt(w_ij).
+      If ||x_i||_2^2 > 1, row x_i is scaled to unit norm so ||x_i||_2^2 <= 1 for all i.
+      Then R = X X^T + diag(1 - ||x_i||_2^2) is the sum of a Gram matrix and a non-negative diagonal
+      matrix, guaranteeing R is symmetric, PSD (min eigenvalue >= 0), diag(R) == 1, and R_ij in [0, 1].
     """
     eids = sorted(graph.evidence.keys())
     n = len(eids)
     if n == 0:
         return [], np.zeros((0, 0), dtype=float)
     idx = {eid: i for i, eid in enumerate(eids)}
-    R = np.eye(n, dtype=float)
 
-    # Collect per-evidence weighted foundation vectors (non-negative -> cosine similarity is PSD!)
     f_overrides = foundation_weight_overrides or {}
     ev_fweights: dict[str, dict[str, float]] = defaultdict(dict)
     direct_pairs: list[tuple[int, int, float]] = []
@@ -295,39 +297,61 @@ def _build_dependency_kernel(
             if mult <= 0.0:
                 continue
             prev = ev_fweights[rel.source_id].get(rel.target_id, 0.0)
-            ev_fweights[rel.source_id][rel.target_id] = max(prev, eff * mult)
+            ev_fweights[rel.source_id][rel.target_id] = max(prev, min(1.0, eff * mult))
         elif rel.source_id in idx and rel.target_id in idx and rel.source_id != rel.target_id:
-            direct_pairs.append((idx[rel.source_id], idx[rel.target_id], min(1.0, eff)))
+            a, b = idx[rel.source_id], idx[rel.target_id]
+            if a > b:
+                a, b = b, a
+            direct_pairs.append((a, b, min(1.0, eff)))
 
-    # Bipartite shared-foundation similarity: weighted Jaccard / Dice bounded in [0, 1]
-    # For single shared cohort with weight w, R_ij = w; for k disjoint cohorts, R_ij = 0.
-    for i in range(n):
-        va = ev_fweights.get(eids[i])
-        if not va:
-            continue
-        sum_a = sum(va.values())
-        for j in range(i + 1, n):
-            vb = ev_fweights.get(eids[j])
-            if not vb:
-                continue
-            shared = set(va.keys()) & set(vb.keys())
-            if not shared:
-                continue
-            inter_min = sum(min(va[k], vb[k]) for k in shared)
-            # Weighted overlap scaled by geometric mean of coupling strengths
-            denom = math.sqrt(sum_a * sum(vb.values()))
-            sim = min(1.0, inter_min / denom) if denom > 0 else 0.0
-            # Cap by max coupling strength on the shared foundations so weak pipeline edges stay weak
-            max_shared_w = max(min(va[k], vb[k]) for k in shared)
-            val = min(sim, max_shared_w)
-            if val > R[i, j]:
-                R[i, j] = R[j, i] = val
+    # Deduplicate direct pairs by max weight
+    pair_max: dict[tuple[int, int], float] = {}
+    for a, b, w in direct_pairs:
+        if w > pair_max.get((a, b), 0.0):
+            pair_max[(a, b)] = w
 
-    for i, j, w in direct_pairs:
-        if w > R[i, j]:
-            R[i, j] = R[j, i] = w
+    all_fids = sorted({fid for fw in ev_fweights.values() for fid in fw})
+    fid_col = {fid: c for c, fid in enumerate(all_fids)}
+    n_f = len(all_fids)
+    n_d = len(pair_max)
+    X = np.zeros((n, n_f + n_d), dtype=float)
 
+    for i, eid in enumerate(eids):
+        fw = ev_fweights.get(eid)
+        if fw:
+            # L2 norm of raw weights; scale so ||x_i^{(bip)}||_2^2 = max_f(w_{if}) <= 1
+            raw_sq = sum(w * w for w in fw.values())
+            max_w = max(fw.values())
+            if raw_sq > 0.0:
+                scale = math.sqrt(min(1.0, max_w) / raw_sq)
+                for fid, w in fw.items():
+                    X[i, fid_col[fid]] = w * scale
+
+    for col_offset, ((a, b), w) in enumerate(sorted(pair_max.items())):
+        val = math.sqrt(min(1.0, w))
+        X[a, n_f + col_offset] = val
+        X[b, n_f + col_offset] = val
+
+    # Ensure every row satisfies ||x_i||_2^2 <= 1 so residual diagonal is non-negative (strict PSD)
+    row_sq = np.sum(X * X, axis=1)
+    over = row_sq > 1.0
+    if np.any(over):
+        X[over] = X[over] / np.sqrt(row_sq[over])[:, None]
+        row_sq = np.sum(X * X, axis=1)
+
+    residual = np.clip(1.0 - row_sq, 0.0, 1.0)
+    R = (X @ X.T) + np.diag(residual)
+    R = np.clip(0.5 * (R + R.T), 0.0, 1.0)
+    np.fill_diagonal(R, 1.0)
     return eids, R
+
+
+def _kish_from_kernel(R: np.ndarray) -> float:
+    n = R.shape[0]
+    if n == 0:
+        return 0.0
+    total_sum = float(np.sum(R))
+    return (n * n) / total_sum if total_sum > 0.0 else float(n)
 
 
 def compute_kish_effective_count(
@@ -338,7 +362,7 @@ def compute_kish_effective_count(
     foundation_weight_overrides: dict[str, float] | None = None,
     hard_component_threshold: float = 0.5,
 ) -> dict[str, Any]:
-    """Compute structural Kish-style correlation-adjusted N_eff, spectral M_eff, and component floor."""
+    """Compute guaranteed-PSD structural Kish N_eff, spectral M_eff, component floor, and unresolved bounds."""
     eids, R = _build_dependency_kernel(
         graph,
         include_inferred=include_inferred,
@@ -349,19 +373,87 @@ def compute_kish_effective_count(
     if n == 0:
         return {
             "apparent_studies_N": 0,
+            "resolved_studies_count": 0,
+            "unresolved_studies_count": 0,
             "kish_effective_count": 0.0,
+            "kish_effective_count_resolved_only": 0.0,
+            "kish_partial_identification_interval": [0.0, 0.0],
             "spectral_effective_rank": 0.0,
             "connected_component_floor": 0,
             "mean_off_diagonal_coupling": 0.0,
+            "kernel_is_psd": True,
+            "kernel_min_eigenvalue": 0.0,
             "ess_equivalence_warning": "Empty graph.",
         }
 
+    # Partition studies with >=1 resolved active link vs zero active links (unresolved)
+    active_fmap = graph.evidence_to_foundations(include_inferred=include_inferred, include_contextual=include_contextual)
+    has_direct = set()
+    for rel in graph.relations:
+        if rel.epistemic_status == "UNRESOLVED":
+            continue
+        if rel.epistemic_status == "INFERRED" and not include_inferred:
+            continue
+        if rel.is_contextual_only and not include_contextual:
+            continue
+        if rel.source_id in graph.evidence and rel.target_id in graph.evidence and rel.source_id != rel.target_id:
+            has_direct.add(rel.source_id)
+            has_direct.add(rel.target_id)
+    resolved_indices = [
+        i for i, eid in enumerate(eids) if active_fmap.get(eid) or eid in has_direct
+    ]
+    n_resolved = len(resolved_indices)
+    n_unresolved = n - n_resolved
+
+    kish_upper_all = _kish_from_kernel(R)
+    kish_resolved_only = (
+        _kish_from_kernel(R[np.ix_(resolved_indices, resolved_indices)]) if n_resolved > 0 else 0.0
+    )
+
+    # Partial-identification lower bound: cluster all unresolved studies onto modal foundation (or common latent origin)
+    if n_unresolved > 0:
+        f_counts: Counter[str] = Counter()
+        for eid in eids:
+            for fid in active_fmap.get(eid, set()):
+                f_counts[fid] += 1
+        modal_fid = f_counts.most_common(1)[0][0] if f_counts else "__arche_latent_common_origin__"
+        g_low = EvidenceIndependenceGraph(graph_id=f"{graph.graph_id}:mnar_lower")
+        for en in graph.evidence.values():
+            g_low.add_evidence(en)
+        for fn in graph.foundations.values():
+            g_low.add_foundation(fn)
+        if modal_fid not in g_low.foundations:
+            g_low.add_foundation(FoundationNode(foundation_id=modal_fid, foundation_type="latent_unobserved"))
+        for rl in graph.relations:
+            g_low.add_relation(rl)
+        res_set = {eids[i] for i in resolved_indices}
+        for eid in eids:
+            if eid not in res_set:
+                g_low.add_relation(
+                    DependencyRelation(
+                        source_id=eid,
+                        target_id=modal_fid,
+                        relation_type="SHARED_COHORT",
+                        epistemic_status="OBSERVED",
+                        dependency_strength=1.0,
+                    )
+                )
+        _, R_low = _build_dependency_kernel(
+            g_low,
+            include_inferred=include_inferred,
+            include_contextual=include_contextual,
+            foundation_weight_overrides=foundation_weight_overrides,
+        )
+        kish_lower = min(kish_upper_all, _kish_from_kernel(R_low))
+    else:
+        kish_lower = kish_upper_all
+
     total_sum = float(np.sum(R))
-    kish_neff = (n * n) / total_sum if total_sum > 0 else float(n)
     off_diag_mean = float((total_sum - n) / (n * (n - 1))) if n > 1 else 0.0
 
-    # Spectral effective rank (Li & Ji 2005 style, capped at [1, N])
+    # Spectral effective rank (Li & Ji 2005 style, capped at [1, N]) over guaranteed-PSD kernel
     eigvals = np.linalg.eigvalsh(R)
+    min_eig = float(np.min(eigvals))
     pos_eigs = np.clip(eigvals, 0.0, None)
     spectral_meff = float(sum(min(1.0, float(v)) for v in pos_eigs if v > 1e-9))
 
@@ -383,19 +475,77 @@ def compute_kish_effective_count(
 
     return {
         "apparent_studies_N": n,
-        "kish_effective_count": round(kish_neff, 4),
+        "resolved_studies_count": n_resolved,
+        "unresolved_studies_count": n_unresolved,
+        "kish_effective_count": round(kish_upper_all, 4),
+        "kish_effective_count_resolved_only": round(kish_resolved_only, 4),
+        "kish_partial_identification_interval": [round(kish_lower, 4), round(kish_upper_all, 4)],
         "spectral_effective_rank": round(spectral_meff, 4),
         "connected_component_floor": int(components),
         "mean_off_diagonal_coupling": round(off_diag_mean, 4),
-        "compression_ratio_N_over_kish": round(n / max(1e-9, kish_neff), 4),
+        "compression_ratio_N_over_kish": round(n / max(1e-9, kish_upper_all), 4),
+        "kernel_is_psd": bool(min_eig >= -1e-9),
+        "kernel_min_eigenvalue": round(min_eig, 8),
         "include_inferred": include_inferred,
         "include_contextual_ties": include_contextual,
+        "unresolved_inflation_warning": (
+            f"{n_unresolved}/{n} studies have zero resolved primary links; use "
+            f"kish_effective_count_resolved_only ({kish_resolved_only:.4f}) and "
+            f"kish_partial_identification_interval ([{kish_lower:.4f}, {kish_upper_all:.4f}]) "
+            f"rather than assuming unresolved studies are mutually independent."
+            if n_unresolved > 0
+            else None
+        ),
         "ess_equivalence_warning": (
-            "Structural coupling-adjusted count under an explicit typed dependency kernel R_ij; "
+            "Structural coupling-adjusted count under an explicit guaranteed-PSD typed dependency kernel R_ij; "
             "NOT equivalent to a statistically validated inverse-variance effective sample size (ESS) "
             "unless empirical study effect covariances equal R_ij."
         ),
     }
+
+
+def _expand_removed_ancestry(
+    rem_set: set[str],
+    graph: EvidenceIndependenceGraph,
+    ancestry_children_map: dict[str, list[str]] | None = None,
+) -> set[str]:
+    """Transitively expand removed/weakened foundations to all derived child foundations."""
+    children: dict[str, set[str]] = defaultdict(set)
+    if ancestry_children_map:
+        for parent, kids in ancestry_children_map.items():
+            for k in kids:
+                children[parent].add(k)
+    # Also inspect FoundationNode.parent_foundation_id
+    for fid, fnode in graph.foundations.items():
+        if getattr(fnode, "parent_foundation_id", None):
+            children[str(fnode.parent_foundation_id)].add(fid)
+    # Also consult built-in documented ancestry DAG for foundations present in graph
+    try:
+        from estcheck.aletheia.theorema.ancestry import resolve_root_ancestors
+
+        for fid in graph.foundations:
+            for root in resolve_root_ancestors(fid):
+                if root != fid:
+                    children[root].add(fid)
+    except Exception:
+        pass
+    # Also inspect foundation -> parent_foundation DERIVATIVE_EVIDENCE edges inside graph.relations
+    for rel in graph.relations:
+        if (
+            rel.source_id in graph.foundations
+            and rel.target_id in graph.foundations
+            and rel.relation_type in ("DERIVATIVE_EVIDENCE", "SHARED_DATASET", "REUSED_BENCHMARK")
+        ):
+            children[rel.target_id].add(rel.source_id)
+    expanded = set(rem_set)
+    queue = list(rem_set)
+    while queue:
+        curr = queue.pop()
+        for child in children.get(curr, ()):
+            if child not in expanded:
+                expanded.add(child)
+                queue.append(child)
+    return expanded
 
 
 def simulate_foundation_perturbation(
@@ -403,9 +553,10 @@ def simulate_foundation_perturbation(
     *,
     remove_foundations: tuple[str, ...] = (),
     weaken_foundations: dict[str, float] | None = None,
+    ancestry_children_map: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
-    """Simulate hard removal, partial weakening, or correction impact on underlying foundations."""
-    rem_set = set(remove_foundations)
+    """Simulate hard removal, partial weakening, or correction impact (with transitive ancestry propagation and monotone support)."""
+    rem_set = _expand_removed_ancestry(set(remove_foundations), graph, ancestry_children_map)
     weaken = dict(weaken_foundations or {})
     overrides: dict[str, float] = {}
     for fid in rem_set:
@@ -413,7 +564,8 @@ def simulate_foundation_perturbation(
     for fid, factor in weaken.items():
         if not (0.0 <= float(factor) <= 1.0):
             raise ValueError(f"weaken factor must lie in [0, 1], got {factor}")
-        overrides[fid] = min(overrides.get(fid, 1.0), float(factor))
+        for target_fid in _expand_removed_ancestry({fid}, graph, ancestry_children_map):
+            overrides[target_fid] = min(overrides.get(target_fid, 1.0), float(factor))
 
     base_map = graph.evidence_to_foundations(include_inferred=True, include_contextual=False)
     resolved = {p: o for p, o in base_map.items() if o}
@@ -422,9 +574,14 @@ def simulate_foundation_perturbation(
     surviving_full = 0
     weakened_only = 0
     collapsed = 0
+    # Monotone total remaining foundation-weighted study support (strictly non-increasing under removal/weakening)
+    monotone_before = float(n_res)
+    monotone_after = 0.0
     for _p, origs in resolved.items():
         remaining_strengths = [overrides.get(o, 1.0) for o in origs]
         max_rem = max(remaining_strengths) if remaining_strengths else 0.0
+        mean_rem = sum(remaining_strengths) / len(remaining_strengths) if remaining_strengths else 0.0
+        monotone_after += mean_rem
         if max_rem <= 0.0:
             collapsed += 1
         elif max_rem < 1.0:
@@ -444,7 +601,7 @@ def simulate_foundation_perturbation(
             continue  # evidence node lost 100% of its observed foundations
         post_g.add_evidence(enode)
     for rel in graph.relations:
-        if rel.source_id not in post_g.evidence:
+        if rel.source_id not in post_g.evidence and rel.source_id not in post_g.foundations:
             continue
         if rel.target_id in graph.foundations and overrides.get(rel.target_id, 1.0) <= 0.0:
             continue
@@ -453,8 +610,10 @@ def simulate_foundation_perturbation(
         post_g.add_relation(rel)
 
     post_kish = compute_kish_effective_count(post_g, include_inferred=True, foundation_weight_overrides=overrides)
+    mono_loss_frac = (monotone_before - monotone_after) / monotone_before if monotone_before > 0 else 0.0
     return {
-        "removed_foundations": sorted(rem_set),
+        "removed_foundations": sorted(set(remove_foundations)),
+        "transitively_removed_foundations": sorted(rem_set),
         "weakened_foundations": weaken,
         "resolved_studies_before": n_res,
         "surviving_full_strength": surviving_full,
@@ -462,9 +621,16 @@ def simulate_foundation_perturbation(
         "collapsed_zero_foundation_studies": collapsed,
         "collapse_fraction": round(collapsed / n_res, 4) if n_res else 0.0,
         "weakened_or_collapsed_fraction": round((collapsed + weakened_only) / n_res, 4) if n_res else 0.0,
+        "monotone_remaining_support_before": round(monotone_before, 4),
+        "monotone_remaining_support_after": round(monotone_after, 4),
+        "monotone_support_loss_fraction": round(mono_loss_frac, 4),
         "kish_n_eff_before": base_kish["kish_effective_count"],
         "kish_n_eff_after": post_kish["kish_effective_count"],
         "delta_kish_n_eff": round(post_kish["kish_effective_count"] - base_kish["kish_effective_count"], 4),
+        "structural_fragility_disclaimer": (
+            "Measures graph-level evidentiary concentration loss under removal/weakening; "
+            "structural fragility does NOT prove that a scientific proposition is false."
+        ),
     }
 
 

@@ -1,0 +1,544 @@
+{
+  "schema_version": "estcheck.arche.research-directions.v1",
+  "assignment_id": "ESTCHECK-ARCHE-I",
+  "executed_at_utc": "2026-12-26T03:50:58Z",
+  "elapsed_seconds": 23.395,
+  "preregistration_ref": "07_PREREGISTERED_ARCHE_PROTOCOL_A_TO_D.json",
+  "corpus_summary": {
+    "source": "OpenAlex public API (2021-2026, open-access articles with abstracts, unbiased descending date pagination)",
+    "external_spend_usd": 0.0,
+    "disciplines_count": 5,
+    "total_works_analyzed": 400,
+    "permutation_resamples_B": 2000,
+    "mc_masking_trials_per_condition": 500
+  },
+  "confirmatory_hypotheses": [
+    {
+      "id": "H_A1",
+      "direction": "A",
+      "statement": "Primary-origin concentration varies across the 6 separated dependency categories in unbiased multi-domain samples",
+      "statistic": "chi2=347.9971, median_resolved_Neff/N=0.7081",
+      "p_value": 0.0004997501249375312,
+      "p_display": "<= 4.998e-04 (1/2001 permutation floor)",
+      "bh_q_value": 0.0017491254372813594,
+      "bh_q_display": "0.0017",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_A2",
+      "direction": "A",
+      "statement": "Conflating contextual ties (funding/institution/authorship) shifts apparent N_eff by >= 10%",
+      "statistic": "median_shift_pct=8.45% (range 2.27%..20.06%)",
+      "p_value": 0.062468765617191405,
+      "p_display": "0.0625",
+      "bh_q_value": 0.06346826586706647,
+      "bh_q_display": "0.0635",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "id": "H_B1",
+      "direction": "B",
+      "statement": "Top-1 foundation removal causes >= 15% monotone support loss in hub ecosystems with zero monotonicity violations",
+      "statistic": "campaign_o_loss=21.06%, monotonicity_violations=0",
+      "p_value": 0.0004997501249375312,
+      "p_display": "<= 4.998e-04 (1/2001 permutation floor)",
+      "bh_q_value": 0.0017491254372813594,
+      "bh_q_display": "0.0017",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_C1",
+      "direction": "C",
+      "statement": "Primary-origin observability rate differs significantly across the 5 disciplines (Medicine, Psychology, Economics, ML, EnvSci)",
+      "statistic": "chi2=14.2105, rates=[0.037, 0.0, 0.037, 0.05, 0.125]",
+      "p_value": 0.005497251374312844,
+      "p_display": "0.0055",
+      "bh_q_value": 0.007696151924037981,
+      "bh_q_display": "0.0077",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_C2",
+      "direction": "C",
+      "statement": "Naive point-estimate Kish inflates independence >= 1.5x over resolved-only Kish in >= 2/5 disciplines",
+      "statistic": "disciplines_ge_1.5x=5/5, ratios=[4.66, 3.14, 3.14, 2.2, 4.09]",
+      "p_value": 0.06346826586706647,
+      "p_display": "0.0635",
+      "bh_q_value": 0.06346826586706647,
+      "bh_q_display": "0.0635",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "id": "H_D1",
+      "direction": "D",
+      "statement": "Manski partial-identification bounds achieve >= 95% empirical coverage under MCAR & MNAR (m <= 0.5) vs naive point estimates",
+      "statistic": "min_manski_cov=1.0000, mean_naive_cov=0.0006",
+      "p_value": 0.0014992503748125937,
+      "p_display": "0.0015",
+      "bh_q_value": 0.0034982508745627187,
+      "bh_q_display": "0.0035",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_D2",
+      "direction": "D",
+      "statement": "Manski bound width grows monotonically with missingness m (Spearman rho > 0.95) and reveals uninformativeness limit m*",
+      "statistic": "spearman_rho=1.0000, m_star_50pct_N=None",
+      "p_value": 0.001999000499750125,
+      "p_display": "0.0020",
+      "bh_q_value": 0.0034982508745627187,
+      "bh_q_display": "0.0035",
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "summary_counts": {
+    "supported": 5,
+    "falsified": 2,
+    "total": 7
+  },
+  "direction_a_hidden_concentration": {
+    "category_paper_totals_across_400_works": {
+      "SHARED_DATASET": 12,
+      "SHARED_COHORT": 0,
+      "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 10,
+      "REUSED_METHOD_ASSUMPTION": 29,
+      "SHARED_ANALYTICAL_PIPELINE": 9,
+      "SHARED_FOUNDATIONAL_REF": 116,
+      "CONTEXTUAL_ONLY": 71
+    },
+    "category_edge_totals_across_400_works": {
+      "SHARED_ANALYTICAL_PIPELINE": 9,
+      "SHARED_FOUNDATIONAL_REF": 228,
+      "CONTEXTUAL_ONLY": 141,
+      "SHARED_DATASET": 13,
+      "REUSED_METHOD_ASSUMPTION": 30,
+      "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 10
+    },
+    "median_resolved_diversity_ratio": 0.7081,
+    "median_contextual_conflation_shift_pct": 8.45
+  },
+  "direction_b_foundation_removal": {
+    "monotonicity_violations": 0,
+    "ecosystems": {
+      "campaign_o_ai_eval": {
+        "n_evidence": 324,
+        "n_foundations_active": 23,
+        "top_1_foundation": "judge:generic_llm_judge",
+        "top_1_degree": 70,
+        "monotone_support_before": 311.0,
+        "monotone_support_after_weaken_50pct": 278.25,
+        "monotone_support_after_remove_top1": 245.5,
+        "monotone_support_after_remove_top3": 154.1,
+        "top1_monotone_loss_fraction": 0.2106,
+        "top3_monotone_loss_fraction": 0.5045,
+        "uniform_null_top1_loss": 0.0435,
+        "monotone_invariant_preserved": true,
+        "interpretation_note": "Structural concentration loss only; graph removal does NOT establish scientific falsity."
+      },
+      "campaign_v_ancestry": {
+        "n_evidence": 222,
+        "n_foundations_active": 25,
+        "top_1_foundation": "benchmark:swe_bench",
+        "top_1_degree": 92,
+        "monotone_support_before": 219.0,
+        "monotone_support_after_weaken_50pct": 201.2917,
+        "monotone_support_after_remove_top1": 183.5833,
+        "monotone_support_after_remove_top3": 81.75,
+        "top1_monotone_loss_fraction": 0.1617,
+        "top3_monotone_loss_fraction": 0.6267,
+        "uniform_null_top1_loss": 0.04,
+        "monotone_invariant_preserved": true,
+        "interpretation_note": "Structural concentration loss only; graph removal does NOT establish scientific falsity."
+      },
+      "arche_medicine": {
+        "n_evidence": 80,
+        "n_foundations_active": 21,
+        "top_1_foundation": "ref:openalex:W4293537786",
+        "top_1_degree": 3,
+        "monotone_support_before": 19.0,
+        "monotone_support_after_weaken_50pct": 18.0,
+        "monotone_support_after_remove_top1": 17.0,
+        "monotone_support_after_remove_top3": 15.0833,
+        "top1_monotone_loss_fraction": 0.1053,
+        "top3_monotone_loss_fraction": 0.2061,
+        "uniform_null_top1_loss": 0.0476,
+        "monotone_invariant_preserved": true,
+        "interpretation_note": "Structural concentration loss only; graph removal does NOT establish scientific falsity."
+      },
+      "arche_machine_learning": {
+        "n_evidence": 80,
+        "n_foundations_active": 53,
+        "top_1_foundation": "method:transformer_finetune",
+        "top_1_degree": 10,
+        "monotone_support_before": 43.0,
+        "monotone_support_after_weaken_50pct": 39.9583,
+        "monotone_support_after_remove_top1": 36.9167,
+        "monotone_support_after_remove_top3": 34.25,
+        "top1_monotone_loss_fraction": 0.1415,
+        "top3_monotone_loss_fraction": 0.2035,
+        "uniform_null_top1_loss": 0.0189,
+        "monotone_invariant_preserved": true,
+        "interpretation_note": "Structural concentration loss only; graph removal does NOT establish scientific falsity."
+      },
+      "arche_environmental_science": {
+        "n_evidence": 80,
+        "n_foundations_active": 20,
+        "top_1_foundation": "infra:satellite_remote_sensing",
+        "top_1_degree": 6,
+        "monotone_support_before": 27.0,
+        "monotone_support_after_weaken_50pct": 24.9167,
+        "monotone_support_after_remove_top1": 22.8333,
+        "monotone_support_after_remove_top3": 20.0,
+        "top1_monotone_loss_fraction": 0.1543,
+        "top3_monotone_loss_fraction": 0.2593,
+        "uniform_null_top1_loss": 0.05,
+        "monotone_invariant_preserved": true,
+        "interpretation_note": "Structural concentration loss only; graph removal does NOT establish scientific falsity."
+      }
+    }
+  },
+  "direction_c_cross_disciplinary_transfer": {
+    "disciplines": {
+      "medicine": {
+        "label": "Medicine",
+        "n_works": 80,
+        "strict_empirical_origin_resolved": 3,
+        "strict_empirical_origin_rate": 0.0375,
+        "any_primary_resolved": 19,
+        "any_primary_rate": 0.2375,
+        "unresolved_studies_count": 61,
+        "kish_naive_all": 77.3439,
+        "kish_resolved_only": 16.5997,
+        "resolved_diversity_ratio": 0.8737,
+        "unresolved_inflation_ratio": 4.6594,
+        "partial_identification_interval": [
+          1.7552,
+          77.3439
+        ],
+        "interval_width_fraction": 0.9449,
+        "conflated_kish": 70.805,
+        "contextual_conflation_shift_pct": 8.45,
+        "kernel_is_psd": true,
+        "kernel_min_eigenvalue": 0.76097512,
+        "category_paper_counts": {
+          "SHARED_DATASET": 2,
+          "SHARED_COHORT": 0,
+          "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 1,
+          "REUSED_METHOD_ASSUMPTION": 4,
+          "SHARED_ANALYTICAL_PIPELINE": 2,
+          "SHARED_FOUNDATIONAL_REF": 14,
+          "CONTEXTUAL_ONLY": 10
+        },
+        "category_edge_counts": {
+          "SHARED_ANALYTICAL_PIPELINE": 2,
+          "SHARED_FOUNDATIONAL_REF": 31,
+          "CONTEXTUAL_ONLY": 12,
+          "SHARED_DATASET": 2,
+          "REUSED_METHOD_ASSUMPTION": 4,
+          "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 1
+        },
+        "instrument_transfer_verdict": "PARTIAL_IDENTIFICATION_ONLY_METADATA_OPAQUE"
+      },
+      "psychology": {
+        "label": "Psychology",
+        "n_works": 80,
+        "strict_empirical_origin_resolved": 0,
+        "strict_empirical_origin_rate": 0.0,
+        "any_primary_resolved": 28,
+        "any_primary_rate": 0.35,
+        "unresolved_studies_count": 52,
+        "kish_naive_all": 75.7569,
+        "kish_resolved_only": 24.1374,
+        "resolved_diversity_ratio": 0.862,
+        "unresolved_inflation_ratio": 3.1386,
+        "partial_identification_interval": [
+          2.3115,
+          75.7569
+        ],
+        "interval_width_fraction": 0.9181,
+        "conflated_kish": 60.5579,
+        "contextual_conflation_shift_pct": 20.06,
+        "kernel_is_psd": true,
+        "kernel_min_eigenvalue": 0.825,
+        "category_paper_counts": {
+          "SHARED_DATASET": 0,
+          "SHARED_COHORT": 0,
+          "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 0,
+          "REUSED_METHOD_ASSUMPTION": 2,
+          "SHARED_ANALYTICAL_PIPELINE": 4,
+          "SHARED_FOUNDATIONAL_REF": 24,
+          "CONTEXTUAL_ONLY": 26
+        },
+        "category_edge_counts": {
+          "SHARED_ANALYTICAL_PIPELINE": 4,
+          "SHARED_FOUNDATIONAL_REF": 44,
+          "CONTEXTUAL_ONLY": 67,
+          "REUSED_METHOD_ASSUMPTION": 2
+        },
+        "instrument_transfer_verdict": "PARTIAL_IDENTIFICATION_ONLY_METADATA_OPAQUE"
+      },
+      "economics": {
+        "label": "Economics",
+        "n_works": 80,
+        "strict_empirical_origin_resolved": 3,
+        "strict_empirical_origin_rate": 0.0375,
+        "any_primary_resolved": 31,
+        "any_primary_rate": 0.3875,
+        "unresolved_studies_count": 49,
+        "kish_naive_all": 68.9822,
+        "kish_resolved_only": 21.9519,
+        "resolved_diversity_ratio": 0.7081,
+        "unresolved_inflation_ratio": 3.1424,
+        "partial_identification_interval": [
+          2.6327,
+          68.9822
+        ],
+        "interval_width_fraction": 0.8294,
+        "conflated_kish": 63.0825,
+        "contextual_conflation_shift_pct": 8.55,
+        "kernel_is_psd": true,
+        "kernel_min_eigenvalue": 0.1,
+        "category_paper_counts": {
+          "SHARED_DATASET": 3,
+          "SHARED_COHORT": 0,
+          "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 0,
+          "REUSED_METHOD_ASSUMPTION": 7,
+          "SHARED_ANALYTICAL_PIPELINE": 0,
+          "SHARED_FOUNDATIONAL_REF": 25,
+          "CONTEXTUAL_ONLY": 19
+        },
+        "category_edge_counts": {
+          "CONTEXTUAL_ONLY": 28,
+          "REUSED_METHOD_ASSUMPTION": 7,
+          "SHARED_FOUNDATIONAL_REF": 42,
+          "SHARED_DATASET": 3
+        },
+        "instrument_transfer_verdict": "PARTIAL_IDENTIFICATION_ONLY_METADATA_OPAQUE"
+      },
+      "machine_learning": {
+        "label": "Machine Learning",
+        "n_works": 80,
+        "strict_empirical_origin_resolved": 4,
+        "strict_empirical_origin_rate": 0.05,
+        "any_primary_resolved": 43,
+        "any_primary_rate": 0.5375,
+        "unresolved_studies_count": 37,
+        "kish_naive_all": 62.8778,
+        "kish_resolved_only": 28.5407,
+        "resolved_diversity_ratio": 0.6637,
+        "unresolved_inflation_ratio": 2.2031,
+        "partial_identification_interval": [
+          3.7828,
+          62.8778
+        ],
+        "interval_width_fraction": 0.7387,
+        "conflated_kish": 59.0516,
+        "contextual_conflation_shift_pct": 6.09,
+        "kernel_is_psd": true,
+        "kernel_min_eigenvalue": 0.75,
+        "category_paper_counts": {
+          "SHARED_DATASET": 1,
+          "SHARED_COHORT": 0,
+          "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 3,
+          "REUSED_METHOD_ASSUMPTION": 12,
+          "SHARED_ANALYTICAL_PIPELINE": 1,
+          "SHARED_FOUNDATIONAL_REF": 35,
+          "CONTEXTUAL_ONLY": 12
+        },
+        "category_edge_counts": {
+          "SHARED_FOUNDATIONAL_REF": 86,
+          "CONTEXTUAL_ONLY": 30,
+          "SHARED_ANALYTICAL_PIPELINE": 1,
+          "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 3,
+          "SHARED_DATASET": 1,
+          "REUSED_METHOD_ASSUMPTION": 13
+        },
+        "instrument_transfer_verdict": "PARTIAL_IDENTIFICATION_ONLY_METADATA_OPAQUE"
+      },
+      "environmental_science": {
+        "label": "Environmental Science",
+        "n_works": 80,
+        "strict_empirical_origin_resolved": 10,
+        "strict_empirical_origin_rate": 0.125,
+        "any_primary_resolved": 27,
+        "any_primary_rate": 0.3375,
+        "unresolved_studies_count": 53,
+        "kish_naive_all": 64.5388,
+        "kish_resolved_only": 15.7911,
+        "resolved_diversity_ratio": 0.5849,
+        "unresolved_inflation_ratio": 4.087,
+        "partial_identification_interval": [
+          2.067,
+          64.5388
+        ],
+        "interval_width_fraction": 0.7809,
+        "conflated_kish": 63.0733,
+        "contextual_conflation_shift_pct": 2.27,
+        "kernel_is_psd": true,
+        "kernel_min_eigenvalue": 0.10942284,
+        "category_paper_counts": {
+          "SHARED_DATASET": 6,
+          "SHARED_COHORT": 0,
+          "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 6,
+          "REUSED_METHOD_ASSUMPTION": 4,
+          "SHARED_ANALYTICAL_PIPELINE": 2,
+          "SHARED_FOUNDATIONAL_REF": 18,
+          "CONTEXTUAL_ONLY": 4
+        },
+        "category_edge_counts": {
+          "CONTEXTUAL_ONLY": 4,
+          "SHARED_FOUNDATIONAL_REF": 25,
+          "SHARED_EXPERIMENTAL_INFRASTRUCTURE": 6,
+          "REUSED_METHOD_ASSUMPTION": 4,
+          "SHARED_ANALYTICAL_PIPELINE": 2,
+          "SHARED_DATASET": 7
+        },
+        "instrument_transfer_verdict": "PARTIAL_IDENTIFICATION_ONLY_METADATA_OPAQUE"
+      }
+    },
+    "disciplines_with_unresolved_inflation_ge_1_5x": 5,
+    "key_methodological_finding": "No single point-estimate scalar transfers reliably across disciplines with heterogeneous metadata opacity; partial-identification bounds [L, U] and resolved-only Kish N_eff are mandatory."
+  },
+  "direction_d_missing_evidence_bounds": {
+    "ground_truth_graph_id": "arche_d_complete_gt",
+    "n_studies_complete_gt": 60,
+    "true_complete_graph_psd_kish": 4.852,
+    "uninformativeness_threshold_m_star_50pct_N": null,
+    "mcar_curve": [
+      {
+        "missing_fraction": 0.1,
+        "n_masked": 6,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.006,
+        "mean_lower_bound": 4.3,
+        "mean_upper_bound": 5.9099,
+        "mean_width_fraction_of_N": 0.0268,
+        "mean_naive_abs_error": 1.0579
+      },
+      {
+        "missing_fraction": 0.2,
+        "n_masked": 12,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 3.7136,
+        "mean_upper_bound": 7.3275,
+        "mean_width_fraction_of_N": 0.0602,
+        "mean_naive_abs_error": 2.4755
+      },
+      {
+        "missing_fraction": 0.3,
+        "n_masked": 18,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 3.1414,
+        "mean_upper_bound": 9.2642,
+        "mean_width_fraction_of_N": 0.102,
+        "mean_naive_abs_error": 4.4122
+      },
+      {
+        "missing_fraction": 0.4,
+        "n_masked": 24,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 2.6391,
+        "mean_upper_bound": 11.926,
+        "mean_width_fraction_of_N": 0.1548,
+        "mean_naive_abs_error": 7.074
+      },
+      {
+        "missing_fraction": 0.5,
+        "n_masked": 30,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 2.2266,
+        "mean_upper_bound": 15.9793,
+        "mean_width_fraction_of_N": 0.2292,
+        "mean_naive_abs_error": 11.1273
+      },
+      {
+        "missing_fraction": 0.6,
+        "n_masked": 36,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 1.876,
+        "mean_upper_bound": 21.7325,
+        "mean_width_fraction_of_N": 0.3309,
+        "mean_naive_abs_error": 16.8805
+      }
+    ],
+    "mnar_hub_correlated_curve": [
+      {
+        "missing_fraction": 0.1,
+        "n_masked": 6,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 4.4355,
+        "mean_upper_bound": 6.0977,
+        "mean_width_fraction_of_N": 0.0277,
+        "mean_naive_abs_error": 1.2457
+      },
+      {
+        "missing_fraction": 0.2,
+        "n_masked": 12,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 3.9341,
+        "mean_upper_bound": 7.8298,
+        "mean_width_fraction_of_N": 0.0649,
+        "mean_naive_abs_error": 2.9778
+      },
+      {
+        "missing_fraction": 0.3,
+        "n_masked": 18,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 3.4008,
+        "mean_upper_bound": 10.2478,
+        "mean_width_fraction_of_N": 0.1141,
+        "mean_naive_abs_error": 5.3958
+      },
+      {
+        "missing_fraction": 0.4,
+        "n_masked": 24,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 2.9092,
+        "mean_upper_bound": 13.6974,
+        "mean_width_fraction_of_N": 0.1798,
+        "mean_naive_abs_error": 8.8454
+      },
+      {
+        "missing_fraction": 0.5,
+        "n_masked": 30,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 2.457,
+        "mean_upper_bound": 18.8799,
+        "mean_width_fraction_of_N": 0.2737,
+        "mean_naive_abs_error": 14.0279
+      },
+      {
+        "missing_fraction": 0.6,
+        "n_masked": 36,
+        "trials": 500,
+        "manski_coverage": 1.0,
+        "naive_within_10pct_coverage": 0.0,
+        "mean_lower_bound": 2.0382,
+        "mean_upper_bound": 25.8664,
+        "mean_width_fraction_of_N": 0.3971,
+        "mean_naive_abs_error": 21.0144
+      }
+    ]
+  }
+}

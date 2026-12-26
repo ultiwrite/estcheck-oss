@@ -38,6 +38,16 @@ estcheck-verify examples/sample-ledger/evidence-export.json \
 
 # Verify the bundled synthetic RFC 3161-timestamped evidence pack (stdlib only)
 (cd offers/samples/estcheck-pack && python3 verify.py)
+
+# Validate EDX v0.3.0 across Python, Node.js ESM (zero deps), and Go stdlib
+estcheck edx validate conformance/edx-v0.3/001_valid_minimal_v03.edx.json
+node examples/js/validate_edx.mjs
+go run examples/go/validate_edx.go
+
+# Run minimal Python SDK, AI/RAG corroboration gate, and EDBench v2.0 eval
+python3 examples/python/quickstart_edx.py
+python3 examples/ai_rag_corroboration/rag_dependency_check.py
+estcheck benchmark run --bench-dir benchmarks/edbench-v2 --split eval
 ```
 
 ## 3. Run your own local node

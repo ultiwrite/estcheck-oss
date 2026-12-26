@@ -1,8 +1,8 @@
 {
   "schema_version": "estcheck.public-data-manifest.v1",
-  "release": "v0.8.0",
-  "generated_at": "2026-12-25T23:46:40Z",
-  "file_count": 25,
+  "release": "v0.9.0",
+  "generated_at": "2026-12-26T05:18:54Z",
+  "file_count": 32,
   "files": [
     {
       "filename": "ablation_results.json",
@@ -21,6 +21,36 @@
       "path": "/data/aletheia_public_key.pem",
       "bytes": 113,
       "sha256": "563ab78d0b805f844ab1ca9fc6871e5a4521fbb0528824a101b86ae62af5aee7"
+    },
+    {
+      "filename": "arche-ledger-export.json",
+      "path": "/data/arche-ledger-export.json",
+      "bytes": 16384,
+      "sha256": "266cd31c8dfdb55fcc7cb204d0d4873935b52b608677fcc6efc5548b3e625151"
+    },
+    {
+      "filename": "arche-ledger-export.tsr",
+      "path": "/data/arche-ledger-export.tsr",
+      "bytes": 6635,
+      "sha256": "19e38682484770485d9b259162a4eca09ea0fd46c68fcecbd136e22f984e9c70"
+    },
+    {
+      "filename": "arche_ledger_summary.json",
+      "path": "/data/arche_ledger_summary.json",
+      "bytes": 2282,
+      "sha256": "1d94e1a49d64511c1b39f221c3d87fd96c1437d53600a84a3e79eb1c207caf23"
+    },
+    {
+      "filename": "arche_public_key.pem",
+      "path": "/data/arche_public_key.pem",
+      "bytes": 113,
+      "sha256": "7e1fb175ebc2e4cbf0dd9ed1b5f894a8644003db71720916d50ac8e4d54b0bde"
+    },
+    {
+      "filename": "arche_research.json",
+      "path": "/data/arche_research.json",
+      "bytes": 19684,
+      "sha256": "3d05a9e45acfcd5d35879e1acd3f7d4b5f96ebe70502f72f0330737b65fa11ba"
     },
     {
       "filename": "axioma-ledger-export.json",
@@ -73,8 +103,8 @@
     {
       "filename": "corrections.json",
       "path": "/data/corrections.json",
-      "bytes": 6230,
-      "sha256": "c0a000ccaf330ab19d7cd807a4360370da76e240981548aeb320f4584e49f704"
+      "bytes": 7913,
+      "sha256": "d8807d99845bee0a406bbcb15cf603dffedddfcefcf2939ee48c7b3293e36813"
     },
     {
       "filename": "edbench_results.json",
@@ -83,10 +113,22 @@
       "sha256": "c8f11658541f5ecd2432bc7f77300861020958c25448902b8fc08d0288ed2b42"
     },
     {
+      "filename": "edbench_v2_results.json",
+      "path": "/data/edbench_v2_results.json",
+      "bytes": 95133,
+      "sha256": "cf54fdf822bd841da293cebcb7709a6ea151e6b4b0d4a3b8272c7ac736309345"
+    },
+    {
       "filename": "edx_conformance_report.json",
       "path": "/data/edx_conformance_report.json",
       "bytes": 10452,
       "sha256": "dbdfcc0d95283a088137f04fdcfb2bcb1dc2ac5afb216537aa4e8c8f696c8fa6"
+    },
+    {
+      "filename": "edx_v03_conformance_report.json",
+      "path": "/data/edx_v03_conformance_report.json",
+      "bytes": 2843,
+      "sha256": "4bfecedec4a1ee8a246c192ccf702f58c64dbbb123a94c595aacc653b254f586"
     },
     {
       "filename": "episteme-ledger-export.json",

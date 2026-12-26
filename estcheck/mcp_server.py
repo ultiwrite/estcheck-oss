@@ -183,16 +183,21 @@ def monitor_events_payload(domain: str | None = None) -> dict:
 
 
 def edx_validate_payload(edx_json: str) -> dict:
-    """Validate an EDX v0.1.0 or v0.2.0 bundle JSON string."""
-    from estcheck.aletheia.edx import validate_edx_bundle
-    doc = json.loads(edx_json)
-    return validate_edx_bundle(doc)
+    """Validate an EDX v0.1, v0.2, or v0.3 bundle JSON string using strict RFC 8259 + RFC 8785 JCS checks."""
+    from estcheck.aletheia.edx import validate_edx_bytes
+    return validate_edx_bytes(edx_json.encode("utf-8"))
 
 
-def edx_migrate_payload(edx_v01_json: str, graph_completeness: str = "partial_snapshot") -> dict:
-    """Deterministically migrate an EDX v0.1.x bundle JSON string to EDX v0.2.0."""
-    from estcheck.aletheia.edx import migrate_v01_to_v02
+def edx_migrate_payload(
+    edx_v01_json: str,
+    graph_completeness: str = "partial_snapshot",
+    target_version: str = "0.2.0",
+) -> dict:
+    """Deterministically migrate an EDX bundle JSON string to EDX v0.2.0 or v0.3.0."""
+    from estcheck.aletheia.edx import migrate_to_v03, migrate_v01_to_v02
     doc = json.loads(edx_v01_json)
+    if target_version == "0.3.0":
+        return migrate_to_v03(doc, graph_completeness=graph_completeness)
     return migrate_v01_to_v02(doc, graph_completeness=graph_completeness)
 
 
@@ -316,13 +321,20 @@ def build_server():
 
     @server.tool()
     def estcheck_edx_validate(edx_json: str) -> str:
-        """Validate an EDX v0.1.0 or v0.2.0 evidence-dependency bundle JSON (normative schema, non-conflation, dangling references, and edx-jcs-v1 SHA-256)."""
+        """Validate an EDX v0.1, v0.2, or v0.3 evidence-dependency bundle JSON (strict RFC 8259, non-conflation, acyclic ancestry, and RFC 8785 JCS SHA-256)."""
         return json.dumps(edx_validate_payload(edx_json), ensure_ascii=False)
 
     @server.tool()
-    def estcheck_edx_migrate(edx_v01_json: str, graph_completeness: str = "partial_snapshot") -> str:
-        """Deterministically migrate an EDX v0.1.x bundle JSON to normative EDX v0.2.0 with recomputed edx-jcs-v1 SHA-256."""
-        return json.dumps(edx_migrate_payload(edx_v01_json, graph_completeness=graph_completeness), ensure_ascii=False)
+    def estcheck_edx_migrate(
+        edx_v01_json: str,
+        graph_completeness: str = "partial_snapshot",
+        target_version: str = "0.2.0",
+    ) -> str:
+        """Deterministically migrate an EDX bundle JSON to EDX v0.2.0 or v0.3.0 with recomputed RFC 8785 JCS SHA-256."""
+        return json.dumps(
+            edx_migrate_payload(edx_v01_json, graph_completeness=graph_completeness, target_version=target_version),
+            ensure_ascii=False,
+        )
 
     @server.tool()
     def estcheck_edx_assess(edx_json: str) -> str:

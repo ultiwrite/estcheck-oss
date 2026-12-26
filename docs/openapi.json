@@ -1,2300 +1,2300 @@
 {
- "openapi": "3.1.0",
- "info": {
-  "title": "EstCheck Evidence Integrity & Verification API",
-  "version": "0.8.0",
-  "summary": "Open evidence integrity and verification infrastructure with explicit uncertainty and abstention.",
-  "description": "EstCheck returns what it observed, when, from which source, whether the record is authenticated, what changed, what is attested, and what it could not establish. It does not certify legitimacy, solvency or fulfilment, and no response authorises a commercial transaction. Every response states its own limitations. Absence of an observation is never reported as evidence of absence.\n\nVerification levels used throughout:\n- `signed`: the record carries an Ed25519 signature this ledger can verify.\n- `authenticated`: the signature verifies under a key in the published keyring.\n- `independently_timestamped`: an RFC 3161 authority observed a commitment before a stated time.\nNone of these makes the contents of a record true.",
-  "contact": {
-   "name": "EstCheck"
-  },
-  "license": {
-   "name": "Apache-2.0",
-   "identifier": "Apache-2.0",
-   "url": "https://www.apache.org/licenses/LICENSE-2.0"
-  }
- },
- "servers": [
-  {
-   "url": "http://127.0.0.1:8080",
-   "description": "Local self-hosted EstCheck instance (default)."
-  }
- ],
- "tags": [
-  {
-   "name": "evidence"
-  },
-  {
-   "name": "history"
-  },
-  {
-   "name": "assessment"
-  },
-  {
-   "name": "attestation"
-  },
-  {
-   "name": "monitoring"
-  },
-  {
-   "name": "commitments"
-  },
-  {
-   "name": "operations"
-  },
-  {
-   "name": "web",
-   "description": "Human-readable pages served by the same process. They are not API operations."
-  },
-  {
-   "name": "commerce",
-   "description": "Commercial products and deliverables"
-  }
- ],
- "components": {
-  "securitySchemes": {
-   "apiKey": {
-    "type": "apiKey",
-    "in": "header",
-    "name": "X-API-Key",
-    "description": "Issued with `ledger.py key --label <name>`. Required only where the operation says so."
-   }
-  },
-  "parameters": {
-   "domain": {
-    "name": "domain",
-    "in": "query",
-    "required": true,
-    "schema": {
-     "type": "string",
-     "pattern": "^[a-z0-9.-]+$"
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EstCheck Evidence Integrity & Verification API",
+    "version": "0.9.0",
+    "summary": "Open evidence integrity and verification infrastructure with explicit uncertainty and abstention.",
+    "description": "EstCheck returns what it observed, when, from which source, whether the record is authenticated, what changed, what is attested, and what it could not establish. It does not certify legitimacy, solvency or fulfilment, and no response authorises a commercial transaction. Every response states its own limitations. Absence of an observation is never reported as evidence of absence.\n\nVerification levels used throughout:\n- `signed`: the record carries an Ed25519 signature this ledger can verify.\n- `authenticated`: the signature verifies under a key in the published keyring.\n- `independently_timestamped`: an RFC 3161 authority observed a commitment before a stated time.\nNone of these makes the contents of a record true.",
+    "contact": {
+      "name": "EstCheck"
     },
-    "example": "merchant.example"
-   },
-   "at": {
-    "name": "at",
-    "in": "query",
-    "required": false,
-    "schema": {
-     "type": "string",
-     "format": "date-time"
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080",
+      "description": "Local self-hosted EstCheck instance (default)."
+    }
+  ],
+  "tags": [
+    {
+      "name": "evidence"
     },
-    "description": "As-of instant. Only records known by this time are returned; a later discovery is not presented as earlier knowledge."
-   },
-   "since": {
-    "name": "since",
-    "in": "query",
-    "required": false,
-    "schema": {
-     "type": "string",
-     "format": "date-time"
-    }
-   },
-   "until": {
-    "name": "until",
-    "in": "query",
-    "required": false,
-    "schema": {
-     "type": "string",
-     "format": "date-time"
+    {
+      "name": "history"
     },
-    "description": "Clamped to the as-of instant when later."
-   },
-   "surface": {
-    "name": "surface",
-    "in": "query",
-    "required": false,
-    "schema": {
-     "type": "string",
-     "enum": [
-      "surface:terms",
-      "surface:privacy",
-      "surface:pricing",
-      "surface:refund",
-      "surface:cancellation",
-      "surface:service",
-      "surface:api_docs"
-     ]
-    }
-   },
-   "limit": {
-    "name": "limit",
-    "in": "query",
-    "required": false,
-    "schema": {
-     "type": "integer",
-     "minimum": 1,
-     "maximum": 500,
-     "default": 100
-    }
-   },
-   "profile": {
-    "name": "profile",
-    "in": "query",
-    "required": true,
-    "schema": {
-     "type": "string"
+    {
+      "name": "assessment"
     },
-    "description": "One of the profiles listed by GET /v1/profiles.",
-    "example": "agent_mediated_purchase"
-   }
-  },
-  "schemas": {
-   "Error": {
-    "type": "object",
-    "required": [
-     "error"
-    ],
-    "properties": {
-     "error": {
-      "type": "string",
-      "description": "Human-readable, non-disclosing message."
-     },
-     "status": {
-      "type": "string",
-      "description": "Machine status such as invalid_input, authentication_failure, integrity_failure, missing_trust_material."
-     }
+    {
+      "name": "attestation"
+    },
+    {
+      "name": "monitoring"
+    },
+    {
+      "name": "commitments"
+    },
+    {
+      "name": "operations"
+    },
+    {
+      "name": "web",
+      "description": "Human-readable pages served by the same process. They are not API operations."
+    },
+    {
+      "name": "commerce",
+      "description": "Commercial products and deliverables"
     }
-   },
-   "Observation": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string"
-     },
-     "observed_at": {
-      "type": "string",
-      "format": "date-time",
-      "description": "When EstCheck retrieved the record. Not when the underlying event occurred."
-     },
-     "source": {
-      "type": "string",
-      "example": "surface:terms"
-     },
-     "fetch_method": {
-      "type": "string"
-     },
-     "http_status": {
-      "type": [
-       "integer",
-       "null"
-      ]
-     },
-     "provenance_class": {
-      "type": "string",
-      "enum": [
-       "live_observed",
-       "independently_archived",
-       "retrospectively_reconstructed"
-      ]
-     },
-     "record_hash": {
-      "type": "string"
-     },
-     "signature": {
-      "type": "string"
-     },
-     "key_id": {
-      "type": "string"
-     }
-    }
-   },
-   "Coverage": {
-    "type": "object",
-    "description": "What the answer actually covers. Never an assertion of complete history.",
-    "properties": {
-     "first_observation_ever": {
-      "type": [
-       "string",
-       "null"
-      ],
-      "format": "date-time"
-     },
-     "last_observation_ever": {
-      "type": [
-       "string",
-       "null"
-      ],
-      "format": "date-time"
-     },
-     "first_in_window": {
-      "type": [
-       "string",
-       "null"
-      ],
-      "format": "date-time"
-     },
-     "last_in_window": {
-      "type": [
-       "string",
-       "null"
-      ],
-      "format": "date-time"
-     },
-     "surfaces_in_window": {
-      "type": "array",
-      "items": {
-       "type": "string"
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Issued with `ledger.py key --label <name>`. Required only where the operation says so."
       }
-     },
-     "surfaces_never_observed": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     }
-    }
-   },
-   "History": {
-    "type": "object",
-    "properties": {
-     "domain": {
-      "type": "string"
-     },
-     "as_of": {
-      "type": "string",
-      "format": "date-time"
-     },
-     "window": {
-      "type": "object"
-     },
-     "observation_count": {
-      "type": "integer"
-     },
-     "observations": {
-      "type": "array",
-      "items": {
-       "$ref": "#/components/schemas/Observation"
-      }
-     },
-     "assertions": {
-      "type": "array",
-      "items": {
-       "type": "object"
-      }
-     },
-     "coverage": {
-      "$ref": "#/components/schemas/Coverage"
-     },
-     "limitations": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     }
-    }
-   },
-   "Requirement": {
-    "type": "object",
-    "properties": {
-     "requirement": {
-      "type": "string"
-     },
-     "met": {
-      "type": "boolean"
-     },
-     "status": {
-      "type": "string",
-      "enum": [
-       "current",
-       "stale",
-       "not_observed",
-       "clear",
-       "unresolved",
-       "present",
-       "absent",
-       "covered",
-       "no_coverage",
-       "not_applicable"
-      ]
-     },
-     "detail": {
-      "type": [
-       "string",
-       "null"
-      ]
-     }
-    }
-   },
-   "Assessment": {
-    "type": "object",
-    "description": "Result of evaluating one decision context. action_authorised is always false.",
-    "properties": {
-     "profile": {
-      "type": "string"
-     },
-     "title": {
-      "type": "string"
-     },
-     "domain": {
-      "type": "string"
-     },
-     "as_of": {
-      "type": "string",
-      "format": "date-time"
-     },
-     "status": {
-      "type": "string",
-      "enum": [
-       "requirements_satisfied",
-       "requirements_partially_satisfied",
-       "abstained_insufficient_evidence",
-       "unresolved_contradiction"
-      ]
-     },
-     "decision": {
-      "type": "string",
-      "enum": [
-       "evidence_sufficient_for_context",
-       "abstain"
-      ]
-     },
-     "requirements": {
-      "type": "array",
-      "items": {
-       "$ref": "#/components/schemas/Requirement"
-      }
-     },
-     "unmet_requirements": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "coverage": {
-      "$ref": "#/components/schemas/Coverage"
-     },
-     "action_authorised": {
-      "type": "boolean",
-      "const": false
-     },
-     "review_required": {
-      "type": "string"
-     },
-     "not_established_by_this_profile": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "limitations": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     }
-    }
-   },
-   "Commitment": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string"
-     },
-     "commitment_file": {
-      "type": "string"
-     },
-     "commitment_sha256": {
-      "type": "string"
-     },
-     "ledger_id": {
-      "type": "string"
-     },
-     "chain_head": {
-      "type": "integer"
-     },
-     "head_hash": {
-      "type": "string"
-     },
-     "statement_hash": {
-      "type": "string"
-     },
-     "token_present": {
-      "type": "boolean"
-     },
-     "gen_time": {
-      "type": [
-       "string",
-       "null"
-      ],
-      "format": "date-time"
-     },
-     "serial": {
-      "type": [
-       "string",
-       "null"
-      ]
-     },
-     "signer": {
-      "type": [
-       "object",
-       "null"
-      ]
-     },
-     "independently_timestamped": {
-      "type": "boolean"
-     }
-    }
-   },
-   "Comparison": {
-    "type": "object",
-    "required": [
-     "format",
-     "kind",
-     "corpus_head",
-     "counts",
-     "unknown_rates",
-     "counterparties",
-     "does_not_establish"
-    ],
-    "properties": {
-     "format": {
-      "type": "string",
-      "enum": [
-       "estcheck-comparison"
-      ]
-     },
-     "format_version": {
-      "type": "integer"
-     },
-     "kind": {
-      "type": "string",
-      "enum": [
-       "comparative_snapshot"
-      ]
-     },
-     "ledger_id": {
-      "type": "string"
-     },
-     "corpus_head": {
-      "type": "object",
-      "description": "The ledger this was built from, as a binding rather than a count.",
-      "required": [
-       "ledger_id",
-       "chain_head",
-       "head_hash"
-      ],
-      "properties": {
-       "ledger_id": {
-        "type": "string"
-       },
-       "chain_head": {
-        "type": "integer"
-       },
-       "head_hash": {
-        "type": "string"
-       }
-      }
-     },
-     "generated_at": {
-      "type": "string"
-     },
-     "observed_through": {
-      "type": [
-       "string",
-       "null"
-      ],
-      "description": "The latest observation instant, always earlier than generated_at."
-     },
-     "observation_window": {
-      "type": "object",
-      "properties": {
-       "first_observed": {
-        "type": [
-         "string",
-         "null"
-        ]
-       },
-       "last_observed": {
-        "type": [
-         "string",
-         "null"
-        ]
-       },
-       "span_hours": {
-        "type": "number"
-       }
-      }
-     },
-     "predicates": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "counts": {
-      "type": "object",
-      "properties": {
-       "counterparties_observed": {
-        "type": "integer"
-       },
-       "counterparties_in_table": {
-        "type": "integer"
-       },
-       "counterparties_silent_on_all_three": {
-        "type": "integer"
-       },
-       "with_refund_stated": {
-        "type": "integer"
-       },
-       "with_refund_available": {
-        "type": "integer"
-       },
-       "with_refund_denied": {
-        "type": "integer"
-       },
-       "with_refund_window_known": {
-        "type": "integer"
-       },
-       "with_refund_denial_beside_an_offer": {
-        "type": "integer"
-       },
-       "with_renewal_stated": {
-        "type": "integer"
-       },
-       "with_capability_stated": {
-        "type": "integer"
-       },
-       "propositions_by_predicate": {
-        "type": "object"
-       }
-      }
-     },
-     "unknown_rates": {
-      "type": "object",
-      "description": "Each rate names the population it was counted over. A rate without a basis is a number a reader cannot check.",
-      "properties": {
-       "refund_stated": {
-        "$ref": "#/components/schemas/UnknownRate"
-       },
-       "refund_window": {
-        "$ref": "#/components/schemas/UnknownRate"
-       },
-       "renewal_terms": {
-        "$ref": "#/components/schemas/UnknownRate"
-       },
-       "agent_capability": {
-        "$ref": "#/components/schemas/UnknownRate"
-       },
-       "denials_are_answers": {
-        "type": "object"
-       },
-       "note": {
-        "type": "string"
-       }
-      }
-     },
-     "counterparties": {
-      "type": "array",
-      "items": {
-       "type": "object",
-       "properties": {
-        "domain": {
-         "type": "string"
-        },
-        "refund": {
-         "type": [
-          "object",
-          "null"
-         ],
-         "description": "absent when the observed surfaces stated no refund position; `available` is false when the page stated refunds are not available, which is an answer",
-         "properties": {
-          "stated": {
-           "type": "boolean"
-          },
-          "available": {
-           "type": [
-            "boolean",
-            "null"
-           ]
-          },
-          "window_days": {
-           "type": [
-            "integer",
-            "null"
-           ]
-          },
-          "window_known": {
-           "type": "boolean"
-          },
-          "full_refund_stated": {
-           "type": "boolean"
-          },
-          "statements": {
-           "type": "integer"
-          },
-          "negations_also_stated": {
-           "type": "boolean",
-           "description": "true when an offer and a denial both appear; both are true and neither is discarded"
-          }
-         }
-        },
-        "renewal": {
-         "type": [
-          "object",
-          "null"
-         ]
-        },
-        "capability": {
-         "type": [
-          "object",
-          "null"
-         ]
-        },
-        "coverage": {
-         "$ref": "#/components/schemas/Coverage"
-        },
-        "evidence": {
-         "type": "array",
-         "items": {
-          "type": "object",
-          "properties": {
-           "predicate": {
-            "type": "string"
-           },
-           "observation_id": {
-            "type": [
-             "string",
-             "null"
-            ]
-           },
-           "observed_at": {
-            "type": [
-             "string",
-             "null"
-            ]
-           },
-           "source": {
-            "type": [
-             "string",
-             "null"
-            ]
-           },
-           "evidentiary_status": {
-            "type": [
-             "string",
-             "null"
-            ]
-           }
-          }
-         }
-        }
-       }
-      }
-     },
-     "establishes": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "does_not_establish": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     }
-    }
-   },
-   "UnknownRate": {
-    "type": "object",
-    "required": [
-     "of",
-     "found",
-     "unknown",
-     "basis"
-    ],
-    "properties": {
-     "of": {
-      "type": "integer",
-      "description": "Size of the population counted over"
-     },
-     "found": {
-      "type": "integer"
-     },
-     "unknown": {
-      "type": "integer"
-     },
-     "unknown_fraction": {
-      "type": [
-       "number",
-       "null"
-      ]
-     },
-     "basis": {
-      "type": "string"
-     }
-    }
-   }
-  },
-  "responses": {
-   "BadRequest": {
-    "description": "Malformed or invalid input.",
-    "content": {
-     "application/json": {
-      "schema": {
-       "$ref": "#/components/schemas/Error"
-      }
-     }
-    }
-   },
-   "Unauthorized": {
-    "description": "A valid API key is required.",
-    "content": {
-     "application/json": {
-      "schema": {
-       "$ref": "#/components/schemas/Error"
-      }
-     }
-    }
-   },
-   "NotFound": {
-    "description": "No such record.",
-    "content": {
-     "application/json": {
-      "schema": {
-       "$ref": "#/components/schemas/Error"
-      }
-     }
-    }
-   }
-  }
- },
- "paths": {
-  "/v1/capabilities": {
-   "get": {
-    "tags": [
-     "operations"
-    ],
-    "summary": "List implemented operations",
-    "description": "The authoritative machine-readable list of what this instance actually supports, with the auth each operation needs.",
-    "responses": {
-     "200": {
-      "description": "Operation catalogue",
-      "content": {
-       "application/json": {
+    },
+    "parameters": {
+      "domain": {
+        "name": "domain",
+        "in": "query",
+        "required": true,
         "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/check": {
-   "get": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "Single-shot stored-evidence check for a domain",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/domain"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Verdict with signals and unverified items",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "400": {
-      "$ref": "#/components/responses/BadRequest"
-     }
-    }
-   }
-  },
-  "/v1/report": {
-   "get": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "Verdict report for a domain",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/domain"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Report",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/evidence": {
-   "get": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "Signed commercial evidence bundle",
-    "description": "A signed, versioned bundle composed from the canonical primitives: observations with temporal blocks, content digests, source licence and retention classes, attestations, corrections and explicit uncertainty. Requires an API key.",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/domain"
-     },
-     {
-      "$ref": "#/components/parameters/at"
-     },
-     {
-      "$ref": "#/components/parameters/limit"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Signed bundle",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     },
-     "400": {
-      "$ref": "#/components/responses/BadRequest"
-     }
-    }
-   }
-  },
-  "/v1/history": {
-   "get": {
-    "tags": [
-     "history"
-    ],
-    "summary": "Observations known by an instant, with date range, surface filter and coverage",
-    "description": "Returns what had been recorded by `at`. A record discovered later is not presented as earlier knowledge. The response always includes coverage and its limitations; an empty window is not evidence that a representation did not exist.",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/domain"
-     },
-     {
-      "$ref": "#/components/parameters/at"
-     },
-     {
-      "$ref": "#/components/parameters/since"
-     },
-     {
-      "$ref": "#/components/parameters/until"
-     },
-     {
-      "$ref": "#/components/parameters/surface"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Historical window",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/History"
-        }
-       }
-      }
-     },
-     "400": {
-      "$ref": "#/components/responses/BadRequest"
-     }
-    }
-   }
-  },
-  "/v1/comparison": {
-   "get": {
-    "tags": [
-     "history"
-    ],
-    "summary": "Compare the same commercial conditions across counterparties",
-    "description": "A comparative snapshot over conditions that mean the same thing across providers: the refund position and its window, automatic renewal, and a documented machine-callable interface (MCP). The unknown rate is counted over every observed counterparty, so a silent counterparty appears as silence and never as a denial; a counterparty that states refunds are not available is reported as having answered. Prices are excluded because their units and currencies do not convert. Each cell cites the observation identity behind it and no retained page text is returned. This describes an observation window and does not update: it is a snapshot, not a monitor.",
-    "parameters": [
-     {
-      "name": "domain",
-      "in": "query",
-      "required": false,
-      "description": "Restrict to this counterparty. Repeatable.",
-      "schema": {
-       "type": "array",
-       "items": {
-        "type": "string"
-       },
-       "maxItems": 120
+          "type": "string",
+          "pattern": "^[a-z0-9.-]+$"
+        },
+        "example": "merchant.example"
       },
-      "style": "form",
-      "explode": true
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Comparative snapshot with unknown rates and per-cell evidence",
-      "content": {
-       "application/json": {
+      "at": {
+        "name": "at",
+        "in": "query",
+        "required": false,
         "schema": {
-         "$ref": "#/components/schemas/Comparison"
-        }
-       }
-      }
-     },
-     "400": {
-      "description": "A restricted domain was not a valid domain name",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Error"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/changes": {
-   "get": {
-    "tags": [
-     "history"
-    ],
-    "summary": "Recorded commercial changes, each with a verdict and a consequence",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/domain"
-     },
-     {
-      "name": "since",
-      "in": "query",
-      "schema": {
-       "type": "string",
-       "format": "date-time"
-      }
-     },
-     {
-      "name": "consequential",
-      "in": "query",
-      "schema": {
-       "type": "boolean"
-      }
-     },
-     {
-      "$ref": "#/components/parameters/limit"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Change records",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "required": [
-          "count",
-          "verdict_counts",
-          "changes"
-         ],
-         "properties": {
-          "domain": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "count": {
-           "type": "integer"
-          },
-          "verdict_counts": {
-           "type": "object",
-           "properties": {
-            "settled_change": {
-             "type": "integer"
-            },
-            "oscillating_assertion": {
-             "type": "integer"
-            },
-            "unconfirmed_change": {
-             "type": "integer"
-            }
-           }
-          },
-          "changes": {
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "id": {
-              "type": "string"
-             },
-             "domain": {
-              "type": "string"
-             },
-             "surface": {
-              "type": "string"
-             },
-             "change_class": {
-              "type": "string"
-             },
-             "consequential": {
-              "type": "boolean"
-             },
-             "detected_at": {
-              "type": "string"
-             },
-             "verdict": {
-              "type": "string",
-              "enum": [
-               "settled_change",
-               "oscillating_assertion",
-               "unconfirmed_change"
-              ]
-             },
-             "consequences": {
-              "type": "array",
-              "items": {
-               "type": "string"
-              }
-             },
-             "material_delta": {
-              "type": "boolean"
-             },
-             "verdict_note": {
-              "type": "string"
-             },
-             "from_observation": {
-              "type": [
-               "string",
-               "null"
-              ]
-             },
-             "to_observation": {
-              "type": [
-               "string",
-               "null"
-              ]
-             },
-             "detail": {
-              "type": "object"
-             }
-            }
-           }
-          },
-          "note": {
-           "type": "string"
-          }
-         }
-        }
-       }
-      }
-     }
-    },
-    "description": "Each difference between two observations, with what it is about and what the evidence establishes. `verdict` is one of `settled_change` (a material assertion moved and has not been seen to move back), `oscillating_assertion` (a stated value recurred, so the surface is presenting it inconsistently) or `unconfirmed_change` (content differs without a material assertion change). `consequences` names the commercial subject: pricing, refund_conditions, counterparty_identity and so on. A proposition delta carries `before` and `after`, so a changed value is reported as one transition rather than as an unlinked withdrawal and addition. No verdict states when a change took effect, because an observation time is not an effective date and the corpus does not invent one."
-   }
-  },
-  "/v1/profiles": {
-   "get": {
-    "tags": [
-     "assessment"
-    ],
-    "summary": "List commercial action profiles",
-    "description": "Each profile states the decision context it serves, the evidence it requires, the review it demands and what it does not establish.",
-    "responses": {
-     "200": {
-      "description": "Profile catalogue",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/assess": {
-   "get": {
-    "tags": [
-     "assessment"
-    ],
-    "summary": "Assess a domain against one commercial action profile",
-    "description": "Returns requirement-by-requirement results, unmet requirements, coverage and explicit limitations. `action_authorised` is always false: satisfying a profile is not permission to transact. A stale observation is reported as stale, not as current.",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/domain"
-     },
-     {
-      "$ref": "#/components/parameters/profile"
-     },
-     {
-      "$ref": "#/components/parameters/at"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Assessment",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Assessment"
-        }
-       }
-      }
-     },
-     "400": {
-      "$ref": "#/components/responses/BadRequest"
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     }
-    }
-   }
-  },
-  "/v1/primitives": {
-   "get": {
-    "tags": [
-     "assessment"
-    ],
-    "summary": "List or run a versioned verification primitive",
-    "parameters": [
-     {
-      "name": "name",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "params",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      },
-      "description": "JSON object of primitive parameters"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Catalogue or primitive result",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/policy": {
-   "post": {
-    "tags": [
-     "assessment"
-    ],
-    "summary": "Evaluate a caller-defined verification policy",
-    "description": "Returns requirements_satisfied or a specific unmet/unknown/expired/contradiction outcome. The response states that it does not authorise an action.",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "required": [
-         "domain",
-         "policy"
-        ],
-        "properties": {
-         "domain": {
-          "type": "string"
-         },
-         "policy": {
-          "type": "object"
-         },
-         "at": {
           "type": "string",
           "format": "date-time"
-         }
+        },
+        "description": "As-of instant. Only records known by this time are returned; a later discovery is not presented as earlier knowledge."
+      },
+      "since": {
+        "name": "since",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date-time"
         }
-       }
+      },
+      "until": {
+        "name": "until",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "description": "Clamped to the as-of instant when later."
+      },
+      "surface": {
+        "name": "surface",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "surface:terms",
+            "surface:privacy",
+            "surface:pricing",
+            "surface:refund",
+            "surface:cancellation",
+            "surface:service",
+            "surface:api_docs"
+          ]
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 100
+        }
+      },
+      "profile": {
+        "name": "profile",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "One of the profiles listed by GET /v1/profiles.",
+        "example": "agent_mediated_purchase"
       }
-     }
     },
-    "responses": {
-     "200": {
-      "description": "Policy outcome",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "400": {
-      "$ref": "#/components/responses/BadRequest"
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     }
-    }
-   }
-  },
-  "/v1/attestations": {
-   "get": {
-    "tags": [
-     "attestation"
-    ],
-    "summary": "List attestations, optionally by subject",
-    "parameters": [
-     {
-      "name": "subject",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Attestations with verification status",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/monitors": {
-   "get": {
-    "tags": [
-     "monitoring"
-    ],
-    "summary": "List monitors for the requesting tenant",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Monitors",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     }
-    }
-   },
-   "post": {
-    "tags": [
-     "monitoring"
-    ],
-    "summary": "Create a monitor",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
+    "schemas": {
+      "Error": {
         "type": "object",
         "required": [
-         "domain"
+          "error"
         ],
         "properties": {
-         "domain": {
-          "type": "string"
-         },
-         "surfaces": {
-          "type": "array",
-          "items": {
-           "type": "string"
-          }
-         },
-         "policy": {
-          "type": "object"
-         }
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "201": {
-      "description": "Created",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "400": {
-      "$ref": "#/components/responses/BadRequest"
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     }
-    }
-   }
-  },
-  "/v1/commitments": {
-   "get": {
-    "tags": [
-     "commitments"
-    ],
-    "summary": "Published commitments and verification metadata",
-    "description": "Digests, signatures, token identifiers and verification instructions for every commitment this operator has published. Contains no evidence content and no private key. Verification is possible without running this service.",
-    "responses": {
-     "200": {
-      "description": "Commitment index",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "commitments": {
-           "type": "array",
-           "items": {
-            "$ref": "#/components/schemas/Commitment"
-           }
+          "error": {
+            "type": "string",
+            "description": "Human-readable, non-disclosing message."
           },
-          "verify": {
-           "type": "object"
+          "status": {
+            "type": "string",
+            "description": "Machine status such as invalid_input, authentication_failure, integrity_failure, missing_trust_material."
+          }
+        }
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When EstCheck retrieved the record. Not when the underlying event occurred."
+          },
+          "source": {
+            "type": "string",
+            "example": "surface:terms"
+          },
+          "fetch_method": {
+            "type": "string"
+          },
+          "http_status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "provenance_class": {
+            "type": "string",
+            "enum": [
+              "live_observed",
+              "independently_archived",
+              "retrospectively_reconstructed"
+            ]
+          },
+          "record_hash": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "string"
+          },
+          "key_id": {
+            "type": "string"
+          }
+        }
+      },
+      "Coverage": {
+        "type": "object",
+        "description": "What the answer actually covers. Never an assertion of complete history.",
+        "properties": {
+          "first_observation_ever": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_observation_ever": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "first_in_window": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_in_window": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "surfaces_in_window": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "surfaces_never_observed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "History": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "window": {
+            "type": "object"
+          },
+          "observation_count": {
+            "type": "integer"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          },
+          "assertions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/Coverage"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Requirement": {
+        "type": "object",
+        "properties": {
+          "requirement": {
+            "type": "string"
+          },
+          "met": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "current",
+              "stale",
+              "not_observed",
+              "clear",
+              "unresolved",
+              "present",
+              "absent",
+              "covered",
+              "no_coverage",
+              "not_applicable"
+            ]
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Assessment": {
+        "type": "object",
+        "description": "Result of evaluating one decision context. action_authorised is always false.",
+        "properties": {
+          "profile": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "requirements_satisfied",
+              "requirements_partially_satisfied",
+              "abstained_insufficient_evidence",
+              "unresolved_contradiction"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "evidence_sufficient_for_context",
+              "abstain"
+            ]
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            }
+          },
+          "unmet_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/Coverage"
           },
           "action_authorised": {
-           "type": "boolean",
-           "const": false
+            "type": "boolean",
+            "const": false
+          },
+          "review_required": {
+            "type": "string"
+          },
+          "not_established_by_this_profile": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
-         }
         }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/commitments/{id}": {
-   "get": {
-    "tags": [
-     "commitments"
-    ],
-    "summary": "One published commitment",
-    "parameters": [
-     {
-      "name": "id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Commitment and its verification block",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
+      },
+      "Commitment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "commitment_file": {
+            "type": "string"
+          },
+          "commitment_sha256": {
+            "type": "string"
+          },
+          "ledger_id": {
+            "type": "string"
+          },
+          "chain_head": {
+            "type": "integer"
+          },
+          "head_hash": {
+            "type": "string"
+          },
+          "statement_hash": {
+            "type": "string"
+          },
+          "token_present": {
+            "type": "boolean"
+          },
+          "gen_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "serial": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signer": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "independently_timestamped": {
+            "type": "boolean"
+          }
         }
-       }
-      }
-     },
-     "404": {
-      "$ref": "#/components/responses/NotFound"
-     }
-    }
-   }
-  },
-  "/v1/assets": {
-   "get": {
-    "tags": [
-     "operations"
-    ],
-    "summary": "Durable asset accounting from stored records",
-    "description": "Counts of records actually present. Zero is reported as zero; separate ledger identities are never summed.",
-    "responses": {
-     "200": {
-      "description": "Asset summary",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/verify": {
-   "get": {
-    "tags": [
-     "operations"
-    ],
-    "summary": "Recompute chain integrity",
-    "description": "Returns the verification properties separately: structure, hash chain, record signatures, anchors and append discipline.",
-    "responses": {
-     "200": {
-      "description": "Integrity verified",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "503": {
-      "description": "Integrity not currently verified",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Error"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/anchor-status": {
-   "get": {
-    "tags": [
-     "operations"
-    ],
-    "summary": "Anchor freshness and lapse alarm",
-    "responses": {
-     "200": {
-      "description": "Anchor status",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/health": {
-   "get": {
-    "tags": [
-     "operations"
-    ],
-    "summary": "Liveness",
-    "responses": {
-     "200": {
-      "description": "Alive",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/ready": {
-   "get": {
-    "tags": [
-     "operations"
-    ],
-    "summary": "Readiness",
-    "responses": {
-     "200": {
-      "description": "Ready",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "503": {
-      "description": "Not ready"
-     }
-    }
-   }
-  },
-  "/integrity": {
-   "get": {
-    "tags": [
-     "operations"
-    ],
-    "summary": "Cached integrity state",
-    "responses": {
-     "200": {
-      "description": "Integrity state",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/live": {
-   "get": {
-    "tags": [
-     "operations"
-    ],
-    "summary": "Liveness (alias)",
-    "responses": {
-     "200": {
-      "description": "Alive",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/receipt": {
-   "get": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "Issue a signed evidence receipt for a domain",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/domain"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Signed receipt",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     }
-    }
-   }
-  },
-  "/v1/receipts": {
-   "get": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "List receipts for the requesting credential",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Receipts",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     }
-    }
-   },
-   "post": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "Issue a receipt idempotently",
-    "description": "Supply an Idempotency-Key header: a replay returns the original bytes, a different request under the same key returns 409.",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
+      },
+      "Comparison": {
         "type": "object",
         "required": [
-         "domain"
+          "format",
+          "kind",
+          "corpus_head",
+          "counts",
+          "unknown_rates",
+          "counterparties",
+          "does_not_establish"
         ],
         "properties": {
-         "domain": {
-          "type": "string"
-         }
+          "format": {
+            "type": "string",
+            "enum": [
+              "estcheck-comparison"
+            ]
+          },
+          "format_version": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "comparative_snapshot"
+            ]
+          },
+          "ledger_id": {
+            "type": "string"
+          },
+          "corpus_head": {
+            "type": "object",
+            "description": "The ledger this was built from, as a binding rather than a count.",
+            "required": [
+              "ledger_id",
+              "chain_head",
+              "head_hash"
+            ],
+            "properties": {
+              "ledger_id": {
+                "type": "string"
+              },
+              "chain_head": {
+                "type": "integer"
+              },
+              "head_hash": {
+                "type": "string"
+              }
+            }
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "observed_through": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The latest observation instant, always earlier than generated_at."
+          },
+          "observation_window": {
+            "type": "object",
+            "properties": {
+              "first_observed": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "last_observed": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "span_hours": {
+                "type": "number"
+              }
+            }
+          },
+          "predicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "counterparties_observed": {
+                "type": "integer"
+              },
+              "counterparties_in_table": {
+                "type": "integer"
+              },
+              "counterparties_silent_on_all_three": {
+                "type": "integer"
+              },
+              "with_refund_stated": {
+                "type": "integer"
+              },
+              "with_refund_available": {
+                "type": "integer"
+              },
+              "with_refund_denied": {
+                "type": "integer"
+              },
+              "with_refund_window_known": {
+                "type": "integer"
+              },
+              "with_refund_denial_beside_an_offer": {
+                "type": "integer"
+              },
+              "with_renewal_stated": {
+                "type": "integer"
+              },
+              "with_capability_stated": {
+                "type": "integer"
+              },
+              "propositions_by_predicate": {
+                "type": "object"
+              }
+            }
+          },
+          "unknown_rates": {
+            "type": "object",
+            "description": "Each rate names the population it was counted over. A rate without a basis is a number a reader cannot check.",
+            "properties": {
+              "refund_stated": {
+                "$ref": "#/components/schemas/UnknownRate"
+              },
+              "refund_window": {
+                "$ref": "#/components/schemas/UnknownRate"
+              },
+              "renewal_terms": {
+                "$ref": "#/components/schemas/UnknownRate"
+              },
+              "agent_capability": {
+                "$ref": "#/components/schemas/UnknownRate"
+              },
+              "denials_are_answers": {
+                "type": "object"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "counterparties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "refund": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "absent when the observed surfaces stated no refund position; `available` is false when the page stated refunds are not available, which is an answer",
+                  "properties": {
+                    "stated": {
+                      "type": "boolean"
+                    },
+                    "available": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "window_days": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "window_known": {
+                      "type": "boolean"
+                    },
+                    "full_refund_stated": {
+                      "type": "boolean"
+                    },
+                    "statements": {
+                      "type": "integer"
+                    },
+                    "negations_also_stated": {
+                      "type": "boolean",
+                      "description": "true when an offer and a denial both appear; both are true and neither is discarded"
+                    }
+                  }
+                },
+                "renewal": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "capability": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "coverage": {
+                  "$ref": "#/components/schemas/Coverage"
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "predicate": {
+                        "type": "string"
+                      },
+                      "observation_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "observed_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "source": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "evidentiary_status": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "establishes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "does_not_establish": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
-       }
+      },
+      "UnknownRate": {
+        "type": "object",
+        "required": [
+          "of",
+          "found",
+          "unknown",
+          "basis"
+        ],
+        "properties": {
+          "of": {
+            "type": "integer",
+            "description": "Size of the population counted over"
+          },
+          "found": {
+            "type": "integer"
+          },
+          "unknown": {
+            "type": "integer"
+          },
+          "unknown_fraction": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "basis": {
+            "type": "string"
+          }
+        }
       }
-     }
     },
     "responses": {
-     "201": {
-      "description": "Issued",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
+      "BadRequest": {
+        "description": "Malformed or invalid input.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
         }
-       }
-      }
-     },
-     "200": {
-      "description": "Replayed identical request"
-     },
-     "409": {
-      "description": "Same key, different request"
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     }
-    }
-   }
-  },
-  "/v1/receipts/{id}": {
-   "get": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "Retrieve a delivered receipt",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "parameters": [
-     {
-      "name": "id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Receipt bytes",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
+      },
+      "Unauthorized": {
+        "description": "A valid API key is required.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
         }
-       }
-      }
-     },
-     "404": {
-      "$ref": "#/components/responses/NotFound"
-     }
-    }
-   }
-  },
-  "/v1/receipts/verify": {
-   "get": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "Verify a stored receipt against its signing key",
-    "responses": {
-     "200": {
-      "description": "Verification result",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
+      },
+      "NotFound": {
+        "description": "No such record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
         }
-       }
       }
-     }
     }
-   }
   },
-  "/v1/attestations/{id}": {
-   "get": {
-    "tags": [
-     "attestation"
-    ],
-    "summary": "One attestation with verification status",
-    "parameters": [
-     {
-      "name": "id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Attestation",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
+  "paths": {
+    "/v1/capabilities": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "List implemented operations",
+        "description": "The authoritative machine-readable list of what this instance actually supports, with the auth each operation needs.",
+        "responses": {
+          "200": {
+            "description": "Operation catalogue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
         }
-       }
       }
-     },
-     "404": {
-      "$ref": "#/components/responses/NotFound"
-     }
-    }
-   }
-  },
-  "/v1/dispute": {
-   "post": {
-    "tags": [
-     "attestation"
-    ],
-    "summary": "Append a correction or dispute record",
-    "description": "Adds an append-only correction; it never edits or erases the original observation.",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object"
-       }
-      }
-     }
     },
-    "responses": {
-     "200": {
-      "description": "Correction recorded",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
+    "/v1/check": {
+      "get": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Single-shot stored-evidence check for a domain",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domain"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verdict with signals and unverified items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
         }
-       }
       }
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     }
-    }
-   }
-  },
-  "/v1/outcomes": {
-   "get": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "List transaction outcomes",
-    "description": "Publicly listed outcomes are limited to confirmed provenance levels; unverified submissions are not published as claims.",
-    "parameters": [
-     {
-      "name": "subject",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Outcomes",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     }
-    }
-   },
-   "post": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "Submit an authorised outcome",
-    "description": "Requires an API key and rejects payment-credential text. The provenance level is determined by evidence, never by the submitter's assertion.",
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object"
-       }
-      }
-     }
     },
-    "responses": {
-     "201": {
-      "description": "Recorded",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
+    "/v1/report": {
+      "get": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Verdict report for a domain",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domain"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
         }
-       }
       }
-     },
-     "200": {
-      "description": "Idempotent replay"
-     },
-     "409": {
-      "description": "Duplicate or conflicting submission"
-     },
-     "401": {
-      "$ref": "#/components/responses/Unauthorized"
-     }
+    },
+    "/v1/evidence": {
+      "get": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Signed commercial evidence bundle",
+        "description": "A signed, versioned bundle composed from the canonical primitives: observations with temporal blocks, content digests, source licence and retention classes, attestations, corrections and explicit uncertainty. Requires an API key.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domain"
+          },
+          {
+            "$ref": "#/components/parameters/at"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Signed bundle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/history": {
+      "get": {
+        "tags": [
+          "history"
+        ],
+        "summary": "Observations known by an instant, with date range, surface filter and coverage",
+        "description": "Returns what had been recorded by `at`. A record discovered later is not presented as earlier knowledge. The response always includes coverage and its limitations; an empty window is not evidence that a representation did not exist.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domain"
+          },
+          {
+            "$ref": "#/components/parameters/at"
+          },
+          {
+            "$ref": "#/components/parameters/since"
+          },
+          {
+            "$ref": "#/components/parameters/until"
+          },
+          {
+            "$ref": "#/components/parameters/surface"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Historical window",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/comparison": {
+      "get": {
+        "tags": [
+          "history"
+        ],
+        "summary": "Compare the same commercial conditions across counterparties",
+        "description": "A comparative snapshot over conditions that mean the same thing across providers: the refund position and its window, automatic renewal, and a documented machine-callable interface (MCP). The unknown rate is counted over every observed counterparty, so a silent counterparty appears as silence and never as a denial; a counterparty that states refunds are not available is reported as having answered. Prices are excluded because their units and currencies do not convert. Each cell cites the observation identity behind it and no retained page text is returned. This describes an observation window and does not update: it is a snapshot, not a monitor.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Restrict to this counterparty. Repeatable.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 120
+            },
+            "style": "form",
+            "explode": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comparative snapshot with unknown rates and per-cell evidence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comparison"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A restricted domain was not a valid domain name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/changes": {
+      "get": {
+        "tags": [
+          "history"
+        ],
+        "summary": "Recorded commercial changes, each with a verdict and a consequence",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domain"
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "consequential",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Change records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "count",
+                    "verdict_counts",
+                    "changes"
+                  ],
+                  "properties": {
+                    "domain": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "verdict_counts": {
+                      "type": "object",
+                      "properties": {
+                        "settled_change": {
+                          "type": "integer"
+                        },
+                        "oscillating_assertion": {
+                          "type": "integer"
+                        },
+                        "unconfirmed_change": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "changes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "domain": {
+                            "type": "string"
+                          },
+                          "surface": {
+                            "type": "string"
+                          },
+                          "change_class": {
+                            "type": "string"
+                          },
+                          "consequential": {
+                            "type": "boolean"
+                          },
+                          "detected_at": {
+                            "type": "string"
+                          },
+                          "verdict": {
+                            "type": "string",
+                            "enum": [
+                              "settled_change",
+                              "oscillating_assertion",
+                              "unconfirmed_change"
+                            ]
+                          },
+                          "consequences": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "material_delta": {
+                            "type": "boolean"
+                          },
+                          "verdict_note": {
+                            "type": "string"
+                          },
+                          "from_observation": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "to_observation": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "detail": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Each difference between two observations, with what it is about and what the evidence establishes. `verdict` is one of `settled_change` (a material assertion moved and has not been seen to move back), `oscillating_assertion` (a stated value recurred, so the surface is presenting it inconsistently) or `unconfirmed_change` (content differs without a material assertion change). `consequences` names the commercial subject: pricing, refund_conditions, counterparty_identity and so on. A proposition delta carries `before` and `after`, so a changed value is reported as one transition rather than as an unlinked withdrawal and addition. No verdict states when a change took effect, because an observation time is not an effective date and the corpus does not invent one."
+      }
+    },
+    "/v1/profiles": {
+      "get": {
+        "tags": [
+          "assessment"
+        ],
+        "summary": "List commercial action profiles",
+        "description": "Each profile states the decision context it serves, the evidence it requires, the review it demands and what it does not establish.",
+        "responses": {
+          "200": {
+            "description": "Profile catalogue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assess": {
+      "get": {
+        "tags": [
+          "assessment"
+        ],
+        "summary": "Assess a domain against one commercial action profile",
+        "description": "Returns requirement-by-requirement results, unmet requirements, coverage and explicit limitations. `action_authorised` is always false: satisfying a profile is not permission to transact. A stale observation is reported as stale, not as current.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domain"
+          },
+          {
+            "$ref": "#/components/parameters/profile"
+          },
+          {
+            "$ref": "#/components/parameters/at"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Assessment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assessment"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/primitives": {
+      "get": {
+        "tags": [
+          "assessment"
+        ],
+        "summary": "List or run a versioned verification primitive",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "params",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON object of primitive parameters"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Catalogue or primitive result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/policy": {
+      "post": {
+        "tags": [
+          "assessment"
+        ],
+        "summary": "Evaluate a caller-defined verification policy",
+        "description": "Returns requirements_satisfied or a specific unmet/unknown/expired/contradiction outcome. The response states that it does not authorise an action.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domain",
+                  "policy"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string"
+                  },
+                  "policy": {
+                    "type": "object"
+                  },
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Policy outcome",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/attestations": {
+      "get": {
+        "tags": [
+          "attestation"
+        ],
+        "summary": "List attestations, optionally by subject",
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Attestations with verification status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/monitors": {
+      "get": {
+        "tags": [
+          "monitoring"
+        ],
+        "summary": "List monitors for the requesting tenant",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Monitors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "monitoring"
+        ],
+        "summary": "Create a monitor",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domain"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string"
+                  },
+                  "surfaces": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "policy": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/commitments": {
+      "get": {
+        "tags": [
+          "commitments"
+        ],
+        "summary": "Published commitments and verification metadata",
+        "description": "Digests, signatures, token identifiers and verification instructions for every commitment this operator has published. Contains no evidence content and no private key. Verification is possible without running this service.",
+        "responses": {
+          "200": {
+            "description": "Commitment index",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "commitments": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Commitment"
+                      }
+                    },
+                    "verify": {
+                      "type": "object"
+                    },
+                    "action_authorised": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/commitments/{id}": {
+      "get": {
+        "tags": [
+          "commitments"
+        ],
+        "summary": "One published commitment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Commitment and its verification block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/assets": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Durable asset accounting from stored records",
+        "description": "Counts of records actually present. Zero is reported as zero; separate ledger identities are never summed.",
+        "responses": {
+          "200": {
+            "description": "Asset summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/verify": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Recompute chain integrity",
+        "description": "Returns the verification properties separately: structure, hash chain, record signatures, anchors and append discipline.",
+        "responses": {
+          "200": {
+            "description": "Integrity verified",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Integrity not currently verified",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/anchor-status": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Anchor freshness and lapse alarm",
+        "responses": {
+          "200": {
+            "description": "Anchor status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Liveness",
+        "responses": {
+          "200": {
+            "description": "Alive",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Readiness",
+        "responses": {
+          "200": {
+            "description": "Ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready"
+          }
+        }
+      }
+    },
+    "/integrity": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Cached integrity state",
+        "responses": {
+          "200": {
+            "description": "Integrity state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/live": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Liveness (alias)",
+        "responses": {
+          "200": {
+            "description": "Alive",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/receipt": {
+      "get": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Issue a signed evidence receipt for a domain",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/domain"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Signed receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/receipts": {
+      "get": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "List receipts for the requesting credential",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Receipts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Issue a receipt idempotently",
+        "description": "Supply an Idempotency-Key header: a replay returns the original bytes, a different request under the same key returns 409.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domain"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Issued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Replayed identical request"
+          },
+          "409": {
+            "description": "Same key, different request"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/receipts/{id}": {
+      "get": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Retrieve a delivered receipt",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Receipt bytes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/receipts/verify": {
+      "get": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Verify a stored receipt against its signing key",
+        "responses": {
+          "200": {
+            "description": "Verification result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/attestations/{id}": {
+      "get": {
+        "tags": [
+          "attestation"
+        ],
+        "summary": "One attestation with verification status",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Attestation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/dispute": {
+      "post": {
+        "tags": [
+          "attestation"
+        ],
+        "summary": "Append a correction or dispute record",
+        "description": "Adds an append-only correction; it never edits or erases the original observation.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Correction recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/outcomes": {
+      "get": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "List transaction outcomes",
+        "description": "Publicly listed outcomes are limited to confirmed provenance levels; unverified submissions are not published as claims.",
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Outcomes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Submit an authorised outcome",
+        "description": "Requires an API key and rejects payment-credential text. The provenance level is determined by evidence, never by the submitter's assertion.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent replay"
+          },
+          "409": {
+            "description": "Duplicate or conflicting submission"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/outcomes/{id}/{action}": {
+      "post": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Confirm or dispute a recorded outcome",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "confirm",
+                "dispute"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated outcome",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": [
+          "web"
+        ],
+        "summary": "Landing page",
+        "description": "Human-readable entry page. Mirrors what `GET /v1/capabilities` reports; it never claims a capability the API does not implement.",
+        "responses": {
+          "200": {
+            "description": "HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "description": "A complete HTML document."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The page is not installed in this instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/index.html": {
+      "get": {
+        "tags": [
+          "web"
+        ],
+        "summary": "Landing page",
+        "description": "The same document as `/`.",
+        "responses": {
+          "200": {
+            "description": "HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "description": "A complete HTML document."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The page is not installed in this instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/methodology.html": {
+      "get": {
+        "tags": [
+          "web"
+        ],
+        "summary": "Methodology",
+        "description": "How observations are recorded, signed, timestamped and qualified. States the limits of what a signature or a timestamp establishes.",
+        "responses": {
+          "200": {
+            "description": "HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "description": "A complete HTML document."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The page is not installed in this instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chain.html": {
+      "get": {
+        "tags": [
+          "web"
+        ],
+        "summary": "Chain verification",
+        "description": "Instructions for verifying the append-only chain and its published commitments independently of this service.",
+        "responses": {
+          "200": {
+            "description": "HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "description": "A complete HTML document."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The page is not installed in this instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dispute.html": {
+      "get": {
+        "tags": [
+          "web"
+        ],
+        "summary": "Dispute a fact",
+        "description": "Form that appends a correction request to the audit trail. Appends only; history is never silently edited.",
+        "responses": {
+          "200": {
+            "description": "HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "description": "A complete HTML document."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The page is not installed in this instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/propositions": {
+      "get": {
+        "tags": [
+          "history"
+        ],
+        "summary": "Commercial propositions observed for a domain",
+        "description": "Normalised commercial propositions (predicate, object, conditions, exceptions, geography, temporal block, evidentiary status) recorded from observed pages. A proposition is a representation EstCheck observed, not an independently verified fact.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "predicate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "description": "Only propositions recorded at or before this instant.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Propositions with limitations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/offers": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "List the operator's purchasable deliverables",
+        "description": "Machine-readable offer catalog: what can be produced from evidence already accumulated, the price hypothesis attached to each, and whether that price has been validated. Listing an offer is not a claim that anyone has bought it, and retrieving the catalog authorises nothing.",
+        "responses": {
+          "200": {
+            "description": "Offer catalog with pricing hypotheses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No catalog is published on this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pack": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "Describe the purchasable evidence pack",
+        "description": "Machine-readable product descriptor: the buyer question, what the pack contains and deliberately excludes, measured coverage and historical depth taken from the shipped pack, the verification command (standard library, no repository access), the pricing hypothesis together with its validation status, and whether a purchase path exists. Returns 404 when no pack is present, so a consumer never reads a description of a product that cannot be delivered.",
+        "operationId": "getProduct",
+        "responses": {
+          "200": {
+            "description": "The product descriptor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No pack is published"
+          }
+        }
+      }
+    },
+    "/v1/pack/sample.zip": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "Download the sample evidence pack",
+        "description": "The shipped sample pack as a zip: dataset, coverage, schemas, signed corpus commitment, RFC 3161 tokens, manifest with a digest per file, and a verifier that runs on the Python standard library. Contains bounded proposition fragments and no retained document body.",
+        "operationId": "downloadProductSample",
+        "responses": {
+          "200": {
+            "description": "The pack as a zip",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No pack is published"
+          }
+        }
+      }
+    },
+    "/pricing-history-pack.html": {
+      "get": {
+        "tags": [
+          "web"
+        ],
+        "summary": "Commercial conditions pack",
+        "description": "Buyer-facing page for the evidence pack. States the measured coverage and the observed window in hours, what the pack deliberately does not claim, the price as an unvalidated hypothesis, and the fact that no purchase path is connected. Mirrors `GET /v1/pack` rather than describing a different product.",
+        "responses": {
+          "200": {
+            "description": "HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "description": "HTML"
+                }
+              }
+            }
+          }
+        }
+      }
     }
-   }
   },
-  "/v1/outcomes/{id}/{action}": {
-   "post": {
-    "tags": [
-     "evidence"
-    ],
-    "summary": "Confirm or dispute a recorded outcome",
-    "parameters": [
-     {
-      "name": "id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "action",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string",
-       "enum": [
-        "confirm",
-        "dispute"
-       ]
-      }
-     }
-    ],
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Updated outcome",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "400": {
-      "$ref": "#/components/responses/BadRequest"
-     }
-    }
-   }
-  },
-  "/": {
-   "get": {
-    "tags": [
-     "web"
-    ],
-    "summary": "Landing page",
-    "description": "Human-readable entry page. Mirrors what `GET /v1/capabilities` reports; it never claims a capability the API does not implement.",
-    "responses": {
-     "200": {
-      "description": "HTML page",
-      "content": {
-       "text/html": {
-        "schema": {
-         "type": "string",
-         "description": "A complete HTML document."
-        }
-       }
-      }
-     },
-     "404": {
-      "description": "The page is not installed in this instance.",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Error"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/index.html": {
-   "get": {
-    "tags": [
-     "web"
-    ],
-    "summary": "Landing page",
-    "description": "The same document as `/`.",
-    "responses": {
-     "200": {
-      "description": "HTML page",
-      "content": {
-       "text/html": {
-        "schema": {
-         "type": "string",
-         "description": "A complete HTML document."
-        }
-       }
-      }
-     },
-     "404": {
-      "description": "The page is not installed in this instance.",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Error"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/methodology.html": {
-   "get": {
-    "tags": [
-     "web"
-    ],
-    "summary": "Methodology",
-    "description": "How observations are recorded, signed, timestamped and qualified. States the limits of what a signature or a timestamp establishes.",
-    "responses": {
-     "200": {
-      "description": "HTML page",
-      "content": {
-       "text/html": {
-        "schema": {
-         "type": "string",
-         "description": "A complete HTML document."
-        }
-       }
-      }
-     },
-     "404": {
-      "description": "The page is not installed in this instance.",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Error"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/chain.html": {
-   "get": {
-    "tags": [
-     "web"
-    ],
-    "summary": "Chain verification",
-    "description": "Instructions for verifying the append-only chain and its published commitments independently of this service.",
-    "responses": {
-     "200": {
-      "description": "HTML page",
-      "content": {
-       "text/html": {
-        "schema": {
-         "type": "string",
-         "description": "A complete HTML document."
-        }
-       }
-      }
-     },
-     "404": {
-      "description": "The page is not installed in this instance.",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Error"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/dispute.html": {
-   "get": {
-    "tags": [
-     "web"
-    ],
-    "summary": "Dispute a fact",
-    "description": "Form that appends a correction request to the audit trail. Appends only; history is never silently edited.",
-    "responses": {
-     "200": {
-      "description": "HTML page",
-      "content": {
-       "text/html": {
-        "schema": {
-         "type": "string",
-         "description": "A complete HTML document."
-        }
-       }
-      }
-     },
-     "404": {
-      "description": "The page is not installed in this instance.",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Error"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/propositions": {
-   "get": {
-    "tags": [
-     "history"
-    ],
-    "summary": "Commercial propositions observed for a domain",
-    "description": "Normalised commercial propositions (predicate, object, conditions, exceptions, geography, temporal block, evidentiary status) recorded from observed pages. A proposition is a representation EstCheck observed, not an independently verified fact.",
-    "parameters": [
-     {
-      "name": "domain",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "predicate",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "as_of",
-      "in": "query",
-      "required": false,
-      "description": "Only propositions recorded at or before this instant.",
-      "schema": {
-       "type": "string",
-       "format": "date-time"
-      }
-     }
-    ],
-    "security": [
-     {
-      "apiKey": []
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Propositions with limitations",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "400": {
-      "$ref": "#/components/responses/BadRequest"
-     }
-    }
-   }
-  },
-  "/v1/offers": {
-   "get": {
-    "tags": [
-     "operations"
-    ],
-    "summary": "List the operator's purchasable deliverables",
-    "description": "Machine-readable offer catalog: what can be produced from evidence already accumulated, the price hypothesis attached to each, and whether that price has been validated. Listing an offer is not a claim that anyone has bought it, and retrieving the catalog authorises nothing.",
-    "responses": {
-     "200": {
-      "description": "Offer catalog with pricing hypotheses",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "404": {
-      "description": "No catalog is published on this instance",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Error"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/v1/pack": {
-   "get": {
-    "tags": [
-     "commerce"
-    ],
-    "summary": "Describe the purchasable evidence pack",
-    "description": "Machine-readable product descriptor: the buyer question, what the pack contains and deliberately excludes, measured coverage and historical depth taken from the shipped pack, the verification command (standard library, no repository access), the pricing hypothesis together with its validation status, and whether a purchase path exists. Returns 404 when no pack is present, so a consumer never reads a description of a product that cannot be delivered.",
-    "operationId": "getProduct",
-    "responses": {
-     "200": {
-      "description": "The product descriptor",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "404": {
-      "description": "No pack is published"
-     }
-    }
-   }
-  },
-  "/v1/pack/sample.zip": {
-   "get": {
-    "tags": [
-     "commerce"
-    ],
-    "summary": "Download the sample evidence pack",
-    "description": "The shipped sample pack as a zip: dataset, coverage, schemas, signed corpus commitment, RFC 3161 tokens, manifest with a digest per file, and a verifier that runs on the Python standard library. Contains bounded proposition fragments and no retained document body.",
-    "operationId": "downloadProductSample",
-    "responses": {
-     "200": {
-      "description": "The pack as a zip",
-      "content": {
-       "application/zip": {
-        "schema": {
-         "type": "string",
-         "format": "binary"
-        }
-       }
-      }
-     },
-     "404": {
-      "description": "No pack is published"
-     }
-    }
-   }
-  },
-  "/pricing-history-pack.html": {
-   "get": {
-    "tags": [
-     "web"
-    ],
-    "summary": "Commercial conditions pack",
-    "description": "Buyer-facing page for the evidence pack. States the measured coverage and the observed window in hours, what the pack deliberately does not claim, the price as an unvalidated hypothesis, and the fact that no purchase path is connected. Mirrors `GET /v1/pack` rather than describing a different product.",
-    "responses": {
-     "200": {
-      "description": "HTML page",
-      "content": {
-       "text/html": {
-        "schema": {
-         "type": "string",
-         "description": "HTML"
-        }
-       }
-      }
-     }
-    }
-   }
+  "x-estcheck-notes": {
+    "implemented_scope": "This document lists only endpoints implemented in estcheck/api.py. tests/test_openapi.py fails when the document and the implementation disagree in either direction.",
+    "rate_limits": "Per API key, in requests per minute, set at issuance (`ledger.py key --rate-limit`). Exceeding it returns 429.",
+    "pagination": "List endpoints accept `limit`; no cursor pagination is implemented, so a truncated result must not be treated as complete.",
+    "versioning": "Paths are versioned under /v1. Structured payloads carry their own schema_version. Breaking changes require a new path prefix.",
+    "abstention": "Assessment and policy responses can abstain explicitly (`abstained_insufficient_evidence`, `unresolved_contradiction`). An abstention is a result, not an error.",
+    "no_authorisation": "No endpoint authorises a commercial transaction. `action_authorised` is false and is not configurable.",
+    "examples": "Request and response examples in the repository are generated from controlled fixtures or from permitted public observations; synthetic examples are labelled as synthetic."
   }
- },
- "x-estcheck-notes": {
-  "implemented_scope": "This document lists only endpoints implemented in estcheck/api.py. tests/test_openapi.py fails when the document and the implementation disagree in either direction.",
-  "rate_limits": "Per API key, in requests per minute, set at issuance (`ledger.py key --rate-limit`). Exceeding it returns 429.",
-  "pagination": "List endpoints accept `limit`; no cursor pagination is implemented, so a truncated result must not be treated as complete.",
-  "versioning": "Paths are versioned under /v1. Structured payloads carry their own schema_version. Breaking changes require a new path prefix.",
-  "abstention": "Assessment and policy responses can abstain explicitly (`abstained_insufficient_evidence`, `unresolved_contradiction`). An abstention is a result, not an error.",
-  "no_authorisation": "No endpoint authorises a commercial transaction. `action_authorised` is false and is not configurable.",
-  "examples": "Request and response examples in the repository are generated from controlled fixtures or from permitted public observations; synthetic examples are labelled as synthetic."
- }
 }

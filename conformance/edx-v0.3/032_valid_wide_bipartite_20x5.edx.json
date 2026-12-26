@@ -1,0 +1,497 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.3#",
+    "cito": "http://purl.org/spar/cito/",
+    "datacite": "http://purl.org/spar/datacite/"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.3.schema.json",
+  "edx_version": "0.3.0",
+  "min_compatible_reader": "0.3.0",
+  "id": "urn:edx:v03:wide_bipartite_20x5",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-26T00:00:00Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "graph_completeness": "complete",
+  "claim_context": "EDX v0.3.0 conformance fixture",
+  "epistemic_contract": {
+    "is_universal_truth_score": false,
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "openalex:W1000",
+      "title": "Study 0",
+      "pub_year": 2020
+    },
+    {
+      "evidence_id": "openalex:W1001",
+      "title": "Study 1",
+      "pub_year": 2021
+    },
+    {
+      "evidence_id": "openalex:W1002",
+      "title": "Study 2",
+      "pub_year": 2022
+    },
+    {
+      "evidence_id": "openalex:W1003",
+      "title": "Study 3",
+      "pub_year": 2023
+    },
+    {
+      "evidence_id": "openalex:W1004",
+      "title": "Study 4",
+      "pub_year": 2024
+    },
+    {
+      "evidence_id": "openalex:W1005",
+      "title": "Study 5",
+      "pub_year": 2025
+    },
+    {
+      "evidence_id": "openalex:W1006",
+      "title": "Study 6",
+      "pub_year": 2020
+    },
+    {
+      "evidence_id": "openalex:W1007",
+      "title": "Study 7",
+      "pub_year": 2021
+    },
+    {
+      "evidence_id": "openalex:W1008",
+      "title": "Study 8",
+      "pub_year": 2022
+    },
+    {
+      "evidence_id": "openalex:W1009",
+      "title": "Study 9",
+      "pub_year": 2023
+    },
+    {
+      "evidence_id": "openalex:W1010",
+      "title": "Study 10",
+      "pub_year": 2024
+    },
+    {
+      "evidence_id": "openalex:W1011",
+      "title": "Study 11",
+      "pub_year": 2025
+    },
+    {
+      "evidence_id": "openalex:W1012",
+      "title": "Study 12",
+      "pub_year": 2020
+    },
+    {
+      "evidence_id": "openalex:W1013",
+      "title": "Study 13",
+      "pub_year": 2021
+    },
+    {
+      "evidence_id": "openalex:W1014",
+      "title": "Study 14",
+      "pub_year": 2022
+    },
+    {
+      "evidence_id": "openalex:W1015",
+      "title": "Study 15",
+      "pub_year": 2023
+    },
+    {
+      "evidence_id": "openalex:W1016",
+      "title": "Study 16",
+      "pub_year": 2024
+    },
+    {
+      "evidence_id": "openalex:W1017",
+      "title": "Study 17",
+      "pub_year": 2025
+    },
+    {
+      "evidence_id": "openalex:W1018",
+      "title": "Study 18",
+      "pub_year": 2020
+    },
+    {
+      "evidence_id": "openalex:W1019",
+      "title": "Study 19",
+      "pub_year": 2021
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "dataset:d0",
+      "foundation_type": "dataset",
+      "label": "Dataset 0"
+    },
+    {
+      "foundation_id": "dataset:d1",
+      "foundation_type": "dataset",
+      "label": "Dataset 1"
+    },
+    {
+      "foundation_id": "dataset:d2",
+      "foundation_type": "dataset",
+      "label": "Dataset 2"
+    },
+    {
+      "foundation_id": "dataset:d3",
+      "foundation_type": "dataset",
+      "label": "Dataset 3"
+    },
+    {
+      "foundation_id": "dataset:d4",
+      "foundation_type": "dataset",
+      "label": "Dataset 4"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:0_0",
+      "source_id": "openalex:W1000",
+      "target_id": "dataset:d0",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.2,
+      "uncertainty": 0.0,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:0_3",
+      "source_id": "openalex:W1000",
+      "target_id": "dataset:d3",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.65,
+      "uncertainty": 0.15,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:1_2",
+      "source_id": "openalex:W1001",
+      "target_id": "dataset:d2",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.5,
+      "uncertainty": 0.1,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:2_1",
+      "source_id": "openalex:W1002",
+      "target_id": "dataset:d1",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.35,
+      "uncertainty": 0.05,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:2_4",
+      "source_id": "openalex:W1002",
+      "target_id": "dataset:d4",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.8,
+      "uncertainty": 0.2,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:3_0",
+      "source_id": "openalex:W1003",
+      "target_id": "dataset:d0",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.2,
+      "uncertainty": 0.0,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:3_3",
+      "source_id": "openalex:W1003",
+      "target_id": "dataset:d3",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.65,
+      "uncertainty": 0.15,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:4_2",
+      "source_id": "openalex:W1004",
+      "target_id": "dataset:d2",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.5,
+      "uncertainty": 0.1,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:5_1",
+      "source_id": "openalex:W1005",
+      "target_id": "dataset:d1",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.35,
+      "uncertainty": 0.05,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:5_4",
+      "source_id": "openalex:W1005",
+      "target_id": "dataset:d4",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.8,
+      "uncertainty": 0.2,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:6_0",
+      "source_id": "openalex:W1006",
+      "target_id": "dataset:d0",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.2,
+      "uncertainty": 0.0,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:6_3",
+      "source_id": "openalex:W1006",
+      "target_id": "dataset:d3",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.65,
+      "uncertainty": 0.15,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:7_2",
+      "source_id": "openalex:W1007",
+      "target_id": "dataset:d2",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.5,
+      "uncertainty": 0.1,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:8_1",
+      "source_id": "openalex:W1008",
+      "target_id": "dataset:d1",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.35,
+      "uncertainty": 0.05,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:8_4",
+      "source_id": "openalex:W1008",
+      "target_id": "dataset:d4",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.8,
+      "uncertainty": 0.2,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:9_0",
+      "source_id": "openalex:W1009",
+      "target_id": "dataset:d0",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.2,
+      "uncertainty": 0.0,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:9_3",
+      "source_id": "openalex:W1009",
+      "target_id": "dataset:d3",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.65,
+      "uncertainty": 0.15,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:10_2",
+      "source_id": "openalex:W1010",
+      "target_id": "dataset:d2",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.5,
+      "uncertainty": 0.1,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:11_1",
+      "source_id": "openalex:W1011",
+      "target_id": "dataset:d1",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.35,
+      "uncertainty": 0.05,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:11_4",
+      "source_id": "openalex:W1011",
+      "target_id": "dataset:d4",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.8,
+      "uncertainty": 0.2,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:12_0",
+      "source_id": "openalex:W1012",
+      "target_id": "dataset:d0",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.2,
+      "uncertainty": 0.0,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:12_3",
+      "source_id": "openalex:W1012",
+      "target_id": "dataset:d3",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.65,
+      "uncertainty": 0.15,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:13_2",
+      "source_id": "openalex:W1013",
+      "target_id": "dataset:d2",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.5,
+      "uncertainty": 0.1,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:14_1",
+      "source_id": "openalex:W1014",
+      "target_id": "dataset:d1",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.35,
+      "uncertainty": 0.05,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:14_4",
+      "source_id": "openalex:W1014",
+      "target_id": "dataset:d4",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.8,
+      "uncertainty": 0.2,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:15_0",
+      "source_id": "openalex:W1015",
+      "target_id": "dataset:d0",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.2,
+      "uncertainty": 0.0,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:15_3",
+      "source_id": "openalex:W1015",
+      "target_id": "dataset:d3",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.65,
+      "uncertainty": 0.15,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:16_2",
+      "source_id": "openalex:W1016",
+      "target_id": "dataset:d2",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.5,
+      "uncertainty": 0.1,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:17_1",
+      "source_id": "openalex:W1017",
+      "target_id": "dataset:d1",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.35,
+      "uncertainty": 0.05,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:17_4",
+      "source_id": "openalex:W1017",
+      "target_id": "dataset:d4",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.8,
+      "uncertainty": 0.2,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:18_0",
+      "source_id": "openalex:W1018",
+      "target_id": "dataset:d0",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.2,
+      "uncertainty": 0.0,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:18_3",
+      "source_id": "openalex:W1018",
+      "target_id": "dataset:d3",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.65,
+      "uncertainty": 0.15,
+      "provenance": "bulk_snapshot"
+    },
+    {
+      "relation_id": "rel:19_2",
+      "source_id": "openalex:W1019",
+      "target_id": "dataset:d2",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.5,
+      "uncertainty": 0.1,
+      "provenance": "bulk_snapshot"
+    }
+  ],
+  "ancestry_edges": [],
+  "withdrawals": [],
+  "retractions": [],
+  "corrections": [],
+  "integrity": {
+    "canonicalization": "rfc8785-jcs",
+    "content_sha256": "e79b5747614101fdb1a4cf71b958d379da49d6cfd9baafafa654feba1d9fb0a2",
+    "estcheck_ledger_commitment": null
+  }
+}

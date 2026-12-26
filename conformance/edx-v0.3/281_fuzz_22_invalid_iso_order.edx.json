@@ -1,0 +1,118 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.3#",
+    "cito": "http://purl.org/spar/cito/",
+    "datacite": "http://purl.org/spar/datacite/"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.3.schema.json",
+  "edx_version": "0.3.0",
+  "min_compatible_reader": "0.3.0",
+  "id": "urn:edx:v03:fuzz_22",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-26T00:00:00Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "graph_completeness": "complete",
+  "claim_context": "EDX v0.3.0 conformance fixture",
+  "epistemic_contract": {
+    "is_universal_truth_score": false,
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "doi:10.9999/f22_e0",
+      "title": "Fuzz 22 E0",
+      "pub_year": 2015
+    },
+    {
+      "evidence_id": "doi:10.9999/f22_e1",
+      "title": "Fuzz 22 E1",
+      "pub_year": 2020
+    },
+    {
+      "evidence_id": "doi:10.9999/f22_e2",
+      "title": "Fuzz 22 E2",
+      "pub_year": 2020
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "ds:f22_n0",
+      "foundation_type": "dataset",
+      "label": "F22 N0"
+    },
+    {
+      "foundation_id": "ds:f22_n1",
+      "foundation_type": "dataset",
+      "label": "F22 N1"
+    },
+    {
+      "foundation_id": "ds:f22_n2",
+      "foundation_type": "dataset",
+      "label": "F22 N2"
+    },
+    {
+      "foundation_id": "ds:f22_n3",
+      "foundation_type": "dataset",
+      "label": "F22 N3"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:f22_0",
+      "source_id": "doi:10.9999/f22_e1",
+      "target_id": "ds:f22_n2",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.563409,
+      "uncertainty": 0.544045,
+      "provenance": "seeded_property_fuzzer",
+      "valid_from_date": "2026-08-01",
+      "valid_to_date": "2026-07-31"
+    }
+  ],
+  "ancestry_edges": [
+    {
+      "edge_id": "anc:f22_1_0",
+      "child_foundation_id": "ds:f22_n1",
+      "parent_foundation_id": "ds:f22_n0",
+      "derivation_kind": "item_subset",
+      "overlap_weight": 0.7284
+    },
+    {
+      "edge_id": "anc:f22_2_0",
+      "child_foundation_id": "ds:f22_n2",
+      "parent_foundation_id": "ds:f22_n0",
+      "derivation_kind": "reannotated_subset",
+      "overlap_weight": 0.7768
+    },
+    {
+      "edge_id": "anc:f22_3_1",
+      "child_foundation_id": "ds:f22_n3",
+      "parent_foundation_id": "ds:f22_n1",
+      "derivation_kind": "partial_cohort_overlap",
+      "overlap_weight": 0.5655
+    }
+  ],
+  "withdrawals": [],
+  "retractions": [],
+  "corrections": [],
+  "extensions": {
+    "f_small": 1e+21,
+    "f_rand": 483100.1137912448,
+    "": 22,
+    "😀": "fuzz",
+    "café": "nfd_22"
+  },
+  "integrity": {
+    "canonicalization": "rfc8785-jcs",
+    "content_sha256": "a0745c56321797094b3361b77124d1c54e691853dc66e327215a39789f3033e4",
+    "estcheck_ledger_commitment": null
+  }
+}

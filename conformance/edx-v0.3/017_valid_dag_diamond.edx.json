@@ -1,0 +1,116 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.3#",
+    "cito": "http://purl.org/spar/cito/",
+    "datacite": "http://purl.org/spar/datacite/"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.3.schema.json",
+  "edx_version": "0.3.0",
+  "min_compatible_reader": "0.3.0",
+  "id": "urn:edx:v03:dag_diamond",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-26T00:00:00Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "graph_completeness": "complete",
+  "claim_context": "EDX v0.3.0 conformance fixture",
+  "epistemic_contract": {
+    "is_universal_truth_score": false,
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "doi:10.1000/study1",
+      "title": "Primary Cohort Study 1",
+      "pub_year": 2024
+    },
+    {
+      "evidence_id": "doi:10.1000/study2",
+      "title": "Primary Cohort Study 2",
+      "pub_year": 2025
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "bench:d",
+      "foundation_type": "benchmark",
+      "label": "Root Benchmark"
+    },
+    {
+      "foundation_id": "bench:b",
+      "foundation_type": "benchmark",
+      "label": "Derived B"
+    },
+    {
+      "foundation_id": "bench:c",
+      "foundation_type": "benchmark",
+      "label": "Derived C"
+    },
+    {
+      "foundation_id": "bench:a",
+      "foundation_type": "benchmark",
+      "label": "Composite A"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:0001",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "bench:a",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "pmc_jats_xml",
+      "observed_at": "2026-12-26T00:00:00Z",
+      "valid_from": 2024,
+      "valid_to": 2025,
+      "valid_from_date": "2024-01-15",
+      "valid_to_date": "2025-06-30"
+    }
+  ],
+  "ancestry_edges": [
+    {
+      "edge_id": "anc:1",
+      "child_foundation_id": "bench:a",
+      "parent_foundation_id": "bench:b",
+      "derivation_kind": "derived_summary",
+      "overlap_weight": 0.5
+    },
+    {
+      "edge_id": "anc:2",
+      "child_foundation_id": "bench:a",
+      "parent_foundation_id": "bench:c",
+      "derivation_kind": "derived_summary",
+      "overlap_weight": 0.5
+    },
+    {
+      "edge_id": "anc:3",
+      "child_foundation_id": "bench:b",
+      "parent_foundation_id": "bench:d",
+      "derivation_kind": "item_subset",
+      "overlap_weight": 1.0
+    },
+    {
+      "edge_id": "anc:4",
+      "child_foundation_id": "bench:c",
+      "parent_foundation_id": "bench:d",
+      "derivation_kind": "reannotated_subset",
+      "overlap_weight": 0.8
+    }
+  ],
+  "withdrawals": [],
+  "retractions": [],
+  "corrections": [],
+  "integrity": {
+    "canonicalization": "rfc8785-jcs",
+    "content_sha256": "8f8af327babef0e9c1d7388e4ddece5b69c31b06941292b25c83bce50dd32589",
+    "estcheck_ledger_commitment": null
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "@estcheck/edx",
-  "version": "0.2.0",
-  "description": "Independent zero-dependency JavaScript/TypeScript reference validator and JCS canonicalizer for Evidence Dependency Exchange (EDX v0.1 & v0.2).",
+  "version": "0.3.0",
+  "description": "Independent zero-dependency JavaScript/TypeScript reference validator and RFC 8785 JCS canonicalizer for Evidence Dependency Exchange (EDX v0.1, v0.2 & v0.3).",
   "license": "Apache-2.0",
   "author": "DWS Offshore Fund",
   "type": "module",

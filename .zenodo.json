@@ -1,0 +1,38 @@
+{
+  "title": "EstCheck v0.9.0 (Project ARCHĒ): Computable Scientific Evidence Dependency Infrastructure, EDX v0.3.0 Standard & EDBench v2.0",
+  "upload_type": "software",
+  "description": "Open-source scientific evidence-dependency infrastructure providing the normative EDX v0.3.0 cross-language standard (RFC 8785 JCS; 286/286 differential conformance across Python, zero-dep Node.js ESM, and zero-dep Go stdlib), guaranteed-PSD Gram-factor Kish N_eff with Manski partial-identification bounds, the equal-information EDBench v2.0 benchmark (60 isolated-author cases), preregistered empirical Directions A-D across 400 OpenAlex works, a client-side Scientific Workspace, and Ed25519 + RFC 6962 + Sectigo RFC 3161 TSA offline-verifiable ledgers.",
+  "creators": [
+    {
+      "name": "DWS Offshore Fund",
+      "affiliation": "EstCheck Open Scientific Infrastructure"
+    }
+  ],
+  "license": "Apache-2.0",
+  "version": "0.9.0",
+  "access_right": "open",
+  "keywords": [
+    "metascience",
+    "research integrity",
+    "evidence independence",
+    "epistemic dependency",
+    "EDX",
+    "EDBench",
+    "partial identification",
+    "cryptographic ledger",
+    "RFC 8785",
+    "RFC 3161"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ultiwrite/estcheck-oss",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://estcheck.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

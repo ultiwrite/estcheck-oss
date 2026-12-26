@@ -1,0 +1,84 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.3#",
+    "cito": "http://purl.org/spar/cito/",
+    "datacite": "http://purl.org/spar/datacite/"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.3.schema.json",
+  "edx_version": "0.3.0",
+  "min_compatible_reader": "0.3.0",
+  "id": "urn:edx:v03:fuzz_03",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-26T00:00:00Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "graph_completeness": "complete",
+  "claim_context": "EDX v0.3.0 conformance fixture",
+  "epistemic_contract": {
+    "is_universal_truth_score": false,
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "doi:10.9999/f3_e0",
+      "title": "Fuzz 3 E0",
+      "pub_year": 2022
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "ds:f3_n0",
+      "foundation_type": "dataset",
+      "label": "F3 N0"
+    },
+    {
+      "foundation_id": "ds:f3_n1",
+      "foundation_type": "dataset",
+      "label": "F3 N1"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:f3_0",
+      "source_id": "doi:10.9999/f3_e0",
+      "target_id": "ds:f3_n0",
+      "relation_type": "SHARED_FOUNDATIONAL_REF",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.189896,
+      "uncertainty": 0.836474,
+      "provenance": "seeded_property_fuzzer",
+      "valid_from_date": "2022-02-13",
+      "valid_to_date": "2025-04-23"
+    }
+  ],
+  "ancestry_edges": [
+    {
+      "edge_id": "anc:f3_1_0",
+      "child_foundation_id": "ds:f3_n1",
+      "parent_foundation_id": "ds:f3_n0",
+      "derivation_kind": "item_subset",
+      "overlap_weight": 0.6579
+    }
+  ],
+  "withdrawals": [],
+  "retractions": [],
+  "corrections": [],
+  "extensions": {
+    "f_small": 0.0,
+    "f_rand": -56901.21261214756,
+    "": 3,
+    "😀": "fuzz",
+    "café": "nfd_3"
+  },
+  "integrity": {
+    "canonicalization": "rfc8785-jcs",
+    "content_sha256": "ca4b55a344d178cce4d34ff9a540d71e13dc84db3aa3ee0ba4035cecc3733d4c",
+    "estcheck_ledger_commitment": null
+  }
+}
