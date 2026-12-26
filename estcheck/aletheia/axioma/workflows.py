@@ -282,13 +282,28 @@ def _fetch_work_metadata(
                 if m_pmc:
                     rec["pmcid"] = m_pmc.group(1).upper()
 
-        # Crossref check for correction/retraction update-to notices
+        # Crossref check (also serves as primary metadata fallback when OpenAlex returns 429)
         cr_url = f"https://api.crossref.org/works/{urllib.parse.quote(doi, safe='/')}"
         cr_doc = cache.get_json("crossref_work", cr_url, timeout=20)
         if isinstance(cr_doc, dict) and isinstance(cr_doc.get("message"), dict):
             msg = cr_doc["message"]
+            if rec["source_provenance"] == "local_input":
+                rec["source_provenance"] = "crossref_api"
             if not rec["title"] and msg.get("title"):
                 rec["title"] = str(msg["title"][0])
+            if not rec["pub_year"]:
+                for dk in ("published-print", "published-online", "issued"):
+                    try:
+                        rec["pub_year"] = int(msg[dk]["date-parts"][0][0])
+                        break
+                    except Exception:
+                        pass
+            if not rec["abstract"] and msg.get("abstract"):
+                rec["abstract"] = re.sub(r"<[^>]+>", " ", str(msg["abstract"])).strip()
+            if not rec["funders"]:
+                for fn in (msg.get("funder") or [])[:10]:
+                    if fn.get("DOI") or fn.get("name"):
+                        rec["funders"].append(str(fn.get("DOI") or fn.get("name")))
             for upd in msg.get("updated-by") or []:
                 utype = str(upd.get("type") or "").lower()
                 uyr = None
@@ -302,6 +317,27 @@ def _fetch_work_metadata(
                 elif "correct" in utype or "errat" in utype or "corrig" in utype:
                     rec["is_corrected"] = True
                     rec["correction_year"] = uyr
+
+        # Europe PMC fallback for abstract + PMCID when OpenAlex is rate-limited (HTTP 429)
+        if not rec["abstract"] or not rec["pmcid"]:
+            epmc_url = (
+                "https://www.ebi.ac.uk/europepmc/webservices/rest/search?"
+                + urllib.parse.urlencode({"query": f'DOI:"{doi}"', "resultType": "core", "pageSize": "1", "format": "json"})
+            )
+            epmc_doc = cache.get_json("europepmc_work", epmc_url, timeout=20)
+            epmc_res = ((epmc_doc.get("resultList") or {}).get("result") or []) if isinstance(epmc_doc, dict) else []
+            if epmc_res:
+                r0 = epmc_res[0]
+                if rec["source_provenance"] == "local_input":
+                    rec["source_provenance"] = "europepmc_api"
+                if not rec["title"] and r0.get("title"):
+                    rec["title"] = str(r0["title"])
+                if not rec["abstract"] and r0.get("abstractText"):
+                    rec["abstract"] = str(r0["abstractText"])
+                if not rec["pmcid"] and r0.get("pmcid"):
+                    rec["pmcid"] = str(r0["pmcid"]).upper()
+                if not rec["pub_year"] and str(r0.get("pubYear") or "").isdigit():
+                    rec["pub_year"] = int(r0["pubYear"])
 
     # Optional OA JATS XML full-text cohort/pipeline extraction if PMCID is available
     if not offline_only and rec.get("pmcid"):

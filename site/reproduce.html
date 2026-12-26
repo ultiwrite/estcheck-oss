@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5-Minute Independent Reproduction Challenge — EstCheck v0.10.0 (Project PRAXIS)</title>
+  <meta name="description" content="Independently reproduce or challenge EstCheck v0.10.0 findings in under 5 minutes offline: verify Sectigo RFC 3161 pre-acquisition timestamp, 16,178-record corpus manifest, favorable and unfavorable hypotheses, EDBench v3.0 standalone scorer, and 3-language EDX conformance.">
+  <link rel="canonical" href="https://estcheck.com/reproduce">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+            <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+            <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+            <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+            <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+          </svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.10.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/praxis.html">Praxis</a></li>
+          <li><a href="/workspace.html">Workspace</a></li>
+          <li><a href="/reproduce.html" class="active">Reproduce</a></li>
+          <li><a href="/arche.html">Archē</a></li>
+          <li><a href="/methods.html">Methods</a></li>
+          <li><a href="/data.html">Data</a></li>
+          <li><a href="/corrections.html">Corrections</a></li>
+          <li><a href="/funding.html">Funding</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/praxis.html">Project PRAXIS (v0.10.0)</a></li>
+        <li><a href="/workspace.html">Scientific Workspace</a></li>
+        <li><a href="/reproduce.html" class="active">5-Min Reproduction Challenge</a></li>
+        <li><a href="/arche.html">Project ARCHĒ (v0.9.0)</a></li>
+        <li><a href="/methods.html">Methods</a></li>
+        <li><a href="/data.html">Data</a></li>
+        <li><a href="/corrections.html">Corrections</a></li>
+        <li><a href="/verify.html">Verify Ledger</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ec-hero" style="padding-bottom:28px">
+      <div class="ec-wrap">
+        <div class="ec-hero-frame">
+          <span class="ec-crosshair tl" aria-hidden="true">+</span>
+          <span class="ec-crosshair tr" aria-hidden="true">+</span>
+          <span class="ec-crosshair bl" aria-hidden="true">+</span>
+          <span class="ec-crosshair br" aria-hidden="true">+</span>
+          <div class="ec-hero-grid">
+            <div class="ec-hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Zero-Account Independent Verification · Offline-First · Open Challenge</div>
+              <h1>5-Minute Independent Reproduction Challenge</h1>
+            </div>
+            <div class="ec-hero-side">
+              <p class="lead">Internal reproducibility is NOT independent validation. Any unaffiliated researcher can clone <code>ultiwrite/estcheck-oss</code>, verify all cryptographic timestamps, empirical results (including honest negative <code>H_P3</code> and multilingual OOD failure), EDBench v3.0 standalone scoring, and 3-language EDX conformance in under 10 seconds — and publish either a confirmation or a falsification.</p>
+              <div class="ec-hero-actions">
+                <a class="ec-btn ec-btn-primary" href="https://github.com/ultiwrite/estcheck-oss/issues/new?template=reproduction_report.yml" target="_blank" rel="noopener">Submit Reproduction Receipt &rarr;</a>
+                <a class="ec-btn ec-btn-secondary" href="/praxis.html">View PRAXIS Observatory</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ec-section ec-section-alt">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Step 1 · Single-Command Deterministic Verification (~6 Seconds)</div>
+            <h2 style="margin-top:6px">Run From Any Fresh Clone</h2>
+          </div>
+        </div>
+        <pre class="ec-code" style="overflow-x:auto"><code>git clone https://github.com/ultiwrite/estcheck-oss.git
+cd estcheck-oss
+python3 reproduce/praxis_challenge/run_quick_reproduction.py --out reproduction_receipt.json
+
+# Independently verify pre-acquisition Sectigo RFC 3161 TSA (2026-12-26T11:40:49Z):
+openssl ts -verify \
+  -in site/data/praxis_preregistration.tsr \
+  -data site/data/praxis_preregistration.json \
+  -CAfile /etc/ssl/certs/ca-certificates.crt
+
+# Score EDBench v3.0 with ZERO EstCheck imports (Python 3 stdlib only, isolated mode -I):
+python3 -I benchmarks/edbench-v3/score_submission.py \
+  --ground-truth benchmarks/edbench-v3/eval.jsonl \
+  --predictions benchmarks/edbench-v3/reference_praxis_eval_predictions.jsonl</code></pre>
+      </div>
+    </section>
+
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Step 2 · Expected Verification Targets (Positive &amp; Unfavorable Controls)</div>
+            <h2 style="margin-top:6px">What the Script Checks &amp; How to Falsify Us</h2>
+          </div>
+        </div>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>Expected Output / Tolerance</th>
+                <th>What Would Falsify / Refute It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">1. Pre-Acquisition Sectigo TSA</td>
+                <td class="mono">Verification: OK · Dec 26 11:40:49 2026 GMT</td>
+                <td>Hash mismatch or timestamp later than corpus acquisition (<code>11:46:35Z</code>)</td>
+              </tr>
+              <tr>
+                <td class="mono">2. Frozen Corpus Manifest</td>
+                <td class="mono">16,178 real records · 0 future-dated</td>
+                <td>Record count discrepancy or any publication date after <code>2026-12-20</code></td>
+              </tr>
+              <tr>
+                <td class="mono">3. Positive &amp; Negative Controls</td>
+                <td class="mono">H_P1/H_P5/H_P8 SUPPORTED; H_P3 INCONCLUSIVE_UNDERPOWERED</td>
+                <td>Silent removal of unfavorable <code>H_P3</code> or post-hoc threshold editing</td>
+              </tr>
+              <tr>
+                <td class="mono">4. Case Study EDX v0.3 Integrity</td>
+                <td class="mono">3/3 valid strict RFC 8785 JCS bundles</td>
+                <td>Any canonical SHA-256 mismatch or schema violation</td>
+              </tr>
+              <tr>
+                <td class="mono">5. Zero-Import EDBench v3.0</td>
+                <td class="mono">160 eval · Exact 88.75% · Winkler 1.38 · OOD 18.18%</td>
+                <td>Import of <code>estcheck</code> inside scorer or hidden OOD inflation</td>
+              </tr>
+              <tr>
+                <td class="mono">6. GLS Monotonicity Theorem</td>
+                <td class="mono">50 UKB + 1 FinnGen: GLS=2.5451 vs Kish=1.6065</td>
+                <td>Adding independent trial decreasing GLS effective evidence</td>
+              </tr>
+              <tr>
+                <td class="mono">7. 3-Language EDX Conformance</td>
+                <td class="mono">PY/JS/Go 26/26 (v0.2) + 286/286 (v0.3) + 0/14 adversarial diffs</td>
+                <td>Any valid/invalid or error-code disagreement across Python, Node.js, and Go</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-bottom">
+        <span>EstCheck v0.10.0 · Apache-2.0 · Copyright 2026 DWS Offshore Fund</span>
+        <span>Independent third-party reproductions received to date: <strong>0</strong> (honestly tracked)</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

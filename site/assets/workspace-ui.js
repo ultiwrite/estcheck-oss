@@ -111,9 +111,8 @@
     return Array.from(roots).sort();
   }
 
-  // Normative RFC 8785 JCS (zero NFC mutation, UTF-16 key sort) for EDX v0.3+,
-  // with legacy NFC-normalized edx-jcs-v1 compatibility for v0.1/v0.2.
-  function canonicalizeJcs(val, useLegacyNfc) {
+  // Strict RFC 8785 JCS (zero NFC mutation, UTF-16 key sort) matching Python, Node.js, and Go validators.
+  function canonicalizeJcs(val) {
     if (val === null) return "null";
     if (typeof val === "boolean") return val ? "true" : "false";
     if (typeof val === "number") {
@@ -122,27 +121,16 @@
       return JSON.stringify(val);
     }
     if (typeof val === "string") {
-      return JSON.stringify(useLegacyNfc ? val.normalize("NFC") : val);
+      return JSON.stringify(val);
     }
     if (Array.isArray(val)) {
-      return "[" + val.map((v) => canonicalizeJcs(v, useLegacyNfc)).join(",") + "]";
+      return "[" + val.map((v) => canonicalizeJcs(v)).join(",") + "]";
     }
     if (typeof val === "object") {
-      const keys = Object.keys(val).sort((a, b) => {
-        const ka = useLegacyNfc ? a.normalize("NFC") : a;
-        const kb = useLegacyNfc ? b.normalize("NFC") : b;
-        return ka < kb ? -1 : ka > kb ? 1 : 0;
-      });
+      const keys = Object.keys(val).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
       return (
         "{" +
-        keys
-          .map(
-            (k) =>
-              JSON.stringify(useLegacyNfc ? k.normalize("NFC") : k) +
-              ":" +
-              canonicalizeJcs(val[k], useLegacyNfc)
-          )
-          .join(",") +
+        keys.map((k) => JSON.stringify(k) + ":" + canonicalizeJcs(val[k])).join(",") +
         "}"
       );
     }
@@ -162,9 +150,7 @@
     for (const k of Object.keys(doc)) {
       if (k !== "integrity") copy[k] = doc[k];
     }
-    const ver = String(doc.edx_version || "");
-    const useLegacyNfc = !ver.startsWith("0.3.");
-    return sha256Hex(canonicalizeJcs(copy, useLegacyNfc));
+    return sha256Hex(canonicalizeJcs(copy));
   }
 
   function hasAncestryCycle(edges) {
@@ -200,19 +186,26 @@
     if (!ver.startsWith("0.1.") && !ver.startsWith("0.2.") && !ver.startsWith("0.3.")) {
       errors.push(`[UNSUPPORTED_VERSION] Unsupported edx_version: ${ver}`);
     }
-    if (!Array.isArray(doc.evidence_items)) errors.push("[MISSING_FIELD] evidence_items must be an array");
-    if (!Array.isArray(doc.foundations)) errors.push("[MISSING_FIELD] foundations must be an array");
-    if (!Array.isArray(doc.relations)) errors.push("[MISSING_FIELD] relations must be an array");
+    if (!Array.isArray(doc.evidence_items)) errors.push("[MISSING_REQUIRED_FIELD] evidence_items must be an array");
+    if (!Array.isArray(doc.foundations)) errors.push("[MISSING_REQUIRED_FIELD] foundations must be an array");
+    if (!Array.isArray(doc.relations)) errors.push("[MISSING_REQUIRED_FIELD] relations must be an array");
+    if ((ver.startsWith("0.2.") || ver.startsWith("0.3.")) && !["complete", "partial_snapshot", "delta_patch"].includes(doc.graph_completeness)) {
+      errors.push(`[INVALID_COMPLETENESS] Invalid graph_completeness: ${String(doc.graph_completeness)}`);
+    }
 
     const evIds = new Set();
     for (const e of doc.evidence_items || []) {
-      if (evIds.has(e.evidence_id)) errors.push(`[DUPLICATE_NODE_ID] Duplicate evidence_id: ${e.evidence_id}`);
+      if (evIds.has(e.evidence_id)) errors.push(`[DUPLICATE_ID] Duplicate evidence_id: ${e.evidence_id}`);
       evIds.add(e.evidence_id);
     }
     const fdIds = new Set();
+    const pfidEdges = [];
     for (const f of doc.foundations || []) {
-      if (fdIds.has(f.foundation_id)) errors.push(`[DUPLICATE_NODE_ID] Duplicate foundation_id: ${f.foundation_id}`);
+      if (fdIds.has(f.foundation_id)) errors.push(`[DUPLICATE_ID] Duplicate foundation_id: ${f.foundation_id}`);
       fdIds.add(f.foundation_id);
+      if (f.parent_foundation_id) {
+        pfidEdges.push({ child_foundation_id: f.foundation_id, parent_foundation_id: f.parent_foundation_id });
+      }
     }
     const allIds = new Set([...evIds, ...fdIds]);
 
@@ -225,12 +218,13 @@
         errors.push(`[INVALID_RELATION_TYPE] relations[${idx}].relation_type invalid: ${rt}`);
       }
       if (CONTEXTUAL_TYPES.has(rt) && (r.epistemic_category === "primary_epistemic" || r.is_primary_epistemic === true)) {
-        errors.push(`[CONTEXTUAL_CONFLATION] relations[${idx}] contextual relation cannot be primary_epistemic`);
+        errors.push(`[INVALID_CONTRACT] relations[${idx}] contextual relation cannot be primary_epistemic`);
       }
     });
 
-    if (Array.isArray(doc.ancestry_edges) && hasAncestryCycle(doc.ancestry_edges)) {
-      errors.push("[CYCLIC_ANCESTRY] ancestry_edges contains a directed cycle");
+    const allAnc = pfidEdges.concat(Array.isArray(doc.ancestry_edges) ? doc.ancestry_edges : []);
+    if (allAnc.length && hasAncestryCycle(allAnc)) {
+      errors.push("[CYCLIC_ANCESTRY] foundation ancestry DAG contains a directed cycle");
     }
 
     const computed = await computeEdxSha256(doc);
@@ -394,7 +388,7 @@
       type: ["prov:Bundle", "edx:EvidenceDependencyBundle"],
       created_at: "2026-12-26T04:00:00Z",
       license: "Apache-2.0",
-      graph_completeness: "complete_snapshot",
+      graph_completeness: "complete",
       epistemic_tier: "CONFIRMATORY",
       claim_context: "Hindsight-free withdrawal audit: Surgisphere registry retractions disclosed 2020-06-04 vs independent RECOVERY RCT (2020-06-05)",
       epistemic_contract: {
@@ -434,39 +428,91 @@
     return base;
   }
 
-  // Guaranteed-PSD Gram-Factor Kish N_eff: R = X X^T + diag(1 - ||x_i||_2^2)
-  // Matches estcheck/aletheia/axioma/assessment.py mathematically!
-  function computeGramPsdKish(studyWeightMaps) {
+  // Project PRAXIS v0.10.0 Strictly PD Orthogonal Hierarchical Kernel + Monotone GLS N_opt = 1^T R^-1 1
+  // Preserves dependency_strength (no normalization erasure!) and solves R w = 1 via exact Cholesky.
+  function computePraxisGlsAndKish(studyWeightMaps) {
     const m = studyWeightMaps.length;
-    if (m === 0) return 0.0;
+    if (m === 0) return { gls: 0.0, kish: 0.0, drowningLoss: 0.0 };
     const allFids = new Set();
     for (const mp of studyWeightMaps) for (const k of mp.keys()) allFids.add(k);
     const fids = Array.from(allFids);
-    const rhoScale = Math.sqrt(0.95);
+    const sigmaDataSq = 0.80;
+
+    // Normalize each study's factor loading vector cleanly while scaling by max dependency_strength <= 1
     const vecs = studyWeightMaps.map((mp) => {
       let normSq = 0;
-      for (const w of mp.values()) normSq += w * w;
-      const denom = normSq > 0 ? Math.sqrt(normSq) : 1.0;
+      let maxStrength = 0;
+      for (const w of mp.values()) {
+        normSq += w * w;
+        if (w > maxStrength) maxStrength = w;
+      }
+      const scale = normSq > 0 ? Math.sqrt(sigmaDataSq * Math.min(1.0, maxStrength)) / Math.sqrt(normSq) : 0.0;
       const out = new Float64Array(fids.length);
       for (let c = 0; c < fids.length; c++) {
         const w = mp.get(fids[c]) || 0;
-        if (w > 0) out[c] = (w / denom) * rhoScale;
+        if (w > 0) out[c] = w * scale;
       }
       return out;
     });
-    let sumR = 0;
+
+    // Build strictly PD correlation matrix R = X X^T + diag(1 - ||x_i||^2)
+    const R = new Float64Array(m * m);
+    let sumR = 0.0;
     for (let i = 0; i < m; i++) {
-      sumR += 1.0; // diagonal is strictly 1.0
+      R[i * m + i] = 1.0;
+      sumR += 1.0;
       for (let j = i + 1; j < m; j++) {
-        let dot = 0;
+        let dot = 0.0;
         for (let c = 0; c < fids.length; c++) dot += vecs[i][c] * vecs[j][c];
-        sumR += 2.0 * Math.max(0, Math.min(0.9999, dot));
+        const rij = Math.max(0.0, Math.min(0.999, dot));
+        R[i * m + j] = rij;
+        R[j * m + i] = rij;
+        sumR += 2.0 * rij;
       }
     }
-    return sumR > 0 ? (m * m) / sumR : 0.0;
+    const kish = sumR > 0 ? (m * m) / sumR : 0.0;
+
+    // Exact Cholesky decomposition R = L L^T and solve L L^T w = 1 -> GLS N_opt = sum(w)
+    let gls = kish;
+    if (m <= 300) {
+      const L = new Float64Array(m * m);
+      let pdOk = true;
+      for (let i = 0; i < m; i++) {
+        for (let j = 0; j <= i; j++) {
+          let s = R[i * m + j];
+          for (let k = 0; k < j; k++) s -= L[i * m + k] * L[j * m + k];
+          if (i === j) {
+            if (s <= 1e-10) { pdOk = false; break; }
+            L[i * m + j] = Math.sqrt(s);
+          } else {
+            L[i * m + j] = s / L[j * m + j];
+          }
+        }
+        if (!pdOk) break;
+      }
+      if (pdOk) {
+        const y = new Float64Array(m);
+        for (let i = 0; i < m; i++) {
+          let s = 1.0;
+          for (let k = 0; k < i; k++) s -= L[i * m + k] * y[k];
+          y[i] = s / L[i * m + i];
+        }
+        const w = new Float64Array(m);
+        let sumW = 0.0;
+        for (let i = m - 1; i >= 0; i--) {
+          let s = y[i];
+          for (let k = i + 1; k < m; k++) s -= L[k * m + i] * w[k];
+          w[i] = s / L[i * m + i];
+          sumW += w[i];
+        }
+        gls = Math.max(kish, Math.min(m, sumW));
+      }
+    }
+    return { gls, kish, drowningLoss: Math.max(0.0, gls - kish) };
   }
 
-  // Full ARCHĒ v0.9.0 analytical engine (ISO date slicing, PSD Gram Kish, Manski [L, U] + MNAR delta, monotone removal)
+  // Full PRAXIS v0.10.0 analytical engine (ISO date slicing, monotone GLS N_opt, Kish drowning gap,
+  // zero-parameter S, monotone Manski bounds, VOI next-evidence ranking, counterfactual removal)
   function analyzeGraphState(bundle, opts) {
     const asOfDate = opts.asOfDate || "2026-12-31";
     const scenario = opts.scenario || "M2_transitive_ancestry";
@@ -474,6 +520,17 @@
     const removedSet = opts.removedFoundations || new Set();
     const weakenMap = opts.weakenMap || {};
     const amap = buildAncestryMap(bundle);
+
+    // Map ancestry overlap_weight so partial ancestry subsets preserve overlap_weight!
+    const ancWeightMap = new Map();
+    if (bundle && Array.isArray(bundle.ancestry_edges)) {
+      for (const ae of bundle.ancestry_edges) {
+        if (ae && ae.child_foundation_id && ae.parent_foundation_id) {
+          const ow = ae.overlap_weight != null ? Math.max(0, Math.min(1, Number(ae.overlap_weight))) : 1.0;
+          ancWeightMap.set(`${ae.child_foundation_id}->${ae.parent_foundation_id}`, ow);
+        }
+      }
+    }
 
     const items = (bundle.evidence_items || []).filter((it) => itemIsoDate(it) <= asOfDate);
     const activeItemIds = new Set(items.map((it) => it.evidence_id));
@@ -490,7 +547,6 @@
       activeRels.push(r);
     }
 
-    // Active withdrawals strictly <= asOfDate
     const activeWithdrawals = (bundle.withdrawals || []).filter((w) => String(w.disclosed_at || "9999-12-31") <= asOfDate);
     const suppressedWithdrawals = (bundle.withdrawals || []).filter((w) => String(w.disclosed_at || "9999-12-31") > asOfDate);
     const withdrawnTargets = new Set(activeWithdrawals.map((w) => w.target_id));
@@ -505,9 +561,9 @@
 
     const pubOrigins = new Map();
     const unresolvedStudies = new Set();
+    const uncertainInferred = [];
     items.forEach((it) => pubOrigins.set(it.evidence_id, new Map()));
 
-    // Expand removedSet downward to children (transitive ancestry removal)
     const expandedRemoved = new Set(removedSet);
     if (scenario === "M2_transitive_ancestry" || scenario === "M4_unresolved_clustered") {
       for (const f of bundle.foundations || []) {
@@ -523,6 +579,9 @@
         unresolvedStudies.add(r.source_id);
         continue;
       }
+      if (r.epistemic_status === "INFERRED" && Number(r.uncertainty || 0) > 0.1) {
+        uncertainInferred.push(r);
+      }
       if (scenario === "M3_observed_only" && r.epistemic_status !== "OBSERVED") continue;
       const targets =
         scenario === "M2_transitive_ancestry" || scenario === "M4_unresolved_clustered"
@@ -531,7 +590,8 @@
       for (const t of targets) {
         if (expandedRemoved.has(t) || expandedRemoved.has(r.target_id)) continue;
         const weak = weakenMap[t] != null ? weakenMap[t] : weakenMap[r.target_id] != null ? weakenMap[r.target_id] : 1.0;
-        const w = Math.max(0, Number(r.dependency_strength == null ? 1.0 : r.dependency_strength) * weak);
+        const ow = t !== r.target_id ? (ancWeightMap.get(`${r.target_id}->${t}`) ?? 1.0) : 1.0;
+        const w = Math.max(0, Number(r.dependency_strength == null ? 1.0 : r.dependency_strength) * ow * weak);
         if (w > 0) {
           const m = pubOrigins.get(r.source_id);
           m.set(t, Math.max(m.get(t) || 0, w));
@@ -539,11 +599,9 @@
       }
     }
 
-    // Studies with zero active primary edges and not explicitly removed are unresolved
     for (const it of items) {
       const m = pubOrigins.get(it.evidence_id);
       if (m.size === 0) {
-        // Check if it had an edge that was removed by counterfactual perturbation
         const hadRemoved = epistemicRels.some(
           (r) =>
             r.source_id === it.evidence_id &&
@@ -555,7 +613,6 @@
       }
     }
 
-    // Modal foundation for worst-case clustering
     const rawCounts = new Map();
     for (const m of pubOrigins.values()) {
       if (!m.size) continue;
@@ -572,8 +629,6 @@
       }
     }
 
-    // Effective maps under chosen scenario
-    const activeStudyMaps = [];
     const originMass = new Map();
     let monotoneSupport = 0;
     for (const it of items) {
@@ -583,7 +638,6 @@
         effM.set(modalFid, 1.0);
       }
       if (effM.size > 0) {
-        activeStudyMaps.push(effM);
         let maxW = 0;
         for (const [fid, w] of effM.entries()) {
           originMass.set(fid, (originMass.get(fid) || 0) + w / effM.size);
@@ -601,32 +655,41 @@
     }
     const hillD2 = sumSq > 0 ? 1.0 / sumSq : 0.0;
 
-    // Guaranteed-PSD Kish N_eff (resolved-only)
+    // Monotone GLS N_opt + Equal-Weight Kish + Kish Drowning Loss (Resolved-only!)
     const resolvedMaps = items
       .filter((it) => pubOrigins.get(it.evidence_id).size > 0)
       .map((it) => pubOrigins.get(it.evidence_id));
-    const kishResolved = computeGramPsdKish(resolvedMaps);
+    const praxisRes = computePraxisGlsAndKish(resolvedMaps);
 
-    // Manski partial-identification [L, U] over all N studies (unresolved studies in [all-collapsed, all-unique])
-    const worstMaps = resolvedMaps.slice();
-    const bestMaps = resolvedMaps.slice();
-    const mnarMaps = resolvedMaps.slice();
-    let uIdx = 0;
+    // Strictly Monotone Manski Partial-ID Bounds: [N_opt(resolved), N_opt(resolved) + n_unresolved]
+    const nUnres = unresolvedStudies.size;
+    const manskiLo = praxisRes.gls;
+    const manskiHi = praxisRes.gls + nUnres;
+    // Assumed MNAR delta sensitivity interpolation inside [manskiLo, manskiHi]
+    const mnarPoint = manskiLo + (1.0 - mnarDelta) * nUnres;
+
+    // Value of Information (VOI) triage ranking: unresolved studies (-1.00 guaranteed width reduction) + uncertain INFERRED edges
+    const voiQueries = [];
     for (const eid of unresolvedStudies) {
-      uIdx += 1;
-      worstMaps.push(new Map([[modalFid, 1.0]]));
-      bestMaps.push(new Map([[`unique_unresolved:${eid}`, 1.0]]));
-      // MNAR delta blends worst-case modal clustering (delta=1) vs unique origins (delta=0)
-      const mm = new Map();
-      if (mnarDelta > 0) mm.set(modalFid, mnarDelta);
-      if (mnarDelta < 1) mm.set(`unique_unresolved:${eid}_${uIdx}`, 1.0 - mnarDelta);
-      mnarMaps.push(mm);
+      const itObj = items.find((x) => x.evidence_id === eid);
+      voiQueries.push({
+        target_id: eid,
+        query_kind: "RESOLVE_UNRESOLVED_STUDY",
+        expected_width_reduction: 1.0,
+        rationale: `Unresolved primary origin for "${(itObj && itObj.title ? itObj.title : eid).slice(0, 68)}" — verifying its dataset/cohort guarantees -1.00 Manski interval width reduction.`,
+      });
     }
-    const manskiLo = computeGramPsdKish(worstMaps);
-    const manskiHi = computeGramPsdKish(bestMaps);
-    const kishMnarPoint = computeGramPsdKish(mnarMaps);
+    for (const r of uncertainInferred) {
+      const u = Number(r.uncertainty || 0.2);
+      voiQueries.push({
+        target_id: `${r.source_id} → ${r.target_id}`,
+        query_kind: "VERIFY_INFERRED_RELATION",
+        expected_width_reduction: Number((u * Number(r.dependency_strength || 0.8) * 0.65).toFixed(2)),
+        rationale: `INFERRED ${r.relation_type} (uncertainty=${u.toFixed(2)}, provenance=${r.provenance || "lexical"}) — confirming or refuting changes structural coupling.`,
+      });
+    }
+    voiQueries.sort((a, b) => b.expected_width_reduction - a.expected_width_reduction);
 
-    // Foundation summary rows
     const fRows = Array.from(originMass.entries())
       .map(([fid, mass]) => {
         let studies = 0;
@@ -652,12 +715,14 @@
       mnarDelta,
       totalStudies: items.length,
       resolvedStudies: resolvedMaps.length,
-      unresolvedStudies: unresolvedStudies.size,
+      unresolvedStudies: nUnres,
       distinctFoundations: originMass.size,
       hillD2: Number(hillD2.toFixed(2)),
-      kishResolved: Number(kishResolved.toFixed(2)),
-      kishMnarPoint: Number(kishMnarPoint.toFixed(2)),
-      manskiInterval: [Number(Math.min(manskiLo, manskiHi).toFixed(2)), Number(Math.max(manskiLo, manskiHi).toFixed(2))],
+      glsResolved: Number(praxisRes.gls.toFixed(2)),
+      kishResolved: Number(praxisRes.kish.toFixed(2)),
+      kishDrowningLoss: Number(praxisRes.drowningLoss.toFixed(2)),
+      kishMnarPoint: Number(mnarPoint.toFixed(2)),
+      manskiInterval: [Number(manskiLo.toFixed(2)), Number(manskiHi.toFixed(2))],
       monotoneSupport: Number(monotoneSupport.toFixed(2)),
       contextualTiesHeldSeparate: contextualRels.length,
       activeIntegrityNotices: integrityRels.length + activeWithdrawals.length,
@@ -666,6 +731,7 @@
       activeWithdrawals,
       withdrawnTargets,
       foundationRows: fRows,
+      voiQueries: voiQueries.slice(0, 8),
       activeRels,
       items,
       ancestryMap: amap,
@@ -1012,11 +1078,39 @@
     return hits;
   }
 
+  function encodeHashBundle(obj) {
+    const json = JSON.stringify(obj);
+    const bytes = new TextEncoder().encode(json);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeHashBundle(b64u) {
+    const b64 = b64u.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+    const bin = atob(b64 + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
   async function initWorkspace() {
     const root = document.querySelector("[data-estcheck-workspace]");
     if (!root) return;
 
     let currentBundle = await buildDefaultDemoBundle();
+    // Privacy-preserving #edx= URL-hash state hydration (zero server upload!)
+    if (window.location.hash && window.location.hash.startsWith("#edx=")) {
+      try {
+        const hydrated = decodeHashBundle(window.location.hash.slice(5));
+        if (hydrated && typeof hydrated === "object" && Array.isArray(hydrated.evidence_items)) {
+          currentBundle = hydrated;
+        }
+      } catch (_e) {
+        // Ignore malformed hash cleanly
+      }
+    }
     const removedFoundations = new Set();
     const weakenMap = {};
     let asOfDate = "2026-12-31";
@@ -1024,6 +1118,7 @@
     let mnarDelta = 0.5;
     let lastMetrics = null;
     let lastValidation = null;
+    let cachedCaseStudies = null;
 
     const kpiBox = root.querySelector("[data-ws-kpis]");
     const missBox = root.querySelector("[data-ws-missing-banner]");
@@ -1031,6 +1126,7 @@
     const graphSvgEl = root.querySelector("[data-ws-graph-svg]");
     const graphCapEl = root.querySelector("[data-ws-graph-caption]");
     const foundTbody = root.querySelector("[data-ws-foundations-tbody]");
+    const voiTbody = root.querySelector("[data-ws-voi-tbody]");
     const relTbody = root.querySelector("[data-ws-relations-tbody]");
     const dateInput = root.querySelector("[data-ws-date-input]");
     const mnarSlider = root.querySelector("[data-ws-mnar-slider]");
@@ -1038,6 +1134,7 @@
     const scenarioSelect = root.querySelector("[data-ws-scenario]");
     const doiInput = root.querySelector("[data-ws-doi-input]");
     const doiStatus = root.querySelector("[data-ws-doi-status]");
+    const shareStatus = root.querySelector("[data-ws-share-status]");
     const pasteArea = root.querySelector("[data-ws-paste-input]");
     const formatSelect = root.querySelector("[data-ws-format-select]");
     const presetSelect = root.querySelector("[data-ws-preset-select]");
@@ -1051,33 +1148,27 @@
       lastMetrics = metrics;
       lastValidation = vres;
 
-      const envVals = ["M1_nominal_names", "M2_transitive_ancestry", "M3_observed_only", "M4_unresolved_clustered"].map(
-        (sc) => analyzeGraphState(currentBundle, { asOfDate, scenario: sc, mnarDelta, removedFoundations, weakenMap }).hillD2
-      );
-      const envMin = Math.min(...envVals).toFixed(2);
-      const envMax = Math.max(...envVals).toFixed(2);
-
+      const cfNote = removedFoundations.size > 0 || Object.keys(weakenMap).length > 0 ? "COUNTERFACTUAL" : "DERIVED";
       kpiBox.innerHTML = `
-        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">${metrics.totalStudies}</span><span class="ec-obs-kpi-label">Apparent Studies (&le; ${esc(asOfDate)})</span></div>
-        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">${metrics.kishResolved}</span><span class="ec-obs-kpi-label">PSD Kish N_eff (Resolved Only, n=${metrics.resolvedStudies})</span></div>
-        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">[${metrics.manskiInterval[0]}, ${metrics.manskiInterval[1]}]</span><span class="ec-obs-kpi-label">Manski Partial-ID Bounds (&delta;=${mnarDelta.toFixed(2)} &rarr; ${metrics.kishMnarPoint})</span></div>
-        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">${metrics.hillD2}</span><span class="ec-obs-kpi-label">Hill D2 (${esc(scenario.split("_")[0])}) · Env [${envMin}, ${envMax}]</span></div>
-        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">${metrics.monotoneSupport}</span><span class="ec-obs-kpi-label">Monotone Support · Ctx Separate: ${metrics.contextualTiesHeldSeparate}</span></div>
+        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">${metrics.totalStudies}</span><span class="ec-obs-kpi-label"><strong style="color:var(--accent)">OBSERVED</strong> · Apparent Studies (&le; ${esc(asOfDate)})</span></div>
+        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">${metrics.distinctFoundations}</span><span class="ec-obs-kpi-label"><strong style="color:var(--accent)">OBSERVED</strong> · Simple Distinct Origins S</span></div>
+        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">${metrics.glsResolved}</span><span class="ec-obs-kpi-label"><strong style="color:#1b4d7a">${cfNote}</strong> · PRAXIS GLS N_opt (Kish=${metrics.kishResolved}, Drown=${metrics.kishDrowningLoss})</span></div>
+        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">[${metrics.manskiInterval[0]}, ${metrics.manskiInterval[1]}]</span><span class="ec-obs-kpi-label"><strong style="color:var(--caution)">ASSUMPTION-FREE</strong> · Manski Bounds (<strong style="color:#6b4f1d">ASSUMED</strong> &delta;=${mnarDelta.toFixed(2)} &rarr; ${metrics.kishMnarPoint})</span></div>
+        <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">${metrics.unresolvedStudies}</span><span class="ec-obs-kpi-label"><strong style="color:var(--caution)">UNRESOLVED</strong> · Missing Provenance · Ctx Separate: ${metrics.contextualTiesHeldSeparate}</span></div>
       `;
 
-      // Explicit Missing-Data Indicator Banner (§7 requirement)
       if (missBox) {
         if (metrics.unresolvedStudies > 0) {
           const pct = metrics.totalStudies > 0 ? ((metrics.unresolvedStudies / metrics.totalStudies) * 100).toFixed(1) : "0.0";
           missBox.innerHTML = `
             <div style="padding:9px 14px;border:1px solid var(--caution);border-radius:var(--radius-md);background:#fffaf0;font-family:var(--font-mono);font-size:12px;color:#7a3d00">
-              <strong>MISSING PROVENANCE INDICATOR:</strong> ${metrics.unresolvedStudies}/${metrics.totalStudies} studies (${pct}%) have unresolved primary origins. EstCheck refuses to silently count unresolved studies as independent — use the Manski partial-identification interval <strong>[${metrics.manskiInterval[0]}, ${metrics.manskiInterval[1]}]</strong> and adjust MNAR &delta; above to test hidden-clustering assumptions.
+              <strong>UNRESOLVED PROVENANCE (${metrics.unresolvedStudies}/${metrics.totalStudies} · ${pct}%):</strong> EstCheck never silently assumes missing studies are independent. Assumption-free monotone Manski interval: <strong>[${metrics.manskiInterval[0]}, ${metrics.manskiInterval[1]}]</strong>. See the <strong>Next Most Valuable Evidence (VOI)</strong> table below to narrow this interval fastest.
             </div>
           `;
         } else {
           missBox.innerHTML = `
             <div style="padding:8px 14px;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2)">
-              <strong>PROVENANCE COVERAGE:</strong> All ${metrics.totalStudies} active studies have resolved primary origins (0 unresolved). Guaranteed-PSD Kish N_eff is strictly structural and is NOT a statistical effective sample size (ESS).
+              <strong>PROVENANCE COVERAGE:</strong> All ${metrics.totalStudies} active studies have resolved primary origins (0 unresolved). Simple distinct count <strong>S = ${metrics.distinctFoundations}</strong> vs monotone GLS <strong>N_opt = ${metrics.glsResolved}</strong> (Kish equal-weight drowning loss = <strong>${metrics.kishDrowningLoss}</strong>). Structural counts are NOT statistical effective sample sizes (ESS).
             </div>
           `;
         }
@@ -1087,7 +1178,7 @@
       valBox.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;border:1px solid ${statusColor};border-radius:var(--radius-md);background:var(--surface);font-family:var(--font-mono);font-size:12px">
           <strong style="color:${statusColor}">${vres.ok ? "VALID EDX v" + esc(vres.edx_version) : "INVALID EDX"}</strong>
-          <span>SHA-256 (${esc(vres.canonicalization || "rfc8785-jcs")}): <code>${esc((vres.computed_sha256 || "").slice(0, 24))}…</code></span>
+          <span>SHA-256 (rfc8785-jcs): <code>${esc((vres.computed_sha256 || "").slice(0, 24))}…</code></span>
           <span>Active notices (&le; ${esc(asOfDate)}): <strong>${metrics.activeIntegrityNotices}</strong></span>
           <span>Suppressed future notices (&gt; ${esc(asOfDate)}): <strong>${metrics.suppressedFutureNotices}</strong></span>
           ${vres.errors.length ? `<div style="width:100%;color:var(--danger)">${vres.errors.map(esc).join(" · ")}</div>` : ""}
@@ -1095,6 +1186,26 @@
       `;
 
       renderGraphSvg(graphSvgEl, graphCapEl, currentBundle, metrics);
+
+      // Value of Information (VOI) Next Most Valuable Evidence table
+      if (voiTbody) {
+        if (!metrics.voiQueries || !metrics.voiQueries.length) {
+          voiTbody.innerHTML = `<tr><td colspan="4" class="mono" style="color:var(--ink-3)">No unresolved studies or high-uncertainty INFERRED edges require provenance triage under current filters.</td></tr>`;
+        } else {
+          voiTbody.innerHTML = metrics.voiQueries
+            .map(
+              (q, idx) => `
+              <tr>
+                <td class="mono">#${idx + 1}</td>
+                <td class="mono" style="font-size:12px">${esc(q.target_id)}</td>
+                <td><span class="al-tag" style="border-color:var(--caution);color:var(--caution);font-size:11px">-${q.expected_width_reduction.toFixed(2)} width</span></td>
+                <td style="font-size:12.5px">${esc(q.rationale)}</td>
+              </tr>
+            `
+            )
+            .join("");
+        }
+      }
 
       // Foundations perturbation table
       if (!metrics.foundationRows.length) {
@@ -1338,6 +1449,58 @@
       });
     }
 
+    async function loadPraxisCaseStudy(idx) {
+      if (!cachedCaseStudies) {
+        const resp = await fetch("/data/praxis_case_studies.json");
+        cachedCaseStudies = await resp.json();
+      }
+      const list = cachedCaseStudies.case_studies || [];
+      if (!list[idx]) return;
+      currentBundle = JSON.parse(JSON.stringify(list[idx].edx_v03_bundle));
+      removedFoundations.clear();
+      for (const k of Object.keys(weakenMap)) delete weakenMap[k];
+      asOfDate = "2026-12-31";
+      if (dateInput) dateInput.value = asOfDate;
+      await render();
+    }
+
+    root.querySelectorAll("[data-ws-case-study]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const idx = Number(btn.getAttribute("data-ws-case-study"));
+        await loadPraxisCaseStudy(idx);
+      });
+    });
+
+    // Support direct ?case=0|1|2 links from /praxis observatory!
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has("case") && !window.location.hash.startsWith("#edx=")) {
+      const ci = Number(urlParams.get("case"));
+      if (Number.isInteger(ci) && ci >= 0 && ci <= 2) {
+        try { await loadPraxisCaseStudy(ci); } catch (_e) {}
+      }
+    }
+
+    const shareBtn = root.querySelector("[data-ws-share-btn]");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", async () => {
+        try {
+          const encoded = encodeHashBundle(currentBundle);
+          if (encoded.length > 180000) {
+            if (shareStatus) shareStatus.textContent = "Bundle exceeds URL hash limit (~120 KB) — use Export EDX v0.3.0 JSON instead.";
+            return;
+          }
+          const shareUrl = `${window.location.origin}${window.location.pathname}#edx=${encoded}`;
+          window.history.replaceState(null, "", `#edx=${encoded}`);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareUrl);
+          }
+          if (shareStatus) shareStatus.textContent = `Privacy-preserving #edx= link encoded (${encoded.length} chars, zero server upload) & copied.`;
+        } catch (err) {
+          if (shareStatus) shareStatus.textContent = `Share link updated in browser URL bar (zero server upload).`;
+        }
+      });
+    }
+
     const presetBtn = root.querySelector("[data-ws-load-preset]");
     if (presetBtn && presetSelect) {
       presetBtn.addEventListener("click", async () => {
@@ -1350,6 +1513,9 @@
         } else if (val === "surgisphere_demo") {
           currentBundle = await buildSurgisphereBundle();
           asOfDate = "2020-05-29";
+        } else if (val.startsWith("praxis_case_")) {
+          await loadPraxisCaseStudy(Number(val.replace("praxis_case_", "")));
+          return;
         } else {
           const resp = await fetch(val);
           currentBundle = await resp.json();
@@ -1394,18 +1560,17 @@
       });
     }
 
-    // Export Reproducible Analytical Receipt JSON (§7 requirement)
     const receiptBtn = root.querySelector("[data-ws-receipt-btn]");
     if (receiptBtn) {
       receiptBtn.addEventListener("click", () => {
         const receipt = {
-          schema_version: "estcheck.workspace.analytical-receipt.v1",
+          schema_version: "estcheck.workspace.analytical-receipt.v2",
           generated_at_utc: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
-          estcheck_version: "0.9.0",
+          estcheck_version: "0.10.0",
           bundle_id: currentBundle.id || "unknown",
           edx_version: currentBundle.edx_version,
           bundle_sha256: lastValidation ? lastValidation.computed_sha256 : null,
-          canonicalization: lastValidation ? lastValidation.canonicalization : null,
+          canonicalization: "rfc8785-jcs",
           parameters: {
             as_of_date: asOfDate,
             scenario,
@@ -1415,14 +1580,15 @@
           },
           analytical_outputs: lastMetrics
             ? {
-                total_studies: lastMetrics.totalStudies,
-                resolved_studies: lastMetrics.resolvedStudies,
+                observed_total_studies: lastMetrics.totalStudies,
+                observed_distinct_origins_S: lastMetrics.distinctFoundations,
+                derived_praxis_gls_n_opt: lastMetrics.glsResolved,
+                derived_kish_equal_weight_n_eff: lastMetrics.kishResolved,
+                derived_kish_drowning_loss: lastMetrics.kishDrowningLoss,
+                assumption_free_manski_interval: lastMetrics.manskiInterval,
+                assumed_mnar_point: lastMetrics.kishMnarPoint,
                 unresolved_studies: lastMetrics.unresolvedStudies,
-                psd_kish_resolved_only: lastMetrics.kishResolved,
-                psd_kish_mnar_point: lastMetrics.kishMnarPoint,
-                manski_partial_id_interval: lastMetrics.manskiInterval,
-                hill_d2: lastMetrics.hillD2,
-                monotone_support: lastMetrics.monotoneSupport,
+                top_voi_queries: (lastMetrics.voiQueries || []).slice(0, 5),
                 contextual_ties_quarantined: lastMetrics.contextualTiesHeldSeparate,
                 active_integrity_notices: lastMetrics.activeIntegrityNotices,
                 suppressed_future_notices: lastMetrics.suppressedFutureNotices,
@@ -1433,7 +1599,7 @@
         const blob = new Blob([JSON.stringify(receipt, null, 2) + "\n"], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "estcheck_analytical_receipt.json";
+        a.download = "estcheck_praxis_analytical_receipt.json";
         a.click();
         URL.revokeObjectURL(a.href);
       });

@@ -21,7 +21,7 @@ To prevent cross-language parser differentials and denial-of-service attacks on 
 
 | Rule | Normative Requirement | Error Code |
 |---|---|---|
-| **Strict RFC 8259 JSON** | Parsers **MUST** reject `NaN`, `Infinity`, `-Infinity`, comments, single-quoted strings, trailing commas, lone UTF-16 surrogates, and any trailing non-whitespace bytes after the root JSON value. | `INVALID_JSON_SYNTAX` |
+| **Strict RFC 8259 JSON** | Parsers **MUST** reject UTF-8 BOM prefixes (`0xEF 0xBB 0xBF`), `NaN`, `Infinity`, `-Infinity`, comments, single-quoted strings, trailing commas, lone UTF-16 surrogates, and any trailing non-whitespace bytes after the root JSON value. | `INVALID_JSON_SYNTAX` |
 | **Root Type** | The root JSON value **MUST** be a JSON object (`{...}`). | `INVALID_ROOT` |
 | **Duplicate Object Keys** | A conforming validator **MUST** reject raw JSON containing duplicate keys within the same JSON object (e.g., `{"a":1,"a":2}`), preventing hash-vs-policy parser smuggling. | `DUPLICATE_JSON_KEY` |
 | **Resource Ceilings** | Default conforming validators **MUST** reject inputs exceeding **10 MiB** raw UTF-8 bytes, JSON nesting depth **> 32** (root object = depth 1), `evidence_items.length + foundations.length > 100,000`, `relations.length > 250,000`, or `ancestry_edges.length > 50,000` (implementations **MAY** expose configurable lower limits for testing). | `RESOURCE_LIMIT_EXCEEDED` |
@@ -30,7 +30,7 @@ To prevent cross-language parser differentials and denial-of-service attacks on 
 
 ## 3. Version Negotiation, Extensions & Unknown-Field Handling
 
-1. Every `EDX v0.3` bundle **MUST** include `"edx_version": "0.3.0"` (semver `0.3.x`) and `"min_compatible_reader"` matching `^\d+\.\d+\.\d+$` (e.g. `"0.3.0"`).
+1. Every `EDX v0.3` bundle **MUST** include `"edx_version": "0.3.0"` (exact semver `0.3.x`, no leading/trailing whitespace) and `"min_compatible_reader"` matching `^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$` (e.g. `"0.3.0"`).
 2. A conforming validator **MUST** reject any bundle whose `edx_version` is not in its supported minor series (`0.1.x`, `0.2.x`, `0.3.x`), whose `min_compatible_reader` exceeds the validator's highest supported minor version (`0.3.999`), or whose `min_compatible_reader` exceeds the bundle's own declared `edx_version` (contradictory header) with `UNSUPPORTED_VERSION`.
 3. **Forward-Compatible Unknown Fields:** Validators **MUST NOT** reject unknown properties prefixed with `x_` or nested inside `"extensions"` on the root bundle, evidence items, foundations, relations, or ancestry edges. Unknown fields **MUST** be preserved byte-for-byte in canonical SHA-256 hashing. Validators **MUST** handle JavaScript prototype-key names (`"__proto__"`, `"constructor"`, `"toString"`) safely as ordinary data keys without object-prototype mutation.
 4. **Backward Compatibility & Migration:** Conforming `0.3.x` validators **SHOULD** validate `0.1.x` and `0.2.x` bundles directly and **MAY** provide deterministic migration (`v0.1 / v0.2 → v0.3`) preserving the source bundle's verified digest in `migration_provenance.source_sha256` and `migration_provenance.source_version`.
@@ -39,7 +39,7 @@ To prevent cross-language parser differentials and denial-of-service attacks on 
 
 ## 4. Identifiers & Namespace Isolation
 
-1. `id` (root bundle), `evidence_id`, `foundation_id`, optional `relation_id`, and optional `edge_id` **MUST** be non-empty strings containing **no** ASCII control characters (`\x00`–`\x1f`, `\x7f`) and **no** whitespace (`\s`), with length `1..512` characters. Violations **MUST** fail with `INVALID_IDENTIFIER`.
+1. `id` (root bundle), `evidence_id`, `foundation_id`, optional `relation_id`, and optional `edge_id` **MUST** be non-empty strings containing **no** ASCII control characters (`\x00`–`\x1f`, `\x7f`) and **no** whitespace (`\s`), with length `1..512` **Unicode scalar values (code points)** — NOT UTF-8 byte length or UTF-16 code-unit length. Violations **MUST** fail with `INVALID_IDENTIFIER`.
 2. Producers **SHOULD** use persistent scholarly URIs/CURIEs: `doi:10.xxxx/...`, `openalex:W...`, `arxiv:...`, `pmcid:PMC...`, `pmid:...`, `orcid:0000-...`, `ror:https://ror.org/...`, `trial:NCT...`, `rrid:RRID:...`, `swh:1:...`, or `urn:...`.
 3. Duplicate `evidence_id` within `evidence_items[]`, duplicate `foundation_id` within `foundations[]`, or duplicate `relation_id` within `relations[]` **MUST** fail with `DUPLICATE_ID`.
 4. **Cross-Namespace Isolation:** In `v0.3.0`, an identifier **MUST NOT** appear in both `evidence_items[].evidence_id` and `foundations[].foundation_id`. Collisions **MUST** fail with `NODE_NAMESPACE_COLLISION`.
@@ -60,7 +60,7 @@ To prevent cross-language parser differentials and denial-of-service attacks on 
    - **`contextual_non_sufficient` (3):** `SHARED_FUNDING`, `SHARED_INSTITUTIONAL_LINEAGE`, `SHARED_AUTHORSHIP`.
    - **`corroboration` (3):** `DIRECT_REPLICATION`, `CONCEPTUAL_REPLICATION`, `INDEPENDENT_CORROBORATION`.
 3. Contextual ties (`SHARED_FUNDING`, `SHARED_INSTITUTIONAL_LINEAGE`, `SHARED_AUTHORSHIP`) or custom vocabularies assigned `contextual_non_sufficient` **MUST NOT** set `is_primary_epistemic: true` (`INVALID_CONTRACT`).
-4. Custom vocabulary types **MUST** match `^[a-z][a-z0-9_-]{1,24}:[A-Z][A-Z0-9_]{1,48}$`, **MUST NOT** override any core type, **MUST** provide non-empty `definition_uri`, and **MUST** declare `epistemic_category` ∈ `{"primary_epistemic", "contextual_non_sufficient", "corroboration"}` (`INVALID_CUSTOM_VOCAB`).
+4. Custom vocabulary types **MUST** be declared inside an array `custom_relation_vocabularies[]` (non-array values **MUST** fail with `INVALID_CUSTOM_VOCAB`), **MUST** match `^[a-z][a-z0-9_-]{1,24}:[A-Z][A-Z0-9_]{1,48}$`, **MUST NOT** override any core type, **MUST** provide non-empty `definition_uri`, and **MUST** declare `epistemic_category` ∈ `{"primary_epistemic", "contextual_non_sufficient", "corroboration"}` (`INVALID_CUSTOM_VOCAB`).
 5. **Citation Typing Ontology (`cito_predicate`):** Any relation **MAY** declare optional `cito_predicate` matching `^cito:[a-zA-Z][a-zA-Z0-9_]{1,48}$` (e.g., `cito:usesDataFrom`, `cito:usesMethodIn`, `cito:citesAsDataSource`, `cito:corrects`, `cito:retracts`, `cito:confirms`, `cito:disputes`). Malformed values **MUST** fail with `INVALID_CITO_PREDICATE`.
 6. **Uncertainty:** Every relation **MUST** provide `epistemic_status` ∈ `{"OBSERVED", "INFERRED", "UNRESOLVED"}` (`INVALID_EPISTEMIC_STATUS`), numeric non-boolean `dependency_strength` ∈ `[0, 1]`, and numeric non-boolean `uncertainty` ∈ `[0, 1]` (`INVALID_RANGE`). Optional `confidence_interval` (`[lo, hi]`) **MUST** satisfy `0 <= lo <= hi <= 1` (`INVALID_RANGE`).
 
@@ -69,8 +69,8 @@ To prevent cross-language parser differentials and denial-of-service attacks on 
 ## 6. Temporal Semantics (ISO-8601 Date Resolution)
 
 1. `created_at` (root) and optional `observed_at` (per relation/ancestry edge) **MUST** be valid RFC 3339 UTC timestamps (`YYYY-MM-DDTHH:MM:SSZ` or fractional seconds `YYYY-MM-DDTHH:MM:SS.fffZ`) with calendar-valid month/day/time (`INVALID_TEMPORAL_RANGE`).
-2. Integer year bounds `valid_from`, `valid_to`, and `disclosed_year` (when present and non-null) **MUST** be exact JSON integers (booleans `true`/`false` and floats like `2020.5` **MUST** be rejected as `INVALID_TEMPORAL_RANGE`), with `valid_from <= valid_to`.
-3. **Intra-Year ISO-8601 Dates (`v0.3.0`):** Relations and withdrawal records **MAY** declare `valid_from_date`, `valid_to_date`, and `disclosed_at` as calendar-valid `YYYY-MM-DD` strings (enabling exact intra-year cutoffs such as May 2020 vs. June 2020). Whenever both `valid_from_date` and `valid_to_date` are present, validators **MUST** enforce `valid_from_date <= valid_to_date` (`INVALID_TEMPORAL_RANGE`).
+2. Integer fields `pub_year`, `valid_from`, `valid_to`, `disclosed_year`, and `missingness_bounds.unresolved_evidence_count` (when present and non-null) **MUST** be exact JSON integer tokens matching `^-?(0|[1-9]\d*)$` within IEEE-754 safe integer bounds (`[-2^53, 2^53]`) — booleans (`true`/`false`), decimals (`2020.0`, `2020.5`), scientific notation (`2e3`), and integers exceeding `2^53` **MUST** be rejected (`INVALID_TEMPORAL_RANGE` / `INVALID_MISSINGNESS_BOUNDS`), with `valid_from <= valid_to`.
+3. **Intra-Year ISO-8601 Dates (`v0.3.0`):** Relations and withdrawal records **MAY** declare `valid_from_date`, `valid_to_date`, and `disclosed_at` as calendar-valid proleptic Gregorian `YYYY-MM-DD` strings (`0001-01-01` through `9999-12-31`, enabling exact intra-year cutoffs such as May 2020 vs. June 2020). Whenever both `valid_from_date` and `valid_to_date` are present, validators **MUST** enforce `valid_from_date <= valid_to_date` (`INVALID_TEMPORAL_RANGE`).
 
 ---
 
@@ -81,7 +81,7 @@ To prevent cross-language parser differentials and denial-of-service attacks on 
    - `child_foundation_id` and `parent_foundation_id` (both **MUST** exist in `foundations[]`, else `DANGLING_REFERENCE`; self-loops `child == parent` **MUST** fail with `CYCLIC_ANCESTRY`).
    - `derivation_kind` ∈ `{"item_subset", "reannotated_subset", "filtered_corpus", "partial_cohort_overlap", "shared_ontology_only", "shared_harness_only", "derived_summary"}` (`INVALID_ANCESTRY_EDGE`).
    - `overlap_weight` ∈ `[0, 1]` (non-boolean finite number; `INVALID_ANCESTRY_EDGE`).
-3. **Acyclicity Requirement:** The directed graph formed by `ancestry_edges[]` **MUST** be acyclic (a DAG). Any cycle (`A -> B -> A`) **MUST** fail with `CYCLIC_ANCESTRY`.
+3. **Acyclicity Requirement:** The combined directed graph formed by `ancestry_edges[]` AND any `foundations[].parent_foundation_id` links **MUST** be acyclic (a DAG). Any directed cycle (`A -> B -> A` or self-loop) **MUST** fail with `CYCLIC_ANCESTRY`.
 4. **Distinction from Evidentiary Loops:** Directed cycles in `relations[]` (e.g., `CIRCULAR_SUPPORT` between evidence claims) **ARE PERMITTED** because circular argumentation is a real scientific phenomenon that EDX must represent faithfully.
 
 ---
@@ -89,8 +89,8 @@ To prevent cross-language parser differentials and denial-of-service attacks on 
 ## 8. Partial Graphs, Missingness Bounds, Conflicts & Withdrawals
 
 1. Every `0.2.x` and `0.3.x` bundle **MUST** declare `graph_completeness` ∈ `{"complete", "partial_snapshot", "delta_patch"}` (`INVALID_COMPLETENESS`).
-2. **Partial-Identification Missingness Bounds (`missingness_bounds`, OPTIONAL in `v0.3.0`):** Bundles **MAY** declare `missingness_bounds` containing `unresolved_evidence_count` (integer >= 0), `unobserved_edge_rate_upper` ∈ `[0, 1]`, `mnar_delta` ∈ `[0, 1]`, and `effective_diversity_interval: [lo, hi]` (`0 <= lo <= hi`). Invalid values **MUST** fail with `INVALID_MISSINGNESS_BOUNDS`.
-3. **Contradictory Assertions (`conflicts[]`):** Conflicting provenance assertions **MUST** both be retained in `relations[]` and referenced by `conflicts[]` (`relation_ids` >= 2 existing `relation_id`s, valid `conflict_type` and `resolution_state`; otherwise `INVALID_CONFLICT`).
+2. **Partial-Identification Missingness Bounds (`missingness_bounds`, OPTIONAL in `v0.3.0`):** Bundles **MAY** declare `missingness_bounds` containing `unresolved_evidence_count` (exact JSON integer >= 0 and <= `2^53`), `unobserved_edge_rate_upper` ∈ `[0, 1]`, `mnar_delta` ∈ `[0, 1]`, and `effective_diversity_interval: [lo, hi]` (`0 <= lo <= hi`). Invalid values **MUST** fail with `INVALID_MISSINGNESS_BOUNDS`.
+3. **Contradictory Assertions (`conflicts[]`):** Conflicting provenance assertions **MUST** both be retained in `relations[]` and referenced inside an array `conflicts[]` (non-array values **MUST** fail with `INVALID_CONFLICT`). Each conflict entry **MUST** list **>= 2 distinct** existing `relation_id`s, valid `conflict_type`, and valid `resolution_state` (`INVALID_CONFLICT` / `DANGLING_REFERENCE`).
 4. **Corrections & Withdrawals (`withdrawals[]`, OPTIONAL in `v0.3.0`):** Each entry **MUST** reference an existing `target_id` (in `evidence_items` or `foundations`, else `DANGLING_REFERENCE`), declare `notice_type` ∈ `{"retraction", "expression_of_concern", "correction", "author_withdrawal"}`, and provide calendar-valid `disclosed_at` (`YYYY-MM-DD`) (`INVALID_WITHDRAWAL`).
 
 ---
@@ -110,7 +110,7 @@ To guarantee 100% cross-language bit-exact SHA-256 agreement across Python, Java
    - **Object Key Order (RFC 8785 §3.2.3):**
      - Recursively sort object property names by **UTF-16 code unit sequence** (identical to big-endian UTF-16 byte comparison and JavaScript `<` string comparison; handles BMP vs. astral plane deterministically across all languages).
    - **Whitespace:** Zero insignificant whitespace (`:` and `,` with no spaces).
-3. **For Legacy `EDX v0.1.x` / `v0.2.x` (`edx-jcs-v1`):** Validators **MUST** apply the same RFC 8785 UTF-16 key order and ECMA-262 number serialization while preserving legacy `edx-jcs-v1` NFC normalization when `edx_version` is `0.1.x` or `0.2.x` (so previously published `v0.1.0` and `v0.2.0` bundles remain 100% verifiable without hash drift!).
+3. **For Legacy `EDX v0.1.x` / `v0.2.x` (`edx-jcs-v1`):** Validators **MUST** apply the exact same RFC 8785 UTF-16 key order, ECMA-262 number serialization, and Unicode preservation without NFC mutation across all versions (`0.1.x`, `0.2.x`, and `0.3.x`) so published `v0.1.0`–`v0.3.0` bundles hash identically across Python, JavaScript, Go, and browser verifiers.
 4. Compute lowercase hexadecimal `SHA-256` over the canonical UTF-8 bytes and compare against `integrity.content_sha256` (`INTEGRITY_MISMATCH` on any discrepancy).
 
 ---

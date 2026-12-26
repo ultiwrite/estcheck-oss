@@ -1,7 +1,7 @@
 {
-  "title": "EstCheck v0.9.0 (Project ARCHĒ): Computable Scientific Evidence Dependency Infrastructure, EDX v0.3.0 Standard & EDBench v2.0",
+  "title": "EstCheck v0.10.0 (Project PRAXIS): Monotone GLS Effective Evidence, 16,178-Record Empirical Discovery, EDBench v3.0 & 3-Language EDX v0.3.0 Standard",
   "upload_type": "software",
-  "description": "Open-source scientific evidence-dependency infrastructure providing the normative EDX v0.3.0 cross-language standard (RFC 8785 JCS; 286/286 differential conformance across Python, zero-dep Node.js ESM, and zero-dep Go stdlib), guaranteed-PSD Gram-factor Kish N_eff with Manski partial-identification bounds, the equal-information EDBench v2.0 benchmark (60 isolated-author cases), preregistered empirical Directions A-D across 400 OpenAlex works, a client-side Scientific Workspace, and Ed25519 + RFC 6962 + Sectigo RFC 3161 TSA offline-verifiable ledgers.",
+  "description": "Open-source scientific evidence-dependency infrastructure providing strictly monotone GLS optimal effective evidence N_opt, orthogonal variance-tier modeling, nested Manski/Empirical-Bayes partial-identification bounds with strictly proper Winkler Interval Scoring, Value-of-Information (VOI) provenance triage, a pre-acquisition Sectigo RFC 3161 timestamped 16,178-record empirical study across 5 public registries and 12 disciplines, equal-label-space EDBench v3.0 (220 cases, zero-import stdlib scorer), hardened normative EDX v0.3.0 (286/286 conformance + 0/14 adversarial disagreements across Python, Node.js ESM, and Go stdlib), ecosystem bridges (W3C PROV-JSON, RO-Crate 1.1, ClinicalTrials.gov v2, Crossref, DataCite, Zotero CSL-JSON), a client-side Scientific Workspace with #edx= URL sharing, and Ed25519 + RFC 6962 + Sectigo RFC 3161 TSA offline-verifiable ledgers.",
   "creators": [
     {
       "name": "DWS Offshore Fund",
@@ -9,13 +9,15 @@
     }
   ],
   "license": "Apache-2.0",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "access_right": "open",
   "keywords": [
     "metascience",
     "research integrity",
     "evidence independence",
     "epistemic dependency",
+    "generalized least squares",
+    "value of information",
     "EDX",
     "EDBench",
     "partial identification",

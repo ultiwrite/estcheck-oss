@@ -29,14 +29,14 @@
   <circle cx="14" cy="14" r="1.5" fill="#141513"/>
 </svg>
           <span>EstCheck</span>
-          <span class="ec-brand-tag">v0.7.0</span>
+          <span class="ec-brand-tag">v0.10.0</span>
         </a>
         <ul class="ec-nav-links">
-          <li><a href="/axioma.html">Axioma</a></li>
-          <li><a href="/episteme.html">Episteme</a></li>
-          <li><a href="/explorer.html">Explorer</a></li>
+          <li><a href="/praxis.html">Praxis</a></li>
+          <li><a href="/workspace.html">Workspace</a></li>
+          <li><a href="/reproduce.html">Reproduce</a></li>
+          <li><a href="/arche.html">Archē</a></li>
           <li><a href="/methods.html">Methods</a></li>
-          <li><a href="/research.html">Research</a></li>
           <li><a href="/data.html">Data</a></li>
           <li><a href="/corrections.html" class="active">Corrections</a></li>
           <li><a href="/funding.html">Funding</a></li>
@@ -49,23 +49,21 @@
     </div>
     <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
       <ul>
-        <li><a href="/axioma.html">Project AXIOMA (v0.7.0)</a></li>
+        <li><a href="/praxis.html">Project PRAXIS (v0.10.0)</a></li>
+        <li><a href="/workspace.html">Scientific Workspace</a></li>
+        <li><a href="/reproduce.html">5-Min Reproduction Challenge</a></li>
+        <li><a href="/arche.html">Project ARCHĒ (v0.9.0)</a></li>
+        <li><a href="/theorema.html">Project THEOREMA (v0.8.0)</a></li>
+        <li><a href="/axioma.html">Project AXIOMA</a></li>
         <li><a href="/episteme.html">Project EPISTEME</a></li>
         <li><a href="/explorer.html">Explorer</a></li>
-        <li><a href="/investigations.html">Investigations</a></li>
-        <li><a href="/researchers.html">Researchers</a></li>
-        <li><a href="/institutions.html">Institutions</a></li>
         <li><a href="/methods.html">Methods</a></li>
         <li><a href="/research.html">Research</a></li>
         <li><a href="/data.html">Data</a></li>
         <li><a href="/corrections.html" class="active">Corrections</a></li>
         <li><a href="/funding.html">Funding</a></li>
         <li><a href="/verify.html">Verify Ledger</a></li>
-        <li><a href="/open-source.html">Open Source</a></li>
-        <li><a href="/developers.html">Developers &amp; CLI</a></li>
-        <li><a href="/protocol.html">Protocol</a></li>
-        <li><a href="/docs.html">Documentation</a></li>
-        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.7.0) →</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.10.0) →</a></li>
       </ul>
     </div>
   </header>
@@ -83,14 +81,14 @@
         </div>
 
         <div class="ec-grid-2" style="align-items:start">
-          <div>
+          <div style="min-width:0;overflow-wrap:anywhere">
             <h2 style="margin-bottom:12px">Authoritative Correction Lineage</h2>
-            <div class="al-stream" data-corr-stream>
+            <div class="al-stream" data-corr-stream style="min-width:0;overflow-wrap:anywhere;word-break:break-word">
               <div class="al-stream-card mono" style="color:var(--ink-3)">Loading /data/corrections.json…</div>
             </div>
           </div>
 
-          <div class="ec-panel">
+          <div class="ec-panel" style="min-width:0">
             <h3>Prepare a Structured Correction Submission</h3>
             <p style="font-size:13.5px;color:var(--ink-2)">Generate a machine-readable JSON correction payload to attach to a GitHub issue on <code>ultiwrite/estcheck-oss</code> or apply locally via <code>estcheck-aletheia correct</code>. No data is transmitted from this static page.</p>
             <form data-corr-form style="display:grid;gap:10px;margin-top:12px">

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "estcheck"
-version = "0.9.0"
-description = "Computable, exchangeable, independently verifiable scientific evidence dependency (Project ARCHĒ, EDX v0.3.0, EDBench v2.0, THEOREMA, AXIOMA, EPISTEME & Aletheia) and RFC 3161 TSA-stamped Ed25519 / RFC 6962 cryptographic ledger."
+version = "0.10.0"
+description = "Computable, exchangeable, independently verifiable scientific evidence dependency (Project PRAXIS, monotone GLS N_opt, VOI triage, EDX v0.3.0, EDBench v3.0, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia) and RFC 3161 TSA-stamped Ed25519 / RFC 6962 cryptographic ledger."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

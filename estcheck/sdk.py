@@ -97,6 +97,25 @@ try:
         analyze_systematic_review,
         parse_bibliography_file,
     )
+    from estcheck.aletheia.praxis.identifiability import (
+        compute_nested_partial_identification_bounds,
+        construct_observationally_equivalent_pair,
+        identifiability_classification_summary,
+    )
+    from estcheck.aletheia.praxis.models import (
+        build_hierarchical_variance_kernel,
+        compute_praxis_effective_evidence,
+        simulate_praxis_foundation_removal,
+    )
+    from estcheck.aletheia.praxis.scoring import (
+        binary_log_loss,
+        brier_score,
+        cluster_bootstrap_ci,
+        evaluate_interval_predictions,
+        selective_risk_coverage,
+        winkler_interval_score,
+    )
+    from estcheck.aletheia.praxis.voi import recommend_next_evidence
 except ImportError:  # pragma: no cover - core install without optional [aletheia] extra
     assess_evidence_independence = None  # type: ignore[assignment]
     compare_evidence_collections = None  # type: ignore[assignment]
@@ -110,6 +129,29 @@ except ImportError:  # pragma: no cover - core install without optional [alethei
     analyze_papers = None  # type: ignore[assignment]
     analyze_systematic_review = None  # type: ignore[assignment]
     parse_bibliography_file = None  # type: ignore[assignment]
+    compute_nested_partial_identification_bounds = None  # type: ignore[assignment]
+    construct_observationally_equivalent_pair = None  # type: ignore[assignment]
+    identifiability_classification_summary = None  # type: ignore[assignment]
+    build_hierarchical_variance_kernel = None  # type: ignore[assignment]
+    compute_praxis_effective_evidence = None  # type: ignore[assignment]
+    simulate_praxis_foundation_removal = None  # type: ignore[assignment]
+    binary_log_loss = None  # type: ignore[assignment]
+    brier_score = None  # type: ignore[assignment]
+    cluster_bootstrap_ci = None  # type: ignore[assignment]
+    evaluate_interval_predictions = None  # type: ignore[assignment]
+    selective_risk_coverage = None  # type: ignore[assignment]
+    winkler_interval_score = None  # type: ignore[assignment]
+    recommend_next_evidence = None  # type: ignore[assignment]
+
+from estcheck.aletheia.praxis.interop import (
+    export_csl_json,
+    export_prov_json,
+    import_clinicaltrials_studies,
+    import_crossref_works,
+    import_csl_json,
+    import_datacite_records,
+    import_prov_json,
+)
 
 
 def import_groove_matrix_csv(
@@ -217,8 +259,12 @@ __all__ = [
     "analyze_papers",
     "analyze_systematic_review",
     "assess_evidence_independence",
+    "binary_log_loss",
+    "brier_score",
+    "build_hierarchical_variance_kernel",
     "canonical_edx_payload_bytes",
     "canonicalize_rfc8785",
+    "cluster_bootstrap_ci",
     "collapse_origins_to_root_ancestors",
     "compare_evidence_collections",
     "compute_decomposed_replication_independence",
@@ -226,25 +272,41 @@ __all__ = [
     "compute_jackknife_cca",
     "compute_kish_effective_count",
     "compute_mass_conserving_origin_credit",
+    "compute_nested_partial_identification_bounds",
+    "compute_praxis_effective_evidence",
+    "construct_observationally_equivalent_pair",
     "evaluate_all_baselines",
     "evaluate_ancestry_compression",
+    "evaluate_interval_predictions",
+    "export_csl_json",
     "export_edx_bundle",
     "export_edx_v02_bundle",
     "export_edx_v03_bundle",
     "export_ledger",
+    "export_prov_json",
     "export_ro_crate_metadata",
     "format_rfc8785_number",
     "generate_edbench_corpus",
+    "identifiability_classification_summary",
+    "import_clinicaltrials_studies",
+    "import_crossref_works",
+    "import_csl_json",
+    "import_datacite_records",
     "import_edx_bundle",
     "import_groove_matrix_csv",
+    "import_prov_json",
     "load_edbench_split",
     "migrate_to_v03",
     "migrate_v01_to_v02",
     "parse_bibliography_file",
+    "recommend_next_evidence",
     "resolve_root_ancestors",
     "score_evaluator",
+    "selective_risk_coverage",
     "simulate_foundation_perturbation",
+    "simulate_praxis_foundation_removal",
     "validate_edx_bundle",
     "validate_edx_bytes",
     "verify_export",
+    "winkler_interval_score",
 ]

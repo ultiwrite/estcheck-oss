@@ -1,8 +1,8 @@
 {
   "schema_version": "estcheck.public-data-manifest.v1",
-  "release": "v0.9.0",
-  "generated_at": "2026-12-26T05:18:54Z",
-  "file_count": 32,
+  "release": "v0.10.0",
+  "generated_at": "2026-12-26T13:35:36Z",
+  "file_count": 41,
   "files": [
     {
       "filename": "ablation_results.json",
@@ -103,8 +103,8 @@
     {
       "filename": "corrections.json",
       "path": "/data/corrections.json",
-      "bytes": 7913,
-      "sha256": "d8807d99845bee0a406bbcb15cf603dffedddfcefcf2939ee48c7b3293e36813"
+      "bytes": 9791,
+      "sha256": "792035f51edb642e7f3a9b1fce20417f76b0936e4d002e2ec85948c3b7c5783c"
     },
     {
       "filename": "edbench_results.json",
@@ -117,6 +117,12 @@
       "path": "/data/edbench_v2_results.json",
       "bytes": 95133,
       "sha256": "cf54fdf822bd841da293cebcb7709a6ea151e6b4b0d4a3b8272c7ac736309345"
+    },
+    {
+      "filename": "edbench_v3_results.json",
+      "path": "/data/edbench_v3_results.json",
+      "bytes": 92681,
+      "sha256": "d3b6c2e8fff1879b4f2116bfad155988acbdb5794af8e8112998e972f4db6f58"
     },
     {
       "filename": "edx_conformance_report.json",
@@ -165,6 +171,54 @@
       "path": "/data/lead_packets.json",
       "bytes": 1265881,
       "sha256": "af9449574f0c42d68cdfdac609078a1066a8b630aaacaa702f4e15cbcb7bf52c"
+    },
+    {
+      "filename": "praxis-ledger-export.json",
+      "path": "/data/praxis-ledger-export.json",
+      "bytes": 23669,
+      "sha256": "7d785dca2de97e7c4a00e74e82b65152fe805b11f7ae3ef45b903b48789c632b"
+    },
+    {
+      "filename": "praxis-ledger-export.tsr",
+      "path": "/data/praxis-ledger-export.tsr",
+      "bytes": 6636,
+      "sha256": "31cd243356462e80b658264fd0b8b48ba6e2565cb774c10917adc9f91ddab042"
+    },
+    {
+      "filename": "praxis_case_studies.json",
+      "path": "/data/praxis_case_studies.json",
+      "bytes": 288761,
+      "sha256": "fd15356c629737c77acc03e14704259caf8f1584ca6b3c76b62a33767cf650b3"
+    },
+    {
+      "filename": "praxis_ledger_summary.json",
+      "path": "/data/praxis_ledger_summary.json",
+      "bytes": 2705,
+      "sha256": "d5c9c99c951ee37c3879ec0d7b0455d60cac6d1193b20bf529b42f62b287870a"
+    },
+    {
+      "filename": "praxis_preregistration.json",
+      "path": "/data/praxis_preregistration.json",
+      "bytes": 7492,
+      "sha256": "2d7dd4fc5c1b43e9f0ab7204cf629d352065f3d46d0708ead8d4c57df77de3d5"
+    },
+    {
+      "filename": "praxis_preregistration.tsr",
+      "path": "/data/praxis_preregistration.tsr",
+      "bytes": 6636,
+      "sha256": "794fd02d2d7df28fb30d4986e34771e52c0dda1bacb335f96d8ec345ef54b647"
+    },
+    {
+      "filename": "praxis_public_key.pem",
+      "path": "/data/praxis_public_key.pem",
+      "bytes": 113,
+      "sha256": "42a5ffeb135c5905550f7967be20821d28e47bc58345b37b2ae0c4f7f238c7dd"
+    },
+    {
+      "filename": "praxis_research.json",
+      "path": "/data/praxis_research.json",
+      "bytes": 46168,
+      "sha256": "82e3c50e745a7f63e4d8d87678a8cd99dcce714f36ff72ec0c5186fa2c8f6fc6"
     },
     {
       "filename": "researcher_profiles.json",

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+  <rect width="660" height="360" fill="#faf9f5"/>
+  <text x="24" y="28" font-size="14" font-weight="700" fill="#141513">Figure 1. Monotone GLS N_opt vs. Equal-Weight Kish Majority-Cluster Drowning</text>
+  <text x="24" y="46" font-size="11" fill="#52554e">k papers sharing Cohort A (rho=0.80) + 1 genuinely independent Trial B (S = 2 distinct origins)</text>
+  <line x1="80" y1="290" x2="600" y2="290" stroke="#141513" stroke-width="1.2"/>
+  <line x1="80" y1="70" x2="80" y2="290" stroke="#141513" stroke-width="1.2"/>
+  <line x1="80" y1="143.3" x2="600" y2="143.3" stroke="#8b8d84" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="605" y="147.3" font-size="10" fill="#52554e">S=2.0</text>
+  <polyline fill="none" stroke="#115e49" stroke-width="2.6" points="85.2,143.3 90.4,127.0 106.0,115.4 132.0,111.1 184.0,108.9 288.0,107.8 392.0,107.4 496.0,107.2 600.0,107.1"/>
+  <polyline fill="none" stroke="#b42318" stroke-width="2.6" stroke-dasharray="6 3" points="85.2,143.3 90.4,149.7 106.0,196.7 132.0,222.9 184.0,237.7 288.0,245.4 392.0,248.0 496.0,249.3 600.0,250.1"/>
+  <text x="465.0" y="97.1" font-size="11" font-weight="700" fill="#115e49">PRAXIS GLS = 2.25</text>
+  <text x="460.0" y="240.1" font-size="11" font-weight="700" fill="#b42318">ARCHE Kish = 1.27 (drown)</text>
+  <text x="300" y="330" font-size="11" fill="#141513">Cohort A Publication Count (k = 1 to 100)</text>
+  <text x="16" y="185" font-size="11" fill="#141513" transform="rotate(-90 16 185)">Effective Evidence</text>
+  <text x="48" y="294" font-size="10" fill="#52554e">1.0</text>
+  <text x="48" y="147" font-size="10" fill="#52554e">2.0</text>
+  <text x="48" y="74" font-size="10" fill="#52554e">2.5</text>
+</svg>

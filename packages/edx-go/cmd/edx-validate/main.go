@@ -94,7 +94,7 @@ var isoDateRe = regexp.MustCompile(`^(\d{4})-(\d{2})-(\d{2})$`)
 var rfc3339UtcRe = regexp.MustCompile(`^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?Z$`)
 
 func parseSemver(s string) ([3]int, bool) {
-	m := semverRe.FindStringSubmatch(strings.TrimSpace(s))
+	m := semverRe.FindStringSubmatch(s)
 	if m == nil {
 		return [3]int{}, false
 	}
@@ -105,7 +105,8 @@ func parseSemver(s string) ([3]int, bool) {
 }
 
 func isValidIdentifier(s string) bool {
-	return len(s) >= 1 && len(s) <= 512 && !identBadRe.MatchString(s)
+	n := utf8.RuneCountInString(s)
+	return n >= 1 && n <= 512 && !identBadRe.MatchString(s)
 }
 
 func isValidIsoDate(s string) bool {
@@ -460,7 +461,7 @@ func asExactInt(v any) (int64, bool) {
 		if strings.ContainsAny(s, ".eE") {
 			return 0, false
 		}
-		if i, err := x.Int64(); err == nil {
+		if i, err := x.Int64(); err == nil && i >= -9007199254740992 && i <= 9007199254740992 {
 			return i, true
 		}
 		return 0, false
@@ -583,7 +584,7 @@ func validate(raw []byte) ValidationResult {
 		mr, mrOk := parseSemver(mrStr)
 		if !mrOk {
 			fail("MISSING_REQUIRED_FIELD", "Missing or malformed min_compatible_reader")
-		} else if mr[0] > 0 || (mr[0] == 0 && mr[1] > 3) || (verOk && (mr[0] > ver[0] || (mr[0] == ver[0] && mr[1] > ver[1]) || (mr[0] == ver[0] && mr[1] == ver[1] && mr[2] > ver[2]))) {
+		} else if mr[0] > 0 || (mr[0] == 0 && mr[1] > 3) || (mr[0] == 0 && mr[1] == 3 && mr[2] > 999) || (verOk && (mr[0] > ver[0] || (mr[0] == ver[0] && mr[1] > ver[1]) || (mr[0] == ver[0] && mr[1] == ver[1] && mr[2] > ver[2]))) {
 			fail("UNSUPPORTED_VERSION", fmt.Sprintf("min_compatible_reader %q exceeds 0.3.x or bundle edx_version %q", mrStr, verStr))
 		}
 	}
@@ -666,29 +667,34 @@ func validate(raw []byte) ValidationResult {
 	}
 
 	customVocab := map[string]string{}
-	if rawVocab, ok := doc["custom_relation_vocabularies"].([]any); ok {
-		for i, item := range rawVocab {
-			cv, ok := item.(map[string]any)
-			if !ok {
-				fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("custom_relation_vocabularies[%d] must be object", i))
-				continue
+	if rawVocabVal, exists := doc["custom_relation_vocabularies"]; exists && rawVocabVal != nil {
+		rawVocab, ok := rawVocabVal.([]any)
+		if !ok {
+			fail("INVALID_CUSTOM_VOCAB", "custom_relation_vocabularies must be an array")
+		} else {
+			for i, item := range rawVocab {
+				cv, ok := item.(map[string]any)
+				if !ok {
+					fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("custom_relation_vocabularies[%d] must be object", i))
+					continue
+				}
+				rt, _ := cv["relation_type"].(string)
+				cat, _ := cv["epistemic_category"].(string)
+				uri, _ := cv["definition_uri"].(string)
+				if !customRelRe.MatchString(rt) {
+					fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("Invalid custom relation_type %q", rt))
+				}
+				if coreRelations[rt] {
+					fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("Cannot override core relation_type %q", rt))
+				}
+				if !validCategories[cat] {
+					fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("Invalid epistemic_category %q", cat))
+				}
+				if uri == "" {
+					fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("Missing definition_uri for %q", rt))
+				}
+				customVocab[rt] = cat
 			}
-			rt, _ := cv["relation_type"].(string)
-			cat, _ := cv["epistemic_category"].(string)
-			uri, _ := cv["definition_uri"].(string)
-			if !customRelRe.MatchString(rt) {
-				fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("Invalid custom relation_type %q", rt))
-			}
-			if coreRelations[rt] {
-				fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("Cannot override core relation_type %q", rt))
-			}
-			if !validCategories[cat] {
-				fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("Invalid epistemic_category %q", cat))
-			}
-			if uri == "" {
-				fail("INVALID_CUSTOM_VOCAB", fmt.Sprintf("Missing definition_uri for %q", rt))
-			}
-			customVocab[rt] = cat
 		}
 	}
 	res.CustomVocabCount = len(customVocab)
@@ -716,10 +722,16 @@ func validate(raw []byte) ValidationResult {
 				fail("INVALID_TEMPORAL_RANGE", fmt.Sprintf("evidence_items[%d].pub_date invalid ISO date", i))
 			}
 		}
+		if py, exists := m["pub_year"]; exists && py != nil {
+			if _, ok := asExactInt(py); !ok {
+				fail("INVALID_TEMPORAL_RANGE", fmt.Sprintf("evidence_items[%d].pub_year must be exact safe integer", i))
+			}
+		}
 	}
 	res.EvidenceCount = len(evIds)
 
 	fnIds := map[string]bool{}
+	pfidPairs := make([][2]string, 0)
 	for i, item := range rawFn {
 		m, ok := item.(map[string]any)
 		fid, has := "", false
@@ -737,6 +749,9 @@ func validate(raw []byte) ValidationResult {
 			fail("DUPLICATE_ID", "Duplicate foundation_id: "+fid)
 		}
 		fnIds[fid] = true
+		if pf, ok := m["parent_foundation_id"].(string); ok && pf != "" {
+			pfidPairs = append(pfidPairs, [2]string{fid, pf})
+		}
 	}
 	res.FoundationCount = len(fnIds)
 
@@ -881,7 +896,13 @@ func validate(raw []byte) ValidationResult {
 		}
 	}
 
-	// Foundation ancestry DAG validation
+	// Foundation ancestry DAG validation (ancestry_edges[] + foundations[].parent_foundation_id)
+	pairs := make([][2]string, 0, len(pfidPairs))
+	for _, pp := range pfidPairs {
+		if fnIds[pp[0]] && fnIds[pp[1]] {
+			pairs = append(pairs, pp)
+		}
+	}
 	if rawAnc, exists := doc["ancestry_edges"]; exists && rawAnc != nil {
 		ancArr, ok := rawAnc.([]any)
 		if !ok {
@@ -889,7 +910,6 @@ func validate(raw []byte) ValidationResult {
 		} else {
 			res.AncestryEdgeCount = len(ancArr)
 			edgeIds := map[string]bool{}
-			pairs := make([][2]string, 0, len(ancArr))
 			for i, item := range ancArr {
 				ae, ok := item.(map[string]any)
 				if !ok {
@@ -931,39 +951,52 @@ func validate(raw []byte) ValidationResult {
 					pairs = append(pairs, [2]string{cid, pid})
 				}
 			}
-			if len(pairs) > 0 && detectAncestryCycle(pairs) {
-				fail("CYCLIC_ANCESTRY", "Directed cycle detected in foundation ancestry_edges DAG")
-			}
 		}
 	}
+	if len(pairs) > 0 && detectAncestryCycle(pairs) {
+		fail("CYCLIC_ANCESTRY", "Directed cycle detected in foundation ancestry DAG")
+	}
 
-	// Conflicts validation
-	if rawConf, ok := doc["conflicts"].([]any); ok {
-		res.ConflictCount = len(rawConf)
-		for i, item := range rawConf {
-			c, ok := item.(map[string]any)
-			if !ok {
-				fail("INVALID_CONFLICT", fmt.Sprintf("conflicts[%d] must be object", i))
-				continue
-			}
-			rids, ok := c["relation_ids"].([]any)
-			if !ok || len(rids) < 2 {
-				fail("INVALID_CONFLICT", fmt.Sprintf("conflicts[%d].relation_ids must have >= 2 entries", i))
-			} else {
-				for _, r := range rids {
-					rs, _ := r.(string)
-					if !relIds[rs] {
-						fail("DANGLING_REFERENCE", fmt.Sprintf("conflicts[%d] unknown relation_id %q", i, rs))
+	// Conflicts validation (strict array check + >= 2 distinct relation_ids!)
+	if rawConfVal, exists := doc["conflicts"]; exists && rawConfVal != nil {
+		rawConf, ok := rawConfVal.([]any)
+		if !ok {
+			fail("INVALID_CONFLICT", "conflicts must be an array")
+		} else {
+			res.ConflictCount = len(rawConf)
+			for i, item := range rawConf {
+				c, ok := item.(map[string]any)
+				if !ok {
+					fail("INVALID_CONFLICT", fmt.Sprintf("conflicts[%d] must be object", i))
+					continue
+				}
+				rids, ok := c["relation_ids"].([]any)
+				uniqRids := map[string]bool{}
+				if ok {
+					for _, r := range rids {
+						if rs, isS := r.(string); isS {
+							uniqRids[rs] = true
+						}
 					}
 				}
-			}
-			ct, _ := c["conflict_type"].(string)
-			rs, _ := c["resolution_state"].(string)
-			if !validConflictTypes[ct] {
-				fail("INVALID_CONFLICT", fmt.Sprintf("conflicts[%d].conflict_type invalid", i))
-			}
-			if !validResStates[rs] {
-				fail("INVALID_CONFLICT", fmt.Sprintf("conflicts[%d].resolution_state invalid", i))
+				if !ok || len(rids) < 2 || len(uniqRids) < 2 {
+					fail("INVALID_CONFLICT", fmt.Sprintf("conflicts[%d].relation_ids must have >= 2 distinct entries", i))
+				} else {
+					for _, r := range rids {
+						rs, _ := r.(string)
+						if !relIds[rs] {
+							fail("DANGLING_REFERENCE", fmt.Sprintf("conflicts[%d] unknown relation_id %q", i, rs))
+						}
+					}
+				}
+				ct, _ := c["conflict_type"].(string)
+				rs, _ := c["resolution_state"].(string)
+				if !validConflictTypes[ct] {
+					fail("INVALID_CONFLICT", fmt.Sprintf("conflicts[%d].conflict_type invalid", i))
+				}
+				if !validResStates[rs] {
+					fail("INVALID_CONFLICT", fmt.Sprintf("conflicts[%d].resolution_state invalid", i))
+				}
 			}
 		}
 	}

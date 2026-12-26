@@ -25,13 +25,13 @@
             <circle cx="14" cy="14" r="1.5" fill="#141513"/>
           </svg>
           <span>EstCheck</span>
-          <span class="ec-brand-tag">v0.9.0</span>
+          <span class="ec-brand-tag">v0.10.0</span>
         </a>
         <ul class="ec-nav-links">
-          <li><a href="/arche.html">Archē</a></li>
+          <li><a href="/praxis.html">Praxis</a></li>
           <li><a href="/workspace.html" class="active">Workspace</a></li>
-          <li><a href="/theorema.html">Theorema</a></li>
-          <li><a href="/axioma.html">Axioma</a></li>
+          <li><a href="/reproduce.html">Reproduce</a></li>
+          <li><a href="/arche.html">Archē</a></li>
           <li><a href="/methods.html">Methods</a></li>
           <li><a href="/data.html">Data</a></li>
           <li><a href="/corrections.html">Corrections</a></li>
@@ -45,14 +45,14 @@
     </div>
     <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
       <ul>
-        <li><a href="/arche.html">Project ARCHĒ (v0.9.0)</a></li>
+        <li><a href="/praxis.html">Project PRAXIS (v0.10.0)</a></li>
         <li><a href="/workspace.html" class="active">Scientific Workspace</a></li>
+        <li><a href="/reproduce.html">5-Min Reproduction Challenge</a></li>
+        <li><a href="/arche.html">Project ARCHĒ (v0.9.0)</a></li>
         <li><a href="/theorema.html">Project THEOREMA (v0.8.0)</a></li>
         <li><a href="/axioma.html">Project AXIOMA</a></li>
         <li><a href="/episteme.html">Project EPISTEME</a></li>
-        <li><a href="/explorer.html">Network Explorer</a></li>
         <li><a href="/methods.html">Methods</a></li>
-        <li><a href="/research.html">Research</a></li>
         <li><a href="/data.html">Data</a></li>
         <li><a href="/corrections.html">Corrections</a></li>
         <li><a href="/funding.html">Funding</a></li>
@@ -72,17 +72,25 @@
           <span class="ec-crosshair br" aria-hidden="true">+</span>
           <div class="ec-hero-grid">
             <div class="ec-hero-copy">
-              <div class="eyebrow"><span class="eyebrow-dot"></span>Client-Side Scientific Instrument · Zero Server Compute · EDX v0.3.0</div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>60-Second Scientific Instrument · Zero Server Compute · EDX v0.3.0</div>
               <h1>Evidence Dependency Workspace</h1>
             </div>
             <div class="ec-hero-side">
-              <p class="lead">Inspect live DOIs, ingest BibTeX/RIS/GROOVE matrices or EDX v0.1–v0.3 graphs, explore interactive evidence-dependency topology, vary missingness assumptions (MNAR &delta;), slice strictly as of ISO dates, perturb foundations, and export reproducible analytical receipts — 100% locally in your browser.</p>
+              <p class="lead">Inspect real ClinicalTrials/Europe PMC/Crossref case studies in 1 click, compute monotone GLS <code>N_opt</code> vs equal-weight Kish drowning loss and zero-parameter <code>S</code>, rank the next highest-VOI provenance check, slice as of exact ISO dates, and share privacy-preserving <code>#edx=</code> links — 100% locally in your browser.</p>
               <div class="ec-hero-actions">
-                <button type="button" class="ec-btn ec-btn-primary" data-ws-export-btn>Export EDX v0.3.0 JSON ↓</button>
-                <button type="button" class="ec-btn ec-btn-secondary" data-ws-receipt-btn>Export Analytical Receipt ↓</button>
-                <button type="button" class="ec-btn ec-btn-secondary" data-ws-migrate-btn>Migrate → EDX v0.3.0</button>
+                <button type="button" class="ec-btn ec-btn-primary" data-ws-export-btn>Export EDX v0.3.0 ↓</button>
+                <button type="button" class="ec-btn ec-btn-secondary" data-ws-receipt-btn>Export Receipt ↓</button>
+                <button type="button" class="ec-btn ec-btn-secondary" data-ws-share-btn>Share #edx= Link</button>
+                <button type="button" class="ec-btn ec-btn-secondary" data-ws-migrate-btn>Migrate → v0.3.0</button>
               </div>
+              <div data-ws-share-status class="mono" style="margin-top:6px;font-size:11.5px;color:var(--accent)"></div>
             </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <span class="mono" style="font-size:11.5px;color:var(--ink-3);align-self:center">1-Click Real PRAXIS Case Studies:</span>
+            <button type="button" class="ec-btn ec-btn-secondary" style="padding:5px 10px;font-size:12px" data-ws-case-study="0">1. Cardiometabolic Trials (N=101 → S=10)</button>
+            <button type="button" class="ec-btn ec-btn-secondary" style="padding:5px 10px;font-size:12px" data-ws-case-study="1">2. Cohort Reuse &amp; VOI Triage (N=41, 6 Unresolved)</button>
+            <button type="button" class="ec-btn ec-btn-secondary" style="padding:5px 10px;font-size:12px" data-ws-case-study="2">3. NEJM Retraction Cascade (25/25 Post-12m)</button>
           </div>
           <div class="ec-obs-kpi-strip" data-ws-kpis aria-label="Workspace analytical summary"></div>
           <div data-ws-missing-banner style="margin-top:10px"></div>
@@ -100,14 +108,17 @@
             <h3>Curated &amp; Live EDX Bundles</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
               <select data-ws-preset-select aria-label="Select EDX dataset" style="flex:1;min-width:0;max-width:100%;padding:7px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);font-family:var(--font-mono);font-size:12px">
-                <option value="demo_v03">Multi-State ARCHĒ Demo (EDX v0.3.0 + Ancestry + Withdrawals)</option>
+                <option value="demo_v03">Multi-State PRAXIS Demo (EDX v0.3.0 + Ancestry + Withdrawals)</option>
+                <option value="praxis_case_0">PRAXIS Case 1: Cardiometabolic Phase 3 Trials (ClinicalTrials.gov v2)</option>
+                <option value="praxis_case_1">PRAXIS Case 2: Shared-Cohort Reuse &amp; VOI (Europe PMC)</option>
+                <option value="praxis_case_2">PRAXIS Case 3: Crossref-Dated Retraction Cascade (NEJM 2020)</option>
                 <option value="surgisphere_demo">Integrity Chronology: Surgisphere Pre/Post-Retraction (2020-05 vs 2020-06)</option>
                 <option value="/data/campaign_v_ancestry.edx.json">Live Campaign V1 AI Ancestry (222 arXiv, EDX v0.2.0)</option>
                 <option value="/data/campaign_o_ai_eval.edx.json">Live Campaign O AI Evals (324 arXiv, EDX v0.1.0)</option>
               </select>
               <button type="button" class="ec-btn ec-btn-secondary" data-ws-load-preset>Load</button>
             </div>
-            <p style="margin-top:8px;font-size:12.5px">Try loading <strong>Surgisphere</strong> and sliding the ISO cutoff across <code>2020-06-04</code>, or load Campaign O (<code>v0.1.0</code>) and click <strong>Migrate &rarr; EDX v0.3.0</strong>.</p>
+            <p style="margin-top:8px;font-size:12.5px">Load <strong>Case Study 1</strong> to observe Kish erasing <code>9.7</code> independent trials vs monotone GLS, or <strong>Surgisphere</strong> and slide <code>as_of_date</code> across <code>2020-06-04</code>.</p>
           </div>
 
           <div class="ec-rule-item" style="min-width:0">
@@ -168,9 +179,29 @@
       </div>
     </section>
 
-    <!-- Foundation Perturbation & Epistemic Relation Table -->
+    <!-- Value of Information (VOI) Triage + Foundation Perturbation & Epistemic Relation Table -->
     <section class="ec-section">
       <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:14px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Value of Information (VOI) Provenance Triage · Optimal Uncertainty Reduction</div>
+            <h2 style="margin-top:6px">Next Most Valuable Evidence Check</h2>
+          </div>
+        </div>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto;margin-bottom:28px">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Target Study / Relation</th>
+                <th>Manski Width Reduction</th>
+                <th>Provenance Audit Rationale</th>
+              </tr>
+            </thead>
+            <tbody data-ws-voi-tbody></tbody>
+          </table>
+        </div>
+
         <div class="ec-section-header" style="margin-bottom:14px">
           <div>
             <div class="eyebrow"><span class="eyebrow-dot"></span>Counterfactual Perturbation · Monotone Remaining Support · Structural Fragility &ne; Falsity</div>

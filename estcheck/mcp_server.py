@@ -219,6 +219,31 @@ def ancestry_resolve_payload(origin_ids: list[str]) -> dict:
     }
 
 
+def praxis_assess_payload(edx_json: str) -> dict:
+    """Run Project PRAXIS monotone GLS N_opt, Kish drowning gap, nested Manski/EB bounds, and simple baseline S."""
+    from estcheck.aletheia.edx import import_edx_bundle
+    from estcheck.aletheia.praxis.identifiability import compute_nested_partial_identification_bounds
+    from estcheck.aletheia.praxis.models import compute_praxis_effective_evidence
+
+    doc = json.loads(edx_json)
+    graph = import_edx_bundle(doc)
+    return {
+        "schema_version": "estcheck.praxis.mcp-assess.v1",
+        "effective_evidence": compute_praxis_effective_evidence(graph),
+        "partial_identification_bounds": compute_nested_partial_identification_bounds(graph),
+    }
+
+
+def recommend_next_evidence_payload(edx_json: str, top_k: int = 5) -> dict:
+    """Rank unresolved studies and uncertain INFERRED edges by Value of Information (Manski width reduction)."""
+    from estcheck.aletheia.edx import import_edx_bundle
+    from estcheck.aletheia.praxis.voi import recommend_next_evidence
+
+    doc = json.loads(edx_json)
+    graph = import_edx_bundle(doc)
+    return recommend_next_evidence(graph, top_k=max(1, min(int(top_k), 25)))
+
+
 def _server():
     try:
         from mcp.server.fastmcp import FastMCP
@@ -345,6 +370,16 @@ def build_server():
     def estcheck_ancestry_resolve(origin_ids: list[str]) -> str:
         """Transitively resolve AI benchmark or biomedical sub-cohort identifiers onto documented root ancestors."""
         return json.dumps(ancestry_resolve_payload(origin_ids), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_praxis_assess(edx_json: str) -> str:
+        """Compute PRAXIS monotone GLS effective evidence N_opt, Kish drowning gap, nested Manski/Empirical-Bayes partial-identification bounds, and zero-parameter distinct-origin count S."""
+        return json.dumps(praxis_assess_payload(edx_json), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_recommend_next_evidence(edx_json: str, top_k: int = 5) -> str:
+        """Value of Information (VOI) triage: rank unresolved studies and uncertain INFERRED relations by guaranteed Manski bound width reduction and fragility leverage."""
+        return json.dumps(recommend_next_evidence_payload(edx_json, top_k=top_k), ensure_ascii=False)
 
     return _register_receipt_tool(server)
 

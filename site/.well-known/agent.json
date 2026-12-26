@@ -1,14 +1,14 @@
 {
   "schema": "estcheck.agent-card.v2",
-  "name": "EstCheck — Project ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia",
-  "version": "0.9.0",
+  "name": "EstCheck — Project PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia",
+  "version": "0.10.0",
   "license": "Apache-2.0",
   "copyright": "DWS Offshore Fund",
-  "description": "Computable, exchangeable, independently verifiable scientific evidence dependency infrastructure: normative EDX v0.3.0 (286/286 3-language conformance across Python, Node.js ESM, Go stdlib; RFC 8785 JCS), equal-information EDBench v2.0 (60 isolated-author cases), Manski partial-identification bounds, and RFC 3161 TSA-stamped Ed25519 cryptographic ledgers.",
+  "description": "Computable, exchangeable, independently verifiable scientific evidence dependency infrastructure: monotone GLS effective evidence N_opt, Value-of-Information (VOI) provenance triage, pre-acquisition RFC 3161 timestamped 16,178-record empirical program across 5 registries and 12 disciplines, equal-label-space EDBench v3.0 (220 cases, zero-import scorer), normative EDX v0.3.0 (286/286 conformance + 0/14 adversarial 3-language parity across Python, Node 22 ESM, Go 1.24 stdlib), and RFC 3161 TSA-stamped Ed25519 cryptographic ledgers.",
   "homepage": "https://estcheck.com",
   "repository": "https://github.com/ultiwrite/estcheck-oss",
-  "recommended_install": "pip install --require-hashes -r https://estcheck.com/releases/v0.9.0/requirements-estcheck-0.9.0.txt",
-  "pep503_simple_index": "https://estcheck.com/releases/simple/",
+  "recommended_install": "pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.10.0/requirements-estcheck-0.10.0.txt",
+  "pep503_simple_index": "https://estcheck.com/releases/simple/estcheck/",
   "epistemic_contract": {
     "is_universal_truth_score": false,
     "is_misconduct_determination": false,
@@ -17,9 +17,17 @@
     "action_authorised": false,
     "offline_verification_supported": true
   },
+  "verification_status": {
+    "independently_reproduced_by_third_parties": 0,
+    "externally_adopted_institutions": 0,
+    "published_peer_reviewed_papers": 0,
+    "external_grants_awarded": 0
+  },
   "surfaces": {
-    "arche": "https://estcheck.com/arche",
+    "praxis": "https://estcheck.com/praxis",
     "workspace": "https://estcheck.com/workspace",
+    "reproduce": "https://estcheck.com/reproduce",
+    "arche": "https://estcheck.com/arche",
     "theorema": "https://estcheck.com/theorema",
     "axioma": "https://estcheck.com/axioma",
     "episteme": "https://estcheck.com/episteme",
@@ -29,6 +37,13 @@
     "edx_schema_v0_3": "https://estcheck.com/schemas/edx/v0.3.schema.json",
     "edx_schema_v0_2": "https://estcheck.com/schemas/edx/v0.2.schema.json",
     "edx_schema_v0_1": "https://estcheck.com/schemas/edx/v0.1.schema.json",
+    "praxis_preregistration": "https://estcheck.com/data/praxis_preregistration.json",
+    "praxis_preregistration_tsa": "https://estcheck.com/data/praxis_preregistration.tsr",
+    "praxis_research_json": "https://estcheck.com/data/praxis_research.json",
+    "praxis_case_studies_json": "https://estcheck.com/data/praxis_case_studies.json",
+    "edbench_v3_results": "https://estcheck.com/data/edbench_v3_results.json",
+    "praxis_ledger_export": "https://estcheck.com/data/praxis-ledger-export.json",
+    "praxis_ledger_tsa": "https://estcheck.com/data/praxis-ledger-export.tsr",
     "edx_v03_conformance": "https://estcheck.com/data/edx_v03_conformance_report.json",
     "edbench_v2_results": "https://estcheck.com/data/edbench_v2_results.json",
     "arche_research_json": "https://estcheck.com/data/arche_research.json",
@@ -54,6 +69,9 @@
     "estcheck_edx_validate",
     "estcheck_edx_migrate",
     "estcheck_edx_assess",
-    "estcheck_ancestry_resolve"
-  ]
+    "estcheck_ancestry_resolve",
+    "estcheck_praxis_assess",
+    "estcheck_recommend_next_evidence"
+  ],
+  "total_mcp_tools": 21
 }

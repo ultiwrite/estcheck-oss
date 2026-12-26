@@ -1,0 +1,1507 @@
+{
+  "schema_version": "estcheck.praxis.empirical-results.v1",
+  "assignment_id": "ESTCHECK-PRAXIS-I",
+  "executed_at_utc": "2026-12-26T12:09:07Z",
+  "elapsed_seconds": 6.17,
+  "preregistration": {
+    "protocol_file": "site/data/praxis_preregistration.json",
+    "protocol_sha256": "2d7dd4fc5c1b43e9f0ab7204cf629d352065f3d46d0708ead8d4c57df77de3d5",
+    "tsa_token_file": "site/data/praxis_preregistration.tsr",
+    "tsa_timestamp_utc": "2026-12-26T11:40:49Z",
+    "corpus_acquisition_started_utc": "2026-12-26T11:46:35Z",
+    "pre_acquisition_chronology_verified": true
+  },
+  "corpus_summary": {
+    "stratified_12disc_works": 10752,
+    "clinicaltrials_nct_studies": 341,
+    "clinicaltrials_linked_pmids": 964,
+    "crossref_dated_notices": 156,
+    "enriched_retracted_targets": 79,
+    "retraction_cascade_citing_works": 3829,
+    "datacite_dataset_dois": 554,
+    "total_scholarly_records": 16178,
+    "disciplines_count": 12,
+    "eras_count": 3,
+    "sources_count": 5,
+    "future_dated_records_found": 0,
+    "external_spend_usd": 0.0,
+    "permutation_resamples_B": 2000
+  },
+  "confirmatory_hypotheses": [
+    {
+      "id": "H_P1",
+      "direction": "A_consensus_fragility",
+      "statement": "ClinicalTrials.gov v2 multi-publication trials inflate distinct trial count by median >= 2.0x and top-1 trial removal causes >= 20% monotone GLS support loss",
+      "n_units": 143,
+      "min_achievable_p": 0.0005,
+      "statistic": "median_pubs_per_multi_nct=3.00 (mean=5.66, n=143), mean_top1_gls_loss=28.71% (K=44)",
+      "p_value": 0.0004997501249375312,
+      "p_display": "<= 4.998e-04 (1/2001 permutation floor)",
+      "bh_q_value": 0.0005711429999286071,
+      "bh_q_display": "5.711e-04",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_P2",
+      "direction": "B_dataset_reuse",
+      "statement": "Explicit dataset/cohort/accession observability differs across 12 disciplines AND increases monotonically across eras (2010-2015 -> 2021-2026)",
+      "n_units": 10752,
+      "min_achievable_p": 0.0005,
+      "statistic": "chi2_12disc=866.2576, era_rates=[0.0975, 0.1138, 0.1432], delta_2021_vs_2010=+0.0457",
+      "p_value": 0.0004997501249375312,
+      "p_display": "<= 4.998e-04 (1/2001 permutation floor)",
+      "bh_q_value": 0.0005711429999286071,
+      "bh_q_display": "5.711e-04",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_P3",
+      "direction": "C_evidence_cascades",
+      "statement": "Secondary synthesis share concentrates in high-reuse cells AND derivative adjustment yields median N/GLS >= 1.50",
+      "n_units": 35,
+      "min_achievable_p": 0.0005,
+      "statistic": "synth_high=0.3873 vs synth_low=0.2293 (diff=+0.1580, p_synth=0.003998); median_N/GLS=1.345 (p_infl=0.1759)",
+      "p_value": 0.175912043978011,
+      "p_display": "0.1759",
+      "bh_q_value": 0.175912043978011,
+      "bh_q_display": "0.1759",
+      "verdict": "INCONCLUSIVE_UNDERPOWERED"
+    },
+    {
+      "id": "H_P4",
+      "direction": "D_temporal_robustness",
+      "statement": "Retrospective retraction flags contaminate >= 15% of pre-cutoff works whose official Crossref notice was disclosed after historical cutoffs",
+      "n_units": 164,
+      "min_achievable_p": 1e-06,
+      "statistic": "contaminated=127/164 (77.44%)",
+      "p_value": 4.71984132934526e-71,
+      "p_display": "4.720e-71",
+      "bh_q_value": 1.887936531738104e-70,
+      "bh_q_display": "1.888e-70",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_P5",
+      "direction": "E_retraction_propagation",
+      "statement": ">= 20% of citations to retracted papers occur >= 12 months post-notice AND < 30% of post-notice citing abstracts explicitly acknowledge retraction/dispute",
+      "n_units": 3899,
+      "min_achievable_p": 1e-06,
+      "statistic": "post_12m=1941/3899 (49.78%); critical_ack=57/2891 (1.97%)",
+      "p_value": 0.0,
+      "p_display": "< 1e-300 (float underflow)",
+      "bh_q_value": 0.0,
+      "bh_q_display": "< 1e-300 (float underflow)",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_P6",
+      "direction": "F_missing_provenance_winkler",
+      "statement": "Under 3x hub-MNAR (m=0.4, 0.6) on real ClinicalTrials.gov graph, GLS Manski achieves lower Winkler S_0.05 than BOTH naive point and EB-MCAR",
+      "n_units": 600,
+      "min_achievable_p": 0.0005,
+      "statistic": "mean_winkler_improvement_vs_naive=+1101.84, vs_eb_mcar=+95.89",
+      "p_value": 0.0004997501249375312,
+      "p_display": "<= 4.998e-04 (1/2001 permutation floor)",
+      "bh_q_value": 0.0005711429999286071,
+      "bh_q_display": "5.711e-04",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_P7",
+      "direction": "G_value_of_information",
+      "statement": "VOI-guided provenance acquisition achieves lower top-1 hub fragility estimation error than random inspection at 20% budget",
+      "n_units": 100,
+      "min_achievable_p": 0.0005,
+      "statistic": "mean_err_voi=0.2410 vs mean_err_random=0.2727 (improvement=+0.0317)",
+      "p_value": 0.0004997501249375312,
+      "p_display": "<= 4.998e-04 (1/2001 permutation floor)",
+      "bh_q_value": 0.0005711429999286071,
+      "bh_q_display": "5.711e-04",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_P8",
+      "direction": "A_simplicity_vs_gls_control",
+      "statement": "On real imbalanced therapeutic trial clusters, zero-parameter distinct trial count S closely matches GLS N_opt (median |S-GLS| <= 0.50) while Kish drowns independent trials (median GLS-Kish >= 0.50)",
+      "n_units": 44,
+      "min_achievable_p": 0.0005,
+      "statistic": "median_|S-GLS|=0.2000, median_kish_drowning_loss=1.7455 (K=44)",
+      "p_value": 0.0004997501249375312,
+      "p_display": "<= 4.998e-04 (1/2001 permutation floor)",
+      "bh_q_value": 0.0005711429999286071,
+      "bh_q_display": "5.711e-04",
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "verdict_counts": {
+    "SUPPORTED": 7,
+    "INCONCLUSIVE_UNDERPOWERED": 1
+  },
+  "direction_a_consensus_fragility": {
+    "total_trials_with_results_or_derived_pubs": 341,
+    "multi_pub_trials_count": 143,
+    "median_pubs_per_multi_pub_trial": 3.0,
+    "mean_pubs_per_multi_pub_trial": 5.657,
+    "max_pubs_single_trial": 118,
+    "therapeutic_clusters": {
+      "alzheimers_neurology": {
+        "n_trials_S": 30,
+        "n_papers_N": 59,
+        "inflation_N_over_S": 1.967,
+        "gls_optimal_n_eff": 30.6694,
+        "kish_equal_weight_n_eff": 17.3718,
+        "kish_drowning_loss": 13.2977,
+        "top_1_trial": "trial:NCT03367403",
+        "top_1_linked_papers": 9,
+        "top_1_paper_collapse_fraction": 0.1356,
+        "top_1_gls_loss_fraction": 0.043,
+        "monotone_gls_preserved": true
+      },
+      "anticoagulation_afib": {
+        "n_trials_S": 45,
+        "n_papers_N": 150,
+        "inflation_N_over_S": 3.333,
+        "gls_optimal_n_eff": 48.9795,
+        "kish_equal_weight_n_eff": 7.1723,
+        "kish_drowning_loss": 41.8072,
+        "top_1_trial": "trial:NCT00412984",
+        "top_1_linked_papers": 60,
+        "top_1_paper_collapse_fraction": 0.3933,
+        "top_1_gls_loss_fraction": 0.0398,
+        "monotone_gls_preserved": true
+      },
+      "breast_lung_oncology": {
+        "n_trials_S": 37,
+        "n_papers_N": 53,
+        "inflation_N_over_S": 1.432,
+        "gls_optimal_n_eff": 37.491,
+        "kish_equal_weight_n_eff": 28.4724,
+        "kish_drowning_loss": 9.0185,
+        "top_1_trial": "trial:NCT02614794",
+        "top_1_linked_papers": 6,
+        "top_1_paper_collapse_fraction": 0.0943,
+        "top_1_gls_loss_fraction": 0.0097,
+        "monotone_gls_preserved": true
+      },
+      "glp1_sglt2_cardiometabolic": {
+        "n_trials_S": 45,
+        "n_papers_N": 160,
+        "inflation_N_over_S": 3.556,
+        "gls_optimal_n_eff": 51.0976,
+        "kish_equal_weight_n_eff": 9.9245,
+        "kish_drowning_loss": 41.1731,
+        "top_1_trial": "trial:NCT01794143",
+        "top_1_linked_papers": 53,
+        "top_1_paper_collapse_fraction": 0.325,
+        "top_1_gls_loss_fraction": 0.0528,
+        "monotone_gls_preserved": true
+      },
+      "heart_failure_cardiology": {
+        "n_trials_S": 45,
+        "n_papers_N": 217,
+        "inflation_N_over_S": 4.822,
+        "gls_optimal_n_eff": 47.5422,
+        "kish_equal_weight_n_eff": 4.0867,
+        "kish_drowning_loss": 43.4555,
+        "top_1_trial": "trial:NCT00000620",
+        "top_1_linked_papers": 118,
+        "top_1_paper_collapse_fraction": 0.5438,
+        "top_1_gls_loss_fraction": 0.0262,
+        "monotone_gls_preserved": true
+      },
+      "lipid_statin_pcsk9": {
+        "n_trials_S": 35,
+        "n_papers_N": 85,
+        "inflation_N_over_S": 2.429,
+        "gls_optimal_n_eff": 35.7998,
+        "kish_equal_weight_n_eff": 11.6112,
+        "kish_drowning_loss": 24.1886,
+        "top_1_trial": "trial:NCT01492361",
+        "top_1_linked_papers": 20,
+        "top_1_paper_collapse_fraction": 0.2353,
+        "top_1_gls_loss_fraction": 0.0345,
+        "monotone_gls_preserved": true
+      },
+      "rheumatology_immunology": {
+        "n_trials_S": 45,
+        "n_papers_N": 145,
+        "inflation_N_over_S": 3.222,
+        "gls_optimal_n_eff": 52.3409,
+        "kish_equal_weight_n_eff": 23.8584,
+        "kish_drowning_loss": 28.4825,
+        "top_1_trial": "trial:NCT03607422",
+        "top_1_linked_papers": 16,
+        "top_1_paper_collapse_fraction": 0.0828,
+        "top_1_gls_loss_fraction": 0.0799,
+        "monotone_gls_preserved": true
+      },
+      "vaccines_infectious": {
+        "n_trials_S": 38,
+        "n_papers_N": 74,
+        "inflation_N_over_S": 1.947,
+        "gls_optimal_n_eff": 40.0671,
+        "kish_equal_weight_n_eff": 24.2301,
+        "kish_drowning_loss": 15.837,
+        "top_1_trial": "trial:NCT00839254",
+        "top_1_linked_papers": 8,
+        "top_1_paper_collapse_fraction": 0.1081,
+        "top_1_gls_loss_fraction": 0.0303,
+        "monotone_gls_preserved": true
+      }
+    },
+    "imbalanced_subclusters_count": 44,
+    "imbalanced_subclusters_summary": {
+      "mean_top1_gls_loss_frac": 0.2871,
+      "median_abs_diff_S_vs_GLS": 0.2,
+      "median_kish_drowning_loss": 1.7455
+    }
+  },
+  "direction_b_dataset_reuse": {
+    "by_discipline": {
+      "cardiology": {
+        "label": "Cardiology",
+        "n_works": 960,
+        "n_with_explicit_foundation": 255,
+        "foundation_observability_rate": 0.2656,
+        "synthesis_share": 0.3146,
+        "top_foundations": [
+          {
+            "foundation_id": "dataset:gbd",
+            "papers": 9
+          },
+          {
+            "foundation_id": "cohort:uk_biobank",
+            "papers": 9
+          },
+          {
+            "foundation_id": "cohort:framingham",
+            "papers": 6
+          },
+          {
+            "foundation_id": "trial:NCT01035255",
+            "papers": 3
+          },
+          {
+            "foundation_id": "cohort:nhanes",
+            "papers": 3
+          }
+        ]
+      },
+      "computer_science_ai": {
+        "label": "Computer Science & AI",
+        "n_works": 593,
+        "n_with_explicit_foundation": 9,
+        "foundation_observability_rate": 0.0152,
+        "synthesis_share": 0.0304,
+        "top_foundations": [
+          {
+            "foundation_id": "benchmark:imagenet",
+            "papers": 3
+          },
+          {
+            "foundation_id": "dataset:cmip6",
+            "papers": 3
+          },
+          {
+            "foundation_id": "dataset:tcga",
+            "papers": 1
+          },
+          {
+            "foundation_id": "dataset:landsat",
+            "papers": 1
+          },
+          {
+            "foundation_id": "cohort:mimic",
+            "papers": 1
+          }
+        ]
+      },
+      "economics_econometrics": {
+        "label": "Economics & Econometrics",
+        "n_works": 960,
+        "n_with_explicit_foundation": 29,
+        "foundation_observability_rate": 0.0302,
+        "synthesis_share": 0.0344,
+        "top_foundations": [
+          {
+            "foundation_id": "dataset:landsat",
+            "papers": 8
+          },
+          {
+            "foundation_id": "dataset:tcga",
+            "papers": 5
+          },
+          {
+            "foundation_id": "dataset:gbd",
+            "papers": 3
+          },
+          {
+            "foundation_id": "cohort:uk_biobank",
+            "papers": 2
+          },
+          {
+            "foundation_id": "cohort:mimic",
+            "papers": 2
+          }
+        ]
+      },
+      "endocrinology_metabolism": {
+        "label": "Endocrinology & Metabolism",
+        "n_works": 934,
+        "n_with_explicit_foundation": 161,
+        "foundation_observability_rate": 0.1724,
+        "synthesis_share": 0.5193,
+        "top_foundations": [
+          {
+            "foundation_id": "cohort:nhanes",
+            "papers": 18
+          },
+          {
+            "foundation_id": "dataset:gbd",
+            "papers": 8
+          },
+          {
+            "foundation_id": "trial:NCT00000620",
+            "papers": 5
+          },
+          {
+            "foundation_id": "cohort:nurses_health",
+            "papers": 4
+          },
+          {
+            "foundation_id": "trial:NCT00017953",
+            "papers": 3
+          }
+        ]
+      },
+      "environmental_climate_health": {
+        "label": "Environmental & Climate Science",
+        "n_works": 944,
+        "n_with_explicit_foundation": 64,
+        "foundation_observability_rate": 0.0678,
+        "synthesis_share": 0.4492,
+        "top_foundations": [
+          {
+            "foundation_id": "dataset:gbd",
+            "papers": 33
+          },
+          {
+            "foundation_id": "cohort:uk_biobank",
+            "papers": 14
+          },
+          {
+            "foundation_id": "cohort:nurses_health",
+            "papers": 4
+          },
+          {
+            "foundation_id": "dataset:modis",
+            "papers": 3
+          },
+          {
+            "foundation_id": "cohort:framingham",
+            "papers": 2
+          }
+        ]
+      },
+      "genomics_bioinformatics": {
+        "label": "Genomics & Bioinformatics",
+        "n_works": 908,
+        "n_with_explicit_foundation": 28,
+        "foundation_observability_rate": 0.0308,
+        "synthesis_share": 0.1311,
+        "top_foundations": [
+          {
+            "foundation_id": "cohort:uk_biobank",
+            "papers": 10
+          },
+          {
+            "foundation_id": "dataset:1000genomes",
+            "papers": 7
+          },
+          {
+            "foundation_id": "dataset:tcga",
+            "papers": 5
+          },
+          {
+            "foundation_id": "dataset:gtex",
+            "papers": 3
+          },
+          {
+            "foundation_id": "cohort:whi",
+            "papers": 1
+          }
+        ]
+      },
+      "infectious_disease": {
+        "label": "Infectious Disease",
+        "n_works": 956,
+        "n_with_explicit_foundation": 106,
+        "foundation_observability_rate": 0.1109,
+        "synthesis_share": 0.319,
+        "top_foundations": [
+          {
+            "foundation_id": "dataset:gbd",
+            "papers": 11
+          },
+          {
+            "foundation_id": "trial:NCT00866619",
+            "papers": 3
+          },
+          {
+            "foundation_id": "cohort:mimic",
+            "papers": 3
+          },
+          {
+            "foundation_id": "trial:NCT00074581",
+            "papers": 2
+          },
+          {
+            "foundation_id": "trial:NCT01473472",
+            "papers": 2
+          }
+        ]
+      },
+      "medical_ai_ml": {
+        "label": "Biomedical Machine Learning & AI",
+        "n_works": 935,
+        "n_with_explicit_foundation": 37,
+        "foundation_observability_rate": 0.0396,
+        "synthesis_share": 0.2503,
+        "top_foundations": [
+          {
+            "foundation_id": "dataset:tcga",
+            "papers": 10
+          },
+          {
+            "foundation_id": "cohort:adni",
+            "papers": 8
+          },
+          {
+            "foundation_id": "benchmark:imagenet",
+            "papers": 3
+          },
+          {
+            "foundation_id": "cohort:uk_biobank",
+            "papers": 3
+          },
+          {
+            "foundation_id": "dataset:1000genomes",
+            "papers": 1
+          }
+        ]
+      },
+      "neurology_psychiatry": {
+        "label": "Neurology & Psychiatry",
+        "n_works": 930,
+        "n_with_explicit_foundation": 134,
+        "foundation_observability_rate": 0.1441,
+        "synthesis_share": 0.4688,
+        "top_foundations": [
+          {
+            "foundation_id": "dataset:gbd",
+            "papers": 22
+          },
+          {
+            "foundation_id": "cohort:adni",
+            "papers": 10
+          },
+          {
+            "foundation_id": "cohort:uk_biobank",
+            "papers": 4
+          },
+          {
+            "foundation_id": "trial:NCT00465270",
+            "papers": 2
+          },
+          {
+            "foundation_id": "trial:NCT04437511",
+            "papers": 2
+          }
+        ]
+      },
+      "oncology": {
+        "label": "Oncology",
+        "n_works": 960,
+        "n_with_explicit_foundation": 291,
+        "foundation_observability_rate": 0.3031,
+        "synthesis_share": 0.2177,
+        "top_foundations": [
+          {
+            "foundation_id": "trial:NCT01295827",
+            "papers": 6
+          },
+          {
+            "foundation_id": "trial:NCT01844505",
+            "papers": 5
+          },
+          {
+            "foundation_id": "dataset:tcga",
+            "papers": 5
+          },
+          {
+            "foundation_id": "trial:NCT01866319",
+            "papers": 3
+          },
+          {
+            "foundation_id": "trial:NCT00585195",
+            "papers": 3
+          }
+        ]
+      },
+      "psychology_behavioral": {
+        "label": "Psychology & Behavioral Science",
+        "n_works": 883,
+        "n_with_explicit_foundation": 47,
+        "foundation_observability_rate": 0.0532,
+        "synthesis_share": 0.4507,
+        "top_foundations": [
+          {
+            "foundation_id": "cohort:uk_biobank",
+            "papers": 6
+          },
+          {
+            "foundation_id": "cohort:abcd",
+            "papers": 5
+          },
+          {
+            "foundation_id": "cohort:hrs",
+            "papers": 4
+          },
+          {
+            "foundation_id": "cohort:adni",
+            "papers": 4
+          },
+          {
+            "foundation_id": "cohort:charls",
+            "papers": 4
+          }
+        ]
+      },
+      "public_health_epidemiology": {
+        "label": "Public Health & Epidemiology",
+        "n_works": 789,
+        "n_with_explicit_foundation": 101,
+        "foundation_observability_rate": 0.128,
+        "synthesis_share": 0.4474,
+        "top_foundations": [
+          {
+            "foundation_id": "dataset:gbd",
+            "papers": 50
+          },
+          {
+            "foundation_id": "cohort:nhanes",
+            "papers": 12
+          },
+          {
+            "foundation_id": "cohort:uk_biobank",
+            "papers": 6
+          },
+          {
+            "foundation_id": "trial:NCT00002540",
+            "papers": 2
+          },
+          {
+            "foundation_id": "trial:NCT00058032",
+            "papers": 2
+          }
+        ]
+      }
+    },
+    "by_era": {
+      "era_2010_2015": {
+        "n_works": 3704,
+        "n_with_explicit_foundation": 361,
+        "foundation_observability_rate": 0.0975
+      },
+      "era_2016_2020": {
+        "n_works": 3681,
+        "n_with_explicit_foundation": 419,
+        "foundation_observability_rate": 0.1138
+      },
+      "era_2021_2026": {
+        "n_works": 3367,
+        "n_with_explicit_foundation": 482,
+        "foundation_observability_rate": 0.1432
+      }
+    },
+    "top_20_foundations_global": [
+      {
+        "foundation_id": "dataset:gbd",
+        "papers": 140
+      },
+      {
+        "foundation_id": "cohort:uk_biobank",
+        "papers": 58
+      },
+      {
+        "foundation_id": "cohort:nhanes",
+        "papers": 36
+      },
+      {
+        "foundation_id": "dataset:tcga",
+        "papers": 27
+      },
+      {
+        "foundation_id": "cohort:adni",
+        "papers": 24
+      },
+      {
+        "foundation_id": "dataset:1000genomes",
+        "papers": 12
+      },
+      {
+        "foundation_id": "cohort:framingham",
+        "papers": 11
+      },
+      {
+        "foundation_id": "cohort:nurses_health",
+        "papers": 11
+      },
+      {
+        "foundation_id": "cohort:hrs",
+        "papers": 9
+      },
+      {
+        "foundation_id": "dataset:landsat",
+        "papers": 9
+      },
+      {
+        "foundation_id": "trial:NCT01295827",
+        "papers": 7
+      },
+      {
+        "foundation_id": "cohort:mimic",
+        "papers": 7
+      },
+      {
+        "foundation_id": "cohort:charls",
+        "papers": 7
+      },
+      {
+        "foundation_id": "benchmark:imagenet",
+        "papers": 7
+      },
+      {
+        "foundation_id": "dataset:cmip6",
+        "papers": 7
+      },
+      {
+        "foundation_id": "dataset:modis",
+        "papers": 6
+      },
+      {
+        "foundation_id": "trial:NCT03574597",
+        "papers": 5
+      },
+      {
+        "foundation_id": "trial:NCT01844505",
+        "papers": 5
+      },
+      {
+        "foundation_id": "trial:NCT00000620",
+        "papers": 5
+      },
+      {
+        "foundation_id": "cohort:abcd",
+        "papers": 5
+      }
+    ]
+  },
+  "direction_c_evidence_cascades": {
+    "n_discipline_era_cells": 35,
+    "median_foundation_rate_split": 0.0852,
+    "mean_synthesis_share_high_reuse": 0.3873,
+    "mean_synthesis_share_low_reuse": 0.2293,
+    "median_resolved_inflation_N_over_GLS": 1.3453,
+    "cells_sample": [
+      {
+        "discipline": "cardiology",
+        "era": "era_2010_2015",
+        "n_works": 320,
+        "n_resolved": 88,
+        "foundation_rate": 0.275,
+        "synthesis_share": 0.2125,
+        "resolved_inflation_N_over_GLS": 1.1399
+      },
+      {
+        "discipline": "cardiology",
+        "era": "era_2016_2020",
+        "n_works": 320,
+        "n_resolved": 72,
+        "foundation_rate": 0.225,
+        "synthesis_share": 0.4031,
+        "resolved_inflation_N_over_GLS": 1.126
+      },
+      {
+        "discipline": "cardiology",
+        "era": "era_2021_2026",
+        "n_works": 320,
+        "n_resolved": 95,
+        "foundation_rate": 0.2969,
+        "synthesis_share": 0.3281,
+        "resolved_inflation_N_over_GLS": 1.1222
+      },
+      {
+        "discipline": "computer_science_ai",
+        "era": "era_2010_2015",
+        "n_works": 299,
+        "n_resolved": 4,
+        "foundation_rate": 0.0134,
+        "synthesis_share": 0.0334,
+        "resolved_inflation_N_over_GLS": 1.0
+      },
+      {
+        "discipline": "computer_science_ai",
+        "era": "era_2016_2020",
+        "n_works": 294,
+        "n_resolved": 5,
+        "foundation_rate": 0.017,
+        "synthesis_share": 0.0272,
+        "resolved_inflation_N_over_GLS": 1.2617
+      },
+      {
+        "discipline": "economics_econometrics",
+        "era": "era_2010_2015",
+        "n_works": 320,
+        "n_resolved": 7,
+        "foundation_rate": 0.0219,
+        "synthesis_share": 0.0437,
+        "resolved_inflation_N_over_GLS": 1.5797
+      },
+      {
+        "discipline": "economics_econometrics",
+        "era": "era_2016_2020",
+        "n_works": 320,
+        "n_resolved": 9,
+        "foundation_rate": 0.0281,
+        "synthesis_share": 0.0375,
+        "resolved_inflation_N_over_GLS": 1.1096
+      },
+      {
+        "discipline": "economics_econometrics",
+        "era": "era_2021_2026",
+        "n_works": 320,
+        "n_resolved": 13,
+        "foundation_rate": 0.0406,
+        "synthesis_share": 0.0219,
+        "resolved_inflation_N_over_GLS": 1.4863
+      },
+      {
+        "discipline": "endocrinology_metabolism",
+        "era": "era_2010_2015",
+        "n_works": 317,
+        "n_resolved": 43,
+        "foundation_rate": 0.1356,
+        "synthesis_share": 0.4574,
+        "resolved_inflation_N_over_GLS": 1.4432
+      },
+      {
+        "discipline": "endocrinology_metabolism",
+        "era": "era_2016_2020",
+        "n_works": 308,
+        "n_resolved": 56,
+        "foundation_rate": 0.1818,
+        "synthesis_share": 0.539,
+        "resolved_inflation_N_over_GLS": 1.186
+      },
+      {
+        "discipline": "endocrinology_metabolism",
+        "era": "era_2021_2026",
+        "n_works": 309,
+        "n_resolved": 62,
+        "foundation_rate": 0.2006,
+        "synthesis_share": 0.5631,
+        "resolved_inflation_N_over_GLS": 1.2658
+      },
+      {
+        "discipline": "environmental_climate_health",
+        "era": "era_2010_2015",
+        "n_works": 313,
+        "n_resolved": 18,
+        "foundation_rate": 0.0575,
+        "synthesis_share": 0.3738,
+        "resolved_inflation_N_over_GLS": 2.7759
+      },
+      {
+        "discipline": "environmental_climate_health",
+        "era": "era_2016_2020",
+        "n_works": 314,
+        "n_resolved": 19,
+        "foundation_rate": 0.0605,
+        "synthesis_share": 0.4395,
+        "resolved_inflation_N_over_GLS": 2.5523
+      },
+      {
+        "discipline": "environmental_climate_health",
+        "era": "era_2021_2026",
+        "n_works": 317,
+        "n_resolved": 27,
+        "foundation_rate": 0.0852,
+        "synthesis_share": 0.5331,
+        "resolved_inflation_N_over_GLS": 4.955
+      },
+      {
+        "discipline": "genomics_bioinformatics",
+        "era": "era_2010_2015",
+        "n_works": 307,
+        "n_resolved": 8,
+        "foundation_rate": 0.0261,
+        "synthesis_share": 0.1303,
+        "resolved_inflation_N_over_GLS": 2.379
+      },
+      {
+        "discipline": "genomics_bioinformatics",
+        "era": "era_2016_2020",
+        "n_works": 302,
+        "n_resolved": 8,
+        "foundation_rate": 0.0265,
+        "synthesis_share": 0.1159,
+        "resolved_inflation_N_over_GLS": 2.379
+      },
+      {
+        "discipline": "genomics_bioinformatics",
+        "era": "era_2021_2026",
+        "n_works": 299,
+        "n_resolved": 12,
+        "foundation_rate": 0.0401,
+        "synthesis_share": 0.1472,
+        "resolved_inflation_N_over_GLS": 1.8629
+      },
+      {
+        "discipline": "infectious_disease",
+        "era": "era_2010_2015",
+        "n_works": 319,
+        "n_resolved": 32,
+        "foundation_rate": 0.1003,
+        "synthesis_share": 0.2602,
+        "resolved_inflation_N_over_GLS": 1.0935
+      }
+    ]
+  },
+  "direction_d_temporal_robustness": {
+    "enriched_retracted_targets_analyzed": 79,
+    "cutoffs": [
+      {
+        "as_of_cutoff": "2015-12-31",
+        "works_published_on_or_before_cutoff": 33,
+        "already_disclosed_by_cutoff": 3,
+        "hindsight_contaminated_if_unmasked": 30,
+        "hindsight_contamination_rate": 0.9091
+      },
+      {
+        "as_of_cutoff": "2018-12-31",
+        "works_published_on_or_before_cutoff": 52,
+        "already_disclosed_by_cutoff": 9,
+        "hindsight_contaminated_if_unmasked": 43,
+        "hindsight_contamination_rate": 0.8269
+      },
+      {
+        "as_of_cutoff": "2021-12-31",
+        "works_published_on_or_before_cutoff": 79,
+        "already_disclosed_by_cutoff": 25,
+        "hindsight_contaminated_if_unmasked": 54,
+        "hindsight_contamination_rate": 0.6835
+      }
+    ],
+    "pooled_hindsight_contaminated": 127,
+    "pooled_pre_cutoff_eligible": 164,
+    "pooled_hindsight_contamination_rate": 0.7744
+  },
+  "direction_e_retraction_propagation": {
+    "retracted_papers_with_live_citations": 78,
+    "total_dated_citations_analyzed": 3899,
+    "pre_notice_citations": 956,
+    "post_0_to_12m_citations": 1002,
+    "post_gt_12m_citations": 1941,
+    "post_12m_citation_share": 0.4978,
+    "post_notice_abstracts_inspected": 2891,
+    "explicit_retraction_or_critical_count": 57,
+    "explicit_critical_acknowledgement_rate": 0.0197,
+    "top_cascades": [
+      {
+        "target_doi": "10.1056/nejmoa2007621",
+        "pmid": "32356626",
+        "title": "Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19.",
+        "orig_pub_date": "2020-05-01",
+        "disclosed_at": "2020-06-04",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 47,
+        "explicit_retraction_or_critical_count": 1
+      },
+      {
+        "target_doi": "10.1038/s41586-020-2095-1",
+        "pmid": "32214244",
+        "title": "Microbiome analyses of blood and tissues suggest cancer diagnostic approach.",
+        "orig_pub_date": "2020-03-11",
+        "disclosed_at": "2024-06-26",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 50,
+        "explicit_retraction_or_critical_count": 3
+      },
+      {
+        "target_doi": "10.1155/2014/943162",
+        "pmid": "24711954",
+        "title": "A comprehensive review on metabolic syndrome.",
+        "orig_pub_date": "2014-03-11",
+        "disclosed_at": "2019-03-06",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 49,
+        "explicit_retraction_or_critical_count": 0
+      },
+      {
+        "target_doi": "10.1056/nejmoa1200303",
+        "pmid": "23432189",
+        "title": "Primary prevention of cardiovascular disease with a Mediterranean diet.",
+        "orig_pub_date": "2013-02-25",
+        "disclosed_at": "2018-06-13",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 45,
+        "explicit_retraction_or_critical_count": 2
+      },
+      {
+        "target_doi": "10.1001/jamainternmed.2018.3713",
+        "pmid": "30193239",
+        "title": "Association Between Physician Burnout and Patient Safety, Professionalism, and Patient Satisfaction: A Systematic Review and Meta-analysis.",
+        "orig_pub_date": "2018-10-01",
+        "disclosed_at": "2020-05-18",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 44,
+        "explicit_retraction_or_critical_count": 0
+      },
+      {
+        "target_doi": "10.1155/2014/150845",
+        "pmid": "25013758",
+        "title": "Apoptosis and molecular targeting therapy in cancer.",
+        "orig_pub_date": "2014-06-12",
+        "disclosed_at": "2020-08-30",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 50,
+        "explicit_retraction_or_critical_count": 0
+      },
+      {
+        "target_doi": "10.1016/s0140-6736(20)31180-6",
+        "pmid": "32450107",
+        "title": "RETRACTED: Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis.",
+        "orig_pub_date": "2020-05-22",
+        "disclosed_at": "2020-06-05",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 47,
+        "explicit_retraction_or_critical_count": 9
+      },
+      {
+        "target_doi": "10.7554/elife.12248",
+        "pmid": "26830461",
+        "title": "A mathematical model explains saturating axon guidance responses to molecular gradients.",
+        "orig_pub_date": "2016-02-02",
+        "disclosed_at": "2018-04-12",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 50,
+        "explicit_retraction_or_critical_count": 0
+      },
+      {
+        "target_doi": "10.4103/0974-1208.97779",
+        "pmid": "22870008",
+        "title": "Sample size estimation and power analysis for clinical research studies.",
+        "orig_pub_date": "2012-01-01",
+        "disclosed_at": "2015-07-01",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 49,
+        "explicit_retraction_or_critical_count": 0
+      },
+      {
+        "target_doi": "10.1016/j.biocel.2012.06.018",
+        "pmid": "22728313",
+        "title": "Toward tailored exosomes: the exosomal tetraspanin web contributes to target cell selection.",
+        "orig_pub_date": "2012-06-19",
+        "disclosed_at": "2012-09-01",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 50,
+        "explicit_retraction_or_critical_count": 0
+      },
+      {
+        "target_doi": "10.1186/s13578-020-00416-0",
+        "pmid": "32266056",
+        "title": "Roles of the PI3K/AKT/mTOR signalling pathways in neurodegenerative diseases and tumours.",
+        "orig_pub_date": "2020-04-01",
+        "disclosed_at": "2021-08-06",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 50,
+        "explicit_retraction_or_critical_count": 0
+      },
+      {
+        "target_doi": "10.1016/j.scitotenv.2019.133643",
+        "pmid": "31756812",
+        "title": "Adsorption behavior of organic pollutants and metals on micro/nanoplastics in the aquatic environment.",
+        "orig_pub_date": "2019-07-27",
+        "disclosed_at": "2019-12-01",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 50,
+        "explicit_retraction_or_critical_count": 0
+      },
+      {
+        "target_doi": "10.1021/am300292v",
+        "pmid": "22489770",
+        "title": "Flexible and microporous chitosan hydrogel/nano ZnO composite bandages for wound dressing: in vitro and in vivo evaluation.",
+        "orig_pub_date": "2012-04-23",
+        "disclosed_at": "2019-07-26",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 50,
+        "explicit_retraction_or_critical_count": 10
+      },
+      {
+        "target_doi": "10.3390/nu11030648",
+        "pmid": "30884890",
+        "title": "RETRACTED: Hesperetin, a Citrus Flavonoid, Attenuates LPS-Induced Neuroinflammation, Apoptosis and Memory Impairments by Modulating TLR4/NF-\u03baB Signaling.",
+        "orig_pub_date": "2019-03-17",
+        "disclosed_at": "2019-03-17",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 50,
+        "explicit_retraction_or_critical_count": 1
+      },
+      {
+        "target_doi": "10.1056/nejmoa1712231",
+        "pmid": "29669232",
+        "title": "Relationship between Clinic and Ambulatory Blood-Pressure Measurements and Mortality.",
+        "orig_pub_date": "2018-04-01",
+        "disclosed_at": "2020-01-29",
+        "pre_notice_cites": 0,
+        "post_0_to_12m_cites": 0,
+        "post_gt_12m_cites": 50,
+        "post_notice_abstracts_inspected": 44,
+        "explicit_retraction_or_critical_count": 0
+      }
+    ]
+  },
+  "direction_f_missing_provenance_winkler": {
+    "real_ground_truth_cluster": "heart_failure_cardiology",
+    "n_studies_gt": 60,
+    "n_trials_gt": 11,
+    "true_gls_n_eff": 11.1803,
+    "winkler_mnar_results": {
+      "mnar_3x_m40": {
+        "manski_free": {
+          "n": 300,
+          "alpha": 0.05,
+          "empirical_coverage": 1.0,
+          "mean_width": 24.0,
+          "mean_width_fraction": 0.4,
+          "mean_miscoverage_penalty": 0.0,
+          "mean_winkler_score": 24.0,
+          "mean_normalized_winkler_score": 0.4,
+          "trivial_wide_fraction_ge_50pct": 0.0
+        },
+        "eb_mcar_90": {
+          "n": 300,
+          "alpha": 0.05,
+          "empirical_coverage": 0.2533,
+          "mean_width": 9.1607,
+          "mean_width_fraction": 0.1527,
+          "mean_miscoverage_penalty": 52.3475,
+          "mean_winkler_score": 61.5081,
+          "mean_normalized_winkler_score": 1.0251,
+          "trivial_wide_fraction_ge_50pct": 0.0
+        },
+        "eb_mnar_90": {
+          "n": 300,
+          "alpha": 0.05,
+          "empirical_coverage": 0.9933,
+          "mean_width": 6.8024,
+          "mean_width_fraction": 0.1134,
+          "mean_miscoverage_penalty": 0.003,
+          "mean_winkler_score": 6.8054,
+          "mean_normalized_winkler_score": 0.1134,
+          "trivial_wide_fraction_ge_50pct": 0.0
+        },
+        "naive_point": {
+          "n": 300,
+          "alpha": 0.05,
+          "empirical_coverage": 0.0,
+          "mean_width": 0.0,
+          "mean_width_fraction": 0.0,
+          "mean_miscoverage_penalty": 911.714,
+          "mean_winkler_score": 911.714,
+          "mean_normalized_winkler_score": 15.1952,
+          "trivial_wide_fraction_ge_50pct": 0.0
+        }
+      },
+      "mnar_3x_m60": {
+        "manski_free": {
+          "n": 300,
+          "alpha": 0.05,
+          "empirical_coverage": 1.0,
+          "mean_width": 36.0,
+          "mean_width_fraction": 0.6,
+          "mean_miscoverage_penalty": 0.0,
+          "mean_winkler_score": 36.0,
+          "mean_normalized_winkler_score": 0.6,
+          "trivial_wide_fraction_ge_50pct": 1.0
+        },
+        "eb_mcar_90": {
+          "n": 300,
+          "alpha": 0.05,
+          "empirical_coverage": 0.0533,
+          "mean_width": 14.4684,
+          "mean_width_fraction": 0.2411,
+          "mean_miscoverage_penalty": 175.7973,
+          "mean_winkler_score": 190.2657,
+          "mean_normalized_winkler_score": 3.1711,
+          "trivial_wide_fraction_ge_50pct": 0.0
+        },
+        "eb_mnar_90": {
+          "n": 300,
+          "alpha": 0.05,
+          "empirical_coverage": 0.66,
+          "mean_width": 11.8915,
+          "mean_width_fraction": 0.1982,
+          "mean_miscoverage_penalty": 12.6091,
+          "mean_winkler_score": 24.5006,
+          "mean_normalized_winkler_score": 0.4083,
+          "trivial_wide_fraction_ge_50pct": 0.0
+        },
+        "naive_point": {
+          "n": 300,
+          "alpha": 0.05,
+          "empirical_coverage": 0.0,
+          "mean_width": 0.0,
+          "mean_width_fraction": 0.0,
+          "mean_miscoverage_penalty": 1351.9611,
+          "mean_winkler_score": 1351.9611,
+          "mean_normalized_winkler_score": 22.5327,
+          "trivial_wide_fraction_ge_50pct": 0.0
+        }
+      }
+    }
+  },
+  "direction_g_value_of_information": {
+    "n_masked_realizations": 100,
+    "missing_fraction": 0.5,
+    "audit_budget_fraction": 0.2,
+    "mean_top1_fragility_error_voi": 0.241,
+    "mean_top1_fragility_error_random": 0.2727,
+    "mean_error_reduction": 0.0317
+  },
+  "direction_h_exploratory_non_confirmatory": {
+    "status": "EXPLORATORY_NON_CONFIRMATORY",
+    "multi_nct_pooled_publications_count": 36,
+    "top_multi_nct_pooled_pmids": [
+      {
+        "pmid": "40875187",
+        "nct_count": 4,
+        "ncts": [
+          "NCT02706873",
+          "NCT02819635",
+          "NCT03086343",
+          "NCT03607422"
+        ]
+      },
+      {
+        "pmid": "27338778",
+        "nct_count": 3,
+        "ncts": [
+          "NCT00647920",
+          "NCT00649922",
+          "NCT01185288"
+        ]
+      },
+      {
+        "pmid": "29380251",
+        "nct_count": 3,
+        "ncts": [
+          "NCT00077779",
+          "NCT00195715",
+          "NCT01070303"
+        ]
+      },
+      {
+        "pmid": "36754548",
+        "nct_count": 3,
+        "ncts": [
+          "NCT02706873",
+          "NCT03086343",
+          "NCT03607422"
+        ]
+      },
+      {
+        "pmid": "38770818",
+        "nct_count": 3,
+        "ncts": [
+          "NCT01031680",
+          "NCT01646320",
+          "NCT02547935"
+        ]
+      },
+      {
+        "pmid": "39963952",
+        "nct_count": 3,
+        "ncts": [
+          "NCT01336023",
+          "NCT01794143",
+          "NCT02545738"
+        ]
+      },
+      {
+        "pmid": "19201775",
+        "nct_count": 2,
+        "ncts": [
+          "NCT00077779",
+          "NCT00195715"
+        ]
+      },
+      {
+        "pmid": "22704916",
+        "nct_count": 2,
+        "ncts": [
+          "NCT00077779",
+          "NCT00195715"
+        ]
+      },
+      {
+        "pmid": "23010561",
+        "nct_count": 2,
+        "ncts": [
+          "NCT00395746",
+          "NCT00620282"
+        ]
+      },
+      {
+        "pmid": "24184249",
+        "nct_count": 2,
+        "ncts": [
+          "NCT01687699",
+          "NCT03314493"
+        ]
+      },
+      {
+        "pmid": "25504028",
+        "nct_count": 2,
+        "ncts": [
+          "NCT00395746",
+          "NCT00620282"
+        ]
+      },
+      {
+        "pmid": "27777279",
+        "nct_count": 2,
+        "ncts": [
+          "NCT01644188",
+          "NCT01730040"
+        ]
+      },
+      {
+        "pmid": "29854923",
+        "nct_count": 2,
+        "ncts": [
+          "NCT00708552",
+          "NCT00710684"
+        ]
+      },
+      {
+        "pmid": "30054164",
+        "nct_count": 2,
+        "ncts": [
+          "NCT00690573",
+          "NCT01251614"
+        ]
+      },
+      {
+        "pmid": "30183102",
+        "nct_count": 2,
+        "ncts": [
+          "NCT01644188",
+          "NCT01730040"
+        ]
+      }
+    ],
+    "datacite_relation_type_counts": {
+      "IsSupplementTo": 171,
+      "IsDerivedFrom": 1539,
+      "IsPartOf": 6,
+      "IsReferencedBy": 2,
+      "IsNewVersionOf": 202
+    },
+    "datacite_top_parent_datasets": [
+      {
+        "parent_id": "10.15468/ab3s5x",
+        "child_count": 67
+      },
+      {
+        "parent_id": "10.15468/5nilie",
+        "child_count": 23
+      },
+      {
+        "parent_id": "10.15468/rtnb4m",
+        "child_count": 22
+      },
+      {
+        "parent_id": "10.15468/8wmoeb",
+        "child_count": 22
+      },
+      {
+        "parent_id": "10.15468/aomfnb",
+        "child_count": 20
+      },
+      {
+        "parent_id": "10.15468/tedfxn",
+        "child_count": 20
+      },
+      {
+        "parent_id": "10.15468/uc1apo",
+        "child_count": 18
+      },
+      {
+        "parent_id": "10.15468/inygc6",
+        "child_count": 18
+      },
+      {
+        "parent_id": "10.15468/ijp8p9",
+        "child_count": 18
+      },
+      {
+        "parent_id": "10.15468/dchsnk",
+        "child_count": 17
+      }
+    ],
+    "top_kish_drowning_therapeutic_clusters": [
+      {
+        "cluster_id": "heart_failure_cardiology",
+        "n_trials_S": 45,
+        "n_papers_N": 217,
+        "inflation_N_over_S": 4.822,
+        "gls_optimal_n_eff": 47.5422,
+        "kish_equal_weight_n_eff": 4.0867,
+        "kish_drowning_loss": 43.4555,
+        "top_1_trial": "trial:NCT00000620",
+        "top_1_linked_papers": 118,
+        "top_1_paper_collapse_fraction": 0.5438,
+        "top_1_gls_loss_fraction": 0.0262,
+        "monotone_gls_preserved": true
+      },
+      {
+        "cluster_id": "anticoagulation_afib",
+        "n_trials_S": 45,
+        "n_papers_N": 150,
+        "inflation_N_over_S": 3.333,
+        "gls_optimal_n_eff": 48.9795,
+        "kish_equal_weight_n_eff": 7.1723,
+        "kish_drowning_loss": 41.8072,
+        "top_1_trial": "trial:NCT00412984",
+        "top_1_linked_papers": 60,
+        "top_1_paper_collapse_fraction": 0.3933,
+        "top_1_gls_loss_fraction": 0.0398,
+        "monotone_gls_preserved": true
+      },
+      {
+        "cluster_id": "glp1_sglt2_cardiometabolic",
+        "n_trials_S": 45,
+        "n_papers_N": 160,
+        "inflation_N_over_S": 3.556,
+        "gls_optimal_n_eff": 51.0976,
+        "kish_equal_weight_n_eff": 9.9245,
+        "kish_drowning_loss": 41.1731,
+        "top_1_trial": "trial:NCT01794143",
+        "top_1_linked_papers": 53,
+        "top_1_paper_collapse_fraction": 0.325,
+        "top_1_gls_loss_fraction": 0.0528,
+        "monotone_gls_preserved": true
+      },
+      {
+        "cluster_id": "rheumatology_immunology",
+        "n_trials_S": 45,
+        "n_papers_N": 145,
+        "inflation_N_over_S": 3.222,
+        "gls_optimal_n_eff": 52.3409,
+        "kish_equal_weight_n_eff": 23.8584,
+        "kish_drowning_loss": 28.4825,
+        "top_1_trial": "trial:NCT03607422",
+        "top_1_linked_papers": 16,
+        "top_1_paper_collapse_fraction": 0.0828,
+        "top_1_gls_loss_fraction": 0.0799,
+        "monotone_gls_preserved": true
+      },
+      {
+        "cluster_id": "lipid_statin_pcsk9",
+        "n_trials_S": 35,
+        "n_papers_N": 85,
+        "inflation_N_over_S": 2.429,
+        "gls_optimal_n_eff": 35.7998,
+        "kish_equal_weight_n_eff": 11.6112,
+        "kish_drowning_loss": 24.1886,
+        "top_1_trial": "trial:NCT01492361",
+        "top_1_linked_papers": 20,
+        "top_1_paper_collapse_fraction": 0.2353,
+        "top_1_gls_loss_fraction": 0.0345,
+        "monotone_gls_preserved": true
+      },
+      {
+        "cluster_id": "vaccines_infectious",
+        "n_trials_S": 38,
+        "n_papers_N": 74,
+        "inflation_N_over_S": 1.947,
+        "gls_optimal_n_eff": 40.0671,
+        "kish_equal_weight_n_eff": 24.2301,
+        "kish_drowning_loss": 15.837,
+        "top_1_trial": "trial:NCT00839254",
+        "top_1_linked_papers": 8,
+        "top_1_paper_collapse_fraction": 0.1081,
+        "top_1_gls_loss_fraction": 0.0303,
+        "monotone_gls_preserved": true
+      },
+      {
+        "cluster_id": "alzheimers_neurology",
+        "n_trials_S": 30,
+        "n_papers_N": 59,
+        "inflation_N_over_S": 1.967,
+        "gls_optimal_n_eff": 30.6694,
+        "kish_equal_weight_n_eff": 17.3718,
+        "kish_drowning_loss": 13.2977,
+        "top_1_trial": "trial:NCT03367403",
+        "top_1_linked_papers": 9,
+        "top_1_paper_collapse_fraction": 0.1356,
+        "top_1_gls_loss_fraction": 0.043,
+        "monotone_gls_preserved": true
+      },
+      {
+        "cluster_id": "breast_lung_oncology",
+        "n_trials_S": 37,
+        "n_papers_N": 53,
+        "inflation_N_over_S": 1.432,
+        "gls_optimal_n_eff": 37.491,
+        "kish_equal_weight_n_eff": 28.4724,
+        "kish_drowning_loss": 9.0185,
+        "top_1_trial": "trial:NCT02614794",
+        "top_1_linked_papers": 6,
+        "top_1_paper_collapse_fraction": 0.0943,
+        "top_1_gls_loss_fraction": 0.0097,
+        "monotone_gls_preserved": true
+      }
+    ]
+  }
+}

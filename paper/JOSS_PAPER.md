@@ -1,5 +1,5 @@
 ---
-title: 'EstCheck: Cross-Language Scientific Evidence-Dependency Infrastructure, EDX v0.3.0, and Offline-Verifiable Ledgers'
+title: 'EstCheck: Cross-Language Scientific Evidence-Dependency Infrastructure, Monotone GLS Independence, EDX v0.3.0, and Offline-Verifiable Ledgers'
 tags:
   - Python
   - JavaScript
@@ -23,33 +23,32 @@ bibliography: paper.bib
 
 # Summary
 
-Scientific literature reviews, meta-analyses, and AI-assisted research syntheses routinely treat distinct publications as independent corroborating evidence, even when those publications derive from overlapping clinical cohorts, reused benchmark subsets, or shared primary studies. **EstCheck** (`v0.9.0`, Apache-2.0) is open-source scientific infrastructure for representing, computing, exchanging, and cryptographically verifying **evidence dependency**. It delivers:
+Scientific literature reviews, meta-analyses, and AI-assisted research syntheses routinely treat distinct publications as independent corroborating evidence, even when those publications derive from the same clinical trial (`NCT`), shared population cohort (`UK Biobank`, `NHANES`, `TCGA`), reused benchmark subsets, or overlapping primary studies. **EstCheck** (`v0.10.0`, Apache-2.0) is open-source scientific infrastructure for representing, computing, exchanging, and cryptographically verifying **evidence dependency**. It delivers:
 
-1. **EDX v0.3.0 (`Evidence Dependency Exchange`)**: A normative JSON-LD / RFC 8785 JCS exchange specification [@rfc8785] interoperable with W3C PROV [@w3cprov] and RO-Crate [@rocrate], backed by **three zero-shared-code validators** in Python, zero-dependency Node.js ESM, and zero-dependency Go stdlib agreeing across **286/286** differential conformance fixtures and **200/200** seeded property-based fuzz trials.
-2. **Calibrated Structural Independence Instruments**: Guaranteed positive-semidefinite (PSD) Gram-factor Kish effective counts [@kish1965] paired with Manski partial-identification `[L, U]` intervals [@manski1990] for missing provenance, leave-one-review-out jackknife Corrected Covered Area (CCA) [@pieper2014], transitive dataset/benchmark ancestry collapse, and monotone counterfactual foundation removal.
-3. **EDBench v2.0**: A 60-case equal-information evidence-dependency benchmark (`20 dev`, `40 eval`) with isolated case authorship, strict `as_of_date` notice masking, 6 reference comparators, and explicit attribution ablations.
-4. **Offline Cryptographic Verification**: Ed25519-signed append-only ledgers, RFC 6962 Merkle proofs [@rfc6962], external RFC 3161 TSA timestamp verification [@rfc3161], and a 100% client-side browser Scientific Workspace (`https://estcheck.com/workspace`).
+1. **EDX v0.3.0 (`Evidence Dependency Exchange`)**: A normative JSON-LD / strict RFC 8785 JCS exchange specification [@rfc8785] with bidirectional W3C PROV-JSON [@w3cprov], RO-Crate 1.1 [@rocrate], ClinicalTrials.gov v2, Crossref, DataCite, Zotero CSL-JSON, and GROOVE CSV interoperability, backed by **three zero-shared-code validators** in Python, zero-dependency Node.js ESM, and zero-dependency Go stdlib agreeing across **286/286** v0.3 conformance fixtures, **26/26** v0.2 backward-compatibility fixtures, and **14/14** adversarial cross-language differential edge cases.
+2. **Monotone GLS Structural Independence & Partial Identification**: Replacing equal-weight Kish counts (which suffer non-monotone majority-cluster drowning when a small independent trial joins a prolific cohort), EstCheck computes strictly positive-definite orthogonal hierarchical correlation matrices $R$, monotone Generalized Least Squares (GLS / BLUE) effective counts $N_{\text{opt}} = \mathbf{1}^T R^{-1}\mathbf{1}$, zero-parameter distinct-origin baselines $S$, nested Manski [@manski1990] and Empirical-Bayes partial-identification bounds for missing provenance, Value of Information (VOI) provenance triage, and exact `as_of_date` withdrawal masking.
+3. **EDBench v3.0**: A 220-case (`60 dev`, `160 eval`) equal-label-space benchmark anchored in live public registries (ClinicalTrials.gov v2, Europe PMC, Crossref, DataCite) plus multilingual out-of-distribution and noisy-extractor slices, scored by a zero-import Python stdlib evaluator (`benchmarks/edbench-v3/score_submission.py`) using strictly proper Winkler Interval Score, selective-prediction AURC, Brier score, and cluster-aware bootstrap confidence intervals.
+4. **Offline Cryptographic Custody & 60-Second Workspace**: Ed25519-signed append-only ledgers, RFC 6962 Merkle proofs [@rfc6962], external RFC 3161 TSA timestamp verification [@rfc3161], and a 100% client-side browser Scientific Workspace (`https://estcheck.com/workspace`) with privacy-preserving `#edx=` URL-hash sharing.
 
 # Statement of Need
 
-Bibliometric platforms such as OpenAlex [@priem2022openalex], Crossref, and PubMed index publications and citations at global scale, while specialized overlap tools such as GROOVE [@perezbracchiglione2022groove] measure primary-study overlap inside pairwise umbrella reviews. However, researchers, systematic reviewers, integrity analysts, and scientific AI pipelines lack an open, language-neutral exchange format and reference implementation that:
+Bibliometric registries such as OpenAlex [@priem2022openalex], Europe PMC, Crossref, ClinicalTrials.gov, and DataCite index scholarly metadata at global scale, while umbrella-review tools such as GROOVE [@perezbracchiglione2022groove] compute pairwise study overlap [@pieper2014]. However, researchers, systematic reviewers, integrity offices, and scientific AI systems lack an open, language-neutral exchange format and analytical toolkit that:
 
-- separates **primary epistemic dependence** (shared cohorts, benchmark subsets, reused control arms) from **non-sufficient contextual ties** (shared grants, coauthorship, institutional lineage);
-- explicitly represents **unresolved / missing provenance** via partial-identification bounds rather than silently imputing missing origins as independent;
+- separates **primary epistemic dependence** (shared trials, cohorts, derivative analyses, benchmark subsets) from **non-sufficient contextual ties** (shared funding, authorship, institutional lineage);
+- avoids equal-weight **Kish drowning** while remaining honest about when simpler zero-parameter distinct-origin counting ($S$) matches or outperforms complex kernels;
+- refuses to treat **unresolved / missing provenance** as independent evidence, surfacing assumption-free Manski intervals and VOI provenance recommendations instead;
 - prevents **hindsight temporal leakage** by masking retractions and corrections strictly at `as_of_date`; and
-- commits analytical outputs and permanent scientific corrections to offline-verifiable, externally timestamped cryptographic ledgers without requiring relying parties to trust an operator server.
+- commits analytical findings and permanent scientific corrections to offline-verifiable ledgers without requiring trust in a central operator.
 
-EstCheck fills this analytical and verification layer above open bibliographic registries without competing with them as a search engine.
+# Software Architecture, Scaling & Verification
 
-# Software Architecture and Verification
+EstCheck distributes a zero-required-dependency core Python package (`estcheck`, Python 3.11+) with an optional `[aletheia]` analytics extra (`numpy`, `scipy`, `requests`), a zero-dependency JavaScript/ESM validator (`packages/edx-js`), a zero-dependency Go 1.24 stdlib validator (`packages/edx-go`), 21 MCP tools, and a reusable GitHub Action (`.github/actions/estcheck-verify`). On graphs up to `N = 2,000` studies (`1.47 MB`), Go validates EDX v0.3.0 in `234 ms`, Node.js in `427 ms`, and Python in `1,179 ms`; dense GLS solves `N = 1,000` in `3.30 s` (`45.7 MB` peak RAM).
 
-EstCheck is distributed as a Python package (`estcheck`, requiring Python 3.11+, `cryptography`, `numpy`, and `requests`), a zero-dependency JavaScript/ESM validator (`packages/edx-js`), and a zero-dependency Go 1.24 stdlib validator (`packages/edx-go`). External implementers can test any validator CLI against the 286-fixture corpus using `conformance/edx-conformance-runner.py`.
-
-Every release publishes bit-for-bit reproducible wheels, SHA-256 checksums, hash-pinned requirements, a CycloneDX 1.5 SBOM, and a full local CI verification suite (`ops/run_ci_local.py`). EstCheck explicitly enforces non-adjudication invariants (`is_universal_truth_score: false`, `is_misconduct_determination: false`): structural dependency measures are diagnostic tools, not statistical effective sample sizes or misconduct verdicts.
+EstCheck enforces explicit non-adjudication invariants (`is_universal_truth_score: false`, `is_misconduct_determination: false`): structural dependency counts are diagnostic provenance summaries, not statistical effective sample sizes or misconduct verdicts. Every release publishes bit-for-bit reproducible wheels, SHA-256 checksums, a CycloneDX 1.5 SBOM, and a 5-minute offline reproduction challenge (`reproduce/praxis_challenge/run_quick_reproduction.py`).
 
 # Disclosure of AI Assistance & Conflict of Interest
 
-- **AI Assistance:** Software engineering, differential testing, and manuscript drafting were assisted by automated coding agents under explicit founder directives and verified deterministically against unit tests, 3-language conformance harnesses, and live public APIs.
-- **Conflicts of Interest & Funding:** Developed as an independent open-source project attributed to DWS Offshore Fund (`\$0.00` external grant funding received to date; no commercial sponsorship).
+- **AI Assistance:** Software engineering, adversarial audits, differential testing, and manuscript drafting were assisted by automated coding agents under founder directives and verified deterministically against unit tests, 3-language conformance harnesses, and live public registries.
+- **Conflicts of Interest & Funding:** Independent open-source project attributed to DWS Offshore Fund (`\$0.00` external grant funding received to date; no commercial sponsorship; `0` third-party human reproductions submitted to date).
 
 # References

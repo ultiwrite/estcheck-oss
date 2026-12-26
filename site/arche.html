@@ -264,7 +264,7 @@
           <div class="ec-rule-item" style="min-width:0">
             <span class="ec-rule-num">CRYPTOGRAPHIC CUSTODY · RFC 3161 TSA</span>
             <h3>Independent Offline Verification</h3>
-            <p style="font-size:13px;margin-top:6px">Every ARCHĒ receipt is signed by Ed25519 key <code>7e1fb175ebc2e4cb</code> and externally timestamped by Sectigo Public Time Stamping Signer R37.</p>
+            <p style="font-size:13px;margin-top:6px">The ARCHĒ ledger export is signed by Ed25519 key <code>7e1fb175ebc2e4cb</code> and externally timestamped by Sectigo Public Time Stamping Signer R37. <strong>Scope caveat (Correction #7):</strong> RFC 3161 establishes only that the serialized bytes of <code>arche-ledger-export.json</code> existed at <code>2026-12-26T05:39:11Z</code> (post-execution, not pre-acquisition) and does not certify factual truth or independent validation. See <a href="/praxis.html">Project PRAXIS (v0.10.0)</a> for the pre-acquisition timestamped study and <a href="/corrections.html">Correction #7</a>.</p>
             <pre style="margin-top:8px;padding:10px;background:var(--surface-alt);border:1px solid var(--border);border-radius:4px;overflow-x:auto;max-width:100%;font-size:11.5px"><code># Verify Ed25519 ledger + hash chain offline
 estcheck-verify site/data/arche-ledger-export.json \
   --public-key site/data/arche_public_key.pem

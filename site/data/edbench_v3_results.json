@@ -1,0 +1,3419 @@
+{
+  "schema_version": "estcheck.edbench-v3.evaluation-report.v1",
+  "benchmark_version": "3.0.0",
+  "manifest": {
+    "benchmark_version": "3.0.0",
+    "edbench_v1_preserved_unchanged": true,
+    "edbench_v2_preserved_unchanged": true,
+    "leaderboard_published": false,
+    "total_cases": 220,
+    "dev_cases": 60,
+    "eval_cases": 160,
+    "by_slice": {
+      "registry_verified_nct": 52,
+      "biomedical_cohort_reuse": 44,
+      "crossref_dated_retraction": 38,
+      "datacite_ancestry_synthesis": 32,
+      "distribution_shift_unfamiliar": 30,
+      "conventional_wins_noisy_extractor": 24
+    },
+    "by_label_provenance": {
+      "registry_verified_nct": 52,
+      "corpus_observed_cohort": 30,
+      "corpus_masked_unresolved": 14,
+      "crossref_dated_withdrawal": 38,
+      "datacite_related_identifier": 32,
+      "curated_ood_multilingual": 30,
+      "corpus_observed_with_noisy_edges": 24
+    },
+    "by_primary_label": {
+      "SHARED_DATA_OR_COHORT": 65,
+      "GENUINELY_INDEPENDENT": 23,
+      "CONTEXTUAL_TIES_ONLY": 15,
+      "UNRESOLVED_AMBIGUOUS": 14,
+      "SUPERSEDED_OR_WITHDRAWN": 22,
+      "NO_MATERIAL_DEPENDENCY_CHANGE": 40,
+      "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": 26,
+      "SHARED_METHOD_OR_BENCHMARK_ONLY": 15
+    },
+    "dev_sha256": "24bfef9f79d566de9e1cdd2af985a53f8388e819cfeb8a8dedfb6b9304d5f2b3",
+    "eval_sha256": "bbea43ba2965084da0c4b8c89ee29cd338748b6b0bd0692dd6ca265a656f44a4",
+    "standalone_scorer": "benchmarks/edbench-v3/score_submission.py"
+  },
+  "dev_comparators": {
+    "B1_pub_count": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 60,
+      "n_clusters": 51,
+      "exact_accuracy": 0.0667,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.0,
+        0.1552
+      ],
+      "acceptable_accuracy": 0.2667,
+      "macro_f1": 0.0156,
+      "winkler_interval_score_alpha05": 58.3117,
+      "winkler_cluster_boot_95ci": [
+        43.9492,
+        74.4444
+      ],
+      "mean_interval_width": 0.0,
+      "raw_interval_coverage": 0.35,
+      "mae_effective_count": 1.4578,
+      "brier_score": 0.5875,
+      "log_loss": 1.9652,
+      "selective_prediction_aurc": 0.8892,
+      "worst_group_slice": "conventional_wins_noisy_extractor",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 12,
+          "exact_accuracy": 0.0833,
+          "mean_winkler": 73.3333,
+          "mae": 1.8333
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 10,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 96.0,
+          "mae": 2.4
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 50.25,
+          "mae": 1.2563
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 71.0,
+          "mae": 1.775
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 0.2143,
+          "mean_winkler": 49.1929,
+          "mae": 1.2298
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 4,
+          "exact_accuracy": 0.0
+        },
+        "corpus_observed_cohort": {
+          "n": 8,
+          "exact_accuracy": 0.125
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 10,
+          "exact_accuracy": 0.0
+        },
+        "curated_ood_multilingual": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "datacite_related_identifier": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 0.2143
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 4,
+          "precision": 0.0667,
+          "recall": 1.0,
+          "f1": 0.125
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 18,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "n_failures": 56,
+      "sample_failures": [
+        {
+          "case_id": "edb3_nct_pos_001",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_002",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.1,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 76.0
+        },
+        {
+          "case_id": "edb3_nct_pos_003",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_004",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_005",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.1125,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 115.5
+        },
+        {
+          "case_id": "edb3_nct_pos_006",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.12,
+          "pred_interval": [
+            6.0,
+            6.0
+          ],
+          "winkler": 155.2
+        },
+        {
+          "case_id": "edb3_nct_pos_007",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.1125,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 115.5
+        },
+        {
+          "case_id": "edb3_nct_pos_008",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.1125,
+          "pred_interval": [
+            5.0,
+            5.0
+          ],
+          "winkler": 115.5
+        },
+        {
+          "case_id": "edb3_nct_neg_013",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_014",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_015",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_coh_pos_001",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.2,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 112.0
+        }
+      ],
+      "runtime_ms_per_case": 0.0016
+    },
+    "B2_citation_graph": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 60,
+      "n_clusters": 51,
+      "exact_accuracy": 0.3333,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.209,
+        0.4746
+      ],
+      "acceptable_accuracy": 0.4667,
+      "macro_f1": 0.2896,
+      "winkler_interval_score_alpha05": 25.73,
+      "winkler_cluster_boot_95ci": [
+        14.9649,
+        37.478
+      ],
+      "mean_interval_width": 0.6467,
+      "raw_interval_coverage": 0.6333,
+      "mae_effective_count": 0.8911,
+      "brier_score": 0.3096,
+      "log_loss": 0.8684,
+      "selective_prediction_aurc": 0.3531,
+      "worst_group_slice": "conventional_wins_noisy_extractor",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 12,
+          "exact_accuracy": 0.0833,
+          "mean_winkler": 73.3333,
+          "mae": 1.8333
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 10,
+          "exact_accuracy": 0.6,
+          "mean_winkler": 6.08,
+          "mae": 0.475
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 8,
+          "exact_accuracy": 0.625,
+          "mean_winkler": 5.75,
+          "mae": 0.1625
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 53.5,
+          "mae": 1.525
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 0.5714,
+          "mean_winkler": 9.2143,
+          "mae": 0.9441
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 4,
+          "exact_accuracy": 0.0
+        },
+        "corpus_observed_cohort": {
+          "n": 8,
+          "exact_accuracy": 0.125
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 10,
+          "exact_accuracy": 0.6
+        },
+        "curated_ood_multilingual": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "datacite_related_identifier": {
+          "n": 8,
+          "exact_accuracy": 0.625
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 0.5714
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 4,
+          "precision": 0.1053,
+          "recall": 1.0,
+          "f1": 0.1905
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 18,
+          "precision": 0.5,
+          "recall": 0.2778,
+          "f1": 0.3571
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 7,
+          "precision": 0.8333,
+          "recall": 0.7143,
+          "f1": 0.7692
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "n_failures": 40,
+      "sample_failures": [
+        {
+          "case_id": "edb3_nct_pos_001",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_003",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_004",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_neg_013",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_014",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_015",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_coh_pos_001",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.2,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 112.0
+        },
+        {
+          "case_id": "edb3_coh_pos_002",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.2,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 112.0
+        },
+        {
+          "case_id": "edb3_coh_pos_003",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.2,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 112.0
+        },
+        {
+          "case_id": "edb3_coh_pos_004",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.2,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 112.0
+        },
+        {
+          "case_id": "edb3_coh_pos_005",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.2,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 112.0
+        },
+        {
+          "case_id": "edb3_coh_neg_001",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        }
+      ],
+      "runtime_ms_per_case": 0.0111
+    },
+    "B3_pieper_cca": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 60,
+      "n_clusters": 51,
+      "exact_accuracy": 0.4667,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.3281,
+        0.6167
+      ],
+      "acceptable_accuracy": 0.8,
+      "macro_f1": 0.3653,
+      "winkler_interval_score_alpha05": 6.55,
+      "winkler_cluster_boot_95ci": [
+        0.8707,
+        15.0614
+      ],
+      "mean_interval_width": 0.5167,
+      "raw_interval_coverage": 0.8833,
+      "mae_effective_count": 0.2678,
+      "brier_score": 0.134,
+      "log_loss": 0.4334,
+      "selective_prediction_aurc": 0.1843,
+      "worst_group_slice": "conventional_wins_noisy_extractor",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 12,
+          "exact_accuracy": 0.5,
+          "mean_winkler": 26.875,
+          "mae": 0.6667
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 10,
+          "exact_accuracy": 0.6,
+          "mean_winkler": 0.6,
+          "mae": 0.0
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 8,
+          "exact_accuracy": 0.625,
+          "mean_winkler": 5.5625,
+          "mae": 0.1313
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 2.0,
+          "mae": 0.775
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 0.7857,
+          "mean_winkler": 0.2857,
+          "mae": 0.0584
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 4,
+          "exact_accuracy": 0.0
+        },
+        "corpus_observed_cohort": {
+          "n": 8,
+          "exact_accuracy": 0.75
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 10,
+          "exact_accuracy": 0.6
+        },
+        "curated_ood_multilingual": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "datacite_related_identifier": {
+          "n": 8,
+          "exact_accuracy": 0.625
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 0.7857
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 4,
+          "precision": 0.1429,
+          "recall": 1.0,
+          "f1": 0.25
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 18,
+          "precision": 1.0,
+          "recall": 0.7222,
+          "f1": 0.8387
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "n_failures": 32,
+      "sample_failures": [
+        {
+          "case_id": "edb3_nct_neg_013",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_014",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_015",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_coh_neg_001",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_coh_neg_003",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_unres_001",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "UNRESOLVED_AMBIGUOUS",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.0,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 120.0
+        },
+        {
+          "case_id": "edb3_unres_002",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "UNRESOLVED_AMBIGUOUS",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.0,
+          "pred_interval": [
+            5.0,
+            5.0
+          ],
+          "winkler": 120.0
+        },
+        {
+          "case_id": "edb3_unres_003",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "UNRESOLVED_AMBIGUOUS",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 40.0
+        },
+        {
+          "case_id": "edb3_unres_004",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "UNRESOLVED_AMBIGUOUS",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 4.0,
+          "pred_interval": [
+            5.0,
+            5.0
+          ],
+          "winkler": 40.0
+        },
+        {
+          "case_id": "edb3_retr_023",
+          "slice": "crossref_dated_retraction",
+          "true_label": "NO_MATERIAL_DEPENDENCY_CHANGE",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_retr_024",
+          "slice": "crossref_dated_retraction",
+          "true_label": "NO_MATERIAL_DEPENDENCY_CHANGE",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_retr_025",
+          "slice": "crossref_dated_retraction",
+          "true_label": "NO_MATERIAL_DEPENDENCY_CHANGE",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        }
+      ],
+      "runtime_ms_per_case": 0.0088
+    },
+    "B4_simple_distinct_origins": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 60,
+      "n_clusters": 51,
+      "exact_accuracy": 0.8667,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.7705,
+        0.9516
+      ],
+      "acceptable_accuracy": 1.0,
+      "macro_f1": 0.8786,
+      "winkler_interval_score_alpha05": 0.7,
+      "winkler_cluster_boot_95ci": [
+        0.3983,
+        1.0422
+      ],
+      "mean_interval_width": 0.7,
+      "raw_interval_coverage": 1.0,
+      "mae_effective_count": 0.2169,
+      "brier_score": 0.0471,
+      "log_loss": 0.1888,
+      "selective_prediction_aurc": 0.0104,
+      "worst_group_slice": "distribution_shift_unfamiliar",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 12,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 1.3333,
+          "mae": 0.4167
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 8,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 10,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.3,
+          "mae": 0.0
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 8,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.475,
+          "mae": 0.1287
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 2.0,
+          "mae": 0.775
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.2286,
+          "mae": 0.0559
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 4,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_cohort": {
+          "n": 8,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 8,
+          "exact_accuracy": 1.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 10,
+          "exact_accuracy": 1.0
+        },
+        "curated_ood_multilingual": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "datacite_related_identifier": {
+          "n": 8,
+          "exact_accuracy": 1.0
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 1.0
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 18,
+          "precision": 1.0,
+          "recall": 0.7222,
+          "f1": 0.8387
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 4,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "n_failures": 8,
+      "sample_failures": [
+        {
+          "case_id": "edb3_ood_001",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_002",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_003",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_004",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_005",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_006",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.2,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_007",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.2,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_008",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        }
+      ],
+      "runtime_ms_per_case": 0.0776
+    },
+    "B5_estcheck_kish_v09": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 60,
+      "n_clusters": 51,
+      "exact_accuracy": 0.6833,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.5441,
+        0.8246
+      ],
+      "acceptable_accuracy": 0.8167,
+      "macro_f1": 0.6534,
+      "winkler_interval_score_alpha05": 2.7083,
+      "winkler_cluster_boot_95ci": [
+        1.6283,
+        3.734
+      ],
+      "mean_interval_width": 0.6795,
+      "raw_interval_coverage": 0.7667,
+      "mae_effective_count": 0.4646,
+      "brier_score": 0.1974,
+      "log_loss": 0.6221,
+      "selective_prediction_aurc": 0.1072,
+      "worst_group_slice": "conventional_wins_noisy_extractor",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 12,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 1.2917,
+          "mae": 0.6748
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 8.648,
+          "mae": 0.3587
+        },
+        "crossref_dated_retraction": {
+          "n": 10,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.3,
+          "mae": 0.0
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 8,
+          "exact_accuracy": 0.625,
+          "mean_winkler": 4.332,
+          "mae": 0.1618
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 8,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 2.0,
+          "mae": 1.775
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 1.7258,
+          "mae": 0.1011
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 4,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_cohort": {
+          "n": 8,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 10,
+          "exact_accuracy": 1.0
+        },
+        "curated_ood_multilingual": {
+          "n": 8,
+          "exact_accuracy": 0.0
+        },
+        "datacite_related_identifier": {
+          "n": 8,
+          "exact_accuracy": 0.625
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 1.0
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 4,
+          "precision": 0.5714,
+          "recall": 1.0,
+          "f1": 0.7273
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 18,
+          "precision": 0.619,
+          "recall": 0.7222,
+          "f1": 0.6667
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 4,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 12,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5
+        }
+      },
+      "n_failures": 19,
+      "sample_failures": [
+        {
+          "case_id": "edb3_dc_021",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_022",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_023",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_ood_001",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_002",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_003",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_004",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_005",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_006",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.2,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_007",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.2,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_008",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_noisy_001",
+          "slice": "conventional_wins_noisy_extractor",
+          "true_label": "NO_MATERIAL_DEPENDENCY_CHANGE",
+          "pred_label": "SHARED_DATA_OR_COHORT",
+          "true_point": 4.0,
+          "pred_interval": [
+            3.4913,
+            3.7913
+          ],
+          "winkler": 8.648
+        }
+      ],
+      "runtime_ms_per_case": 0.3615
+    },
+    "B6_estcheck_praxis_gls_voi": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 60,
+      "n_clusters": 51,
+      "exact_accuracy": 0.9,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.8182,
+        0.9677
+      ],
+      "acceptable_accuracy": 1.0,
+      "macro_f1": 0.9084,
+      "winkler_interval_score_alpha05": 1.2979,
+      "winkler_cluster_boot_95ci": [
+        0.6273,
+        2.1295
+      ],
+      "mean_interval_width": 0.6531,
+      "raw_interval_coverage": 0.95,
+      "mae_effective_count": 0.2149,
+      "brier_score": 0.0391,
+      "log_loss": 0.1544,
+      "selective_prediction_aurc": 0.006,
+      "worst_group_slice": "distribution_shift_unfamiliar",
+      "worst_group_accuracy": 0.25,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 12,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 1.433,
+          "mae": 0.4041
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 8,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 10,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.15,
+          "mae": 0.0
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 8,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 5.1201,
+          "mae": 0.1422
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 8,
+          "exact_accuracy": 0.25,
+          "mean_winkler": 1.75,
+          "mae": 0.65
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.3011,
+          "mae": 0.1219
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 4,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_cohort": {
+          "n": 8,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 8,
+          "exact_accuracy": 1.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 10,
+          "exact_accuracy": 1.0
+        },
+        "curated_ood_multilingual": {
+          "n": 8,
+          "exact_accuracy": 0.25
+        },
+        "datacite_related_identifier": {
+          "n": 8,
+          "exact_accuracy": 1.0
+        },
+        "registry_verified_nct": {
+          "n": 14,
+          "exact_accuracy": 1.0
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 18,
+          "precision": 1.0,
+          "recall": 0.7222,
+          "f1": 0.8387
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 4,
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "n_failures": 6,
+      "sample_failures": [
+        {
+          "case_id": "edb3_ood_001",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_002",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_003",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_004",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_005",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_008",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        }
+      ],
+      "runtime_ms_per_case": 1.6157
+    }
+  },
+  "eval_comparators": {
+    "B1_pub_count": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 160,
+      "n_clusters": 138,
+      "exact_accuracy": 0.1187,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.0625,
+        0.1887
+      ],
+      "acceptable_accuracy": 0.2938,
+      "macro_f1": 0.0265,
+      "winkler_interval_score_alpha05": 53.9325,
+      "winkler_cluster_boot_95ci": [
+        45.2621,
+        63.3347
+      ],
+      "mean_interval_width": 0.0,
+      "raw_interval_coverage": 0.3563,
+      "mae_effective_count": 1.3483,
+      "brier_score": 0.5819,
+      "log_loss": 1.9468,
+      "selective_prediction_aurc": 0.8652,
+      "worst_group_slice": "conventional_wins_noisy_extractor",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 32,
+          "exact_accuracy": 0.125,
+          "mean_winkler": 80.0,
+          "mae": 2.0
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 16,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 28,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 91.4286,
+          "mae": 2.2857
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 24,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 50.25,
+          "mae": 1.2563
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 22,
+          "exact_accuracy": 0.2727,
+          "mean_winkler": 51.6364,
+          "mae": 1.2909
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 0.2368,
+          "mean_winkler": 30.7158,
+          "mae": 0.7679
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 10,
+          "exact_accuracy": 0.0
+        },
+        "corpus_observed_cohort": {
+          "n": 22,
+          "exact_accuracy": 0.1818
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 16,
+          "exact_accuracy": 0.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 28,
+          "exact_accuracy": 0.0
+        },
+        "curated_ood_multilingual": {
+          "n": 22,
+          "exact_accuracy": 0.2727
+        },
+        "datacite_related_identifier": {
+          "n": 24,
+          "exact_accuracy": 0.0
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 0.2368
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 19,
+          "precision": 0.1187,
+          "recall": 1.0,
+          "f1": 0.2123
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 47,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 19,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 16,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 28,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "n_failures": 141,
+      "sample_failures": [
+        {
+          "case_id": "edb3_nct_pos_009",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_010",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_011",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_012",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_013",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_014",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_015",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.1,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 76.0
+        },
+        {
+          "case_id": "edb3_nct_pos_016",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_017",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_018",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.1,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 76.0
+        },
+        {
+          "case_id": "edb3_nct_pos_019",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_020",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        }
+      ],
+      "runtime_ms_per_case": 0.0017
+    },
+    "B2_citation_graph": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 160,
+      "n_clusters": 138,
+      "exact_accuracy": 0.3812,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.2956,
+        0.4634
+      ],
+      "acceptable_accuracy": 0.4813,
+      "macro_f1": 0.3117,
+      "winkler_interval_score_alpha05": 25.1625,
+      "winkler_cluster_boot_95ci": [
+        18.8138,
+        32.0601
+      ],
+      "mean_interval_width": 0.5312,
+      "raw_interval_coverage": 0.6438,
+      "mae_effective_count": 0.7936,
+      "brier_score": 0.3109,
+      "log_loss": 0.8698,
+      "selective_prediction_aurc": 0.3272,
+      "worst_group_slice": "conventional_wins_noisy_extractor",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 32,
+          "exact_accuracy": 0.125,
+          "mean_winkler": 80.0,
+          "mae": 2.0
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 16,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 28,
+          "exact_accuracy": 0.5714,
+          "mean_winkler": 1.3929,
+          "mae": 0.4107
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 24,
+          "exact_accuracy": 0.625,
+          "mean_winkler": 5.75,
+          "mae": 0.1625
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 22,
+          "exact_accuracy": 0.2727,
+          "mean_winkler": 38.9091,
+          "mae": 1.1091
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 0.5263,
+          "mean_winkler": 11.3947,
+          "mae": 0.61
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 10,
+          "exact_accuracy": 0.0
+        },
+        "corpus_observed_cohort": {
+          "n": 22,
+          "exact_accuracy": 0.1818
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 16,
+          "exact_accuracy": 0.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 28,
+          "exact_accuracy": 0.5714
+        },
+        "curated_ood_multilingual": {
+          "n": 22,
+          "exact_accuracy": 0.2727
+        },
+        "datacite_related_identifier": {
+          "n": 24,
+          "exact_accuracy": 0.625
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 0.5263
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 19,
+          "precision": 0.1863,
+          "recall": 1.0,
+          "f1": 0.314
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 47,
+          "precision": 0.4074,
+          "recall": 0.234,
+          "f1": 0.2973
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 19,
+          "precision": 1.0,
+          "recall": 0.7895,
+          "f1": 0.8824
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 28,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "n_failures": 99,
+      "sample_failures": [
+        {
+          "case_id": "edb3_nct_pos_010",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_011",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_012",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_016",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_019",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_021",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_023",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_024",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_025",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_027",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.075,
+          "pred_interval": [
+            2.0,
+            2.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_pos_030",
+          "slice": "registry_verified_nct",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.075,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 37.0
+        },
+        {
+          "case_id": "edb3_nct_neg_016",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        }
+      ],
+      "runtime_ms_per_case": 0.0088
+    },
+    "B3_pieper_cca": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 160,
+      "n_clusters": 138,
+      "exact_accuracy": 0.5062,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.4182,
+        0.5912
+      ],
+      "acceptable_accuracy": 0.7812,
+      "macro_f1": 0.3819,
+      "winkler_interval_score_alpha05": 6.825,
+      "winkler_cluster_boot_95ci": [
+        2.6523,
+        11.6527
+      ],
+      "mean_interval_width": 0.5375,
+      "raw_interval_coverage": 0.8812,
+      "mae_effective_count": 0.2883,
+      "brier_score": 0.1366,
+      "log_loss": 0.4399,
+      "selective_prediction_aurc": 0.1532,
+      "worst_group_slice": "conventional_wins_noisy_extractor",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 32,
+          "exact_accuracy": 0.5938,
+          "mean_winkler": 27.7344,
+          "mae": 0.6875
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 16,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 28,
+          "exact_accuracy": 0.5714,
+          "mean_winkler": 0.5714,
+          "mae": 0.0
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 24,
+          "exact_accuracy": 0.625,
+          "mean_winkler": 5.5625,
+          "mae": 0.1313
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 22,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 2.0,
+          "mae": 0.8364
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 0.8158,
+          "mean_winkler": 0.2895,
+          "mae": 0.0679
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 10,
+          "exact_accuracy": 0.0
+        },
+        "corpus_observed_cohort": {
+          "n": 22,
+          "exact_accuracy": 0.8636
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 16,
+          "exact_accuracy": 0.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 28,
+          "exact_accuracy": 0.5714
+        },
+        "curated_ood_multilingual": {
+          "n": 22,
+          "exact_accuracy": 0.0
+        },
+        "datacite_related_identifier": {
+          "n": 24,
+          "exact_accuracy": 0.625
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 0.8158
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 19,
+          "precision": 0.1857,
+          "recall": 0.6842,
+          "f1": 0.2921
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 47,
+          "precision": 1.0,
+          "recall": 0.7872,
+          "f1": 0.881
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 19,
+          "precision": 1.0,
+          "recall": 0.7895,
+          "f1": 0.8824
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 28,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "n_failures": 79,
+      "sample_failures": [
+        {
+          "case_id": "edb3_nct_neg_016",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_017",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_018",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_019",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_020",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_021",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_nct_neg_022",
+          "slice": "registry_verified_nct",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_coh_neg_005",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_coh_neg_007",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_coh_neg_009",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "CONTEXTUAL_TIES_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 3.0,
+          "pred_interval": [
+            3.0,
+            3.0
+          ],
+          "winkler": 0.0
+        },
+        {
+          "case_id": "edb3_unres_005",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "UNRESOLVED_AMBIGUOUS",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.0,
+          "pred_interval": [
+            4.0,
+            4.0
+          ],
+          "winkler": 80.0
+        },
+        {
+          "case_id": "edb3_unres_006",
+          "slice": "biomedical_cohort_reuse",
+          "true_label": "UNRESOLVED_AMBIGUOUS",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 2.0,
+          "pred_interval": [
+            5.0,
+            5.0
+          ],
+          "winkler": 120.0
+        }
+      ],
+      "runtime_ms_per_case": 0.0074
+    },
+    "B4_simple_distinct_origins": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 160,
+      "n_clusters": 138,
+      "exact_accuracy": 0.8625,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.8063,
+        0.9125
+      ],
+      "acceptable_accuracy": 0.9625,
+      "macro_f1": 0.869,
+      "winkler_interval_score_alpha05": 0.7075,
+      "winkler_cluster_boot_95ci": [
+        0.5198,
+        0.9179
+      ],
+      "mean_interval_width": 0.7075,
+      "raw_interval_coverage": 1.0,
+      "mae_effective_count": 0.2238,
+      "brier_score": 0.051,
+      "log_loss": 0.1971,
+      "selective_prediction_aurc": 0.0103,
+      "worst_group_slice": "distribution_shift_unfamiliar",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 32,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 1.2812,
+          "mae": 0.3906
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 16,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 28,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.2857,
+          "mae": 0.0
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 24,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.475,
+          "mae": 0.1287
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 22,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 2.0,
+          "mae": 0.8364
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.2316,
+          "mae": 0.0479
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 10,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_cohort": {
+          "n": 22,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 16,
+          "exact_accuracy": 1.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 28,
+          "exact_accuracy": 1.0
+        },
+        "curated_ood_multilingual": {
+          "n": 22,
+          "exact_accuracy": 0.0
+        },
+        "datacite_related_identifier": {
+          "n": 24,
+          "exact_accuracy": 1.0
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 1.0
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 19,
+          "precision": 1.0,
+          "recall": 0.6842,
+          "f1": 0.8125
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 47,
+          "precision": 1.0,
+          "recall": 0.7872,
+          "f1": 0.881
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 19,
+          "precision": 1.0,
+          "recall": 0.7895,
+          "f1": 0.8824
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 11,
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 10,
+          "precision": 0.3125,
+          "recall": 1.0,
+          "f1": 0.4762
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 28,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "n_failures": 22,
+      "sample_failures": [
+        {
+          "case_id": "edb3_ood_009",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_010",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_011",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_012",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_013",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_014",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_015",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_016",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.2,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_017",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.2,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_018",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_019",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_020",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        }
+      ],
+      "runtime_ms_per_case": 0.0708
+    },
+    "B5_estcheck_kish_v09": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 160,
+      "n_clusters": 138,
+      "exact_accuracy": 0.7063,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.6228,
+        0.7831
+      ],
+      "acceptable_accuracy": 0.8063,
+      "macro_f1": 0.6666,
+      "winkler_interval_score_alpha05": 2.311,
+      "winkler_cluster_boot_95ci": [
+        1.695,
+        2.9834
+      ],
+      "mean_interval_width": 0.6704,
+      "raw_interval_coverage": 0.8187,
+      "mae_effective_count": 0.3934,
+      "brier_score": 0.1799,
+      "log_loss": 0.5731,
+      "selective_prediction_aurc": 0.0993,
+      "worst_group_slice": "conventional_wins_noisy_extractor",
+      "worst_group_accuracy": 0.0,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 32,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 1.2344,
+          "mae": 0.6966
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 16,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 8.648,
+          "mae": 0.3587
+        },
+        "crossref_dated_retraction": {
+          "n": 28,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.2857,
+          "mae": 0.0
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 24,
+          "exact_accuracy": 0.625,
+          "mean_winkler": 4.332,
+          "mae": 0.1618
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 22,
+          "exact_accuracy": 0.0,
+          "mean_winkler": 2.0,
+          "mae": 1.2909
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.9456,
+          "mae": 0.0692
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 10,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_cohort": {
+          "n": 22,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 16,
+          "exact_accuracy": 0.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 28,
+          "exact_accuracy": 1.0
+        },
+        "curated_ood_multilingual": {
+          "n": 22,
+          "exact_accuracy": 0.0
+        },
+        "datacite_related_identifier": {
+          "n": 24,
+          "exact_accuracy": 0.625
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 1.0
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 19,
+          "precision": 0.5909,
+          "recall": 0.6842,
+          "f1": 0.6341
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 47,
+          "precision": 0.6981,
+          "recall": 0.7872,
+          "f1": 0.74
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 19,
+          "precision": 1.0,
+          "recall": 0.7895,
+          "f1": 0.8824
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 10,
+          "precision": 0.3125,
+          "recall": 1.0,
+          "f1": 0.4762
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 28,
+          "precision": 1.0,
+          "recall": 0.4286,
+          "f1": 0.6
+        }
+      },
+      "n_failures": 47,
+      "sample_failures": [
+        {
+          "case_id": "edb3_dc_024",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_025",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_026",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_027",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_028",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_029",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_030",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_031",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_dc_032",
+          "slice": "datacite_ancestry_synthesis",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "GENUINELY_INDEPENDENT",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.9263,
+            1.9263
+          ],
+          "winkler": 11.052
+        },
+        {
+          "case_id": "edb3_ood_009",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_010",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_011",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        }
+      ],
+      "runtime_ms_per_case": 0.3194
+    },
+    "B6_estcheck_praxis_gls_voi": {
+      "schema_version": "estcheck.edbench-v3.score-report.v1",
+      "n_cases": 160,
+      "n_clusters": 138,
+      "exact_accuracy": 0.8875,
+      "exact_accuracy_cluster_boot_95ci": [
+        0.8333,
+        0.9345
+      ],
+      "acceptable_accuracy": 0.9625,
+      "macro_f1": 0.89,
+      "winkler_interval_score_alpha05": 1.3781,
+      "winkler_cluster_boot_95ci": [
+        0.9345,
+        1.8978
+      ],
+      "mean_interval_width": 0.6527,
+      "raw_interval_coverage": 0.9437,
+      "mae_effective_count": 0.2222,
+      "brier_score": 0.044,
+      "log_loss": 0.1647,
+      "selective_prediction_aurc": 0.0069,
+      "worst_group_slice": "distribution_shift_unfamiliar",
+      "worst_group_accuracy": 0.1818,
+      "by_slice": {
+        "biomedical_cohort_reuse": {
+          "n": 32,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 1.3934,
+          "mae": 0.3765
+        },
+        "conventional_wins_noisy_extractor": {
+          "n": 16,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.0,
+          "mae": 0.0
+        },
+        "crossref_dated_retraction": {
+          "n": 28,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.1429,
+          "mae": 0.0
+        },
+        "datacite_ancestry_synthesis": {
+          "n": 24,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 5.1201,
+          "mae": 0.1422
+        },
+        "distribution_shift_unfamiliar": {
+          "n": 22,
+          "exact_accuracy": 0.1818,
+          "mean_winkler": 1.8182,
+          "mae": 0.7455
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 1.0,
+          "mean_winkler": 0.2375,
+          "mae": 0.097
+        }
+      },
+      "by_label_provenance": {
+        "corpus_masked_unresolved": {
+          "n": 10,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_cohort": {
+          "n": 22,
+          "exact_accuracy": 1.0
+        },
+        "corpus_observed_with_noisy_edges": {
+          "n": 16,
+          "exact_accuracy": 1.0
+        },
+        "crossref_dated_withdrawal": {
+          "n": 28,
+          "exact_accuracy": 1.0
+        },
+        "curated_ood_multilingual": {
+          "n": 22,
+          "exact_accuracy": 0.1818
+        },
+        "datacite_related_identifier": {
+          "n": 24,
+          "exact_accuracy": 1.0
+        },
+        "registry_verified_nct": {
+          "n": 38,
+          "exact_accuracy": 1.0
+        }
+      },
+      "per_class": {
+        "GENUINELY_INDEPENDENT": {
+          "support": 19,
+          "precision": 1.0,
+          "recall": 0.6842,
+          "f1": 0.8125
+        },
+        "SHARED_DATA_OR_COHORT": {
+          "support": 47,
+          "precision": 1.0,
+          "recall": 0.7872,
+          "f1": 0.881
+        },
+        "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": {
+          "support": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SHARED_METHOD_OR_BENCHMARK_ONLY": {
+          "support": 11,
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9
+        },
+        "CONTEXTUAL_TIES_ONLY": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SUPERSEDED_OR_WITHDRAWN": {
+          "support": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNRESOLVED_AMBIGUOUS": {
+          "support": 10,
+          "precision": 0.3571,
+          "recall": 1.0,
+          "f1": 0.5263
+        },
+        "NO_MATERIAL_DEPENDENCY_CHANGE": {
+          "support": 28,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "n_failures": 18,
+      "sample_failures": [
+        {
+          "case_id": "edb3_ood_009",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_010",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_011",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_012",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_013",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_014",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_015",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_018",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.65,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_019",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_020",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "GENUINELY_INDEPENDENT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 3.0,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_021",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        },
+        {
+          "case_id": "edb3_ood_022",
+          "slice": "distribution_shift_unfamiliar",
+          "true_label": "SHARED_DATA_OR_COHORT",
+          "pred_label": "UNRESOLVED_AMBIGUOUS",
+          "true_point": 1.15,
+          "pred_interval": [
+            1.0,
+            3.0
+          ],
+          "winkler": 2.0
+        }
+      ],
+      "runtime_ms_per_case": 1.4734
+    }
+  }
+}

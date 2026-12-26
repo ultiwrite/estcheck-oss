@@ -793,6 +793,14 @@ def assess_evidence_independence(
         pub_primary, pub_pipes if any(pub_pipes.values()) else None
     )
 
+    from estcheck.aletheia.praxis.identifiability import compute_nested_partial_identification_bounds
+    from estcheck.aletheia.praxis.models import compute_praxis_effective_evidence
+    from estcheck.aletheia.praxis.voi import recommend_next_evidence
+
+    praxis_eff = compute_praxis_effective_evidence(graph, include_inferred=True, include_contextual=False)
+    praxis_bounds = compute_nested_partial_identification_bounds(graph, include_inferred=True)
+    praxis_voi = recommend_next_evidence(graph, top_k=5, include_inferred_edge_audit=True)
+
     return {
         "schema_version": "estcheck.axioma.assessment.v1",
         "graph_summary": graph.summary(),
@@ -816,8 +824,14 @@ def assess_evidence_independence(
             "hill_D1_effective_origins": div["effective_origin_diversity_D1"],
             "apparent_inflation_ratio_I2": div["apparent_evidence_inflation_ratio_I2"],
             "mass_conserving_credit_interval": mc["total_origin_credit_interval"],
+            "gls_optimal_N_eff": praxis_eff["gls_optimal_n_eff"],
+            "gls_optimal_resolved_only_N_eff": praxis_eff["gls_optimal_resolved_only"],
+            "gls_parameter_sensitivity_range": praxis_eff["gls_parameter_sensitivity_range"],
             "kish_structural_N_eff": kish_primary["kish_effective_count"],
             "kish_observed_only_N_eff": kish_obs_only["kish_effective_count"],
+            "kish_drowning_loss": praxis_eff["kish_drowning_loss"],
+            "gaussian_redundancy_nats": praxis_eff["gaussian_redundancy_nats"],
+            "nested_partial_identification_bounds": praxis_bounds,
             "spectral_effective_rank": kish_primary["spectral_effective_rank"],
             "connected_component_floor": kish_primary["connected_component_floor"],
             "plausible_ensemble_N_eff_by_scenario": {k: round(v, 4) for k, v in ensemble_scores.items()},
@@ -841,6 +855,7 @@ def assess_evidence_independence(
             "correction_dependency_edges": len(correction_edges),
         },
         "q6_marginal_information_value": q6_recommendations,
+        "q6_voi_provenance_ranking": praxis_voi,
         "q7_sensitivity_envelope": {
             "edge_deletion_20pct_kish_N_eff_90pct_envelope": (
                 [round(float(np.percentile(del_scores, 5)), 4), round(float(np.percentile(del_scores, 95)), 4)]
@@ -865,6 +880,8 @@ def compare_evidence_collections(
     graph_b: EvidenceIndependenceGraph,
 ) -> dict[str, Any]:
     """Compare two evidence collections to uncover shared foundations and hidden dependence."""
+    from estcheck.aletheia.praxis.models import compute_praxis_effective_evidence
+
     fa = graph_a.evidence_to_foundations(include_inferred=True)
     fb = graph_b.evidence_to_foundations(include_inferred=True)
     origs_a = {o for s in fa.values() for o in s}
@@ -891,6 +908,11 @@ def compare_evidence_collections(
     km = compute_kish_effective_count(merged)["kish_effective_count"]
     additivity_ratio = km / max(1e-9, ka + kb)
 
+    ga = compute_praxis_effective_evidence(graph_a, include_sensitivity_regimes=False)["gls_optimal_n_eff"]
+    gb = compute_praxis_effective_evidence(graph_b, include_sensitivity_regimes=False)["gls_optimal_n_eff"]
+    gm = compute_praxis_effective_evidence(merged, include_sensitivity_regimes=False)["gls_optimal_n_eff"]
+    gls_additivity_ratio = gm / max(1e-9, ga + gb)
+
     return {
         "collection_a": graph_a.graph_id,
         "collection_b": graph_b.graph_id,
@@ -903,13 +925,17 @@ def compare_evidence_collections(
         "shared_foundations_count": len(shared_origs),
         "shared_foundations": shared_origs[:25],
         "foundation_jaccard_overlap": round(len(shared_origs) / len(union_origs), 4) if union_origs else 0.0,
+        "gls_N_eff_a": round(ga, 4),
+        "gls_N_eff_b": round(gb, 4),
+        "gls_N_eff_combined": round(gm, 4),
+        "gls_independence_additivity_ratio": round(gls_additivity_ratio, 4),
         "kish_N_eff_a": round(ka, 4),
         "kish_N_eff_b": round(kb, 4),
         "kish_N_eff_combined": round(km, 4),
         "independence_additivity_ratio": round(additivity_ratio, 4),
         "hidden_shared_foundation_detected": bool(shared_origs) and len(shared_studies) == 0,
         "interpretation_note": (
-            "An independence_additivity_ratio near 1.0 indicates materially orthogonal foundations; "
-            "a ratio near 0.5 indicates that two nominally distinct study collections rest on the same foundations."
+            "Prefer gls_independence_additivity_ratio (exact 1.0 for disjoint imbalanced collections; "
+            "Kish additivity_ratio can drop near 0.6 on disjoint imbalanced sets due to equal-weight drowning)."
         ),
     }
