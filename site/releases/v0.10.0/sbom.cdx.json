@@ -1,0 +1,240 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T14:18:10Z",
+    "component": {
+      "type": "library",
+      "name": "estcheck",
+      "version": "0.10.0",
+      "purl": "pkg:pypi/estcheck@0.10.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "copyright": "Copyright 2026 DWS Offshore Fund"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "cryptography>=42.0.0",
+      "scope": "required",
+      "purl": "pkg:pypi/cryptography",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "numpy>=1.26.0",
+      "scope": "required",
+      "purl": "pkg:pypi/numpy",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "requests>=2.31.0",
+      "scope": "required",
+      "purl": "pkg:pypi/requests",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mcp",
+      "version": "mcp>=1.0.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/mcp",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "mcp"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "duckdb",
+      "version": "duckdb>=1.1.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/duckdb",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "aletheia"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyarrow",
+      "version": "pyarrow>=17.0.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/pyarrow",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "aletheia"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "networkx",
+      "version": "networkx>=3.2",
+      "scope": "optional",
+      "purl": "pkg:pypi/networkx",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "aletheia"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "igraph",
+      "version": "igraph>=0.11.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/igraph",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-or-later"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "aletheia"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "scipy",
+      "version": "scipy>=1.13.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/scipy",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "aletheia"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "numpy>=1.26.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/numpy",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "aletheia"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mcp",
+      "version": "mcp>=1.0.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/mcp",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "dev"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pip-audit",
+      "version": "pip-audit>=2.7.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/pip-audit",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "estcheck:dependency_group",
+          "value": "dev"
+        }
+      ]
+    }
+  ]
+}

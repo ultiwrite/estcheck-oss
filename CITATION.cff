@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use EstCheck, Project ARCHĒ, EDX v0.3.0, EDBench v2.0, Project THEOREMA, Project AXIOMA, Project EPISTEME, or Project Aletheia in research or audits, please cite this software using the metadata below."
-title: "EstCheck: Computable Scientific Evidence Dependency Infrastructure, EDX v0.3.0 Standard, EDBench v2.0 & Cryptographic Verification Ledger"
+message: "If you use EstCheck, Project PRAXIS, EDX v0.3.0, EDBench v3.0, Project ARCHĒ, Project THEOREMA, Project AXIOMA, Project EPISTEME, or Project Aletheia in research or audits, please cite this software using the metadata below."
+title: "EstCheck: Computable Scientific Evidence Dependency Infrastructure, Monotone GLS, EDX v0.3.0 Standard, EDBench v3.0 & Cryptographic Verification Ledger"
 type: software
-version: "0.9.0"
+version: "0.10.0"
 date-released: "2026-12-26"
 license: Apache-2.0
 repository-code: "https://github.com/ultiwrite/estcheck-oss"
@@ -14,6 +14,8 @@ keywords:
   - research-integrity
   - evidence-independence
   - epistemic-dependency
+  - generalized-least-squares
+  - value-of-information
   - edx-standard
   - edbench
   - partial-identification
@@ -23,11 +25,14 @@ keywords:
   - rfc3161
   - reproducibility
 abstract: >-
-  EstCheck v0.9.0 (Project ARCHĒ) provides open-source scientific evidence-dependency
-  and independent verification infrastructure featuring the normative EDX v0.3.0
-  specification (RFC 8785 JCS; verified 286/286 across independent Python, Node.js ESM,
-  and Go stdlib validators plus 200 differential fuzz trials), guaranteed-PSD Gram-factor
-  Kish N_eff with Manski partial-identification bounds, the equal-information EDBench v2.0
-  benchmark (60 isolated-author cases), preregistered Directions A-D across 400 OpenAlex
-  works, a 100% browser-side Scientific Workspace, and Ed25519 + RFC 6962 + RFC 3161 TSA
-  offline-verifiable cryptographic ledgers.
+  EstCheck v0.10.0 (Project PRAXIS) provides open-source scientific evidence-dependency
+  and independent verification infrastructure featuring strictly monotone GLS optimal
+  effective evidence N_opt = 1^T R^-1 1, orthogonal variance-tier modeling, nested
+  Manski and Empirical-Bayes partial-identification bounds scored by strictly proper
+  Winkler Interval Scoring, Value-of-Information (VOI) provenance triage, a pre-acquisition
+  Sectigo RFC 3161 timestamped 16,178-record empirical study across 5 public registries
+  and 12 disciplines, equal-label-space EDBench v3.0 (220 cases, zero-import scorer),
+  normative EDX v0.3.0 (286/286 conformance + 0/14 adversarial disagreements across
+  Python, Node.js ESM, and Go stdlib), bidirectional ecosystem bridges (W3C PROV-JSON,
+  RO-Crate 1.1, ClinicalTrials.gov v2, Crossref, DataCite, Zotero CSL-JSON), and
+  Ed25519 + RFC 6962 + RFC 3161 TSA offline-verifiable cryptographic ledgers.

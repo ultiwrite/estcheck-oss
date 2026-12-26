@@ -308,6 +308,19 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
                         )
                         steps.append(
                             _run_step(
+                                "clean_venv_verify_praxis_ledger",
+                                [
+                                    vverify,
+                                    "site/data/praxis-ledger-export.json",
+                                    "--public-key",
+                                    "site/data/praxis_public_key.pem",
+                                ],
+                                repo_root,
+                                env=env,
+                            )
+                        )
+                        steps.append(
+                            _run_step(
                                 "clean_venv_episteme_schema_cli",
                                 [valetheia, "episteme-schema"],
                                 repo_root,
@@ -334,6 +347,30 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
         _run_step(
             "edbench_v2_eval_suite",
             [sys.executable, "-m", "estcheck.cli", "benchmark", "run", "--bench-dir", "benchmarks/edbench-v2", "--split", "eval"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "edbench_v3_zero_import_scorer",
+            [
+                sys.executable,
+                "-I",
+                "benchmarks/edbench-v3/score_submission.py",
+                "--ground-truth",
+                "benchmarks/edbench-v3/eval.jsonl",
+                "--predictions",
+                "benchmarks/edbench-v3/reference_praxis_eval_predictions.jsonl",
+            ],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "praxis_5min_quick_reproduction",
+            [sys.executable, "reproduce/praxis_challenge/run_quick_reproduction.py"],
             repo_root,
             env=env,
         )

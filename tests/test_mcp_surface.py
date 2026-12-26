@@ -53,7 +53,8 @@ class MCPSurfaceTests(unittest.TestCase):
             "estcheck_assess", "estcheck_policy", "estcheck_monitors",
             "estcheck_propositions", "estcheck_product", "estcheck_comparison",
             "estcheck_edx_validate", "estcheck_edx_migrate",
-            "estcheck_edx_assess", "estcheck_ancestry_resolve"})
+            "estcheck_edx_assess", "estcheck_ancestry_resolve",
+            "estcheck_praxis_assess", "estcheck_recommend_next_evidence"})
 
     def test_a_tool_call_returns_structured_evidence_not_prose(self):
         self.record()

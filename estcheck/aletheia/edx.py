@@ -289,7 +289,7 @@ def _has_lone_surrogate(obj: Any) -> bool:
 def _parse_semver(ver: str) -> tuple[int, int, int] | None:
     if not isinstance(ver, str):
         return None
-    m = SEMVER_RE.match(ver.strip())
+    m = SEMVER_RE.match(ver)
     if not m:
         return None
     return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
@@ -327,7 +327,7 @@ def _is_valid_rfc3339_utc(val: Any) -> bool:
 
 
 def _is_exact_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
+    return isinstance(val, int) and not isinstance(val, bool) and abs(val) <= 9007199254740992
 
 
 def _is_finite_unit_float(val: Any) -> bool:
@@ -558,6 +558,7 @@ def migrate_v01_to_v02(
             rel["relation_id"] = f"rel:{idx:04d}"
 
     out["migration_provenance"] = {
+        "source_version": ver,
         "migrated_from_version": ver,
         "source_v01_sha256": src_sha,
         "migration_rule": "edx.v01_to_v02.lossless.v1",
@@ -613,6 +614,7 @@ def migrate_to_v03(
             rel["relation_id"] = f"rel:{idx:04d}"
 
     out["migration_provenance"] = {
+        "source_version": ver,
         "migrated_from_version": ver,
         "source_sha256": src_sha,
         "migration_rule": "edx.to_v03.lossless.v1",
@@ -662,6 +664,59 @@ def import_edx_bundle(doc: dict[str, Any]) -> EvidenceIndependenceGraph:
                 metadata=dict(fn.get("metadata") or {}),
             )
         )
+
+    # Preserve EDX v0.3 typed ancestry_edges on imported FoundationNodes & graph metadata
+    from dataclasses import replace as _dc_replace
+
+    anc_edges = doc.get("ancestry_edges")
+    if isinstance(anc_edges, list) and anc_edges:
+        for ae in anc_edges:
+            if not isinstance(ae, dict):
+                continue
+            cid = str(ae.get("child_foundation_id") or "")
+            pid = str(ae.get("parent_foundation_id") or "")
+            if cid in g.foundations and pid in g.foundations:
+                fn_node = g.foundations[cid]
+                new_meta = dict(fn_node.metadata)
+                new_meta.setdefault("ancestry_parents", []).append(
+                    {
+                        "parent_foundation_id": pid,
+                        "derivation_kind": ae.get("derivation_kind"),
+                        "overlap_weight": ae.get("overlap_weight"),
+                    }
+                )
+                g.foundations[cid] = _dc_replace(
+                    fn_node,
+                    parent_foundation_id=fn_node.parent_foundation_id or pid,
+                    metadata=new_meta,
+                )
+
+    # Preserve EDX v0.3 withdrawals onto imported EvidenceNodes
+    withdrawals = doc.get("withdrawals")
+    if isinstance(withdrawals, list):
+        for wd in withdrawals:
+            if not isinstance(wd, dict):
+                continue
+            tid = str(wd.get("target_id") or "")
+            ntype = str(wd.get("notice_type") or "")
+            disc = str(wd.get("disclosed_at") or "")
+            yr = int(disc[:4]) if len(disc) >= 4 and disc[:4].isdigit() else None
+            if tid in g.evidence:
+                ev_node = g.evidence[tid]
+                new_meta = dict(ev_node.metadata)
+                new_meta.setdefault("withdrawals", []).append(dict(wd))
+                is_ret = ev_node.is_retracted or (ntype in ("retraction", "author_withdrawal"))
+                ret_yr = yr if (ntype in ("retraction", "author_withdrawal") and yr is not None) else ev_node.retraction_year
+                is_cor = ev_node.is_corrected or (ntype == "correction")
+                cor_yr = yr if (ntype == "correction" and yr is not None) else ev_node.correction_year
+                g.evidence[tid] = _dc_replace(
+                    ev_node,
+                    is_retracted=is_ret,
+                    retraction_year=ret_yr,
+                    is_corrected=is_cor,
+                    correction_year=cor_yr,
+                    metadata=new_meta,
+                )
 
     for rel in doc.get("relations", []):
         rt = str(rel["relation_type"])
@@ -903,24 +958,29 @@ def validate_edx_bundle(
             except Exception as exc:
                 warnings.append(f"JSON Schema detail: {str(exc)[:220]}")
 
-    # Custom relation vocabularies
+    # Custom relation vocabularies (strictly check array type; never crash on int/str!)
     custom_vocab: dict[str, str] = {}
-    for idx, cv in enumerate(doc.get("custom_relation_vocabularies") or []):
-        if not isinstance(cv, dict):
-            _err("INVALID_CUSTOM_VOCAB", f"custom_relation_vocabularies[{idx}] must be an object")
-            continue
-        rt = str(cv.get("relation_type", ""))
-        cat = str(cv.get("epistemic_category", ""))
-        uri = str(cv.get("definition_uri", ""))
-        if not CUSTOM_REL_RE.match(rt):
-            _err("INVALID_CUSTOM_VOCAB", f"Custom relation_type {rt!r} must match namespace:LOCAL_NAME")
-        if rt in AXIOMA_RELATION_TYPES:
-            _err("INVALID_CUSTOM_VOCAB", f"Cannot override core relation_type {rt!r}")
-        if cat not in VALID_EPISTEMIC_CATEGORIES:
-            _err("INVALID_CUSTOM_VOCAB", f"Invalid epistemic_category {cat!r} for {rt!r}")
-        if not uri:
-            _err("INVALID_CUSTOM_VOCAB", f"Missing definition_uri for custom relation {rt!r}")
-        custom_vocab[rt] = cat
+    raw_cv = doc.get("custom_relation_vocabularies")
+    if raw_cv is not None:
+        if not isinstance(raw_cv, list):
+            _err("INVALID_CUSTOM_VOCAB", "custom_relation_vocabularies must be an array")
+        else:
+            for idx, cv in enumerate(raw_cv):
+                if not isinstance(cv, dict):
+                    _err("INVALID_CUSTOM_VOCAB", f"custom_relation_vocabularies[{idx}] must be an object")
+                    continue
+                rt = str(cv.get("relation_type", ""))
+                cat = str(cv.get("epistemic_category", ""))
+                uri = str(cv.get("definition_uri", ""))
+                if not CUSTOM_REL_RE.match(rt):
+                    _err("INVALID_CUSTOM_VOCAB", f"Custom relation_type {rt!r} must match namespace:LOCAL_NAME")
+                if rt in AXIOMA_RELATION_TYPES:
+                    _err("INVALID_CUSTOM_VOCAB", f"Cannot override core relation_type {rt!r}")
+                if cat not in VALID_EPISTEMIC_CATEGORIES:
+                    _err("INVALID_CUSTOM_VOCAB", f"Invalid epistemic_category {cat!r} for {rt!r}")
+                if not uri:
+                    _err("INVALID_CUSTOM_VOCAB", f"Missing definition_uri for custom relation {rt!r}")
+                custom_vocab[rt] = cat
 
     # Evidence items & foundations uniqueness + identifier hygiene
     ev_ids: set[str] = set()
@@ -936,8 +996,11 @@ def validate_edx_bundle(
         ev_ids.add(eid)
         if x.get("pub_date") is not None and not _is_valid_iso_date(x.get("pub_date")):
             _err("INVALID_TEMPORAL_RANGE", f"evidence_items[{i}].pub_date invalid ISO date: {x.get('pub_date')!r}")
+        if x.get("pub_year") is not None and not _is_exact_int(x.get("pub_year")):
+            _err("INVALID_TEMPORAL_RANGE", f"evidence_items[{i}].pub_year must be an exact safe integer: {x.get('pub_year')!r}")
 
     fn_ids: set[str] = set()
+    pfid_pairs: list[tuple[str, str]] = []
     for i, x in enumerate(raw_fn or []):
         if not isinstance(x, dict) or not isinstance(x.get("foundation_id"), str) or not x["foundation_id"]:
             _err("MISSING_REQUIRED_FIELD", f"foundations[{i}].foundation_id must be a non-empty string")
@@ -948,6 +1011,9 @@ def validate_edx_bundle(
         if fid in fn_ids:
             _err("DUPLICATE_ID", f"Duplicate foundation_id: {fid!r}")
         fn_ids.add(fid)
+        pfid = x.get("parent_foundation_id")
+        if isinstance(pfid, str) and pfid:
+            pfid_pairs.append((fid, pfid))
 
     # Cross-namespace isolation in v0.3+
     if is_v03:
@@ -1038,8 +1104,8 @@ def validate_edx_bundle(
         if obs_at is not None and not _is_valid_rfc3339_utc(obs_at):
             _err("INVALID_TEMPORAL_RANGE", f"relations[{i}].observed_at invalid RFC 3339 UTC: {obs_at!r}")
 
-    # Foundation ancestry DAG validation (v0.3)
-    anc_pairs: list[tuple[str, str]] = []
+    # Foundation ancestry DAG validation (ancestry_edges[] + foundations[].parent_foundation_id)
+    anc_pairs: list[tuple[str, str]] = [(c, p) for c, p in pfid_pairs if c in fn_ids and p in fn_ids]
     if raw_anc is not None:
         if not isinstance(raw_anc, list):
             _err("INVALID_ANCESTRY_EDGE", "ancestry_edges must be an array")
@@ -1073,25 +1139,32 @@ def validate_edx_bundle(
                     _err("INVALID_TEMPORAL_RANGE", f"ancestry_edges[{i}].observed_at invalid RFC 3339 UTC")
                 if isinstance(cid, str) and isinstance(pid, str) and cid in fn_ids and pid in fn_ids:
                     anc_pairs.append((cid, pid))
-            if anc_pairs and _detect_ancestry_cycle(anc_pairs):
-                _err("CYCLIC_ANCESTRY", "Directed cycle detected in foundation ancestry_edges DAG")
+    if anc_pairs and _detect_ancestry_cycle(anc_pairs):
+        _err("CYCLIC_ANCESTRY", "Directed cycle detected in foundation ancestry DAG")
 
-    # Conflicts validation
-    for i, conf in enumerate(doc.get("conflicts") or []):
-        if not isinstance(conf, dict):
-            _err("INVALID_CONFLICT", f"conflicts[{i}] must be an object")
-            continue
-        c_rids = conf.get("relation_ids")
-        if not isinstance(c_rids, list) or len(c_rids) < 2:
-            _err("INVALID_CONFLICT", f"conflicts[{i}].relation_ids must have >= 2 entries")
+    # Conflicts validation (strict array check + >= 2 DISTINCT relation_ids!)
+    raw_conf = doc.get("conflicts")
+    conflict_count_val = 0
+    if raw_conf is not None:
+        if not isinstance(raw_conf, list):
+            _err("INVALID_CONFLICT", "conflicts must be an array")
         else:
-            for crid in c_rids:
-                if crid not in rel_ids:
-                    _err("DANGLING_REFERENCE", f"conflicts[{i}] references unknown relation_id {crid!r}")
-        if conf.get("conflict_type") not in VALID_CONFLICT_TYPES:
-            _err("INVALID_CONFLICT", f"conflicts[{i}].conflict_type invalid: {conf.get('conflict_type')!r}")
-        if conf.get("resolution_state") not in VALID_RESOLUTION_STATES:
-            _err("INVALID_CONFLICT", f"conflicts[{i}].resolution_state invalid: {conf.get('resolution_state')!r}")
+            conflict_count_val = len(raw_conf)
+            for i, conf in enumerate(raw_conf):
+                if not isinstance(conf, dict):
+                    _err("INVALID_CONFLICT", f"conflicts[{i}] must be an object")
+                    continue
+                c_rids = conf.get("relation_ids")
+                if not isinstance(c_rids, list) or len(c_rids) < 2 or len({str(x) for x in c_rids}) < 2:
+                    _err("INVALID_CONFLICT", f"conflicts[{i}].relation_ids must contain >= 2 distinct relation_ids")
+                else:
+                    for crid in c_rids:
+                        if crid not in rel_ids:
+                            _err("DANGLING_REFERENCE", f"conflicts[{i}] references unknown relation_id {crid!r}")
+                if conf.get("conflict_type") not in VALID_CONFLICT_TYPES:
+                    _err("INVALID_CONFLICT", f"conflicts[{i}].conflict_type invalid: {conf.get('conflict_type')!r}")
+                if conf.get("resolution_state") not in VALID_RESOLUTION_STATES:
+                    _err("INVALID_CONFLICT", f"conflicts[{i}].resolution_state invalid: {conf.get('resolution_state')!r}")
 
     # Withdrawals validation (v0.3)
     raw_wd = doc.get("withdrawals")
@@ -1158,7 +1231,7 @@ def validate_edx_bundle(
         "foundation_count": len(fn_ids),
         "relation_count": len(raw_rel or []),
         "ancestry_edge_count": len(raw_anc) if isinstance(raw_anc, list) else 0,
-        "conflict_count": len(doc.get("conflicts") or []),
+        "conflict_count": conflict_count_val,
         "withdrawal_count": len(raw_wd) if isinstance(raw_wd, list) else 0,
         "custom_vocab_count": len(custom_vocab),
         "error_codes": sorted(error_codes),
@@ -1214,3 +1287,15 @@ def export_ro_crate_metadata(edx_doc: dict[str, Any], *, bundle_filename: str = 
             *extra_entities,
         ],
     }
+
+
+if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) < 2:
+        print(json.dumps({"ok": False, "error_codes": ["PARSE_ERROR"], "errors": ["Usage: python -m estcheck.aletheia.edx <file>"]}))
+        raise SystemExit(1)
+    res = validate_edx_bytes(Path(sys.argv[1]).read_bytes())
+    print(json.dumps(res))
+    raise SystemExit(0 if res.get("ok") else 1)
+

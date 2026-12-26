@@ -1,0 +1,105 @@
+{
+  "schema_version": "estcheck.praxis.preregistration.v1",
+  "assignment_id": "ESTCHECK-PRAXIS-I",
+  "target_release": "v0.10.0",
+  "status": "FROZEN_PRE_ACQUISITION",
+  "preregistration_verification_policy": "Committed directly to ultiwrite/estcheck-oss and externally timestamped via Sectigo RFC 3161 TSA (site/data/praxis_preregistration.tsr) strictly BEFORE any confirmatory corpus record is fetched from public scholarly APIs.",
+  "statistical_policy": {
+    "family_wise_fdr": "Benjamini-Hochberg across all 8 confirmatory hypotheses (H_P1..H_P8)",
+    "alpha_fdr": 0.05,
+    "permutation_resamples_B": 2000,
+    "min_achievable_p_power_gate": 0.001,
+    "verdict_taxonomy": [
+      "SUPPORTED",
+      "FALSIFIED",
+      "INCONCLUSIVE_UNDERPOWERED",
+      "PRACTICALLY_NEGLIGIBLE"
+    ],
+    "random_seed": 20261010,
+    "max_incremental_external_spend_usd": 0.0
+  },
+  "sampling_frame": {
+    "target_total_works_min": 10000,
+    "disciplines_count": 12,
+    "eras": [
+      {"era_id": "era_2010_2015", "start_year": 2010, "end_year": 2015},
+      {"era_id": "era_2016_2020", "start_year": 2016, "end_year": 2020},
+      {"era_id": "era_2021_2026", "start_year": 2021, "end_year": 2026, "max_pub_date": "2026-12-25"}
+    ],
+    "future_date_exclusion_rule": "Strictly reject any record with pub_date > 2026-12-25 to eliminate year-end placeholder artifacts (fixes ARCHĒ v0.9.0 defect J).",
+    "public_sources": [
+      "Europe PMC REST API (10 disciplines x 3 eras, stratified non-future-dated)",
+      "Crossref REST API (2 non-biomedical disciplines x 3 eras + dated update-to retractions/corrections/EoCs)",
+      "ClinicalTrials.gov v2 API (completed Phase 3/4 interventional studies with RESULT/DERIVED PMIDs)",
+      "DataCite REST API (dataset DOIs with relatedIdentifiers lineage)",
+      "Europe PMC Citations & OpenCitations API (citing works with publication dates and abstracts for retraction propagation)"
+    ],
+    "frozen_id_manifest_policy": "Exact fetched DOI/PMID/NCT/DataCite IDs and corpus SHA-256 will be committed inside reproduce/praxis_challenge/frozen_corpus_manifest.json."
+  },
+  "confirmatory_hypotheses": [
+    {
+      "id": "H_P1",
+      "direction": "A_consensus_fragility",
+      "statement": "Across ClinicalTrials.gov v2 multi-publication Phase 3/4 trials (NCTs with >=2 linked RESULT/DERIVED publications), apparent paper volume inflates distinct trial count by median >= 2.0x and top-1 trial removal in multi-trial therapeutic clusters causes >= 20% monotone GLS support loss.",
+      "decision_rule": "median(papers_per_multi_pub_nct) >= 2.0 AND mean(top1_gls_loss_frac) >= 0.20 AND BH q < 0.05",
+      "null_test": "Cluster/trial permutation test across K >= 100 trials and therapeutic clusters (min p < 0.001)"
+    },
+    {
+      "id": "H_P2",
+      "direction": "B_dataset_reuse",
+      "statement": "Across the 12-discipline, 3-era corpus (N >= 10,000), explicit dataset/cohort/accession observability differs significantly across disciplines AND increases monotonically across eras (2010-2015 -> 2016-2020 -> 2021-2026).",
+      "decision_rule": "discipline chi2 BH q < 0.05 AND era_2021_2026_rate > era_2010_2015_rate with trend BH q < 0.05",
+      "null_test": "Chi-squared homogeneity permutation across 12 disciplines + Cochran-Armitage permutation trend across 3 eras (min p <= 1/2001)"
+    },
+    {
+      "id": "H_P3",
+      "direction": "C_evidence_cascades",
+      "statement": "Secondary synthesis publications (systematic reviews / meta-analyses) concentrate disproportionately in high-reuse clinical/cohort topics relative to low-reuse topics, and accounting for derivative links reduces GLS N_opt materially below paper count N.",
+      "decision_rule": "synthesis_share_high_reuse > synthesis_share_low_reuse AND median(N / GLS_N_opt) >= 1.50 AND BH q < 0.05",
+      "null_test": "Two-sample permutation test across K >= 30 topic clusters (min p <= 1/2001)"
+    },
+    {
+      "id": "H_P4",
+      "direction": "D_temporal_robustness",
+      "statement": "Among Crossref-dated retracted/corrected works published <= 2021, retrospective retraction flags contaminate >= 15% of works whose official notice was disclosed strictly AFTER historical cutoff dates (2015-12-31, 2018-12-31, 2021-12-31).",
+      "decision_rule": "mean_hindsight_contamination_rate >= 0.15 AND exact binomial BH q < 0.05",
+      "null_test": "Exact one-sided binomial test against null rate <= 0.15 over N >= 100 dated Crossref notices (min p < 1e-4)"
+    },
+    {
+      "id": "H_P5",
+      "direction": "E_retraction_propagation",
+      "statement": "Citations to retracted papers continue >= 12 months after the official Crossref YYYY-MM-DD notice date (>= 20% of observed post-publication citations), and fewer than 30% of post-notice citing abstracts explicitly acknowledge retraction or dispute the retracted work.",
+      "decision_rule": "post_12m_citation_share >= 0.20 AND explicit_critical_acknowledgement_rate < 0.30 AND BH q < 0.05",
+      "null_test": "Exact binomial tests over N >= 100 post-notice citing records (min p < 1e-4)"
+    },
+    {
+      "id": "H_P6",
+      "direction": "F_missing_provenance_winkler",
+      "statement": "Across 300 Monte Carlo masking trials on real ClinicalTrials.gov multi-trial therapeutic graphs under 3x hub-correlated MNAR missingness (m = 0.4 and m = 0.6), assumption-free monotone GLS Manski bounds achieve strictly lower (better) Winkler Interval Score S_0.05 than BOTH naive point estimates and uncalibrated EB-MCAR intervals.",
+      "decision_rule": "mean_winkler(manski) < mean_winkler(naive) AND mean_winkler(manski) < mean_winkler(eb_mcar) AND paired permutation BH q < 0.05",
+      "null_test": "Paired sign-flip permutation test over 300 independent Monte Carlo trials (min p <= 1/2001)"
+    },
+    {
+      "id": "H_P7",
+      "direction": "G_value_of_information",
+      "statement": "On partially observed real multi-trial/cohort graphs (m = 0.50 missing provenance), VOI-guided active provenance resolution (recommend_next_evidence) achieves lower top-1 hub fragility estimation error than uniform random study resolution at a 20% audit budget.",
+      "decision_rule": "mean_fragility_err(voi) < mean_fragility_err(random) AND paired permutation BH q < 0.05",
+      "null_test": "Paired permutation test over K >= 100 masked graph realizations (min p <= 1/2001)"
+    },
+    {
+      "id": "H_P8",
+      "direction": "A_simplicity_vs_gls_control",
+      "statement": "On real imbalanced therapeutic trial clusters (where one anchor trial produces >= 5 papers alongside single-paper independent trials), zero-parameter distinct trial count S tracks GLS N_opt closely (median |S - GLS| <= 0.50) while equal-weight Kish suffers severe majority-cluster drowning (median drowning loss GLS - Kish >= 0.50).",
+      "decision_rule": "median_abs_diff(S, GLS) <= 0.50 AND median(GLS - Kish) >= 0.50 AND paired permutation BH q < 0.05",
+      "null_test": "Paired permutation test over K >= 40 imbalanced therapeutic clusters (min p <= 1/2001)"
+    }
+  ],
+  "exploratory_direction_h": {
+    "status": "EXPLORATORY_NON_CONFIRMATORY",
+    "topics": [
+      "Multi-NCT pooled papers (single PMIDs reporting pooled analyses across >= 2 distinct ClinicalTrials.gov NCT cohorts)",
+      "DataCite dataset version & derivative ancestry DAG compression rates across Zenodo/Dryad/Figshare",
+      "Therapeutic-area Kish drowning hotspots where naive paper voting erases independent clinical trials"
+    ]
+  }
+}

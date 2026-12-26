@@ -1,11 +1,11 @@
 {
   "schema_version": "estcheck.releases.catalog.v2",
-  "generated_at": "2026-12-26T05:23:05Z",
+  "generated_at": "2026-12-26T14:18:10Z",
   "pep503_simple_index": "https://estcheck.com/releases/simple/",
   "dependency_confusion_notice": "While the `estcheck` name remains unclaimed on public PyPI, prefer the direct hash-pinned wheel URL or `pip install --require-hashes -r requirements-estcheck-<ver>.txt` instead of bare `--extra-index-url`.",
-  "recommended_install_command": "pip install \"https://estcheck.com/releases/v0.9.0/estcheck-0.9.0-py3-none-any.whl#sha256=fd9b8412c4b1a081fbfad912bb24caf9c18bc0352591ed3d2860a62ffcd3c104\"",
-  "require_hashes_command": "pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.9.0/requirements-estcheck-0.9.0.txt",
-  "install_command": "pip install \"https://estcheck.com/releases/v0.9.0/estcheck-0.9.0-py3-none-any.whl#sha256=fd9b8412c4b1a081fbfad912bb24caf9c18bc0352591ed3d2860a62ffcd3c104\"",
+  "recommended_install_command": "pip install \"https://estcheck.com/releases/v0.10.0/estcheck-0.10.0-py3-none-any.whl#sha256=77259a8b02699e3ef1c669e729878f4dcde70c67c29156d1438e44d659b562b9\"",
+  "require_hashes_command": "pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.10.0/requirements-estcheck-0.10.0.txt",
+  "install_command": "pip install \"https://estcheck.com/releases/v0.10.0/estcheck-0.10.0-py3-none-any.whl#sha256=77259a8b02699e3ef1c669e729878f4dcde70c67c29156d1438e44d659b562b9\"",
   "releases": [
     {
       "version": "0.6.0",
@@ -123,6 +123,42 @@
           "filename": "sbom.cdx.json",
           "bytes": 4897,
           "sha256": "2f1442ef28e9442129feb4631e910def3723f3ea144bd1d80dc1392970268e97"
+        }
+      ]
+    },
+    {
+      "version": "0.10.0",
+      "tag": "v0.10.0",
+      "files": [
+        {
+          "filename": "SHA256SUMS.txt",
+          "bytes": 455,
+          "sha256": "36e49b30c6cf45057122f36c47de0b692daa711af513d7b66e3a9700954156ad"
+        },
+        {
+          "filename": "estcheck-0.10.0-py3-none-any.whl",
+          "bytes": 588143,
+          "sha256": "77259a8b02699e3ef1c669e729878f4dcde70c67c29156d1438e44d659b562b9"
+        },
+        {
+          "filename": "estcheck-0.10.0.tar.gz",
+          "bytes": 737910,
+          "sha256": "95e5ece655369d8dfa8c4d7677c6fc76322498b48062f3d5563405ebd6990f2b"
+        },
+        {
+          "filename": "release-manifest.json",
+          "bytes": 1244,
+          "sha256": "b9d22d342a861110c64443f3be3965b6a4a888427afd861cc4fc74444fe45853"
+        },
+        {
+          "filename": "requirements-estcheck-0.10.0.txt",
+          "bytes": 429,
+          "sha256": "106c8228d1a8a101910fa8b00917931eab720d01db8803c7c167adec635befc8"
+        },
+        {
+          "filename": "sbom.cdx.json",
+          "bytes": 4899,
+          "sha256": "ba9a5b089ec8904549a42db8cbe967daed0edbbd8569df50619dcfae7bb0a472"
         }
       ]
     }

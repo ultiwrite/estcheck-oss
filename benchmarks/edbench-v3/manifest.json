@@ -1,0 +1,39 @@
+{
+  "benchmark_version": "3.0.0",
+  "edbench_v1_preserved_unchanged": true,
+  "edbench_v2_preserved_unchanged": true,
+  "leaderboard_published": false,
+  "total_cases": 220,
+  "dev_cases": 60,
+  "eval_cases": 160,
+  "by_slice": {
+    "registry_verified_nct": 52,
+    "biomedical_cohort_reuse": 44,
+    "crossref_dated_retraction": 38,
+    "datacite_ancestry_synthesis": 32,
+    "distribution_shift_unfamiliar": 30,
+    "conventional_wins_noisy_extractor": 24
+  },
+  "by_label_provenance": {
+    "registry_verified_nct": 52,
+    "corpus_observed_cohort": 30,
+    "corpus_masked_unresolved": 14,
+    "crossref_dated_withdrawal": 38,
+    "datacite_related_identifier": 32,
+    "curated_ood_multilingual": 30,
+    "corpus_observed_with_noisy_edges": 24
+  },
+  "by_primary_label": {
+    "SHARED_DATA_OR_COHORT": 65,
+    "GENUINELY_INDEPENDENT": 23,
+    "CONTEXTUAL_TIES_ONLY": 15,
+    "UNRESOLVED_AMBIGUOUS": 14,
+    "SUPERSEDED_OR_WITHDRAWN": 22,
+    "NO_MATERIAL_DEPENDENCY_CHANGE": 40,
+    "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": 26,
+    "SHARED_METHOD_OR_BENCHMARK_ONLY": 15
+  },
+  "dev_sha256": "24bfef9f79d566de9e1cdd2af985a53f8388e819cfeb8a8dedfb6b9304d5f2b3",
+  "eval_sha256": "bbea43ba2965084da0c4b8c89ee29cd338748b6b0bd0692dd6ca265a656f44a4",
+  "standalone_scorer": "benchmarks/edbench-v3/score_submission.py"
+}

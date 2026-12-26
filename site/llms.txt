@@ -1,10 +1,16 @@
-# EstCheck — Project ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia (v0.9.0)
-> Computable, exchangeable, independently verifiable scientific evidence dependency (`EDX v0.3.0`, 286/286 3-language conformance), equal-information `EDBench v2.0` (60 isolated-author cases), Manski partial-identification bounds, and RFC 3161 TSA-stamped Ed25519 ledgers (Apache-2.0, Copyright 2026 DWS Offshore Fund).
+# EstCheck — Project PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia (v0.10.0)
+> Computable, exchangeable, independently verifiable scientific evidence dependency: monotone GLS effective evidence `N_opt = 1ᵀR⁻¹1`, Value-of-Information (VOI) provenance triage, pre-acquisition Sectigo RFC 3161 timestamped 16,178-record empirical study across 5 public registries & 12 disciplines, equal-label-space `EDBench v3.0` (220 cases, zero-import scorer), normative `EDX v0.3.0` (286/286 conformance + 0/14 adversarial 3-language parity across Python, Node 22 ESM, Go 1.24 stdlib), and RFC 3161 TSA-stamped Ed25519 ledgers (Apache-2.0, Copyright 2026 DWS Offshore Fund).
+
+## Honest Status Boundary
+- IMPLEMENTED / LOCALLY_VERIFIED / LIVE_VERIFIED / INTERNALLY_REPRODUCED: EstCheck v0.10.0 software, 3-language EDX validators, EDBench v3.0, 16,178-record empirical corpus, and signed Ed25519 + Sectigo RFC 3161 ledgers.
+- INDEPENDENTLY_REPRODUCED / EXTERNALLY_ADOPTED / PUBLISHED / EXTERNALLY_FUNDED: 0 verified third-party human reproductions, 0 institutional deployments, 0 submitted/published journal manuscripts, 0 external grants received.
 
 ## Flagship Scientific Observatory Surfaces
 - Home & Live Corpus Coverage: https://estcheck.com/
-- Project ARCHĒ Observatory (v0.9.0 — EDX v0.3.0 286/286, EDBench v2.0, Directions A–D, Correction #6): https://estcheck.com/arche
-- Client-Side Scientific Evidence Dependency Workspace (DOI / BibTeX / RIS / GROOVE CSV / SVG Graph / MNAR Bounds / EDX v0.3): https://estcheck.com/workspace
+- Project PRAXIS Observatory (v0.10.0 — Monotone GLS, 16,178-Record Empirical Discovery, EDBench v3.0, Correction #7): https://estcheck.com/praxis
+- Client-Side Scientific Evidence Dependency Workspace (1-Click Real Case Studies, GLS N_opt, VOI Triage, `#edx=` Share Links, EDX v0.3): https://estcheck.com/workspace
+- 5-Minute Offline Independent Reproduction Challenge: https://estcheck.com/reproduce
+- Project ARCHĒ Observatory (v0.9.0 — EDX v0.3.0 286/286, EDBench v2.0, Correction #6): https://estcheck.com/arche
 - Project THEOREMA Observatory (v0.8.0 — EDX v0.2.0, EDBench v1.0, Campaigns U–Z): https://estcheck.com/theorema
 - Project AXIOMA Evidence-Independence Observatory (v0.7.0 — Campaigns O–T): https://estcheck.com/axioma
 - Project EPISTEME Evidence-Dependency Observatory (v0.6.0 — Campaigns H–N): https://estcheck.com/episteme
@@ -12,35 +18,35 @@
 - Methodology, 17-Class Ontology, Calibrated Instruments & Version History: https://estcheck.com/methods
 - Empirical Research, Five-Tier Validation & Falsification: https://estcheck.com/research
 - Open Data, Manifests & Browser WebCrypto Ledger Verification: https://estcheck.com/data
-- Public Corrections Register (6 Permanent Signed Append-Only Corrections): https://estcheck.com/corrections
+- Public Corrections Register (7 Permanent Signed Append-Only Corrections): https://estcheck.com/corrections
 - Public-Interest Mission & Funding: https://estcheck.com/funding
 
 ## Verified Package Distribution (Hash-Pinned Recommended)
-- Note: `estcheck` is currently unclaimed on public PyPI (HTTP 404). Prefer hash-pinned direct wheel URLs or `--require-hashes`:
-- Release Requirements (Hash-Pinned, v0.9.0): https://estcheck.com/releases/v0.9.0/requirements-estcheck-0.9.0.txt
-- Signed Release Manifest (v0.9.0): https://estcheck.com/releases/v0.9.0/release-manifest.json
-- CycloneDX 1.5 SBOM (v0.9.0): https://estcheck.com/releases/v0.9.0/sbom.cdx.json
-- Release SHA-256 Checksums (v0.9.0): https://estcheck.com/releases/v0.9.0/SHA256SUMS.txt
-- PEP 503 Simple Repository Index: https://estcheck.com/releases/simple/
+- Note: `estcheck` is currently unclaimed on public PyPI (HTTP 404) and `@estcheck/edx` is unclaimed on public npm (HTTP 404). Prefer hash-pinned direct wheel URLs or `--require-hashes`:
+- Release Requirements (Hash-Pinned, v0.10.0): https://estcheck.com/releases/v0.10.0/requirements-estcheck-0.10.0.txt
+- Signed Release Manifest (v0.10.0): https://estcheck.com/releases/v0.10.0/release-manifest.json
+- CycloneDX 1.5 SBOM (v0.10.0): https://estcheck.com/releases/v0.10.0/sbom.cdx.json
+- Release SHA-256 Checksums (v0.10.0): https://estcheck.com/releases/v0.10.0/SHA256SUMS.txt
+- PEP 503 Simple Repository Index: https://estcheck.com/releases/simple/estcheck/
 
-## EDX v0.3.0, EDBench v2.0 & Derived Scientific Datasets (Apache-2.0 / CC0)
+## Project PRAXIS, EDX v0.3.0 & EDBench v3.0 Artifacts (Apache-2.0 / CC0)
+- Pre-Acquisition Preregistration (SHA-256 `2d7dd4fc...`): https://estcheck.com/data/praxis_preregistration.json
+- Pre-Acquisition Sectigo RFC 3161 TSA Token (`2026-12-26T11:40:49Z`): https://estcheck.com/data/praxis_preregistration.tsr
+- Project PRAXIS 16,178-Record Empirical Results (`H_P1..H_P8`): https://estcheck.com/data/praxis_research.json
+- Three Real-World Traceable Case Studies (EDX v0.3.0): https://estcheck.com/data/praxis_case_studies.json
+- EDBench v3.0 Evaluation Results (220 Cases, 6 Comparators, Zero-Import Scorer): https://estcheck.com/data/edbench_v3_results.json
+- Signed Project PRAXIS Ledger Export + Sectigo RFC 3161 TSA: https://estcheck.com/data/praxis-ledger-export.json
+- Sectigo RFC 3161 Timestamp Token (PRAXIS Ledger): https://estcheck.com/data/praxis-ledger-export.tsr
+- Pinned Ed25519 Public Key (PRAXIS): https://estcheck.com/data/praxis_public_key.pem
 - EDX v0.3.0 JSON Schema (Draft 2020-12, RFC 8785 JCS): https://estcheck.com/schemas/edx/v0.3.schema.json
-- EDX v0.2.0 JSON Schema (Backward Compatible): https://estcheck.com/schemas/edx/v0.2.schema.json
-- EDX v0.1.0 JSON Schema (Backward Compatible): https://estcheck.com/schemas/edx/v0.1.schema.json
-- 3-Language EDX v0.3.0 Conformance Report (Python / Node 22 / Go 1.24 — 286/286 + 200 Fuzz Trials): https://estcheck.com/data/edx_v03_conformance_report.json
-- EDBench v2.0 Equal-Information Evaluation Results (60 Isolated-Author Cases, C1–C6): https://estcheck.com/data/edbench_v2_results.json
-- Project ARCHĒ Directions A–D Research Results (400 OpenAlex Works, 5/7 Supported, 2/7 Falsified): https://estcheck.com/data/arche_research.json
-- Signed Project ARCHĒ Ledger Export (4/4 Authenticated) + Sectigo RFC 3161 TSA: https://estcheck.com/data/arche-ledger-export.json
-- Sectigo RFC 3161 Timestamp Token (ARCHĒ): https://estcheck.com/data/arche-ledger-export.tsr
-- Pinned Ed25519 Public Key (ARCHĒ): https://estcheck.com/data/arche_public_key.pem
-- Historical Immutable Ledgers: THEOREMA (`/data/theorema-ledger-export.json`), AXIOMA (`/data/axioma-ledger-export.json`), EPISTEME (`/data/episteme-ledger-export.json`), Aletheia (`/data/aletheia-ledger-export.json`)
-- Corrections Register (6 Signed Records): https://estcheck.com/data/corrections.json
+- Historical Immutable Ledgers: ARCHĒ (`/data/arche-ledger-export.json`), THEOREMA (`/data/theorema-ledger-export.json`), AXIOMA (`/data/axioma-ledger-export.json`), EPISTEME (`/data/episteme-ledger-export.json`), Aletheia (`/data/aletheia-ledger-export.json`)
+- Corrections Register (7 Signed Records): https://estcheck.com/data/corrections.json
 - Public Data Release Manifest (SHA-256 checksums): https://estcheck.com/data/public_data_manifest.json
 
-## Quick Installation & Independent Offline Verification
+## Quick Installation & 5-Minute Independent Offline Reproduction
 ```bash
-pip install --require-hashes -r https://estcheck.com/releases/v0.9.0/requirements-estcheck-0.9.0.txt
-estcheck edx validate conformance/edx-v0.3/001_valid_minimal_v03.edx.json
-estcheck benchmark run --bench-dir benchmarks/edbench-v2 --split eval
-estcheck-verify site/data/arche-ledger-export.json --public-key site/data/arche_public_key.pem
+pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.10.0/requirements-estcheck-0.10.0.txt
+python3 reproduce/praxis_challenge/run_quick_reproduction.py
+python3 -I benchmarks/edbench-v3/score_submission.py --ground-truth benchmarks/edbench-v3/eval.jsonl --predictions benchmarks/edbench-v3/reference_praxis_eval_predictions.jsonl
+estcheck-verify site/data/praxis-ledger-export.json --public-key site/data/praxis_public_key.pem
 ```

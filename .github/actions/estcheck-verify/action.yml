@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 DWS Offshore Fund
+name: "EstCheck EDX Verify"
+description: "Validate EDX v0.1/v0.2/v0.3 evidence-dependency bundles (RFC 8259 strict JSON, non-conflation contract, acyclic ancestry, RFC 8785 JCS SHA-256) in CI."
+inputs:
+  files:
+    description: "Space-separated paths or globs to .edx.json bundles to validate"
+    required: true
+  python-version:
+    description: "Python version to use for EstCheck validation"
+    required: false
+    default: "3.12"
+  estcheck-ref:
+    description: "EstCheck pip requirement or git ref (default: repository checkout)"
+    required: false
+    default: "."
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install EstCheck
+      shell: bash
+      run: python3 -m pip install --no-deps "${{ inputs.estcheck-ref }}"
+    - name: Validate EDX Bundles
+      shell: bash
+      run: |
+        python3 - << 'PY'
+        import glob, json, sys
+        from pathlib import Path
+        from estcheck.aletheia.edx import validate_edx_bytes
+
+        patterns = "${{ inputs.files }}".split()
+        paths = []
+        for pat in patterns:
+            matched = sorted(glob.glob(pat, recursive=True))
+            paths.extend(matched if matched else [pat])
+
+        if not paths:
+            print("No EDX bundle files matched.", file=sys.stderr)
+            sys.exit(1)
+
+        failed = 0
+        for p in paths:
+            fp = Path(p)
+            if not fp.exists():
+                print(f"MISSING: {p}", file=sys.stderr)
+                failed += 1
+                continue
+            res = validate_edx_bytes(fp.read_bytes())
+            status = "PASS" if res.get("ok") else "FAIL"
+            print(f"[{status}] {p} (edx={res.get('edx_version')}, sha256={str(res.get('computed_sha256') or '')[:16]}..., codes={res.get('error_codes')})")
+            if not res.get("ok"):
+                failed += 1
+        sys.exit(1 if failed else 0)
+        PY

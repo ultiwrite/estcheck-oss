@@ -946,10 +946,13 @@ def evaluate_edbench_v2(
 
 
 if __name__ == "__main__":
-    manifest = assemble_edbench_v2_corpus()
+    if (BENCH_V2_DIR / "split_a_raw.json").exists() and (BENCH_V2_DIR / "split_b_raw.json").exists():
+        manifest = assemble_edbench_v2_corpus()
+    else:
+        manifest = json.loads((BENCH_V2_DIR / "manifest.json").read_text(encoding="utf-8"))
     dev_rep = evaluate_edbench_v2(split="dev")
     eval_rep = evaluate_edbench_v2(split="eval")
-    print("ASSEMBLED:", manifest["total_cases"], "cases (dev:", manifest["dev_cases"], "eval:", manifest["eval_cases"], ")")
+    print("LOADED:", manifest["total_cases"], "cases (dev:", manifest["dev_cases"], "eval:", manifest["eval_cases"], ")")
     for label, rep in (("DEV", dev_rep), ("EVAL", eval_rep)):
         print(f"\n=== {label} ({rep['n_cases']} cases) ===")
         for cname, v in rep["comparators"].items():

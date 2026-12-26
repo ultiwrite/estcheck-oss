@@ -1,0 +1,43 @@
+name: Independent Reproduction Report
+description: Submit an independent reproduction receipt (confirming OR contradicting EstCheck v0.10.0 findings)
+title: "[Reproduction] EstCheck v0.10.0 — "
+labels: ["reproduction", "scientific-integrity"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for independently reproducing (or challenging) EstCheck `v0.10.0` (Project PRAXIS).
+        Both **confirmations** and **discrepancies / falsifications** are permanently logged.
+        Run:
+        ```bash
+        python3 reproduce/praxis_challenge/run_quick_reproduction.py --out reproduction_receipt.json
+        ```
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Reproduction Outcome
+      options:
+        - Confirmed — all checks passed within tolerance
+        - Partial discrepancy — one or more numerical tolerances or checks differed
+        - Failed / Contradicted — material scientific or technical defect found
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating System, Python, Node.js, and Go Versions
+      placeholder: "e.g., macOS 15.2 / Ubuntu 24.04, Python 3.12, Node 22, Go 1.24"
+    validations:
+      required: true
+  - type: textarea
+    id: receipt
+    attributes:
+      label: Paste `reproduction_receipt.json` (or discrepancy log)
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Methodological Critique, Edge Cases, or Suggested Corrections
+      placeholder: "Optional: note any assumption weaknesses, missing controls, or discrepancies."

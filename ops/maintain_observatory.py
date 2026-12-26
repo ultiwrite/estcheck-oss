@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 DWS Offshore Fund
-"""Low-Maintenance Autonomous Observatory Integrity, Freshness, TSA & Conformance Monitor (v0.9.0).
+"""Low-Maintenance Autonomous Observatory Integrity, Freshness, TSA & Conformance Monitor (v0.10.0).
 
 Operates with bounded compute, bounded network calls, deterministic replay, idempotency,
 and fail-closed staging (`auto_publish_scientific_claims: false`):
 1. Checks public data-source reachability & freshness (OpenAlex, Crossref, Europe PMC, arXiv).
 2. Verifies SHA-256 integrity of every public dataset in `site/data/public_data_manifest.json`.
-3. Offline-verifies all 5 published Ed25519 + RFC 6962 cryptographic ledger exports
-   (aletheia, episteme, axioma, theorema, arche).
-4. Offline-verifies both external Sectigo RFC 3161 TSA timestamp tokens
-   (`theorema-ledger-export.tsr`, `arche-ledger-export.tsr`) via OpenSSL.
+3. Offline-verifies all 6 published Ed25519 + RFC 6962 cryptographic ledger exports
+   (aletheia, episteme, axioma, theorema, arche, praxis).
+4. Offline-verifies all 4 external Sectigo RFC 3161 TSA timestamp tokens
+   (`theorema-ledger-export.tsr`, `arche-ledger-export.tsr`, `praxis_preregistration.tsr`, `praxis-ledger-export.tsr`) via OpenSSL.
 5. Validates published EDX bundles + runs both 3-language v0.2 (26/26) and v0.3 (286/286) conformance checks.
 6. Audits internal local HTML links across `site/*.html` for broken href targets.
 7. Optionally runs `pip-audit` dependency vulnerability scanning (`--check-vulns`).
@@ -46,11 +46,14 @@ LEDGER_PAIRS = (
     ("axioma", "site/data/axioma-ledger-export.json", "site/data/axioma_public_key.pem"),
     ("theorema", "site/data/theorema-ledger-export.json", "site/data/theorema_public_key.pem"),
     ("arche", "site/data/arche-ledger-export.json", "site/data/arche_public_key.pem"),
+    ("praxis", "site/data/praxis-ledger-export.json", "site/data/praxis_public_key.pem"),
 )
 
 TSA_PAIRS = (
     ("theorema_tsa", "site/data/theorema-ledger-export.json", "site/data/theorema-ledger-export.tsr"),
     ("arche_tsa", "site/data/arche-ledger-export.json", "site/data/arche-ledger-export.tsr"),
+    ("praxis_prereg_tsa", "site/data/praxis_preregistration.json", "site/data/praxis_preregistration.tsr"),
+    ("praxis_ledger_tsa", "site/data/praxis-ledger-export.json", "site/data/praxis-ledger-export.tsr"),
 )
 
 HREF_RE = re.compile(r'href="(/[^"#?]*)"')
@@ -67,7 +70,7 @@ def sha256_file(path: Path) -> str:
 def check_public_source_freshness(*, timeout_s: float = 10.0, skip_network: bool = False) -> list[dict[str, Any]]:
     if skip_network:
         return [{"source": name, "status": "skipped_offline", "ok": True} for name, _ in PUBLIC_SOURCES]
-    headers = {"User-Agent": "EstCheck-Observatory-Monitor/0.9.0 (https://estcheck.com)"}
+    headers = {"User-Agent": "EstCheck-Observatory-Monitor/0.10.0 (https://estcheck.com)"}
     out: list[dict[str, Any]] = []
     for name, url in PUBLIC_SOURCES:
         t0 = time.monotonic()

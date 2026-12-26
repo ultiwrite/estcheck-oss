@@ -97,12 +97,22 @@ def generate_cyclonedx_sbom(repo_root: Path, version: str, out_path: Path) -> di
     return sbom
 
 
+def _semver_key(vdir: Path) -> tuple[int, ...]:
+    parts: list[int] = []
+    for tok in vdir.name.lstrip("v").split("."):
+        try:
+            parts.append(int(tok))
+        except ValueError:
+            parts.append(0)
+    return tuple(parts)
+
+
 def rebuild_pep503_index(releases_dir: Path) -> dict[str, Any]:
     """Generate PEP 503 Simple Repository HTML + JSON catalog across all staged v* directories."""
     versions: list[dict[str, Any]] = []
     links: list[str] = []
 
-    for vdir in sorted(releases_dir.glob("v*")):
+    for vdir in sorted(releases_dir.glob("v*"), key=_semver_key):
         if not vdir.is_dir():
             continue
         ver = vdir.name.lstrip("v")

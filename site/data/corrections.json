@@ -1,8 +1,21 @@
 {
-  "generated_at": "2026-12-26T04:23:33Z",
-  "methodology_version": "0.9.0-arche",
-  "count": 6,
+  "generated_at": "2026-12-26T13:35:36Z",
+  "methodology_version": "0.10.0-praxis",
+  "count": 7,
   "corrections": [
+    {
+      "correction_id": "corr_v010_praxis_arche_adversarial_audit",
+      "target_type": "methodology_and_benchmark_scope",
+      "target_id": "arche_v0.9.0_kish_tsa_edbench_and_edx_validators",
+      "correction_type": "analytical_and_conformance_correction",
+      "summary": "v0.10.0 (Project PRAXIS) independent 15-point adversarial audit of v0.9.0 ARCH\u0112 (8 claims invalidated, 6 flawed, 1 qualified): (1) Replaced non-monotone equal-weight Kish N_eff (which drops from 2.00 to 1.20 under 99 duplicates + 1 independent source) with strictly monotone GLS N_opt = 1^T R^-1 1 over strictly PD orthogonal variance tiers. (2) Corrected the post-hoc RFC 3161 TSA scope overclaim on /arche (v0.9.0 TSA established artifact existence at release time, not pre-acquisition preregistration); Project PRAXIS minted a verified pre-acquisition Sectigo TSA (2026-12-26T11:40:49Z) strictly before corpus acquisition (2026-12-26T11:46:35Z). (3) Replaced trivial 100%-coverage vs 0.06%-naive comparison with strictly proper Winkler Interval Scoring, nested partial-identification tiers, and VOI triage. (4) Replaced asymmetric-label-space EDBench v2.0 evaluation with equal-label-space EDBench v3.0 (220 cases, zero-import stdlib scorer), honestly reporting zero-parameter B4 beating B6 on overall Winkler (0.71 vs 1.38) and 18.2% multilingual OOD. (5) Hardened Python, Node 22 ESM, and Go 1.24 EDX v0.3.0 validators to 0/14 adversarial edge-case disagreements, fixed all 4 workspace-ui.js defects, and preserved v0.4.0-v0.9.0 history immutably.",
+      "evidence_url": "https://estcheck.com/praxis",
+      "status": "applied",
+      "submitted_at": "2026-12-26T13:35:36Z",
+      "resolved_at": "2026-12-26T13:35:36Z",
+      "ledger_export": "data/praxis-ledger-export.json",
+      "estcheck_record_hash": "544aec32ac5716671c94c2b1e0ae21bfdfb106fa42d3a1d7cb2d57029c845650"
+    },
     {
       "correction_id": "corr_v090_arche_theorema_adversarial_audit",
       "target_type": "methodology_scope",
