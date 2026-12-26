@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use EstCheck, Project AXIOMA, Project EPISTEME, Project Aletheia, or EDX v0.1 in research or audits, please cite this software using the metadata below."
-title: "EstCheck: Scientific Evidence Independence Infrastructure, EDX v0.1 Standard & Cryptographic Verification Ledger"
+message: "If you use EstCheck, Project THEOREMA, EDX v0.2.0, EDBench v1.0, Project AXIOMA, Project EPISTEME, or Project Aletheia in research or audits, please cite this software using the metadata below."
+title: "EstCheck: Computable Scientific Evidence Dependency Infrastructure, EDX v0.2.0 Standard, EDBench v1.0 & Cryptographic Verification Ledger"
 type: software
-version: "0.7.0"
+version: "0.8.0"
 date-released: "2026-12-25"
 license: Apache-2.0
 repository-code: "https://github.com/ultiwrite/estcheck-oss"
@@ -15,15 +15,16 @@ keywords:
   - evidence-independence
   - epistemic-dependency
   - edx-standard
+  - edbench
   - evidence-integrity
   - cryptographic-ledger
   - merkle-tree
   - meta-analysis-overlap
   - reproducibility
 abstract: >-
-  EstCheck is open-source scientific evidence-independence and tamper-evident
-  verification infrastructure featuring Project AXIOMA (canonical 17-class
-  typed evidence-independence graphs, contextual non-conflation, PlausibleGraphEnsemble
-  bounds, 7-question dependency-adjusted assessment, and the EDX v0.1 JSON-LD /
-  W3C PROV / RO-Crate 1.1 exchange standard), Project EPISTEME, Project Aletheia,
-  and an Ed25519 + RFC 6962 offline-verifiable cryptographic ledger.
+  EstCheck v0.8.0 (Project THEOREMA) provides open-source scientific evidence-dependency
+  and independent verification infrastructure featuring the normative EDX v0.2.0
+  specification (verified 26/26 across independent Python, Node.js ESM, and Go stdlib
+  validators), transitive AI benchmark and biomedical dataset ancestry DAGs, the
+  EDBench v1.0 reasoning benchmark, pre-registered Campaigns H-Z, a client-side
+  Scientific Workspace, and Ed25519 + RFC 6962 offline-verifiable cryptographic ledgers.

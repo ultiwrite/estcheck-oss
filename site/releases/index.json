@@ -1,8 +1,11 @@
 {
-  "schema_version": "estcheck.releases.catalog.v1",
-  "generated_at": "2026-12-25T20:47:17Z",
+  "schema_version": "estcheck.releases.catalog.v2",
+  "generated_at": "2026-12-26T00:06:44Z",
   "pep503_simple_index": "https://estcheck.com/releases/simple/",
-  "install_command": "pip install --extra-index-url https://estcheck.com/releases/simple/ estcheck==0.7.0",
+  "dependency_confusion_notice": "While the `estcheck` name remains unclaimed on public PyPI, prefer the direct hash-pinned wheel URL or `pip install --require-hashes -r requirements-estcheck-<ver>.txt` instead of bare `--extra-index-url`.",
+  "recommended_install_command": "pip install \"https://estcheck.com/releases/v0.8.0/estcheck-0.8.0-py3-none-any.whl#sha256=fddf8ab108b62b223e90160095929c5dd4814c93eadcee9ea0eb0b39da4a06c1\"",
+  "require_hashes_command": "pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.8.0/requirements-estcheck-0.8.0.txt",
+  "install_command": "pip install \"https://estcheck.com/releases/v0.8.0/estcheck-0.8.0-py3-none-any.whl#sha256=fddf8ab108b62b223e90160095929c5dd4814c93eadcee9ea0eb0b39da4a06c1\"",
   "releases": [
     {
       "version": "0.6.0",
@@ -48,6 +51,42 @@
           "filename": "sbom.cdx.json",
           "bytes": 4532,
           "sha256": "3ae19c30b4a414b8fb2ff1e8afd076a36f6a722dcc6594b083f29e1af4b008b6"
+        }
+      ]
+    },
+    {
+      "version": "0.8.0",
+      "tag": "v0.8.0",
+      "files": [
+        {
+          "filename": "SHA256SUMS.txt",
+          "bytes": 452,
+          "sha256": "7c389f3ac9a1942e60c349dce61f3982e1eef66f03596dee1e4a56b21d9e072b"
+        },
+        {
+          "filename": "estcheck-0.8.0-py3-none-any.whl",
+          "bytes": 466759,
+          "sha256": "fddf8ab108b62b223e90160095929c5dd4814c93eadcee9ea0eb0b39da4a06c1"
+        },
+        {
+          "filename": "estcheck-0.8.0.tar.gz",
+          "bytes": 609615,
+          "sha256": "fd92d5730653de09996a97923a1767a73342e40839d7111fb6da7415d2c34125"
+        },
+        {
+          "filename": "release-manifest.json",
+          "bytes": 1233,
+          "sha256": "e0ac9860b726931468efbd5498781c71549ab70118848562dac5eef21d428d9b"
+        },
+        {
+          "filename": "requirements-estcheck-0.8.0.txt",
+          "bytes": 424,
+          "sha256": "c55f9fe207d04a0522e7d0b24d1b6c9c4e11b51f4037e305956ca33ff85fcc15"
+        },
+        {
+          "filename": "sbom.cdx.json",
+          "bytes": 4532,
+          "sha256": "7f5ccca65186b6e5fefdee69a137a12a97f5c53d648cf490c48bd99f2e8cf252"
         }
       ]
     }

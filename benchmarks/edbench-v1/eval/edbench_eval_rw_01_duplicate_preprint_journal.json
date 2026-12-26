@@ -1,0 +1,159 @@
+{
+  "schema_version": "estcheck.edbench.case.v1",
+  "edbench_version": "1.0.0",
+  "case_id": "edbench_eval_rw_01_duplicate_preprint_journal",
+  "split": "eval",
+  "origin_kind": "real_world_adjudicated",
+  "difficulty": "standard",
+  "claim": "Preprint (medRxiv) and subsequent peer-reviewed journal publication reporting the same RECOVERY dexamethasone trial arm (NCT04381936).",
+  "as_of_year": 2026,
+  "papers": [
+    {
+      "id": "medrxiv_recovery_2020",
+      "title": "RECOVERY Dexamethasone Preprint (2020)",
+      "year": 2020,
+      "cites": []
+    },
+    {
+      "id": "nejm_recovery_2021",
+      "title": "Dexamethasone in Hospitalized Patients with Covid-19 (NEJM 2021)",
+      "year": 2021,
+      "cites": [
+        "medrxiv_recovery_2020"
+      ]
+    }
+  ],
+  "edx_bundle": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "https://schema.org/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "edx": "https://estcheck.com/ns/edx/v0.2#",
+      "id": "@id",
+      "type": "@type",
+      "evidence_items": "edx:evidenceItems",
+      "foundations": "edx:foundations",
+      "relations": "edx:dependencyRelations",
+      "conflicts": "edx:reconciliationConflicts",
+      "corrections": "edx:corrections",
+      "retractions": "edx:retractions",
+      "source_id": {
+        "@id": "prov:entity",
+        "@type": "@id"
+      },
+      "target_id": {
+        "@id": "prov:wasDerivedFrom",
+        "@type": "@id"
+      },
+      "provenance": "prov:wasAttributedTo",
+      "created_at": "prov:generatedAtTime"
+    },
+    "$schema": "https://estcheck.com/schemas/edx/v0.2.schema.json",
+    "edx_version": "0.2.0",
+    "min_compatible_reader": "0.2.0",
+    "id": "urn:estcheck:edbench:edbench_eval_rw_01_duplicate_preprint_journal",
+    "type": [
+      "prov:Bundle",
+      "edx:EvidenceDependencyBundle"
+    ],
+    "created_at": "2026-12-25T22:00:00Z",
+    "license": "Apache-2.0",
+    "graph_completeness": "complete",
+    "epistemic_tier": "CONFIRMATORY",
+    "claim_context": "edbench_eval_rw_01_duplicate_preprint_journal",
+    "epistemic_contract": {
+      "is_universal_truth_score": false,
+      "is_misconduct_determination": false,
+      "dependency_equated_with_invalidity": false,
+      "contextual_ties_non_sufficient": true
+    },
+    "evidence_items": [
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "medrxiv_recovery_2020",
+        "title": "RECOVERY Preprint",
+        "pub_year": 2020
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "nejm_recovery_2021",
+        "title": "RECOVERY NEJM",
+        "pub_year": 2021
+      }
+    ],
+    "foundations": [
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "trial:NCT04381936",
+        "foundation_type": "experimental_protocol",
+        "label": "RECOVERY Trial NCT04381936"
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "r1",
+        "source_id": "medrxiv_recovery_2020",
+        "target_id": "trial:NCT04381936",
+        "relation_type": "SHARED_DATASET",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "clinicaltrials_gov",
+        "valid_from": 2020,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r2",
+        "source_id": "nejm_recovery_2021",
+        "target_id": "trial:NCT04381936",
+        "relation_type": "DERIVATIVE_EVIDENCE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "clinicaltrials_gov",
+        "valid_from": 2021,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      }
+    ],
+    "retractions": [],
+    "corrections": [],
+    "integrity": {
+      "canonicalization": "edx-jcs-v1",
+      "content_sha256": "baeef97067f78665475e2623ce41edaa529e0d15a32fb86ed99717c1a34cdd9e",
+      "estcheck_ledger_commitment": null
+    }
+  },
+  "ground_truth": {
+    "primary_class": "DUPLICATE_EXPERIMENT",
+    "expected_effective_independent_count": 1.0,
+    "is_genuinely_independent_corroboration": false,
+    "requires_unresolved_flag": false,
+    "has_active_integrity_notice_at_cutoff": false,
+    "adjudication_notes": "Preprint and NEJM paper report the same randomized arm of NCT04381936.",
+    "source_references": [
+      "https://doi.org/10.1056/NEJMoa2021436",
+      "https://clinicaltrials.gov/study/NCT04381936"
+    ]
+  }
+}

@@ -10,12 +10,22 @@
   const GENESIS_PREV = "0".repeat(64);
   const enc = new TextEncoder();
 
+  function pyNumberString(val) {
+    if (!Number.isFinite(val)) return "null";
+    if (val === 0) return Object.is(val, -0) ? "-0.0" : "0";
+    const abs = Math.abs(val);
+    if (abs < 1e-4 || abs >= 1e16) {
+      return val.toExponential().replace(/e([+-])(\d)$/, "e$10$2");
+    }
+    return String(val);
+  }
+
   // Canonical JSON matching Python: json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
   function canonicalJson(val) {
     if (val === null) return "null";
     const t = typeof val;
     if (t === "boolean") return val ? "true" : "false";
-    if (t === "number") return Number.isFinite(val) ? String(val) : "null";
+    if (t === "number") return pyNumberString(val);
     if (t === "string") return JSON.stringify(val);
     if (Array.isArray(val)) {
       return "[" + val.map((item) => canonicalJson(item)).join(",") + "]";

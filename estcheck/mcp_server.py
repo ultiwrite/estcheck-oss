@@ -182,6 +182,38 @@ def monitor_events_payload(domain: str | None = None) -> dict:
                          "external endpoint is reported separately and is not implied")}
 
 
+def edx_validate_payload(edx_json: str) -> dict:
+    """Validate an EDX v0.1.0 or v0.2.0 bundle JSON string."""
+    from estcheck.aletheia.edx import validate_edx_bundle
+    doc = json.loads(edx_json)
+    return validate_edx_bundle(doc)
+
+
+def edx_migrate_payload(edx_v01_json: str, graph_completeness: str = "partial_snapshot") -> dict:
+    """Deterministically migrate an EDX v0.1.x bundle JSON string to EDX v0.2.0."""
+    from estcheck.aletheia.edx import migrate_v01_to_v02
+    doc = json.loads(edx_v01_json)
+    return migrate_v01_to_v02(doc, graph_completeness=graph_completeness)
+
+
+def edx_assess_payload(edx_json: str) -> dict:
+    """Assess an EDX bundle using the canonical 7-question AXIOMA independence assessment."""
+    from estcheck.aletheia.axioma.assessment import assess_evidence_independence
+    from estcheck.aletheia.edx import import_edx_bundle
+    doc = json.loads(edx_json)
+    graph = import_edx_bundle(doc)
+    return assess_evidence_independence(graph, n_bootstrap=0, n_perturb=20)
+
+
+def ancestry_resolve_payload(origin_ids: list[str]) -> dict:
+    """Resolve benchmark or biomedical sub-cohort identifiers to transitive root ancestors."""
+    from estcheck.aletheia.theorema.ancestry import resolve_root_ancestors
+    return {
+        "schema_version": "estcheck.theorema.ancestry-resolve.v1",
+        "resolved_root_ancestors": {oid: resolve_root_ancestors(oid) for oid in (origin_ids or [])},
+    }
+
+
 def _server():
     try:
         from mcp.server.fastmcp import FastMCP
@@ -281,6 +313,26 @@ def build_server():
     def estcheck_monitors(domain: str = "") -> str:
         """Configured monitors and their events. Delivery to an external endpoint is reported separately and is not implied."""
         return json.dumps(monitor_events_payload(domain or None), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_edx_validate(edx_json: str) -> str:
+        """Validate an EDX v0.1.0 or v0.2.0 evidence-dependency bundle JSON (normative schema, non-conflation, dangling references, and edx-jcs-v1 SHA-256)."""
+        return json.dumps(edx_validate_payload(edx_json), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_edx_migrate(edx_v01_json: str, graph_completeness: str = "partial_snapshot") -> str:
+        """Deterministically migrate an EDX v0.1.x bundle JSON to normative EDX v0.2.0 with recomputed edx-jcs-v1 SHA-256."""
+        return json.dumps(edx_migrate_payload(edx_v01_json, graph_completeness=graph_completeness), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_edx_assess(edx_json: str) -> str:
+        """Run the canonical 7-question AXIOMA dependency-adjusted evidence assessment over an EDX bundle. Structural coupling does not equate to misconduct or falsity."""
+        return json.dumps(edx_assess_payload(edx_json), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_ancestry_resolve(origin_ids: list[str]) -> str:
+        """Transitively resolve AI benchmark or biomedical sub-cohort identifiers onto documented root ancestors."""
+        return json.dumps(ancestry_resolve_payload(origin_ids), ensure_ascii=False)
 
     return _register_receipt_tool(server)
 

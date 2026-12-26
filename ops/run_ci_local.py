@@ -269,12 +269,54 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
                         )
                         steps.append(
                             _run_step(
+                                "clean_venv_verify_theorema_ledger",
+                                [
+                                    vverify,
+                                    "site/data/theorema-ledger-export.json",
+                                    "--public-key",
+                                    "site/data/theorema_public_key.pem",
+                                ],
+                                repo_root,
+                                env=env,
+                            )
+                        )
+                        steps.append(
+                            _run_step(
+                                "clean_venv_edx_validate_campaign_v_v02",
+                                [
+                                    str(venv_dir / "bin" / "estcheck"),
+                                    "edx",
+                                    "validate",
+                                    "site/data/campaign_v_ancestry.edx.json",
+                                ],
+                                repo_root,
+                                env=env,
+                            )
+                        )
+                        steps.append(
+                            _run_step(
                                 "clean_venv_episteme_schema_cli",
                                 [valetheia, "episteme-schema"],
                                 repo_root,
                                 env=env,
                             )
                         )
+    steps.append(
+        _run_step(
+            "edx_v02_3lang_conformance",
+            [sys.executable, "conformance/run_conformance.py"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "edbench_v1_eval_suite",
+            [sys.executable, "-m", "estcheck.cli", "benchmark", "run", "--split", "eval"],
+            repo_root,
+            env=env,
+        )
+    )
     steps.append(
         _run_step(
             "axioma_research_walkthrough",

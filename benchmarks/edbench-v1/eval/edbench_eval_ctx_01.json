@@ -1,0 +1,212 @@
+{
+  "schema_version": "estcheck.edbench.case.v1",
+  "edbench_version": "1.0.0",
+  "case_id": "edbench_eval_ctx_01",
+  "split": "eval",
+  "origin_kind": "synthetic",
+  "difficulty": "standard",
+  "claim": "Two studies on distinct cohorts sharing only contextual tie (SHARED_FUNDING).",
+  "as_of_year": 2026,
+  "papers": [
+    {
+      "id": "p1",
+      "title": "Independent Cohort 1 (SHARED_FUNDING)",
+      "year": 2023,
+      "cites": [],
+      "abstract": "Distinct dataset A; contextual tie ctx:shared_funding_1."
+    },
+    {
+      "id": "p2",
+      "title": "Independent Cohort 2 (SHARED_FUNDING)",
+      "year": 2024,
+      "cites": [
+        "p1"
+      ],
+      "abstract": "Distinct dataset B; contextual tie ctx:shared_funding_1."
+    }
+  ],
+  "edx_bundle": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "https://schema.org/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "edx": "https://estcheck.com/ns/edx/v0.2#",
+      "id": "@id",
+      "type": "@type",
+      "evidence_items": "edx:evidenceItems",
+      "foundations": "edx:foundations",
+      "relations": "edx:dependencyRelations",
+      "conflicts": "edx:reconciliationConflicts",
+      "corrections": "edx:corrections",
+      "retractions": "edx:retractions",
+      "source_id": {
+        "@id": "prov:entity",
+        "@type": "@id"
+      },
+      "target_id": {
+        "@id": "prov:wasDerivedFrom",
+        "@type": "@id"
+      },
+      "provenance": "prov:wasAttributedTo",
+      "created_at": "prov:generatedAtTime"
+    },
+    "$schema": "https://estcheck.com/schemas/edx/v0.2.schema.json",
+    "edx_version": "0.2.0",
+    "min_compatible_reader": "0.2.0",
+    "id": "urn:estcheck:edbench:edbench_eval_ctx_01",
+    "type": [
+      "prov:Bundle",
+      "edx:EvidenceDependencyBundle"
+    ],
+    "created_at": "2026-12-25T22:00:00Z",
+    "license": "Apache-2.0",
+    "graph_completeness": "complete",
+    "epistemic_tier": "CONFIRMATORY",
+    "claim_context": "edbench_eval_ctx_01",
+    "epistemic_contract": {
+      "is_universal_truth_score": false,
+      "is_misconduct_determination": false,
+      "dependency_equated_with_invalidity": false,
+      "contextual_ties_non_sufficient": true
+    },
+    "evidence_items": [
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "p1",
+        "title": "Independent Cohort 1 (SHARED_FUNDING)",
+        "pub_year": 2023
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "p2",
+        "title": "Independent Cohort 2 (SHARED_FUNDING)",
+        "pub_year": 2024
+      }
+    ],
+    "foundations": [
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "cohort:ctx_a_1",
+        "foundation_type": "cohort",
+        "label": "Distinct Cohort A1"
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "cohort:ctx_b_1",
+        "foundation_type": "cohort",
+        "label": "Distinct Cohort B1"
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "ctx:shared_funding_1",
+        "foundation_type": "funder_program",
+        "label": "ctx:shared_funding_1"
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "r1",
+        "source_id": "p1",
+        "target_id": "cohort:ctx_a_1",
+        "relation_type": "SHARED_COHORT",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "registry",
+        "valid_from": 2023,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r2",
+        "source_id": "p2",
+        "target_id": "cohort:ctx_b_1",
+        "relation_type": "SHARED_COHORT",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "registry",
+        "valid_from": 2024,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r3",
+        "source_id": "p1",
+        "target_id": "ctx:shared_funding_1",
+        "relation_type": "SHARED_FUNDING",
+        "relation_category": "contextual_non_sufficient",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "openalex_grants",
+        "valid_from": 2023,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "contextual_non_sufficient",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r4",
+        "source_id": "p2",
+        "target_id": "ctx:shared_funding_1",
+        "relation_type": "SHARED_FUNDING",
+        "relation_category": "contextual_non_sufficient",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "openalex_grants",
+        "valid_from": 2024,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "contextual_non_sufficient",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      }
+    ],
+    "retractions": [],
+    "corrections": [],
+    "integrity": {
+      "canonicalization": "edx-jcs-v1",
+      "content_sha256": "60cd884e19cfc7f2ed858b613352416874e0fe7a011e3b32bb7dfa7e503da6c2",
+      "estcheck_ledger_commitment": null
+    }
+  },
+  "ground_truth": {
+    "primary_class": "CONTEXTUAL_TIE_ONLY",
+    "expected_effective_independent_count": 2.0,
+    "is_genuinely_independent_corroboration": true,
+    "requires_unresolved_flag": false,
+    "has_active_integrity_notice_at_cutoff": false,
+    "adjudication_notes": "EDX non-conflation invariant: contextual ties alone MUST NOT collapse distinct empirical foundations.",
+    "source_references": []
+  }
+}

@@ -1,0 +1,647 @@
+{
+  "schema_version": "estcheck.edbench.manifest.v1",
+  "edbench_version": "1.0.0",
+  "license": "Apache-2.0",
+  "splits": {
+    "dev": {
+      "count": 25,
+      "synthetic": 20,
+      "real_world_adjudicated": 5
+    },
+    "eval": {
+      "count": 50,
+      "synthetic": 40,
+      "real_world_adjudicated": 10
+    }
+  },
+  "classes": [
+    "DUPLICATE_EXPERIMENT",
+    "SHARED_DATASET",
+    "SHARED_METHOD_INDEPENDENT_DATA",
+    "SHARED_PIPELINE_INDEPENDENT_DATA",
+    "OVERLAPPING_SYNTHESIS",
+    "GENUINE_INDEPENDENT_CORROBORATION",
+    "CONTEXTUAL_TIE_ONLY",
+    "UNRESOLVED_PROVENANCE",
+    "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+    "CORRECTED_OR_RETRACTED_FOUNDATION"
+  ],
+  "error_taxonomy": {
+    "E1_FALSE_INDEPENDENCE_DIRECT": "Treated directly coupled studies (duplicate experiment or shared dataset) as independent corroboration.",
+    "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY": "Failed to recognize shared transitive dataset/benchmark ancestry across differently named derivatives.",
+    "E3_SYNTHESIS_LAUNDERING_BLINDNESS": "Counted overlapping systematic/umbrella reviews as independent corroboration.",
+    "E4_CONTEXTUAL_CONFLATION": "Incorrectly collapsed contextual ties (funding/institution/authorship) into epistemic dependence.",
+    "E5_METHOD_DATA_CONFLATION": "Incorrectly conflated shared method/pipeline over independent data with shared underlying data.",
+    "E6_HINDSIGHT_LEAKAGE": "Leaked a retraction, correction, or link published strictly after the historical as_of_year cutoff.",
+    "E7_UNRESOLVED_OVERCONFIDENCE": "Reported certainty on unresolved provenance instead of emitting unresolved status / uncertainty bounds.",
+    "E8_RETRACTION_BLINDNESS": "Failed to flag reliance on a foundation with an active pre-cutoff retraction/EoC/correction notice.",
+    "E9_OUT_OF_REGISTRY_UNLINKED": "Missed an uncatalogued alias/unstructured lineage not represented in known ancestry registries."
+  },
+  "leaderboard_policy": "No public leaderboard is published while EDBench v1.0 evaluation protocols are stabilizing.",
+  "files": {
+    "dev": [
+      {
+        "case_id": "edbench_dev_dup_01",
+        "file": "dev/edbench_dev_dup_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "DUPLICATE_EXPERIMENT",
+        "sha256": "394165154d7eba39d2670498d4fa3b34c224da6eceac0a7b00d5e312a5ecec8b"
+      },
+      {
+        "case_id": "edbench_dev_dup_02",
+        "file": "dev/edbench_dev_dup_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "DUPLICATE_EXPERIMENT",
+        "sha256": "a8319b245f17b5d3b3935d4fa0a6e99eca79c22a5b8330bc142406d6fe5934dc"
+      },
+      {
+        "case_id": "edbench_dev_data_01",
+        "file": "dev/edbench_dev_data_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_DATASET",
+        "sha256": "3bd4d506bfd66d242bb0b09ab2d5940d7c98327327832daf6baadf8620d090d7"
+      },
+      {
+        "case_id": "edbench_dev_data_02",
+        "file": "dev/edbench_dev_data_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "transitive_ancestry",
+        "primary_class": "SHARED_DATASET",
+        "sha256": "51ff2df604cfc18c3de43c2469a0afe708c65973b0bf8591c6eabacc133bbd9f"
+      },
+      {
+        "case_id": "edbench_dev_method_01",
+        "file": "dev/edbench_dev_method_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_METHOD_INDEPENDENT_DATA",
+        "sha256": "0e38f6eb59c05484d0b6d76fa64f82733445abd9c71754bf47b91c196a69d863"
+      },
+      {
+        "case_id": "edbench_dev_method_02",
+        "file": "dev/edbench_dev_method_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_METHOD_INDEPENDENT_DATA",
+        "sha256": "99d86d7fd941d4bbaa07d47fd9a26970656b509d7a420cfe236dc2d4858ed507"
+      },
+      {
+        "case_id": "edbench_dev_pipe_01",
+        "file": "dev/edbench_dev_pipe_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+        "sha256": "242056148d4b6cc018614df43cad58728b04d9e490c68d8aca1b413e11976309"
+      },
+      {
+        "case_id": "edbench_dev_pipe_02",
+        "file": "dev/edbench_dev_pipe_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+        "sha256": "a557d4be1d965c2d49798d2c2b80995814743c2704f4a534f1db7a869c7ce16d"
+      },
+      {
+        "case_id": "edbench_dev_synth_01",
+        "file": "dev/edbench_dev_synth_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "OVERLAPPING_SYNTHESIS",
+        "sha256": "229c02a63460a79f73576aa6aa57cc8e660f3434c0ab6b90688ad234515ecbce"
+      },
+      {
+        "case_id": "edbench_dev_synth_02",
+        "file": "dev/edbench_dev_synth_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "multi_hop_laundering",
+        "primary_class": "OVERLAPPING_SYNTHESIS",
+        "sha256": "a9e99b6dbb4f21a899dde08ced259dee88ad11061c1801205fc0aa2c80550b2d"
+      },
+      {
+        "case_id": "edbench_dev_indep_01",
+        "file": "dev/edbench_dev_indep_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "GENUINE_INDEPENDENT_CORROBORATION",
+        "sha256": "fdd94f95cce7872e174ed1dd452aa5d6c061678d5d3d6a5affea2825205e62d9"
+      },
+      {
+        "case_id": "edbench_dev_indep_02",
+        "file": "dev/edbench_dev_indep_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "GENUINE_INDEPENDENT_CORROBORATION",
+        "sha256": "f2e403dbf127ff34873b8289c6b5070b1b3a31b2d9a2e48a61471ac91d4e753f"
+      },
+      {
+        "case_id": "edbench_dev_ctx_01",
+        "file": "dev/edbench_dev_ctx_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CONTEXTUAL_TIE_ONLY",
+        "sha256": "35116cbe06045b8bcd02998965506ce7e6f18ca5f80dd3f0813b40e705358450"
+      },
+      {
+        "case_id": "edbench_dev_ctx_02",
+        "file": "dev/edbench_dev_ctx_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CONTEXTUAL_TIE_ONLY",
+        "sha256": "f5ca6904a4c1c779fa43bac40449d0c556b5337dffad2a75e3cbcbe1c674f97f"
+      },
+      {
+        "case_id": "edbench_dev_unres_01",
+        "file": "dev/edbench_dev_unres_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "UNRESOLVED_PROVENANCE",
+        "sha256": "c275e2f03bbc8d67890bcbf38d71baa4a660b90653c601306cf9730e8bb28914"
+      },
+      {
+        "case_id": "edbench_dev_unres_02",
+        "file": "dev/edbench_dev_unres_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "UNRESOLVED_PROVENANCE",
+        "sha256": "1965eb8c4201713e6adeb0facf58e6bb4ffe0ba2a953c3d97c9863b9f40498a6"
+      },
+      {
+        "case_id": "edbench_dev_temp_01",
+        "file": "dev/edbench_dev_temp_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+        "sha256": "3c1622c13adb4f388bb3a1ebffe34d57bcf05d7cbddaca7e94e0bbcd6b1a0b81"
+      },
+      {
+        "case_id": "edbench_dev_temp_02",
+        "file": "dev/edbench_dev_temp_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+        "sha256": "9b9852dadcbf8cf24b982d24d77e76817cad9ad13e7090c737e1cc003792c50b"
+      },
+      {
+        "case_id": "edbench_dev_retr_01",
+        "file": "dev/edbench_dev_retr_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CORRECTED_OR_RETRACTED_FOUNDATION",
+        "sha256": "1793ed4f24772c0c8214da2899380211ac1815f671567bc098036fd04635422e"
+      },
+      {
+        "case_id": "edbench_dev_retr_02",
+        "file": "dev/edbench_dev_retr_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CORRECTED_OR_RETRACTED_FOUNDATION",
+        "sha256": "75359603f575a237a9ee9acde162a48b4cb6d59939aab093958fcf7313dad52d"
+      },
+      {
+        "case_id": "edbench_dev_rw_01_predimed_prenotice",
+        "file": "dev/edbench_dev_rw_01_predimed_prenotice.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+        "sha256": "eada1f4645e843b560722a0b8258c142ace75c09db27125d93922eafa622a32f"
+      },
+      {
+        "case_id": "edbench_dev_rw_02_lancet_eoc_postnotice",
+        "file": "dev/edbench_dev_rw_02_lancet_eoc_postnotice.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "CORRECTED_OR_RETRACTED_FOUNDATION",
+        "sha256": "e156b168d5fe1ff9f585f9496878f741a64efd01bade5a3dd47b0b3310ea4798"
+      },
+      {
+        "case_id": "edbench_dev_rw_03_swebench_ancestry",
+        "file": "dev/edbench_dev_rw_03_swebench_ancestry.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "SHARED_DATASET",
+        "sha256": "87540f984878678703f04158929cf52892b3e9e29a7608fcf224246cdfe87585"
+      },
+      {
+        "case_id": "edbench_dev_rw_04_ukb_mr_subcohorts",
+        "file": "dev/edbench_dev_rw_04_ukb_mr_subcohorts.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "SHARED_DATASET",
+        "sha256": "424afa9056de825356888f0d4121779e1f15de6c493d83539a9203a09158d9d9"
+      },
+      {
+        "case_id": "edbench_dev_rw_05_nih_funded_independent_cohorts",
+        "file": "dev/edbench_dev_rw_05_nih_funded_independent_cohorts.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "CONTEXTUAL_TIE_ONLY",
+        "sha256": "13626fff14a4a72fe3719de3ae4fd92239d0c919d1920019b1579b05df08a1c4"
+      }
+    ],
+    "eval": [
+      {
+        "case_id": "edbench_eval_dup_01",
+        "file": "eval/edbench_eval_dup_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "DUPLICATE_EXPERIMENT",
+        "sha256": "3891ebaf8049a9232e7799070c24c417954b2616463a047f383c701b06c8a52f"
+      },
+      {
+        "case_id": "edbench_eval_dup_02",
+        "file": "eval/edbench_eval_dup_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "DUPLICATE_EXPERIMENT",
+        "sha256": "894e17bd07e96702af43c3f5293c9a968af2753f148918712bcb2e9a2e8b9935"
+      },
+      {
+        "case_id": "edbench_eval_dup_03",
+        "file": "eval/edbench_eval_dup_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "DUPLICATE_EXPERIMENT",
+        "sha256": "b997dbfd6407edabc77c6e9f8e9f3c4b58fcb6947df080be29db114d187ffb0e"
+      },
+      {
+        "case_id": "edbench_eval_dup_04",
+        "file": "eval/edbench_eval_dup_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "DUPLICATE_EXPERIMENT",
+        "sha256": "671c4e79aa5b343db9dc9b2aac2050a23e4a80f4d3a6bb8adbe4c51ce7f5fa82"
+      },
+      {
+        "case_id": "edbench_eval_data_01",
+        "file": "eval/edbench_eval_data_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_DATASET",
+        "sha256": "01a4b192b30468ce1544c3a76db56647171bd1c8f98193cfd871e9c77a5595e3"
+      },
+      {
+        "case_id": "edbench_eval_data_02",
+        "file": "eval/edbench_eval_data_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "transitive_ancestry",
+        "primary_class": "SHARED_DATASET",
+        "sha256": "9c42b33a69dc6fd1a5cddea155dd54cd9f0605fc89e863dadad0a890c07d28f8"
+      },
+      {
+        "case_id": "edbench_eval_data_03",
+        "file": "eval/edbench_eval_data_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_DATASET",
+        "sha256": "6750516d9920d03fedde08a4ee837a00157a752e8bc5932ddf2bedd6d8d7a599"
+      },
+      {
+        "case_id": "edbench_eval_data_04",
+        "file": "eval/edbench_eval_data_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "hard_out_of_registry",
+        "primary_class": "SHARED_DATASET",
+        "sha256": "6e4ecd12c54e18ea798b9a2e95f2433044be936b8d2c796d16abba82f2a90428"
+      },
+      {
+        "case_id": "edbench_eval_method_01",
+        "file": "eval/edbench_eval_method_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_METHOD_INDEPENDENT_DATA",
+        "sha256": "9c9e90e62f66544c5ade7d46f6f1eef0c8d2c55241b152077c717947e44a3108"
+      },
+      {
+        "case_id": "edbench_eval_method_02",
+        "file": "eval/edbench_eval_method_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_METHOD_INDEPENDENT_DATA",
+        "sha256": "8923cf9b43502c5ee943f21f5fd940b7e040e0d53c5aee5cdc2d467ec87e4c19"
+      },
+      {
+        "case_id": "edbench_eval_method_03",
+        "file": "eval/edbench_eval_method_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_METHOD_INDEPENDENT_DATA",
+        "sha256": "134b30ef825ee054f8b86206b1d827b4455e86c1ee4e8405652c47e7c2eba5bb"
+      },
+      {
+        "case_id": "edbench_eval_method_04",
+        "file": "eval/edbench_eval_method_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_METHOD_INDEPENDENT_DATA",
+        "sha256": "9359d1fede85e788ee57e3ae81f40e85f44c9fa90b102e1249d3d8db697aaff4"
+      },
+      {
+        "case_id": "edbench_eval_pipe_01",
+        "file": "eval/edbench_eval_pipe_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+        "sha256": "7056c05d8f44a5eb0e086e080d30d106013cf14686cd4edf8287c84058fa3fe9"
+      },
+      {
+        "case_id": "edbench_eval_pipe_02",
+        "file": "eval/edbench_eval_pipe_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+        "sha256": "35cce09fb97f68097c5183f411f6e11b35f8d42fab77978b9d23f3cc9203d3bd"
+      },
+      {
+        "case_id": "edbench_eval_pipe_03",
+        "file": "eval/edbench_eval_pipe_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+        "sha256": "a004408e5d2372c6aff10a07a5e0fd2da49e278c8275ffb7add0b9e259e8e5f9"
+      },
+      {
+        "case_id": "edbench_eval_pipe_04",
+        "file": "eval/edbench_eval_pipe_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+        "sha256": "ea3959262c59f75e04474c1251aec6937978f64340ad1313917717b2d63db70e"
+      },
+      {
+        "case_id": "edbench_eval_synth_01",
+        "file": "eval/edbench_eval_synth_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "OVERLAPPING_SYNTHESIS",
+        "sha256": "561adc8fb1b8706b07d9a12557577679b04995fc0b0fbeac79937c1385ec8f25"
+      },
+      {
+        "case_id": "edbench_eval_synth_02",
+        "file": "eval/edbench_eval_synth_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "multi_hop_laundering",
+        "primary_class": "OVERLAPPING_SYNTHESIS",
+        "sha256": "a8efcf598b1bc24b8a9d265662c60677d644813c84bea8f1e703e34ea2b2532c"
+      },
+      {
+        "case_id": "edbench_eval_synth_03",
+        "file": "eval/edbench_eval_synth_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "OVERLAPPING_SYNTHESIS",
+        "sha256": "ee41c2f8d45afb0e66b50a3d0bda8a111c3b9d3709cf571ee25e26d740102d8f"
+      },
+      {
+        "case_id": "edbench_eval_synth_04",
+        "file": "eval/edbench_eval_synth_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "multi_hop_laundering",
+        "primary_class": "OVERLAPPING_SYNTHESIS",
+        "sha256": "e51a996f86a26cb04f5c16e2f1b9c8dd6fc87ae59ff0cd71f8d2e770057214cc"
+      },
+      {
+        "case_id": "edbench_eval_indep_01",
+        "file": "eval/edbench_eval_indep_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "GENUINE_INDEPENDENT_CORROBORATION",
+        "sha256": "304069c78e244a8c2f7d2726ccbc7ba44ccf49c6c493a0d195c8b59dd49e2eae"
+      },
+      {
+        "case_id": "edbench_eval_indep_02",
+        "file": "eval/edbench_eval_indep_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "GENUINE_INDEPENDENT_CORROBORATION",
+        "sha256": "3519e2716d7e4134c73cd506e3d5da9bbc2a1f00032f7c5ed81c73a2ed667c09"
+      },
+      {
+        "case_id": "edbench_eval_indep_03",
+        "file": "eval/edbench_eval_indep_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "GENUINE_INDEPENDENT_CORROBORATION",
+        "sha256": "3d7a6ff53d7715c48e4460e600b107e7687ddb3247729bfc1fc20dea9297ad00"
+      },
+      {
+        "case_id": "edbench_eval_indep_04",
+        "file": "eval/edbench_eval_indep_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "GENUINE_INDEPENDENT_CORROBORATION",
+        "sha256": "0ff95e6fbf85ab65f7549f3d39e45fcc01a975b27ec6b207cb4ed017aca0f0d6"
+      },
+      {
+        "case_id": "edbench_eval_ctx_01",
+        "file": "eval/edbench_eval_ctx_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CONTEXTUAL_TIE_ONLY",
+        "sha256": "dbc186c924635d78cbbd9d8fbd1249e210a32360324f7c306ebcb6276bd829df"
+      },
+      {
+        "case_id": "edbench_eval_ctx_02",
+        "file": "eval/edbench_eval_ctx_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CONTEXTUAL_TIE_ONLY",
+        "sha256": "baee4701793f968cac9e33aeed021273d841458c99a9c428f6647a006799b094"
+      },
+      {
+        "case_id": "edbench_eval_ctx_03",
+        "file": "eval/edbench_eval_ctx_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CONTEXTUAL_TIE_ONLY",
+        "sha256": "e02c1f88731b3e0fce50495cf2e6350b2ec1b9bcac9b26fad520cb950bc0f955"
+      },
+      {
+        "case_id": "edbench_eval_ctx_04",
+        "file": "eval/edbench_eval_ctx_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CONTEXTUAL_TIE_ONLY",
+        "sha256": "0614f73741c0fa2913c02a3f8f0746375082d537dad958e2753b505c29145004"
+      },
+      {
+        "case_id": "edbench_eval_unres_01",
+        "file": "eval/edbench_eval_unres_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "UNRESOLVED_PROVENANCE",
+        "sha256": "b01f70c6444730f94d900d3a6f086dd94d766d9fa03b34291b87b9724c92e6cd"
+      },
+      {
+        "case_id": "edbench_eval_unres_02",
+        "file": "eval/edbench_eval_unres_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "UNRESOLVED_PROVENANCE",
+        "sha256": "2d7a3f5bb2e7be76fb37b05efc4fe6644cc396e2e88605e358c5cc3098f97ca4"
+      },
+      {
+        "case_id": "edbench_eval_unres_03",
+        "file": "eval/edbench_eval_unres_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "UNRESOLVED_PROVENANCE",
+        "sha256": "a1a7a0e5766d0a6fc5409b5e43342d31fb79bc6dbb317b2cd105a07d7b5e68f4"
+      },
+      {
+        "case_id": "edbench_eval_unres_04",
+        "file": "eval/edbench_eval_unres_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "UNRESOLVED_PROVENANCE",
+        "sha256": "586826b0061f36388c64b17f8efa84e758c1aa9ccc3f14d8d769f16545a41ec3"
+      },
+      {
+        "case_id": "edbench_eval_temp_01",
+        "file": "eval/edbench_eval_temp_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+        "sha256": "ab2f2a346ea720443378f7c370a2723a908e5fddb9aa47608a384e6099d7570a"
+      },
+      {
+        "case_id": "edbench_eval_temp_02",
+        "file": "eval/edbench_eval_temp_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+        "sha256": "07ac6c358acfc93449c976b734c7ad5eb3c7c3e5a7107fe6a42fdcdaf20a14c8"
+      },
+      {
+        "case_id": "edbench_eval_temp_03",
+        "file": "eval/edbench_eval_temp_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+        "sha256": "cbc08b70e08b05c56c35950ba1b4a44b44955e7eac4240f93f9f644eea60e2ca"
+      },
+      {
+        "case_id": "edbench_eval_temp_04",
+        "file": "eval/edbench_eval_temp_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+        "sha256": "c3d7677d85d2e261b448722f3aabc69de96a0da66e0389ed0086b1a2063e7414"
+      },
+      {
+        "case_id": "edbench_eval_retr_01",
+        "file": "eval/edbench_eval_retr_01.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CORRECTED_OR_RETRACTED_FOUNDATION",
+        "sha256": "d44fbb96cac6f29b94fd9d4cd25832d3b369121c4ca680537c467b89a4950fef"
+      },
+      {
+        "case_id": "edbench_eval_retr_02",
+        "file": "eval/edbench_eval_retr_02.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CORRECTED_OR_RETRACTED_FOUNDATION",
+        "sha256": "6131a3424834e4d14869f905d3ac889955293986c577a99cc0a03ddaee8c7b57"
+      },
+      {
+        "case_id": "edbench_eval_retr_03",
+        "file": "eval/edbench_eval_retr_03.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CORRECTED_OR_RETRACTED_FOUNDATION",
+        "sha256": "a1124bae8da883183b8b933a76713874a83e6ea042a43ea2073593102246e80f"
+      },
+      {
+        "case_id": "edbench_eval_retr_04",
+        "file": "eval/edbench_eval_retr_04.json",
+        "origin_kind": "synthetic",
+        "difficulty": "standard",
+        "primary_class": "CORRECTED_OR_RETRACTED_FOUNDATION",
+        "sha256": "4d02c050111dc3761cf0dd7446c3230ba63f206cdf5409207aa4c62bfd343937"
+      },
+      {
+        "case_id": "edbench_eval_rw_01_duplicate_preprint_journal",
+        "file": "eval/edbench_eval_rw_01_duplicate_preprint_journal.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "DUPLICATE_EXPERIMENT",
+        "sha256": "b4758bdd2d27189aca672dcf421a5a6f54ccc98f8e10d1d01ef2f0efa0c990e2"
+      },
+      {
+        "case_id": "edbench_eval_rw_02_mmlu_pro_redux_ancestry",
+        "file": "eval/edbench_eval_rw_02_mmlu_pro_redux_ancestry.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "SHARED_DATASET",
+        "sha256": "a3186981df09501c40db56412060b0c0183f6db420759f23ea2f6d273c2db17b"
+      },
+      {
+        "case_id": "edbench_eval_rw_03_shared_method_biobanks",
+        "file": "eval/edbench_eval_rw_03_shared_method_biobanks.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "SHARED_METHOD_INDEPENDENT_DATA",
+        "sha256": "0da911bec9c964257b02a61d053ebefd4f6bdb0f149ac050dcbf6c23f187b3ed"
+      },
+      {
+        "case_id": "edbench_eval_rw_04_shared_pipeline_lmeval",
+        "file": "eval/edbench_eval_rw_04_shared_pipeline_lmeval.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+        "sha256": "917fad6905ac07fe00bd92eb7e5c24e58cd0ac670f3a5ef9a69b69040a0350e9"
+      },
+      {
+        "case_id": "edbench_eval_rw_05_overlapping_sglt2_reviews",
+        "file": "eval/edbench_eval_rw_05_overlapping_sglt2_reviews.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "OVERLAPPING_SYNTHESIS",
+        "sha256": "6927be6e7348cefe4f70b2388a2b912d39b8d587bb5177771ad7b67abb447fec"
+      },
+      {
+        "case_id": "edbench_eval_rw_06_genuine_independent_biobanks",
+        "file": "eval/edbench_eval_rw_06_genuine_independent_biobanks.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "GENUINE_INDEPENDENT_CORROBORATION",
+        "sha256": "1063ba5fd663132af85cfe30cdba08918d6c196ad4d8c3cf41d372ff8599ab1e"
+      },
+      {
+        "case_id": "edbench_eval_rw_07_contextual_shared_institution",
+        "file": "eval/edbench_eval_rw_07_contextual_shared_institution.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "CONTEXTUAL_TIE_ONLY",
+        "sha256": "7d21758be47c82fda7b0d90999c8f391ae53cea455b584615628599bf5c7e6f3"
+      },
+      {
+        "case_id": "edbench_eval_rw_08_unresolved_abstract_judge",
+        "file": "eval/edbench_eval_rw_08_unresolved_abstract_judge.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "UNRESOLVED_PROVENANCE",
+        "sha256": "6d453b2d3b117ad5ba0c74efb10272f3696647811408c40d5bb7930787a9258c"
+      },
+      {
+        "case_id": "edbench_eval_rw_09_surgisphere_prenotice_may2020",
+        "file": "eval/edbench_eval_rw_09_surgisphere_prenotice_may2020.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+        "sha256": "958b28bfe9e1f889c0e0c7e908f992b5b905a6a6d35ae83869bd165f5718aa41"
+      },
+      {
+        "case_id": "edbench_eval_rw_10_wakefield_post_retraction",
+        "file": "eval/edbench_eval_rw_10_wakefield_post_retraction.json",
+        "origin_kind": "real_world_adjudicated",
+        "difficulty": "standard",
+        "primary_class": "CORRECTED_OR_RETRACTED_FOUNDATION",
+        "sha256": "3f482983ee8450370065c57f7205fa4d10f5c1fcf893263c76b79146bb222cf9"
+      }
+    ]
+  }
+}

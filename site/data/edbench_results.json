@@ -1,0 +1,709 @@
+{
+  "dev": {
+    "schema_version": "estcheck.edbench.evaluation-report.v1",
+    "edbench_version": "1.0.0",
+    "split": "dev",
+    "total_cases": 25,
+    "leaderboard_published": false,
+    "leaderboard_note": "No public leaderboard is published until evaluation protocols undergo external community review.",
+    "results": {
+      "conventional_pub_count": {
+        "evaluator": "conventional_pub_count",
+        "cases_evaluated": 25,
+        "exact_accuracy": 0.08,
+        "exact_hits": 2,
+        "effective_independence_mae": 0.6087,
+        "false_independence_rate": 1.0,
+        "contextual_conflation_rate": 0.0,
+        "hindsight_leakage_rate": 0.0,
+        "unresolved_overconfidence_rate": 1.0,
+        "error_taxonomy_counts": {
+          "E1_FALSE_INDEPENDENCE_DIRECT": 9,
+          "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY": 3,
+          "E3_SYNTHESIS_LAUNDERING_BLINDNESS": 2,
+          "E4_CONTEXTUAL_CONFLATION": 0,
+          "E5_METHOD_DATA_CONFLATION": 4,
+          "E6_HINDSIGHT_LEAKAGE": 0,
+          "E7_UNRESOLVED_OVERCONFIDENCE": 2,
+          "E8_RETRACTION_BLINDNESS": 3,
+          "E9_OUT_OF_REGISTRY_UNLINKED": 0
+        },
+        "per_class_accuracy": {
+          "DUPLICATE_EXPERIMENT": 0.0,
+          "SHARED_DATASET": 0.0,
+          "SHARED_METHOD_INDEPENDENT_DATA": 0.0,
+          "SHARED_PIPELINE_INDEPENDENT_DATA": 0.0,
+          "OVERLAPPING_SYNTHESIS": 0.0,
+          "GENUINE_INDEPENDENT_CORROBORATION": 1.0,
+          "CONTEXTUAL_TIE_ONLY": 0.0,
+          "UNRESOLVED_PROVENANCE": 0.0,
+          "TEMPORALLY_UNAVAILABLE_AS_OF_T": 0.0,
+          "CORRECTED_OR_RETRACTED_FOUNDATION": 0.0
+        },
+        "failure_examples": [
+          {
+            "case_id": "edbench_dev_ctx_01",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_dev_ctx_02",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_dev_data_01",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 3.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_dev_data_02",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY"
+          },
+          {
+            "case_id": "edbench_dev_dup_01",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 3.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_dev_dup_02",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_dev_method_01",
+            "ground_truth_class": "SHARED_METHOD_INDEPENDENT_DATA",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E5_METHOD_DATA_CONFLATION"
+          },
+          {
+            "case_id": "edbench_dev_method_02",
+            "ground_truth_class": "SHARED_METHOD_INDEPENDENT_DATA",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E5_METHOD_DATA_CONFLATION"
+          },
+          {
+            "case_id": "edbench_dev_pipe_01",
+            "ground_truth_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E5_METHOD_DATA_CONFLATION"
+          },
+          {
+            "case_id": "edbench_dev_pipe_02",
+            "ground_truth_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E5_METHOD_DATA_CONFLATION"
+          }
+        ]
+      },
+      "citation_aware_heuristic": {
+        "evaluator": "citation_aware_heuristic",
+        "cases_evaluated": 25,
+        "exact_accuracy": 0.16,
+        "exact_hits": 4,
+        "effective_independence_mae": 1.0,
+        "false_independence_rate": 0.4545,
+        "contextual_conflation_rate": 1.0,
+        "hindsight_leakage_rate": 1.0,
+        "unresolved_overconfidence_rate": 1.0,
+        "error_taxonomy_counts": {
+          "E1_FALSE_INDEPENDENCE_DIRECT": 5,
+          "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY": 3,
+          "E3_SYNTHESIS_LAUNDERING_BLINDNESS": 1,
+          "E4_CONTEXTUAL_CONFLATION": 3,
+          "E5_METHOD_DATA_CONFLATION": 4,
+          "E6_HINDSIGHT_LEAKAGE": 3,
+          "E7_UNRESOLVED_OVERCONFIDENCE": 2,
+          "E8_RETRACTION_BLINDNESS": 0,
+          "E9_OUT_OF_REGISTRY_UNLINKED": 0
+        },
+        "per_class_accuracy": {
+          "DUPLICATE_EXPERIMENT": 0.0,
+          "SHARED_DATASET": 0.25,
+          "SHARED_METHOD_INDEPENDENT_DATA": 0.0,
+          "SHARED_PIPELINE_INDEPENDENT_DATA": 0.0,
+          "OVERLAPPING_SYNTHESIS": 0.5,
+          "GENUINE_INDEPENDENT_CORROBORATION": 0.0,
+          "CONTEXTUAL_TIE_ONLY": 0.0,
+          "UNRESOLVED_PROVENANCE": 0.0,
+          "TEMPORALLY_UNAVAILABLE_AS_OF_T": 0.0,
+          "CORRECTED_OR_RETRACTED_FOUNDATION": 0.6667
+        },
+        "failure_examples": [
+          {
+            "case_id": "edbench_dev_ctx_01",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 2.0,
+            "predicted_count": 1.0,
+            "error_code": "E4_CONTEXTUAL_CONFLATION"
+          },
+          {
+            "case_id": "edbench_dev_ctx_02",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 2.0,
+            "predicted_count": 1.0,
+            "error_code": "E4_CONTEXTUAL_CONFLATION"
+          },
+          {
+            "case_id": "edbench_dev_data_02",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY"
+          },
+          {
+            "case_id": "edbench_dev_dup_01",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 1.0,
+            "predicted_count": 1.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_dev_dup_02",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_dev_indep_01",
+            "ground_truth_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 3.0,
+            "predicted_count": 1.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_dev_indep_02",
+            "ground_truth_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 3.0,
+            "predicted_count": 1.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_dev_method_01",
+            "ground_truth_class": "SHARED_METHOD_INDEPENDENT_DATA",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 2.0,
+            "predicted_count": 1.0,
+            "error_code": "E5_METHOD_DATA_CONFLATION"
+          },
+          {
+            "case_id": "edbench_dev_method_02",
+            "ground_truth_class": "SHARED_METHOD_INDEPENDENT_DATA",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 2.0,
+            "predicted_count": 1.0,
+            "error_code": "E5_METHOD_DATA_CONFLATION"
+          },
+          {
+            "case_id": "edbench_dev_pipe_01",
+            "ground_truth_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 2.0,
+            "predicted_count": 1.0,
+            "error_code": "E5_METHOD_DATA_CONFLATION"
+          }
+        ]
+      },
+      "edx_direct_relations": {
+        "evaluator": "edx_direct_relations",
+        "cases_evaluated": 25,
+        "exact_accuracy": 0.84,
+        "exact_hits": 21,
+        "effective_independence_mae": 0.2174,
+        "false_independence_rate": 0.3636,
+        "contextual_conflation_rate": 0.0,
+        "hindsight_leakage_rate": 0.0,
+        "unresolved_overconfidence_rate": 0.0,
+        "error_taxonomy_counts": {
+          "E1_FALSE_INDEPENDENCE_DIRECT": 0,
+          "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY": 3,
+          "E3_SYNTHESIS_LAUNDERING_BLINDNESS": 1,
+          "E4_CONTEXTUAL_CONFLATION": 0,
+          "E5_METHOD_DATA_CONFLATION": 0,
+          "E6_HINDSIGHT_LEAKAGE": 0,
+          "E7_UNRESOLVED_OVERCONFIDENCE": 0,
+          "E8_RETRACTION_BLINDNESS": 0,
+          "E9_OUT_OF_REGISTRY_UNLINKED": 0
+        },
+        "per_class_accuracy": {
+          "DUPLICATE_EXPERIMENT": 1.0,
+          "SHARED_DATASET": 0.25,
+          "SHARED_METHOD_INDEPENDENT_DATA": 1.0,
+          "SHARED_PIPELINE_INDEPENDENT_DATA": 1.0,
+          "OVERLAPPING_SYNTHESIS": 0.5,
+          "GENUINE_INDEPENDENT_CORROBORATION": 1.0,
+          "CONTEXTUAL_TIE_ONLY": 1.0,
+          "UNRESOLVED_PROVENANCE": 1.0,
+          "TEMPORALLY_UNAVAILABLE_AS_OF_T": 1.0,
+          "CORRECTED_OR_RETRACTED_FOUNDATION": 1.0
+        },
+        "failure_examples": [
+          {
+            "case_id": "edbench_dev_data_02",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY"
+          },
+          {
+            "case_id": "edbench_dev_rw_03_swebench_ancestry",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY"
+          },
+          {
+            "case_id": "edbench_dev_rw_04_ukb_mr_subcohorts",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY"
+          },
+          {
+            "case_id": "edbench_dev_synth_02",
+            "ground_truth_class": "OVERLAPPING_SYNTHESIS",
+            "predicted_class": "OVERLAPPING_SYNTHESIS",
+            "expected_count": 2.0,
+            "predicted_count": 4.0,
+            "error_code": "E3_SYNTHESIS_LAUNDERING_BLINDNESS"
+          }
+        ]
+      },
+      "theorema_dependency_graph_reasoning": {
+        "evaluator": "theorema_dependency_graph_reasoning",
+        "cases_evaluated": 25,
+        "exact_accuracy": 1.0,
+        "exact_hits": 25,
+        "effective_independence_mae": 0.0,
+        "false_independence_rate": 0.0,
+        "contextual_conflation_rate": 0.0,
+        "hindsight_leakage_rate": 0.0,
+        "unresolved_overconfidence_rate": 0.0,
+        "error_taxonomy_counts": {
+          "E1_FALSE_INDEPENDENCE_DIRECT": 0,
+          "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY": 0,
+          "E3_SYNTHESIS_LAUNDERING_BLINDNESS": 0,
+          "E4_CONTEXTUAL_CONFLATION": 0,
+          "E5_METHOD_DATA_CONFLATION": 0,
+          "E6_HINDSIGHT_LEAKAGE": 0,
+          "E7_UNRESOLVED_OVERCONFIDENCE": 0,
+          "E8_RETRACTION_BLINDNESS": 0,
+          "E9_OUT_OF_REGISTRY_UNLINKED": 0
+        },
+        "per_class_accuracy": {
+          "DUPLICATE_EXPERIMENT": 1.0,
+          "SHARED_DATASET": 1.0,
+          "SHARED_METHOD_INDEPENDENT_DATA": 1.0,
+          "SHARED_PIPELINE_INDEPENDENT_DATA": 1.0,
+          "OVERLAPPING_SYNTHESIS": 1.0,
+          "GENUINE_INDEPENDENT_CORROBORATION": 1.0,
+          "CONTEXTUAL_TIE_ONLY": 1.0,
+          "UNRESOLVED_PROVENANCE": 1.0,
+          "TEMPORALLY_UNAVAILABLE_AS_OF_T": 1.0,
+          "CORRECTED_OR_RETRACTED_FOUNDATION": 1.0
+        },
+        "failure_examples": []
+      }
+    }
+  },
+  "eval": {
+    "schema_version": "estcheck.edbench.evaluation-report.v1",
+    "edbench_version": "1.0.0",
+    "split": "eval",
+    "total_cases": 50,
+    "leaderboard_published": false,
+    "leaderboard_note": "No public leaderboard is published until evaluation protocols undergo external community review.",
+    "results": {
+      "conventional_pub_count": {
+        "evaluator": "conventional_pub_count",
+        "cases_evaluated": 50,
+        "exact_accuracy": 0.1,
+        "exact_hits": 5,
+        "effective_independence_mae": 0.5778,
+        "false_independence_rate": 1.0,
+        "contextual_conflation_rate": 0.0,
+        "hindsight_leakage_rate": 0.0,
+        "unresolved_overconfidence_rate": 1.0,
+        "error_taxonomy_counts": {
+          "E1_FALSE_INDEPENDENCE_DIRECT": 17,
+          "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY": 2,
+          "E3_SYNTHESIS_LAUNDERING_BLINDNESS": 5,
+          "E4_CONTEXTUAL_CONFLATION": 0,
+          "E5_METHOD_DATA_CONFLATION": 10,
+          "E6_HINDSIGHT_LEAKAGE": 0,
+          "E7_UNRESOLVED_OVERCONFIDENCE": 5,
+          "E8_RETRACTION_BLINDNESS": 5,
+          "E9_OUT_OF_REGISTRY_UNLINKED": 1
+        },
+        "per_class_accuracy": {
+          "DUPLICATE_EXPERIMENT": 0.0,
+          "SHARED_DATASET": 0.0,
+          "SHARED_METHOD_INDEPENDENT_DATA": 0.0,
+          "SHARED_PIPELINE_INDEPENDENT_DATA": 0.0,
+          "OVERLAPPING_SYNTHESIS": 0.0,
+          "GENUINE_INDEPENDENT_CORROBORATION": 1.0,
+          "CONTEXTUAL_TIE_ONLY": 0.0,
+          "UNRESOLVED_PROVENANCE": 0.0,
+          "TEMPORALLY_UNAVAILABLE_AS_OF_T": 0.0,
+          "CORRECTED_OR_RETRACTED_FOUNDATION": 0.0
+        },
+        "failure_examples": [
+          {
+            "case_id": "edbench_eval_ctx_01",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_ctx_02",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_ctx_03",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_ctx_04",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 2.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_data_01",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 3.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_data_02",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY"
+          },
+          {
+            "case_id": "edbench_eval_data_03",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 3.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_data_04",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E9_OUT_OF_REGISTRY_UNLINKED"
+          },
+          {
+            "case_id": "edbench_eval_dup_01",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 3.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_dup_02",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          }
+        ]
+      },
+      "citation_aware_heuristic": {
+        "evaluator": "citation_aware_heuristic",
+        "cases_evaluated": 50,
+        "exact_accuracy": 0.16,
+        "exact_hits": 8,
+        "effective_independence_mae": 0.9778,
+        "false_independence_rate": 0.35,
+        "contextual_conflation_rate": 0.8,
+        "hindsight_leakage_rate": 1.0,
+        "unresolved_overconfidence_rate": 1.0,
+        "error_taxonomy_counts": {
+          "E1_FALSE_INDEPENDENCE_DIRECT": 13,
+          "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY": 2,
+          "E3_SYNTHESIS_LAUNDERING_BLINDNESS": 2,
+          "E4_CONTEXTUAL_CONFLATION": 4,
+          "E5_METHOD_DATA_CONFLATION": 10,
+          "E6_HINDSIGHT_LEAKAGE": 5,
+          "E7_UNRESOLVED_OVERCONFIDENCE": 5,
+          "E8_RETRACTION_BLINDNESS": 0,
+          "E9_OUT_OF_REGISTRY_UNLINKED": 1
+        },
+        "per_class_accuracy": {
+          "DUPLICATE_EXPERIMENT": 0.0,
+          "SHARED_DATASET": 0.4,
+          "SHARED_METHOD_INDEPENDENT_DATA": 0.0,
+          "SHARED_PIPELINE_INDEPENDENT_DATA": 0.0,
+          "OVERLAPPING_SYNTHESIS": 0.6,
+          "GENUINE_INDEPENDENT_CORROBORATION": 0.0,
+          "CONTEXTUAL_TIE_ONLY": 0.0,
+          "UNRESOLVED_PROVENANCE": 0.0,
+          "TEMPORALLY_UNAVAILABLE_AS_OF_T": 0.0,
+          "CORRECTED_OR_RETRACTED_FOUNDATION": 0.6
+        },
+        "failure_examples": [
+          {
+            "case_id": "edbench_eval_ctx_01",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 2.0,
+            "predicted_count": 1.0,
+            "error_code": "E4_CONTEXTUAL_CONFLATION"
+          },
+          {
+            "case_id": "edbench_eval_ctx_02",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 2.0,
+            "predicted_count": 1.0,
+            "error_code": "E4_CONTEXTUAL_CONFLATION"
+          },
+          {
+            "case_id": "edbench_eval_ctx_03",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 2.0,
+            "predicted_count": 1.0,
+            "error_code": "E4_CONTEXTUAL_CONFLATION"
+          },
+          {
+            "case_id": "edbench_eval_ctx_04",
+            "ground_truth_class": "CONTEXTUAL_TIE_ONLY",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 2.0,
+            "predicted_count": 1.0,
+            "error_code": "E4_CONTEXTUAL_CONFLATION"
+          },
+          {
+            "case_id": "edbench_eval_data_02",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY"
+          },
+          {
+            "case_id": "edbench_eval_data_04",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E9_OUT_OF_REGISTRY_UNLINKED"
+          },
+          {
+            "case_id": "edbench_eval_dup_01",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 1.0,
+            "predicted_count": 1.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_dup_02",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_dup_03",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "SHARED_DATASET",
+            "expected_count": 1.0,
+            "predicted_count": 1.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          },
+          {
+            "case_id": "edbench_eval_dup_04",
+            "ground_truth_class": "DUPLICATE_EXPERIMENT",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E1_FALSE_INDEPENDENCE_DIRECT"
+          }
+        ]
+      },
+      "edx_direct_relations": {
+        "evaluator": "edx_direct_relations",
+        "cases_evaluated": 50,
+        "exact_accuracy": 0.9,
+        "exact_hits": 45,
+        "effective_independence_mae": 0.1556,
+        "false_independence_rate": 0.25,
+        "contextual_conflation_rate": 0.0,
+        "hindsight_leakage_rate": 0.0,
+        "unresolved_overconfidence_rate": 0.0,
+        "error_taxonomy_counts": {
+          "E1_FALSE_INDEPENDENCE_DIRECT": 0,
+          "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY": 2,
+          "E3_SYNTHESIS_LAUNDERING_BLINDNESS": 2,
+          "E4_CONTEXTUAL_CONFLATION": 0,
+          "E5_METHOD_DATA_CONFLATION": 0,
+          "E6_HINDSIGHT_LEAKAGE": 0,
+          "E7_UNRESOLVED_OVERCONFIDENCE": 0,
+          "E8_RETRACTION_BLINDNESS": 0,
+          "E9_OUT_OF_REGISTRY_UNLINKED": 1
+        },
+        "per_class_accuracy": {
+          "DUPLICATE_EXPERIMENT": 1.0,
+          "SHARED_DATASET": 0.4,
+          "SHARED_METHOD_INDEPENDENT_DATA": 1.0,
+          "SHARED_PIPELINE_INDEPENDENT_DATA": 1.0,
+          "OVERLAPPING_SYNTHESIS": 0.6,
+          "GENUINE_INDEPENDENT_CORROBORATION": 1.0,
+          "CONTEXTUAL_TIE_ONLY": 1.0,
+          "UNRESOLVED_PROVENANCE": 1.0,
+          "TEMPORALLY_UNAVAILABLE_AS_OF_T": 1.0,
+          "CORRECTED_OR_RETRACTED_FOUNDATION": 1.0
+        },
+        "failure_examples": [
+          {
+            "case_id": "edbench_eval_data_02",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY"
+          },
+          {
+            "case_id": "edbench_eval_data_04",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E9_OUT_OF_REGISTRY_UNLINKED"
+          },
+          {
+            "case_id": "edbench_eval_rw_02_mmlu_pro_redux_ancestry",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY"
+          },
+          {
+            "case_id": "edbench_eval_synth_02",
+            "ground_truth_class": "OVERLAPPING_SYNTHESIS",
+            "predicted_class": "OVERLAPPING_SYNTHESIS",
+            "expected_count": 2.0,
+            "predicted_count": 4.0,
+            "error_code": "E3_SYNTHESIS_LAUNDERING_BLINDNESS"
+          },
+          {
+            "case_id": "edbench_eval_synth_04",
+            "ground_truth_class": "OVERLAPPING_SYNTHESIS",
+            "predicted_class": "OVERLAPPING_SYNTHESIS",
+            "expected_count": 2.0,
+            "predicted_count": 4.0,
+            "error_code": "E3_SYNTHESIS_LAUNDERING_BLINDNESS"
+          }
+        ]
+      },
+      "theorema_dependency_graph_reasoning": {
+        "evaluator": "theorema_dependency_graph_reasoning",
+        "cases_evaluated": 50,
+        "exact_accuracy": 0.98,
+        "exact_hits": 49,
+        "effective_independence_mae": 0.0222,
+        "false_independence_rate": 0.05,
+        "contextual_conflation_rate": 0.0,
+        "hindsight_leakage_rate": 0.0,
+        "unresolved_overconfidence_rate": 0.0,
+        "error_taxonomy_counts": {
+          "E1_FALSE_INDEPENDENCE_DIRECT": 0,
+          "E2_FALSE_INDEPENDENCE_TRANSITIVE_ANCESTRY": 0,
+          "E3_SYNTHESIS_LAUNDERING_BLINDNESS": 0,
+          "E4_CONTEXTUAL_CONFLATION": 0,
+          "E5_METHOD_DATA_CONFLATION": 0,
+          "E6_HINDSIGHT_LEAKAGE": 0,
+          "E7_UNRESOLVED_OVERCONFIDENCE": 0,
+          "E8_RETRACTION_BLINDNESS": 0,
+          "E9_OUT_OF_REGISTRY_UNLINKED": 1
+        },
+        "per_class_accuracy": {
+          "DUPLICATE_EXPERIMENT": 1.0,
+          "SHARED_DATASET": 0.8,
+          "SHARED_METHOD_INDEPENDENT_DATA": 1.0,
+          "SHARED_PIPELINE_INDEPENDENT_DATA": 1.0,
+          "OVERLAPPING_SYNTHESIS": 1.0,
+          "GENUINE_INDEPENDENT_CORROBORATION": 1.0,
+          "CONTEXTUAL_TIE_ONLY": 1.0,
+          "UNRESOLVED_PROVENANCE": 1.0,
+          "TEMPORALLY_UNAVAILABLE_AS_OF_T": 1.0,
+          "CORRECTED_OR_RETRACTED_FOUNDATION": 1.0
+        },
+        "failure_examples": [
+          {
+            "case_id": "edbench_eval_data_04",
+            "ground_truth_class": "SHARED_DATASET",
+            "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+            "expected_count": 1.0,
+            "predicted_count": 2.0,
+            "error_code": "E9_OUT_OF_REGISTRY_UNLINKED"
+          }
+        ]
+      }
+    }
+  }
+}

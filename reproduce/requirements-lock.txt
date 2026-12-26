@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Deterministic Python dependency lock for EstCheck v0.8.0 clean-environment reproduction.
+# Verified on Python 3.12 (linux/amd64). Core EDX & ledger verification needs only cryptography.
+cryptography>=44.0.0,<47.0.0
+numpy>=2.0.0,<3.0.0
+scipy>=1.14.0,<2.0.0
+requests>=2.32.0,<3.0.0

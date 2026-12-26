@@ -631,27 +631,68 @@ def cli_dispatch(argv: list[str] | None = None) -> int:
     p_aud.add_argument("--out")
 
     # Group 2: estcheck edx <subcommand>
-    p_edx = sub.add_parser("edx", help="Evidence Dependency Exchange (EDX v0.1) validation and RO-Crate tools")
+    p_edx = sub.add_parser("edx", help="Evidence Dependency Exchange (EDX v0.1 & v0.2) validation, migration, and RO-Crate tools")
     edx_sub = p_edx.add_subparsers(dest="edx_cmd", required=True)
 
-    p_ev = edx_sub.add_parser("validate", help="Validate an EDX v0.1 bundle against JSON Schema, semantic rules, and SHA-256")
+    p_ev = edx_sub.add_parser("validate", help="Validate an EDX v0.1 or v0.2 bundle against normative rules and edx-jcs-v1 SHA-256")
     p_ev.add_argument("edx_file")
 
-    p_ro = edx_sub.add_parser("to-ro-crate", help="Export an RO-Crate 1.1 metadata descriptor for an EDX v0.1 bundle")
+    p_mig = edx_sub.add_parser("migrate", help="Deterministically migrate an EDX v0.1.x bundle to EDX v0.2.0")
+    p_mig.add_argument("edx_file")
+    p_mig.add_argument("--completeness", default="partial_snapshot", choices=["complete", "partial_snapshot", "delta_patch"])
+    p_mig.add_argument("--out", help="Write migrated EDX v0.2.0 JSON to path")
+
+    p_grv = edx_sub.add_parser("from-groove", help="Convert a GROOVE/RevMan primary-study overlap matrix CSV to EDX v0.2.0")
+    p_grv.add_argument("csv_file")
+    p_grv.add_argument("--out", help="Write EDX v0.2.0 JSON to path")
+
+    p_ro = edx_sub.add_parser("to-ro-crate", help="Export an RO-Crate 1.1 metadata descriptor for an EDX bundle")
     p_ro.add_argument("edx_file")
     p_ro.add_argument("--out", help="Write ro-crate-metadata.json to path")
 
-    p_as = edx_sub.add_parser("assess", help="Run the canonical 7-question AXIOMA assessment over an EDX v0.1 bundle")
+    p_as = edx_sub.add_parser("assess", help="Run the canonical 7-question AXIOMA assessment over an EDX bundle")
     p_as.add_argument("edx_file")
+
+    # Group 3: estcheck benchmark <subcommand>
+    p_bm = sub.add_parser("benchmark", help="Run EDBench v1.0 evidence-dependency reasoning benchmarks")
+    bm_sub = p_bm.add_subparsers(dest="bm_cmd", required=True)
+    p_bm_run = bm_sub.add_parser("run", help="Evaluate all 4 reference baselines on EDBench v1.0 dev or eval split")
+    p_bm_run.add_argument("--split", default="eval", choices=["dev", "eval"])
+    p_bm_run.add_argument("--bench-dir", default="benchmarks/edbench-v1")
+    p_bm_run.add_argument("--out", help="Write evaluation report JSON to path")
+
+    # Group 4: estcheck ancestry <subcommand>
+    p_anc = sub.add_parser("ancestry", help="Resolve transitive AI benchmark and biomedical dataset root ancestors")
+    anc_sub = p_anc.add_subparsers(dest="anc_cmd", required=True)
+    p_anc_res = anc_sub.add_parser("resolve", help="Resolve one or more benchmark/cohort IDs to transitive root ancestors")
+    p_anc_res.add_argument("origin_ids", nargs="+")
 
     args = parser.parse_args(argv)
 
     if args.group == "edx":
+        if args.edx_cmd == "from-groove":
+            from estcheck.sdk import import_groove_matrix_csv
+
+            res = import_groove_matrix_csv(Path(args.csv_file))
+            txt = json.dumps(res["edx_bundle"], indent=2) + "\n"
+            if args.out:
+                Path(args.out).write_text(txt, encoding="utf-8")
+            print(json.dumps({"reviews_count": res["reviews_count"], "unique_primary_studies": res["unique_primary_studies"], "cca": res["cca"], "edx_sha256": res["edx_bundle"]["integrity"]["content_sha256"]}, indent=2))
+            return 0
         doc = json.loads(Path(args.edx_file).read_text(encoding="utf-8"))
         if args.edx_cmd == "validate":
             res = validate_edx_bundle(doc)
             print(json.dumps(res, indent=2))
             return 0 if res["ok"] else 1
+        if args.edx_cmd == "migrate":
+            from estcheck.aletheia.edx import migrate_v01_to_v02
+
+            v02 = migrate_v01_to_v02(doc, graph_completeness=args.completeness)
+            txt = json.dumps(v02, indent=2, ensure_ascii=False) + "\n"
+            if args.out:
+                Path(args.out).write_text(txt, encoding="utf-8")
+            print(txt)
+            return 0
         if args.edx_cmd == "to-ro-crate":
             roc = export_ro_crate_metadata(doc, bundle_filename=Path(args.edx_file).name)
             txt = json.dumps(roc, indent=2) + "\n"
@@ -664,6 +705,23 @@ def cli_dispatch(argv: list[str] | None = None) -> int:
             res = assess_evidence_independence(g)
             print(json.dumps(res, indent=2))
             return 0
+
+    if args.group == "benchmark" and args.bm_cmd == "run":
+        from estcheck.aletheia.theorema.benchmark import evaluate_all_baselines
+
+        rep = evaluate_all_baselines(args.bench_dir, split=args.split)
+        txt = json.dumps(rep, indent=2) + "\n"
+        if args.out:
+            Path(args.out).write_text(txt, encoding="utf-8")
+        print(txt)
+        return 0
+
+    if args.group == "ancestry" and args.anc_cmd == "resolve":
+        from estcheck.aletheia.theorema.ancestry import resolve_root_ancestors
+
+        resolved = {oid: resolve_root_ancestors(oid) for oid in args.origin_ids}
+        print(json.dumps({"resolved_root_ancestors": resolved}, indent=2))
+        return 0
 
     if args.group == "analyze":
         if args.an_cmd == "doi":

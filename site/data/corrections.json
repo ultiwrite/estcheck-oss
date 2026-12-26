@@ -1,8 +1,21 @@
 {
-  "generated_at": "2026-12-25T20:35:57Z",
-  "methodology_version": "0.7.0-axioma",
-  "count": 4,
+  "generated_at": "2026-12-25T23:06:06Z",
+  "methodology_version": "0.8.0-theorema",
+  "count": 5,
   "corrections": [
+    {
+      "correction_id": "corr_v080_theorema_axioma_reconciliation",
+      "target_type": "methodology_scope",
+      "target_id": "axioma_v0.7.0_claims_and_chronology",
+      "correction_type": "analytical_error_correction",
+      "summary": "v0.8.0 (Project THEOREMA) adversarial integrity reconciliation of v0.7.0 AXIOMA claims: (1) Campaign O Maslov-Sneppen null test ran B=200 permutations in v0.7.0 (floor p=0.00498, 12-test BH-FDR q=0.0598 >= 0.05), making prose 'proves (p=0.005)' imprecise; re-running the immutable Campaign O EDX graph at B=2,000 permutations (seed=20261225) resolved the permutation floor (obs 20.26% vs null mean 12.90% [10.61%, 14.79%], raw p=0.0005, 12-test BH-FDR q=0.0060 < 0.05, 3-test Campaign O q=0.0015), and language is calibrated to report both p and q. (2) Campaign P PMC4980102 (published 2016) hits are separated by notice chronology: PREDIMED (retracted/republished 2018) is pre-notice retrospective exposure (2016 < 2018), whereas Lancet 10.1016/s0140-6736(02)11472-3 (Expression of Concern 2005) is post-notice inclusion (11 years after disclosure). (3) Campaign S S1 biomedical replication resolved only 4/35 papers (88.6% UNRESOLVED MNAR) vs S2 ML 14/35 (60.0% UNRESOLVED); unresolved denominators are explicitly surfaced. (4) Campaign O 93.15% judge opacity is explicitly qualified as arXiv abstract-level reporting opacity (not full-paper PDF opacity), Kish N_eff as strictly structural (not statistical ESS), and Campaign R's 0-EoC/3-Correction DuckDB slice is superseded by live OpenAlex Campaign W.",
+      "evidence_url": "https://estcheck.com/theorema",
+      "status": "applied",
+      "submitted_at": "2026-12-25T23:06:06Z",
+      "resolved_at": "2026-12-25T23:06:06Z",
+      "ledger_export": "data/theorema-ledger-export.json",
+      "estcheck_record_hash": "2da895c7632d3eac8db34cb101fddbc4b78d5398f05c7a8eb94a166e37b55210"
+    },
     {
       "correction_id": "corr_v070_axioma_phase2_math",
       "target_type": "methodology_scope",

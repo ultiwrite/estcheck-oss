@@ -1,0 +1,214 @@
+{
+  "schema_version": "estcheck.edbench.case.v1",
+  "edbench_version": "1.0.0",
+  "case_id": "edbench_eval_pipe_04",
+  "split": "eval",
+  "origin_kind": "synthetic",
+  "difficulty": "standard",
+  "claim": "Independent experimental samples processed through the same analytical software pipeline.",
+  "as_of_year": 2026,
+  "papers": [
+    {
+      "id": "p1",
+      "title": "East Lab proteomics run via pipeline:twosamplemr_v05_4",
+      "year": 2023,
+      "cites": [
+        "pipe_ref"
+      ],
+      "abstract": "Data dataset:lab_east_4 processed with pipeline:twosamplemr_v05_4."
+    },
+    {
+      "id": "p2",
+      "title": "West Lab proteomics run via pipeline:twosamplemr_v05_4",
+      "year": 2024,
+      "cites": [
+        "pipe_ref"
+      ],
+      "abstract": "Data dataset:lab_west_4 processed with pipeline:twosamplemr_v05_4."
+    }
+  ],
+  "edx_bundle": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "https://schema.org/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "edx": "https://estcheck.com/ns/edx/v0.2#",
+      "id": "@id",
+      "type": "@type",
+      "evidence_items": "edx:evidenceItems",
+      "foundations": "edx:foundations",
+      "relations": "edx:dependencyRelations",
+      "conflicts": "edx:reconciliationConflicts",
+      "corrections": "edx:corrections",
+      "retractions": "edx:retractions",
+      "source_id": {
+        "@id": "prov:entity",
+        "@type": "@id"
+      },
+      "target_id": {
+        "@id": "prov:wasDerivedFrom",
+        "@type": "@id"
+      },
+      "provenance": "prov:wasAttributedTo",
+      "created_at": "prov:generatedAtTime"
+    },
+    "$schema": "https://estcheck.com/schemas/edx/v0.2.schema.json",
+    "edx_version": "0.2.0",
+    "min_compatible_reader": "0.2.0",
+    "id": "urn:estcheck:edbench:edbench_eval_pipe_04",
+    "type": [
+      "prov:Bundle",
+      "edx:EvidenceDependencyBundle"
+    ],
+    "created_at": "2026-12-25T22:00:00Z",
+    "license": "Apache-2.0",
+    "graph_completeness": "complete",
+    "epistemic_tier": "CONFIRMATORY",
+    "claim_context": "edbench_eval_pipe_04",
+    "epistemic_contract": {
+      "is_universal_truth_score": false,
+      "is_misconduct_determination": false,
+      "dependency_equated_with_invalidity": false,
+      "contextual_ties_non_sufficient": true
+    },
+    "evidence_items": [
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "p1",
+        "title": "East Lab proteomics run via pipeline:twosamplemr_v05_4",
+        "pub_year": 2023
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "p2",
+        "title": "West Lab proteomics run via pipeline:twosamplemr_v05_4",
+        "pub_year": 2024
+      }
+    ],
+    "foundations": [
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "dataset:lab_east_4",
+        "foundation_type": "dataset",
+        "label": "dataset:lab_east_4"
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "dataset:lab_west_4",
+        "foundation_type": "dataset",
+        "label": "dataset:lab_west_4"
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "pipeline:twosamplemr_v05_4",
+        "foundation_type": "software_pipeline",
+        "label": "pipeline:twosamplemr_v05_4"
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "r1",
+        "source_id": "p1",
+        "target_id": "dataset:lab_east_4",
+        "relation_type": "SHARED_DATASET",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "methods",
+        "valid_from": 2023,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r2",
+        "source_id": "p2",
+        "target_id": "dataset:lab_west_4",
+        "relation_type": "SHARED_DATASET",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "methods",
+        "valid_from": 2024,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r3",
+        "source_id": "p1",
+        "target_id": "pipeline:twosamplemr_v05_4",
+        "relation_type": "SHARED_ANALYTICAL_PIPELINE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 0.85,
+        "uncertainty": 0.1,
+        "provenance": "code_availability",
+        "valid_from": 2023,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r4",
+        "source_id": "p2",
+        "target_id": "pipeline:twosamplemr_v05_4",
+        "relation_type": "SHARED_ANALYTICAL_PIPELINE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 0.85,
+        "uncertainty": 0.1,
+        "provenance": "code_availability",
+        "valid_from": 2024,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      }
+    ],
+    "retractions": [],
+    "corrections": [],
+    "integrity": {
+      "canonicalization": "edx-jcs-v1",
+      "content_sha256": "58c1385bdac80883fa23181614b91a31ca1290d91186a341f65bbc196f48820f",
+      "estcheck_ledger_commitment": null
+    }
+  },
+  "ground_truth": {
+    "primary_class": "SHARED_PIPELINE_INDEPENDENT_DATA",
+    "expected_effective_independent_count": 2.0,
+    "is_genuinely_independent_corroboration": true,
+    "requires_unresolved_flag": false,
+    "has_active_integrity_notice_at_cutoff": false,
+    "adjudication_notes": "Data origins are distinct (2.0), but software pipeline bugs could correlate results.",
+    "source_references": []
+  }
+}
