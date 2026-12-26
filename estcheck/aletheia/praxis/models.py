@@ -428,6 +428,10 @@ def compute_praxis_effective_evidence(
             "unresolved_studies_count": 0,
             "gls_optimal_n_eff": 0.0,
             "gls_optimal_resolved_only": 0.0,
+            "gls_unclamped_n_eff": 0.0,
+            "gls_exceeds_n_suppressor_regime": False,
+            "nn_gls_effective_count": 0.0,
+            "nn_gls_weights_nonnegative": True,
             "kish_equal_weight_n_eff": 0.0,
             "kish_equal_weight_resolved_only": 0.0,
             "kish_drowning_loss": 0.0,
@@ -438,7 +442,14 @@ def compute_praxis_effective_evidence(
             "sensitivity_regimes": {},
         }
 
+    from estcheck.aletheia.anagnorisis.math_foundations import (
+        gls_unclamped_diagnostic,
+        nn_gls_effective_count,
+    )
+
     gls_all, w_opt = _gls_optimal_count(R)
+    gls_diag = gls_unclamped_diagnostic(R)
+    nn_diag = nn_gls_effective_count(R)
     kish_all = _kish_equal_weight_count(R)
     res_idx = meta["resolved_indices"]
     n_res = len(res_idx)
@@ -500,6 +511,10 @@ def compute_praxis_effective_evidence(
         "unresolved_studies_count": n_unres,
         "gls_optimal_n_eff": round(gls_all, 4),
         "gls_optimal_resolved_only": round(gls_res, 4),
+        "gls_unclamped_n_eff": round(float(gls_diag["n_eff_unclamped"]), 4),
+        "gls_exceeds_n_suppressor_regime": bool(gls_diag["suppressor_regime"]),
+        "nn_gls_effective_count": round(float(nn_diag["n_eff"]), 4),
+        "nn_gls_weights_nonnegative": True,
         "gls_parameter_sensitivity_range": [round(gls_range[0], 4), round(gls_range[1], 4)],
         "kish_equal_weight_n_eff": round(kish_all, 4),
         "kish_equal_weight_resolved_only": round(kish_res, 4),

@@ -1,0 +1,113 @@
+{
+  "schema_version": "estcheck.anagnorisis.preregistration.v1",
+  "assignment_id": "ESTCHECK-ANAGNORISIS-I",
+  "target_release": "v0.11.0",
+  "status": "FROZEN_PRE_ACQUISITION",
+  "frozen_at_utc": "2026-12-26T20:29:00Z",
+  "preregistration_chronology_policy": "Written and externally timestamped via live Sectigo RFC 3161 TSA (site/data/anagnorisis_preregistration.tsr) strictly BEFORE any ANAGNORISIS empirical record is fetched from Europe PMC, NCBI PMC, Crossref, OpenCitations, or ClinicalTrials.gov.",
+  "statistical_policy": {
+    "family_wise_fdr": "Benjamini-Hochberg across all 8 confirmatory hypotheses (H_A1..H_A8)",
+    "alpha_fdr": 0.05,
+    "permutation_resamples_B": 2000,
+    "min_achievable_p_power_gate": 0.001,
+    "verdict_taxonomy": [
+      "SUPPORTED",
+      "FALSIFIED",
+      "INCONCLUSIVE_UNDERPOWERED",
+      "PRACTICALLY_NEGLIGIBLE"
+    ],
+    "random_seed": 20261111,
+    "max_incremental_external_spend_usd": 0.0,
+    "reporting_rules": [
+      "Report exact numerical bounds or scientific notation; never imply mathematically exact zero probability (q=0.000000).",
+      "Report effect size, 95% confidence interval, raw p-value, BH-adjusted q-value, and sample size N for every hypothesis.",
+      "Explicitly distinguish uninformative/abstract-only citations from full-text XML-verified reliance citations.",
+      "Strictly separate pre-retraction citations (citing_pub_date < notice_date) from post-retraction citations (citing_pub_date >= notice_date).",
+      "Never pool full retractions with minor corrections or expressions of concern."
+    ]
+  },
+  "sampling_frame": {
+    "max_pub_date": "2026-12-25",
+    "sources": [
+      "Europe PMC REST Search & Citations API (open-access retracted publications, corrections, EoCs, matched unretracted controls, citing works)",
+      "NCBI PMC E-utilities efetch JATS XML (batch full-text <xref ref-type='bibr'> and <ref-list> extraction at <= 3 req/s)",
+      "Crossref REST API (official update-type:retraction/correction/expression-of-concern notice dates and lag comparison)",
+      "ClinicalTrials.gov v2 API (multi-publication Phase 3/4 therapeutic clusters for consensus fragility)",
+      "OpenCitations Index v2 API (independent citation cross-check where needed)"
+    ],
+    "targets": {
+      "retracted_works_min": 1000,
+      "corrections_min": 200,
+      "expressions_of_concern_min": 100,
+      "matched_unretracted_controls_min": 500,
+      "downstream_citation_edges_min": 50000,
+      "full_text_pmc_xml_citing_articles_range": [600, 1200],
+      "multilingual_non_english_records_min": 100
+    },
+    "matching_design": "Match unretracted control works to retracted works on journal/source tier, publication year band, and open-access availability to adjust for right-censoring and citation-volume confounding.",
+    "exclusion_rules": [
+      "Exclude records with pub_date > 2026-12-25 (year-end placeholder protection).",
+      "Exclude self-notices (retraction notice records themselves) from post-retraction citing-article denominators.",
+      "Exclude citations lacking parseable publication date from strict pre/post notice-date stratification (report missingness count separately)."
+    ]
+  },
+  "confirmatory_hypotheses": [
+    {
+      "id": "H_A1",
+      "pillar": "Retraction Afterlife — Post-Notice Citation Persistence",
+      "statement": "Among open-access retracted works with verifiable official notice dates (N >= 1,000 targeted), a substantial fraction (>= 20%) of post-publication citations occur >= 12 months after retraction notice disclosure, while retraction-event hazard shows measurable attenuation relative to matched unretracted controls.",
+      "decision_rule": "post_12m_citation_share >= 0.20 AND paired/matched ratio_vs_controls computed with 95% CI AND BH q < 0.05",
+      "null_test": "Exact binomial test against <= 0.20 + matched permutation test (B=2000)"
+    },
+    {
+      "id": "H_A2",
+      "pillar": "Retraction Afterlife — Full-Text vs Abstract-Only Reliance",
+      "statement": "Among NCBI PMC full-text XML-parsed post-retraction citing articles (600-1,200 OA articles), full-text <xref ref-type='bibr'> sentence context detects materially more retraction-aware/critical citations than abstract-only keyword regex (McNemar paired difference > 0), yet uncritical supportive/passing reliance still exceeds 50% of all substantive post-notice citations.",
+      "decision_rule": "fulltext_critical_rate > abstract_critical_rate (McNemar exact p, BH q < 0.05) AND substantive_uncritical_rate > 0.50",
+      "null_test": "Exact McNemar paired test + exact binomial test"
+    },
+    {
+      "id": "H_A3",
+      "pillar": "Retraction Afterlife — Registry Indexing Lag (Original Discovery Candidate)",
+      "statement": "Indexing of retraction status exhibits measurable divergence/lag between Crossref update-to metadata and Europe PMC PUB_TYPE:'Retracted Publication', creating a detectable blind-spot window in which automated agents querying only one registry miss active retractions.",
+      "decision_rule": "cross_registry_discrepancy_rate >= 0.05 AND BH q < 0.05",
+      "null_test": "Exact binomial test against <= 0.05 on overlapping DOI sample"
+    },
+    {
+      "id": "H_A4",
+      "pillar": "Indirect Evidence Propagation (G0 -> G1 -> G2/G3)",
+      "statement": "Retracted biomedical primary studies (G0) included inside subsequent systematic reviews or meta-analyses (G1, verified via full-text PMC XML reference/inclusion parsing) continue to propagate into downstream 2023-2026 OA citing papers (G2/G3) that cite G1 WITHOUT citing G0 directly.",
+      "decision_rule": "traceable_indirect_chains >= 5 AND indirect_g2_without_g0_fraction >= 0.50 AND BH q < 0.05",
+      "null_test": "Exact binomial test against <= 0.50 across candidate G2 citing papers of included G1 reviews"
+    },
+    {
+      "id": "H_A5",
+      "pillar": "Retractions vs Expressions of Concern vs Corrections",
+      "statement": "Full retractions exhibit significantly stronger post-notice citation attenuation (post/pre citation ratio relative to notice year) than minor corrections, while Expressions of Concern occupy an intermediate or unattenuated regime — demonstrating that pooling all three notice types masks distinct empirical dynamics.",
+      "decision_rule": "median_post_pre_ratio(retraction) < median_post_pre_ratio(correction) AND Kruskal-Wallis / permutation BH q < 0.05",
+      "null_test": "Two-sided permutation test on log-ratio post/pre citation rate (B=2000)"
+    },
+    {
+      "id": "H_A6",
+      "pillar": "Consensus Fragility — Multi-Trial & Meta-Analysis Clusters",
+      "statement": "Across multi-publication ClinicalTrials.gov v2 therapeutic clusters and real PMC meta-analysis clusters, apparent publication count inflates unique underlying origins by median >= 1.5x, and top-1 foundation removal reduces NN-GLS effective evidence count by mean >= 20% while keeping all NN-GLS weights strictly nonnegative and <= N.",
+      "decision_rule": "median(N / S) >= 1.5 AND mean(top1_nn_gls_loss_frac) >= 0.20 AND BH q < 0.05",
+      "null_test": "Cluster sign-flip / permutation test (B=2000)"
+    },
+    {
+      "id": "H_A7",
+      "pillar": "Sequential Value of Information (VOI)",
+      "statement": "Under 3x hub-biased MNAR missing provenance (m in {0.4, 0.6}) with variable query costs, an adaptive posterior-updating VOI policy achieves strictly lower top-1 fragility error and area-under-error-cost curve than both uniform random resolution and PRAXIS v0.10.0 static VOI.",
+      "decision_rule": "auc(adaptive_voi) < auc(random) AND auc(adaptive_voi) < auc(praxis_v010_voi) AND paired permutation BH q < 0.05",
+      "null_test": "Paired permutation test over MC realizations (B=2000)"
+    },
+    {
+      "id": "H_A8",
+      "pillar": "Multilingual & Cross-Script Extraction Generalization",
+      "statement": "Across naturally published non-English scholarly records (ES/PT/FR/DE/IT/ZH/JA/KO from Europe PMC, zero synthetic translation gaming), the ANAGNORISIS multilingual extractor achieves materially higher provenance/synthesis/retraction extraction F1 than the English-only PRAXIS v0.10.0 baseline.",
+      "decision_rule": "f1(multilingual_v011) > f1(english_only_v010) + 0.25 AND paired bootstrap/permutation BH q < 0.05",
+      "null_test": "Paired document-level permutation test (B=2000)"
+    }
+  ],
+  "negative_result_commitment": "Any hypothesis failing its preregistered decision rule will be reported honestly as FALSIFIED, INCONCLUSIVE_UNDERPOWERED, or PRACTICALLY_NEGLIGIBLE without modifying thresholds post-hoc."
+}

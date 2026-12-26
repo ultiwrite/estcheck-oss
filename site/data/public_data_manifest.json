@@ -1,8 +1,8 @@
 {
   "schema_version": "estcheck.public-data-manifest.v1",
-  "release": "v0.10.0",
-  "generated_at": "2026-12-26T13:35:36Z",
-  "file_count": 41,
+  "release": "v0.11.0",
+  "generated_at": "2026-12-26T21:13:28Z",
+  "file_count": 51,
   "files": [
     {
       "filename": "ablation_results.json",
@@ -21,6 +21,60 @@
       "path": "/data/aletheia_public_key.pem",
       "bytes": 113,
       "sha256": "563ab78d0b805f844ab1ca9fc6871e5a4521fbb0528824a101b86ae62af5aee7"
+    },
+    {
+      "filename": "anagnorisis-ledger-export.json",
+      "path": "/data/anagnorisis-ledger-export.json",
+      "bytes": 16297,
+      "sha256": "585eaaeee814b29c76b1e2693f5eaff232bf9f788274bf381d92be55bf9894ed"
+    },
+    {
+      "filename": "anagnorisis-ledger-export.tsr",
+      "path": "/data/anagnorisis-ledger-export.tsr",
+      "bytes": 6625,
+      "sha256": "b4d8300f46658c5a0af54a02cc587fa226ef250bfe95851edc6b2787e6e296d6"
+    },
+    {
+      "filename": "anagnorisis_fragility.json",
+      "path": "/data/anagnorisis_fragility.json",
+      "bytes": 14085,
+      "sha256": "2f00bbe35abfef11c953be5364724eff56bbb7bac669a364c5ebfb02398c1065"
+    },
+    {
+      "filename": "anagnorisis_indirect_chains.json",
+      "path": "/data/anagnorisis_indirect_chains.json",
+      "bytes": 132671,
+      "sha256": "6b38266aa569f0f7bf4112a960645dfa9afa05e7d70b28f95c4c02abe36de91d"
+    },
+    {
+      "filename": "anagnorisis_ledger_summary.json",
+      "path": "/data/anagnorisis_ledger_summary.json",
+      "bytes": 1403,
+      "sha256": "1b3c8160473d7bb3d4b6b9bc6c7ca5af32294e1f18868b6f6f664dc04c24c70a"
+    },
+    {
+      "filename": "anagnorisis_preregistration.json",
+      "path": "/data/anagnorisis_preregistration.json",
+      "bytes": 8610,
+      "sha256": "1ee23915f27525ee3cb1f733635f1517f489f374923652ef1eeb6b1f28f4a918"
+    },
+    {
+      "filename": "anagnorisis_preregistration.tsr",
+      "path": "/data/anagnorisis_preregistration.tsr",
+      "bytes": 6625,
+      "sha256": "9280fd8f72d19efcf49042bcc2225598fc8b5b0108136c9b4def580872352fc7"
+    },
+    {
+      "filename": "anagnorisis_public_key.pem",
+      "path": "/data/anagnorisis_public_key.pem",
+      "bytes": 113,
+      "sha256": "f558a6f68be15b041e6332b731de74e63d57c06c025bf7743dfb5720e3bef913"
+    },
+    {
+      "filename": "anagnorisis_research.json",
+      "path": "/data/anagnorisis_research.json",
+      "bytes": 10981,
+      "sha256": "5c19c9495e644ec172d95f6c0f7e2d7b5e80fdd3254c2efb77a7ee6a16eac193"
     },
     {
       "filename": "arche-ledger-export.json",
@@ -103,8 +157,8 @@
     {
       "filename": "corrections.json",
       "path": "/data/corrections.json",
-      "bytes": 9791,
-      "sha256": "792035f51edb642e7f3a9b1fce20417f76b0936e4d002e2ec85948c3b7c5783c"
+      "bytes": 11653,
+      "sha256": "320d27011aef3f7df031cf13069009883fb07cb1bed7f35af27df51d411572dd"
     },
     {
       "filename": "edbench_results.json",
@@ -123,6 +177,12 @@
       "path": "/data/edbench_v3_results.json",
       "bytes": 92681,
       "sha256": "d3b6c2e8fff1879b4f2116bfad155988acbdb5794af8e8112998e972f4db6f58"
+    },
+    {
+      "filename": "edbench_v4_results.json",
+      "path": "/data/edbench_v4_results.json",
+      "bytes": 4805,
+      "sha256": "709df2ef4f0551974f63425a363d8455ddca727c136b1b23378848b00422e9b1"
     },
     {
       "filename": "edx_conformance_report.json",

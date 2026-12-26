@@ -155,7 +155,8 @@ def import_prov_json(
             continue
         if "edx:ancestry_derivation_kind" in d:
             if src in g.foundations and tgt in g.foundations:
-                g.foundations[src].parent_foundation_id = tgt
+                from dataclasses import replace
+                g.foundations[src] = replace(g.foundations[src], parent_foundation_id=tgt)
             else:
                 skipped_ancestry += 1
             continue
@@ -182,6 +183,123 @@ def import_prov_json(
         "relations_imported": len(g.relations),
         "skipped_unmatched_ancestry": skipped_ancestry,
         "lost_or_unmapped": ["prov:activity, prov:wasGeneratedBy, prov:used timing intervals not natively modeled in EDX"],
+    }
+    return g, loss_report
+
+
+def import_ro_crate_metadata(
+    crate_doc: dict[str, Any],
+    *,
+    graph_id: str = "imported_ro_crate",
+    claim_context: str = "Imported from RO-Crate 1.1 JSON-LD",
+) -> tuple[EvidenceIndependenceGraph, dict[str, Any]]:
+    """Import an RO-Crate 1.1 JSON-LD document into an EvidenceIndependenceGraph.
+
+    Preserves ScholarlyArticle evidence nodes, Dataset/Cohort foundations, isBasedOn /
+    hasPart / mentions provenance links, and reports unmapped JSON-LD properties honestly.
+    """
+    g = EvidenceIndependenceGraph(graph_id=graph_id, claim_context=claim_context)
+    graph_items = crate_doc.get("@graph") or []
+    if not isinstance(graph_items, list):
+        graph_items = []
+
+    def _types(item: dict[str, Any]) -> set[str]:
+        t = item.get("@type")
+        if isinstance(t, list):
+            return {str(x) for x in t}
+        if isinstance(t, str):
+            return {t}
+        return set()
+
+    def _ref_ids(val: Any) -> list[str]:
+        if isinstance(val, dict) and "@id" in val:
+            return [str(val["@id"])]
+        if isinstance(val, list):
+            out = []
+            for x in val:
+                if isinstance(x, dict) and "@id" in x:
+                    out.append(str(x["@id"]))
+                elif isinstance(x, str):
+                    out.append(x)
+            return out
+        if isinstance(val, str):
+            return [val]
+        return []
+
+    unmapped_keys: set[str] = set()
+    for item in graph_items:
+        if not isinstance(item, dict):
+            continue
+        iid = str(item.get("@id") or "").strip()
+        if not iid or iid in ("./", "ro-crate-metadata.json"):
+            continue
+        ts = _types(item)
+        name = str(item.get("name") or item.get("headline") or iid)
+        for k in item:
+            if k not in {"@id", "@type", "name", "headline", "identifier", "datePublished", "isBasedOn", "hasPart", "description", "url", "sameAs", "encodingFormat", "license", "author"}:
+                unmapped_keys.add(k)
+        if ("Dataset" in ts or "Cohort" in ts) and "ScholarlyArticle" not in ts:
+            g.add_foundation(
+                FoundationNode(
+                    foundation_id=iid,
+                    foundation_type="cohort" if "Cohort" in ts else "dataset",
+                    label=name,
+                    canonical_uri=str(item.get("url") or item.get("sameAs") or "") or None,
+                )
+            )
+        elif "ScholarlyArticle" in ts or "CreativeWork" in ts or "edx:EvidenceItem" in ts:
+            yr = None
+            dp = str(item.get("datePublished") or "")
+            if len(dp) >= 4 and dp[:4].isdigit():
+                yr = int(dp[:4])
+            doi = str(item.get("identifier") or "") if str(item.get("identifier") or "").startswith("10.") else None
+            g.add_evidence(
+                EvidenceNode(
+                    evidence_id=iid,
+                    title=name,
+                    doi=doi,
+                    pub_year=yr,
+                )
+            )
+
+    rel_count = 0
+    for item in graph_items:
+        if not isinstance(item, dict):
+            continue
+        src = str(item.get("@id") or "").strip()
+        if not src or src in ("./", "ro-crate-metadata.json"):
+            continue
+        if src not in g.evidence and src not in g.foundations:
+            continue
+        for key, rel_type in (("isBasedOn", "SHARED_DATASET"), ("hasPart", "DERIVATIVE_EVIDENCE")):
+            for tgt in _ref_ids(item.get(key)):
+                if tgt == src or tgt in ("./", "ro-crate-metadata.json"):
+                    continue
+                if tgt not in g.evidence and tgt not in g.foundations:
+                    g.add_foundation(FoundationNode(foundation_id=tgt, foundation_type="dataset", label=tgt))
+                g.add_relation(
+                    DependencyRelation(
+                        source_id=src,
+                        target_id=tgt,
+                        relation_type=rel_type,
+                        epistemic_status="OBSERVED",
+                        dependency_strength=0.90,
+                        uncertainty=0.10,
+                        provenance="ro_crate_1_1_import",
+                    )
+                )
+                rel_count += 1
+
+    loss_report = {
+        "direction": "RO_CRATE_1.1 -> EDX_Graph",
+        "evidence_imported": len(g.evidence),
+        "foundations_imported": len(g.foundations),
+        "relations_imported": rel_count,
+        "unmapped_jsonld_keys": sorted(unmapped_keys),
+        "lost_or_unmapped": [
+            "RO-Crate license/encodingFormat/author metadata not mapped to primary epistemic edges",
+            "Non-isBasedOn/hasPart semantic properties require explicit EDX extension mapping",
+        ],
     }
     return g, loss_report
 

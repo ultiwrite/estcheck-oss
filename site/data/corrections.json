@@ -1,8 +1,21 @@
 {
-  "generated_at": "2026-12-26T13:35:36Z",
-  "methodology_version": "0.10.0-praxis",
-  "count": 7,
+  "generated_at": "2026-12-26T21:13:28Z",
+  "methodology_version": "0.11.0-anagnorisis",
+  "count": 8,
   "corrections": [
+    {
+      "correction_id": "corr_v011_anagnorisis_praxis_adversarial_audit",
+      "target_type": "methodology_and_benchmark_scope",
+      "target_id": "praxis_v0.10.0_gls_suppressor_voi_interop_and_edbench_v3",
+      "correction_type": "analytical_and_implementation_correction",
+      "summary": "v0.11.0 (Project ANAGNORISIS) 20-point adversarial reaudit of v0.10.0 PRAXIS (5 invalidated, 10 flawed, 3 qualified, 2 defensible): (1) Invalidated unconstrained GLS 'strictly monotone <= N' claim: on PD suppressor matrix R=[[1,0,0.7],[0,1,0.7],[0.7,0.7,1]] (min_eig=0.010051), raw 1^T R^-1 1 = 10.0 > N=3 with negative weight -2.0 (silently clamped to 3.0 in v0.10.0). Replaced with exact nonnegative NN-GLS (returns 2.0 exactly, w=[0.5,0.5,0.0], zero clamping). Found 7/20 REAL suppressor regimes in live ClinicalTrials.gov v2 clusters. (2) Documented intra-tier L2 row-normalization violation (adding weak edge shrinks R[0,1] from 0.800000 to 0.715542) and Schur zero-gain boundary. (3) Separated probabilistic Winkler PI scoring from assumption-free partial-ID Hausdorff metrics in EDBench v4.0 (520 cases), explaining B4=0.7075 vs B6=1.3781 on EDBench v3.0. (4) Fixed FrozenInstanceError in import_prov_json() and implemented missing import_ro_crate_metadata(). (5) Hardened GitHub Action action.yml (removed --no-deps and raw shell interpolation) and added 3-tier live recomputation scripts (Tier 3 pure stdlib python3 -I). All historical releases v0.4.0-v0.10.0 and Corrections #1-#7 preserved immutably.",
+      "evidence_url": "https://estcheck.com/anagnorisis",
+      "status": "applied",
+      "submitted_at": "2026-12-26T21:13:28Z",
+      "resolved_at": "2026-12-26T21:13:28Z",
+      "ledger_export": "data/anagnorisis-ledger-export.json",
+      "estcheck_record_hash": "f8a6c08fcb6d470e9a584772bbc207c32ddcb139d2c5310c545986575b470d5c"
+    },
     {
       "correction_id": "corr_v010_praxis_arche_adversarial_audit",
       "target_type": "methodology_and_benchmark_scope",

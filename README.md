@@ -1,5 +1,10 @@
 # EstCheck
 
+> **Latest Release: `v0.11.0` — Project ANAGNORISIS**  
+> Exact nonnegative `NN-GLS` · `10` XML-verified `G0 → G1 → G2` indirect retraction chains (`98.7%` invisible to direct checkers) · `EDBench v4.0` (`520` cases) · `23` MCP tools (live stdio verified) · Permanent Signed Correction #8  
+> Observatory: <https://estcheck.com/anagnorisis> · Lineage Explorer: <https://estcheck.com/lineage>
+
+
 **Evidence should outlive the system that created it.**
 
 Open-source **scientific evidence-independence infrastructure (Project PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia)**, normative **`EDX v0.3.0` cross-language standard** (286/286 conformance + 0/14 adversarial 3-language disagreements), **monotone GLS effective evidence $N_{\text{opt}}$**, **EDBench v3.0** (220 cases, zero-import scorer), and **RFC 3161 TSA-stamped Ed25519 verification ledgers** — [estcheck.com](https://estcheck.com) · [Project PRAXIS (v0.10.0)](https://estcheck.com/praxis) · [Scientific Workspace](https://estcheck.com/workspace) · [5-Minute Reproduction](https://estcheck.com/reproduce) · [Verified Releases](https://estcheck.com/releases/simple/estcheck/) · Apache-2.0.

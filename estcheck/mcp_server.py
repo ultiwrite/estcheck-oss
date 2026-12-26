@@ -244,6 +244,69 @@ def recommend_next_evidence_payload(edx_json: str, top_k: int = 5) -> dict:
     return recommend_next_evidence(graph, top_k=max(1, min(int(top_k), 25)))
 
 
+def nn_gls_assess_payload(edx_json: str) -> dict:
+    """Run Project ANAGNORISIS 8-paradigm effective-evidence assessment including exact NN-GLS and suppressor diagnostics."""
+    from estcheck.aletheia.anagnorisis.math_foundations import compare_effective_evidence_estimators
+    from estcheck.aletheia.edx import import_edx_bundle
+
+    doc = json.loads(edx_json)
+    graph = import_edx_bundle(doc)
+    return {
+        "schema_version": "estcheck.anagnorisis.mcp-nn-gls.v1",
+        "assessment": compare_effective_evidence_estimators(graph),
+    }
+
+
+def trace_indirect_retraction_payload(edx_json: str) -> dict:
+    """Trace direct and indirect (G0->G1->G2/G3) retraction dependency exposure across an EDX bundle."""
+    from collections import defaultdict, deque
+
+    doc = json.loads(edx_json)
+    retracted_roots: set[str] = set()
+    for node in (doc.get("nodes") or []) + (doc.get("evidence_items") or []):
+        nid = str(node.get("id") or node.get("evidence_id") or "")
+        if nid and (node.get("is_retracted") or str(node.get("generation") or "").startswith("G0_RETRACTED")):
+            retracted_roots.add(nid)
+
+    reverse_adj: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for rel in doc.get("relations") or []:
+        src = str(rel.get("source_id") or "")
+        tgt = str(rel.get("target_id") or "")
+        rt = str(rel.get("relation_type") or "")
+        if not src or not tgt:
+            continue
+        if rt == "RETRACTION_DEPENDENCY" and tgt not in retracted_roots:
+            retracted_roots.add(tgt)
+        if rt in ("RETRACTION_DEPENDENCY", "DERIVATIVE_EVIDENCE", "CIRCULAR_SUPPORT"):
+            reverse_adj[tgt].append((src, rt))
+
+    # BFS from retracted roots to compute shortest hop depth (0 = retracted, 1 = direct, >=2 = indirect)
+    hops: dict[str, int] = {r: 0 for r in retracted_roots}
+    via: dict[str, list[str]] = {r: [r] for r in retracted_roots}
+    q: deque[str] = deque(sorted(retracted_roots))
+    while q:
+        cur = q.popleft()
+        for nxt, _rt in reverse_adj.get(cur, ()):
+            if nxt not in hops:
+                hops[nxt] = hops[cur] + 1
+                via[nxt] = via[cur] + [nxt]
+                q.append(nxt)
+
+    direct = sorted(nid for nid, h in hops.items() if h == 1)
+    indirect = sorted(nid for nid, h in hops.items() if h >= 2)
+    return {
+        "schema_version": "estcheck.anagnorisis.indirect-retraction-trace.v1",
+        "retracted_roots_g0": sorted(retracted_roots),
+        "direct_dependents_g1": direct,
+        "indirect_dependents_g2_plus": indirect,
+        "paths": {nid: via[nid] for nid in sorted(hops) if hops[nid] >= 1},
+        "disclaimer": (
+            "Identifies structural exposure to retracted sources across multi-hop citation/derivation chains; "
+            "does NOT establish that downstream conclusions are false."
+        ),
+    }
+
+
 def _server():
     try:
         from mcp.server.fastmcp import FastMCP
@@ -380,6 +443,16 @@ def build_server():
     def estcheck_recommend_next_evidence(edx_json: str, top_k: int = 5) -> str:
         """Value of Information (VOI) triage: rank unresolved studies and uncertain INFERRED relations by guaranteed Manski bound width reduction and fragility leverage."""
         return json.dumps(recommend_next_evidence_payload(edx_json, top_k=top_k), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_nn_gls_assess(edx_json: str) -> str:
+        """Run Project ANAGNORISIS 8-paradigm effective-evidence comparison including exact nonnegative NN-GLS, unclamped GLS suppressor paradox detection, Kish, unique-origin S, random-effects proxy, robust sensitivity set, Manski bounds, and spectral rank."""
+        return json.dumps(nn_gls_assess_payload(edx_json), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_trace_indirect_retraction(edx_json: str) -> str:
+        """Trace direct (G1) and indirect multi-hop (G2+) structural exposure to retracted primary sources (G0) across an EDX evidence-dependency bundle."""
+        return json.dumps(trace_indirect_retraction_payload(edx_json), ensure_ascii=False)
 
     return _register_receipt_tool(server)
 

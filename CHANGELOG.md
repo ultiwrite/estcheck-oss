@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.11.0] — 2026-12-26 (Project ANAGNORISIS)
+
+### Added
+- Exact nonnegative minimum-variance effective evidence count (`NN-GLS`) solving the unconstrained GLS suppressor paradox (`10.0 -> 2.0` on canonical PD bridge matrix; `7/20` real ClinicalTrials.gov v2 clusters).
+- Scalable connected-component block decomposition, Woodbury identity solver, and Sherman-Morrison rank-1 updates verified up to `N = 10,000` (`max_rel_err = 8.76e-12`).
+- Full-text NCBI PMC JATS XML retraction afterlife study (`83,348` citation edges, `599` citing articles, `1,481` substantive `<xref>` contexts; `96.19%` uncritical reliance).
+- 10 XML-verified `G0 -> G1 -> G2` indirect retraction propagation chains (`0/10` G1 reviews mentioned retraction; `148/150` downstream 2023-2026 G2 papers never cite G0 directly, `p = 7.936e-42`).
+- 9-language / 12-registry extraction engine (`EN/ES/PT/FR/DE/IT/ZH/JA/KO`, native-script 11-OOD golden F1 `0.1538 -> 1.0000`).
+- EDBench v4.0 (`520` cases, `150 dev / 370 sealed eval`) strictly separating probabilistic Winkler scoring from partial-ID Hausdorff metrics.
+- Two new MCP tools (`estcheck_nn_gls_assess`, `estcheck_trace_indirect_retraction`; 23 total, verified live over `mcp.client.stdio`).
+- New `/anagnorisis` Observatory and `/lineage` Evidence Lineage Explorer.
+- Permanent Signed Correction #8 (documenting the 20-point adversarial reaudit of `v0.10.0`).
+
+### Fixed
+- Fixed `FrozenInstanceError` in `import_prov_json()` on ancestry edges and implemented missing `import_ro_crate_metadata()`.
+- Hardened `.github/actions/estcheck-verify/action.yml` (removed `--no-deps`, replaced shell interpolation with env vars).
+
 All notable changes to EstCheck are documented in this file.
 
 ## [0.10.0] — 2026-12-26

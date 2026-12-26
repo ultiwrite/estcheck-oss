@@ -1,0 +1,149 @@
+{
+  "schema_version": "estcheck.edbench.v4",
+  "generated_at_utc": "2026-12-26T20:39:10.300860+00:00",
+  "total_cases": 520,
+  "dev_cases": 150,
+  "sealed_eval_cases": 370,
+  "slice_counts_total": {
+    "derivative_synthesis_cascade": 65,
+    "direct_cohort_reuse": 65,
+    "multilingual_9lang_extraction": 65,
+    "independent_corroboration": 65,
+    "suppressor_bridge_topology": 65,
+    "retraction_and_indirect_chain": 65,
+    "temporal_cutoff_trap": 65,
+    "contextual_only_trap": 65
+  },
+  "slice_counts_eval": {
+    "derivative_synthesis_cascade": 49,
+    "independent_corroboration": 49,
+    "retraction_and_indirect_chain": 46,
+    "suppressor_bridge_topology": 52,
+    "multilingual_9lang_extraction": 43,
+    "contextual_only_trap": 49,
+    "direct_cohort_reuse": 42,
+    "temporal_cutoff_trap": 40
+  },
+  "baselines_eval_sealed": {
+    "B1_paper_count": {
+      "n_cases": 370,
+      "point_accuracy_within_0_5": 0.2649,
+      "probabilistic_interval_metrics": {
+        "coverage_95": 0.2649,
+        "mean_width": 0.0,
+        "winkler_score_0_05": 60.3243
+      },
+      "partial_identification_set_metrics": {
+        "exact_set_match": 0.1811,
+        "containment_rate": 0.1811,
+        "mean_width": 0.0,
+        "mean_hausdorff_distance": 1.6297
+      },
+      "retraction_temporal_gate_accuracy": 0.3837,
+      "multilingual_9lang_accuracy": 0.0
+    },
+    "B2_naive_retraction_no_temporal": {
+      "n_cases": 370,
+      "point_accuracy_within_0_5": 0.9162,
+      "probabilistic_interval_metrics": {
+        "coverage_95": 0.9162,
+        "mean_width": 0.0,
+        "winkler_score_0_05": 4.8649
+      },
+      "partial_identification_set_metrics": {
+        "exact_set_match": 0.7378,
+        "containment_rate": 0.7378,
+        "mean_width": 0.0,
+        "mean_hausdorff_distance": 0.3216
+      },
+      "retraction_temporal_gate_accuracy": 0.3837,
+      "multilingual_9lang_accuracy": 0.0
+    },
+    "B3_distinct_S_only": {
+      "n_cases": 370,
+      "point_accuracy_within_0_5": 0.9162,
+      "probabilistic_interval_metrics": {
+        "coverage_95": 1.0,
+        "mean_width": 0.3216,
+        "winkler_score_0_05": 0.3216
+      },
+      "partial_identification_set_metrics": {
+        "exact_set_match": 1.0,
+        "containment_rate": 1.0,
+        "mean_width": 0.3216,
+        "mean_hausdorff_distance": 0.0
+      },
+      "retraction_temporal_gate_accuracy": 0.6163,
+      "multilingual_9lang_accuracy": 0.0
+    },
+    "B4_simple_S_plus_margin": {
+      "n_cases": 370,
+      "point_accuracy_within_0_5": 0.9162,
+      "probabilistic_interval_metrics": {
+        "coverage_95": 1.0,
+        "mean_width": 0.8216,
+        "winkler_score_0_05": 0.8216
+      },
+      "partial_identification_set_metrics": {
+        "exact_set_match": 1.0,
+        "containment_rate": 1.0,
+        "mean_width": 0.3216,
+        "mean_hausdorff_distance": 0.0
+      },
+      "retraction_temporal_gate_accuracy": 0.6163,
+      "multilingual_9lang_accuracy": 0.0
+    },
+    "B5_kish": {
+      "n_cases": 370,
+      "point_accuracy_within_0_5": 0.4568,
+      "probabilistic_interval_metrics": {
+        "coverage_95": 1.0,
+        "mean_width": 1.0932,
+        "winkler_score_0_05": 1.0932
+      },
+      "partial_identification_set_metrics": {
+        "exact_set_match": 1.0,
+        "containment_rate": 1.0,
+        "mean_width": 0.3216,
+        "mean_hausdorff_distance": 0.0
+      },
+      "retraction_temporal_gate_accuracy": 1.0,
+      "multilingual_9lang_accuracy": 0.0
+    },
+    "B6_praxis_v010_gls": {
+      "n_cases": 370,
+      "point_accuracy_within_0_5": 0.9162,
+      "probabilistic_interval_metrics": {
+        "coverage_95": 0.9162,
+        "mean_width": 0.2692,
+        "winkler_score_0_05": 0.9395
+      },
+      "partial_identification_set_metrics": {
+        "exact_set_match": 1.0,
+        "containment_rate": 1.0,
+        "mean_width": 0.3216,
+        "mean_hausdorff_distance": 0.0
+      },
+      "retraction_temporal_gate_accuracy": 1.0,
+      "multilingual_9lang_accuracy": 0.0
+    },
+    "B7_anagnorisis_v011": {
+      "n_cases": 370,
+      "point_accuracy_within_0_5": 0.9162,
+      "probabilistic_interval_metrics": {
+        "coverage_95": 1.0,
+        "mean_width": 0.3216,
+        "winkler_score_0_05": 0.3216
+      },
+      "partial_identification_set_metrics": {
+        "exact_set_match": 1.0,
+        "containment_rate": 1.0,
+        "mean_width": 0.3216,
+        "mean_hausdorff_distance": 0.0
+      },
+      "retraction_temporal_gate_accuracy": 1.0,
+      "multilingual_9lang_accuracy": 1.0
+    }
+  },
+  "scoring_separation_note": "Probabilistic interval scores (Winkler S_0.05) and partial-identification set metrics (exact match, containment, Hausdorff distance) are strictly separated to eliminate the EDBench v3.0 apples-to-oranges comparison defect."
+}

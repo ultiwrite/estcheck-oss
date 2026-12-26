@@ -1,0 +1,2534 @@
+{
+  "schema_version": "estcheck.anagnorisis.indirect_chains.v1",
+  "generated_at_utc": "2026-12-26T21:06:16.784009+00:00",
+  "hypothesis": "H_A4",
+  "summary": {
+    "distinct_g0_seeds_tested": 25,
+    "traceable_chains_count": 10,
+    "g1_reviews_xml_checked": 10,
+    "g1_reviews_mentioning_retraction": 0,
+    "g2_candidates_checked": 150,
+    "g2_indirect_without_g0_count": 148,
+    "g2_indirect_without_g0_fraction": 0.9867,
+    "g2_indirect_wilson_95ci": [
+      0.9527,
+      0.9963
+    ],
+    "g2_xml_verified_count": 76,
+    "p_binom_gt_0_50": "7.936e-42",
+    "raw_p": 7.935553203471866e-42
+  },
+  "chains": [
+    {
+      "chain_id": "chain_01_pmid_32356626_via_34418980",
+      "domain": "Cardiology / COVID-19",
+      "g0": {
+        "pmid": "32356626",
+        "doi": "10.1056/nejmoa2007621",
+        "short_label": "Mehra et al. 2020 (NEJM, Surgisphere CVD/ACEi)",
+        "retraction_date": "2020-06-04",
+        "domain": "Cardiology / COVID-19",
+        "title": "Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19."
+      },
+      "g1": {
+        "pmid": "34418980",
+        "pmcid": "PMC8380115",
+        "doi": "10.1186/s12879-021-06536-3",
+        "title": "Mortality-related risk factors of COVID-19: a systematic review and meta-analysis of 42 studies and 423,117 patients.",
+        "pub_date": "2021-08-21",
+        "cited_by_count": 642,
+        "g0_section": "Search results",
+        "g0_excerpt": "[[33]]North America, Asia and Europe891051549.0 (16.0) a5339 (59.9)NA1272 (14.3)2349 (26.3)225 (2.5)NAAge: Old: aOR = 1.93 (1.60\u20132.41)Sex: Male: aOR = 1.26 (1.05\u20131.54)COPD: Yes: aOR = 2.96 (2.00\u20134.40)Smoking: Yes: aOR = 1.79 (1.29\u20132.47)CVD: Yes: aOR = 2.48 (1.62\u20132.47)Mikami et al.",
+        "g0_context_class": "passing_background",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 15,
+      "g2_xml_verified_count": 7,
+      "g2_downstream_examples": [
+        {
+          "pmid": "36680215",
+          "pmcid": "PMC9863423",
+          "doi": "10.3390/v15010175",
+          "title": "Risk Factors of Severe COVID-19: A Review of Host, Viral and Environmental Factors.",
+          "pub_date": "2023-01-07",
+          "cites_g0_directly": false,
+          "g1_section": "2.8.3. Smoking",
+          "g1_excerpt": "However, although current smokers compared to (current) non-smokers seem to be more prone to experience severe symptoms and death [[123],794,796,797], when comparing current smokers to never-smokers, some publications reported increased severity [204,788,796,798], while others no effect [791,792,799",
+          "g1_context_class": "result_comparison",
+          "xml_verified": true
+        },
+        {
+          "pmid": "36691080",
+          "pmcid": "PMC9868503",
+          "doi": "10.1186/s13054-023-04312-0",
+          "title": "COVID-19 bacteremic co-infection is a major risk factor for mortality, ICU admission, and mechanical ventilation.",
+          "pub_date": "2023-01-23",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "Studies conducted in the first year of the pandemic identified advanced age, select comorbidities, male sex, leukopenia, neutrophilia, and several small nucleotide polymorphisms as major risk factors for disease severity and post-infection mortality [2\u2013[4]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37063871",
+          "pmcid": "PMC10101230",
+          "doi": "10.3389/fimmu.2023.1170012",
+          "title": "Characterisation of the pro-inflammatory cytokine signature in severe COVID-19.",
+          "pub_date": "2023-03-30",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "Clinical risk factors for critical COVID-19 include male gender, obesity, age, frailty, chronic medical comorbidities and immunodeficiency states ([2], 3).",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38170519",
+          "pmcid": "PMC10765267",
+          "doi": "10.1001/jamanetworkopen.2023.50145",
+          "title": "Inpatient Costs of Treating Patients With COVID-19.",
+          "pub_date": "2024-01-02",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "Evidence to date has also documented certain chronic conditions as risk factors for more severe disease and greater risk of hospitalization and mortality among patients contracting COVID-19, including obesity, diabetes, chronic lung diseases, and kidney diseases.16,17,18,[19],20 The extent to which ",
+          "g1_context_class": "result_comparison",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38911850",
+          "pmcid": "PMC11190347",
+          "doi": "10.3389/fimmu.2024.1363572",
+          "title": "New insights into the pathogenesis of SARS-CoV-2 during and after the COVID-19 pandemic.",
+          "pub_date": "2024-06-07",
+          "cites_g0_directly": false,
+          "g1_section": "Nephropathy",
+          "g1_excerpt": "In addition, patients undergoing ARF, or chronic kidney disease (CKD) are reported to have a higher frequency of ICU admission and death ([33], 36).",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "39159607",
+          "pmcid": "PMC12324708",
+          "doi": "10.1159/000540919",
+          "title": "Gender Disparities in Neurological Symptoms of Long COVID: A Systematic Review and Meta-Analysis.",
+          "pub_date": "2024-08-19",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "While the male gender has been identified as a risk factor for COVID-19 mortality [[4]], the female gender is recognized as a risk factor for long COVID [5\u20137].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_01_pmid_32356626_via_34418980",
+        "claim_context": "Indirect retraction propagation chain from Mehra et al. 2020 (NEJM, Surgisphere CVD/ACEi)",
+        "nodes": [
+          {
+            "id": "pmid:32356626",
+            "type": "evidence",
+            "title": "Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19.",
+            "doi": "10.1056/nejmoa2007621",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2020-06-04",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:34418980",
+            "type": "evidence",
+            "title": "Mortality-related risk factors of COVID-19: a systematic review and meta-analysis of 42 studies and 423,117 patients.",
+            "pmcid": "PMC8380115",
+            "doi": "10.1186/s12879-021-06536-3",
+            "pub_date": "2021-08-21",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:36680215",
+            "type": "evidence",
+            "title": "Risk Factors of Severe COVID-19: A Review of Host, Viral and Environmental Factors.",
+            "pmcid": "PMC9863423",
+            "doi": "10.3390/v15010175",
+            "pub_date": "2023-01-07",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:36691080",
+            "type": "evidence",
+            "title": "COVID-19 bacteremic co-infection is a major risk factor for mortality, ICU admission, and mechanical ventilation.",
+            "pmcid": "PMC9868503",
+            "doi": "10.1186/s13054-023-04312-0",
+            "pub_date": "2023-01-23",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37063871",
+            "type": "evidence",
+            "title": "Characterisation of the pro-inflammatory cytokine signature in severe COVID-19.",
+            "pmcid": "PMC10101230",
+            "doi": "10.3389/fimmu.2023.1170012",
+            "pub_date": "2023-03-30",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:38170519",
+            "type": "evidence",
+            "title": "Inpatient Costs of Treating Patients With COVID-19.",
+            "pmcid": "PMC10765267",
+            "doi": "10.1001/jamanetworkopen.2023.50145",
+            "pub_date": "2024-01-02",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:38911850",
+            "type": "evidence",
+            "title": "New insights into the pathogenesis of SARS-CoV-2 during and after the COVID-19 pandemic.",
+            "pmcid": "PMC11190347",
+            "doi": "10.3389/fimmu.2024.1363572",
+            "pub_date": "2024-06-07",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:34418980",
+            "target_id": "pmid:32356626",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC8380115",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "[[33]]North America, Asia and Europe891051549.0 (16.0) a5339 (59.9)NA1272 (14.3)2349 (26.3)225 (2.5)NAAge: Old: aOR = 1.93 (1.60\u20132.41)Sex: Male: aOR = 1.26 (1.05\u20131.54)COPD: Yes: aOR = 2.96 (2.00\u20134.40)Smoking: Yes: aOR = 1.79 (1.29\u20132.47)CVD: Yes: aOR = 2.48 (1.62\u20132.47)Mikami et al"
+          },
+          {
+            "source_id": "pmid:36680215",
+            "target_id": "pmid:34418980",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC9863423",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "However, although current smokers compared to (current) non-smokers seem to be more prone to experience severe symptoms and death [[123],794,796,797], when comparing current smokers to never-smokers, some publications reported increased severity [204,788,796,798], while others no"
+          },
+          {
+            "source_id": "pmid:36691080",
+            "target_id": "pmid:34418980",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC9868503",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Studies conducted in the first year of the pandemic identified advanced age, select comorbidities, male sex, leukopenia, neutrophilia, and several small nucleotide polymorphisms as major risk factors for disease severity and post-infection mortality [2\u2013[4]]."
+          },
+          {
+            "source_id": "pmid:37063871",
+            "target_id": "pmid:34418980",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10101230",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Clinical risk factors for critical COVID-19 include male gender, obesity, age, frailty, chronic medical comorbidities and immunodeficiency states ([2], 3)."
+          },
+          {
+            "source_id": "pmid:38170519",
+            "target_id": "pmid:34418980",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10765267",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Evidence to date has also documented certain chronic conditions as risk factors for more severe disease and greater risk of hospitalization and mortality among patients contracting COVID-19, including obesity, diabetes, chronic lung diseases, and kidney diseases.16,17,18,[19],20 "
+          },
+          {
+            "source_id": "pmid:38911850",
+            "target_id": "pmid:34418980",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC11190347",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "In addition, patients undergoing ARF, or chronic kidney disease (CKD) are reported to have a higher frequency of ICU admission and death ([33], 36)."
+          }
+        ]
+      }
+    },
+    {
+      "chain_id": "chain_02_pmid_32450107_via_32805036",
+      "domain": "Infectious Disease / COVID-19",
+      "g0": {
+        "pmid": "32450107",
+        "doi": "10.1016/s0140-6736(20)31180-6",
+        "short_label": "Mehra et al. 2020 (Lancet, Surgisphere HCQ)",
+        "retraction_date": "2020-06-05",
+        "domain": "Infectious Disease / COVID-19",
+        "title": "RETRACTED: Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis."
+      },
+      "g1": {
+        "pmid": "32805036",
+        "pmcid": "PMC7454687",
+        "doi": "10.1093/jamia/ocaa196",
+        "title": "The National COVID Cohort Collaborative (N3C): Rationale, design, infrastructure, and deployment.",
+        "pub_date": "2021-03-01",
+        "cited_by_count": 539,
+        "g0_section": "Rationale",
+        "g0_excerpt": "The recent retractions in The Lancet[20] and The New England Journal of Medicine21 have underscored the need for fully provenanced and reproducible EHR analyses as major policy decisions that can hinge on EHR results.",
+        "g0_context_class": "passing_background",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 15,
+      "g2_xml_verified_count": 8,
+      "g2_downstream_examples": [
+        {
+          "pmid": "36793086",
+          "pmcid": "PMC9931566",
+          "doi": "10.1186/s12916-023-02737-6",
+          "title": "Coding long COVID: characterizing a new disease through an ICD-10 lens.",
+          "pub_date": "2023-02-16",
+          "cites_g0_directly": false,
+          "g1_section": "Methods",
+          "g1_excerpt": "The methods for patient identification, data acquisition, ingestion, and harmonization into the N3C Enclave have been described previously [[22]\u201324].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37024841",
+          "pmcid": "PMC10077654",
+          "doi": "10.1186/s12905-023-02319-x",
+          "title": "Chronic conditions in women: the development of a National Institutes of health framework.",
+          "pub_date": "2023-04-06",
+          "cites_g0_directly": false,
+          "g1_section": "Using data science",
+          "g1_excerpt": "Innovative approaches for data science to research on morbidity and multimorbidity in women could include targeted support modeled on other successful NIH initiatives, such as NCI\u2019s Surveillance, Epidemiology, and End Results (SEER database) or NCATS National COVID Cohort Collaborative (N3C) [62, [6",
+          "g1_context_class": "supportive_reliance",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37193038",
+          "pmcid": "PMC10182857",
+          "doi": "10.1093/jamiaopen/ooad035",
+          "title": "A global federated real-world data and analytics platform for research.",
+          "pub_date": "2023-05-13",
+          "cites_g0_directly": false,
+          "g1_section": "CONCLUSIONS",
+          "g1_excerpt": "For instance, in the United States, there are i2b2/SHRINE,1 the ACT network,46 OMOP,2 PCORnet,3 and All of Us Research,47 while in Europe, there is eHealth,48 and EHDEN.49 The COVID-19 pandemic led to the rapid development of new ones such as 4CE and N3C.50,[51] TriNetX has become a viable CDR as a ",
+          "g1_context_class": "supportive_reliance",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37217471",
+          "pmcid": "PMC10201472",
+          "doi": "10.1038/s41467-023-38388-7",
+          "title": "Long COVID risk and pre-COVID vaccination in an EHR-based cohort study from the RECOVER program.",
+          "pub_date": "2023-05-22",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "The National COVID Cohort Collaborative (N3C)[13], sponsored by NIH\u2019s National Center for Advancing Translational Sciences, provides access to harmonized electronic health records through the N3C Data Enclave.",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37880596",
+          "pmcid": "PMC10601201",
+          "doi": "10.1186/s12889-023-16916-w",
+          "title": "Risk factors associated with post-acute sequelae of SARS-CoV-2: an N3C and NIH RECOVER study.",
+          "pub_date": "2023-10-25",
+          "cites_g0_directly": false,
+          "g1_section": "Data",
+          "g1_excerpt": "N3C structure, access, and analytic capabilities have been described in detail previously [[20]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37953324",
+          "pmcid": "PMC10767975",
+          "doi": "10.1093/nar/gkad1005",
+          "title": "The Human Phenotype Ontology in 2024: phenotypes around the world.",
+          "pub_date": "2024-01-01",
+          "cites_g0_directly": false,
+          "g1_section": "Improved coverage of specific clinical areas",
+          "g1_excerpt": "These terms have since been used to describe data via the Public Health Alliance for Genomic Epidemiology (PHA4GE) SARS-CoV-2 contextual data specification, the Canadian COVID Genomics Network (CanCOGeN) SARS-CoV-2 contextual data specification (24), and have been used for clustering patients within",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_02_pmid_32450107_via_32805036",
+        "claim_context": "Indirect retraction propagation chain from Mehra et al. 2020 (Lancet, Surgisphere HCQ)",
+        "nodes": [
+          {
+            "id": "pmid:32450107",
+            "type": "evidence",
+            "title": "RETRACTED: Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis.",
+            "doi": "10.1016/s0140-6736(20)31180-6",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2020-06-05",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:32805036",
+            "type": "evidence",
+            "title": "The National COVID Cohort Collaborative (N3C): Rationale, design, infrastructure, and deployment.",
+            "pmcid": "PMC7454687",
+            "doi": "10.1093/jamia/ocaa196",
+            "pub_date": "2021-03-01",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:36793086",
+            "type": "evidence",
+            "title": "Coding long COVID: characterizing a new disease through an ICD-10 lens.",
+            "pmcid": "PMC9931566",
+            "doi": "10.1186/s12916-023-02737-6",
+            "pub_date": "2023-02-16",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37024841",
+            "type": "evidence",
+            "title": "Chronic conditions in women: the development of a National Institutes of health framework.",
+            "pmcid": "PMC10077654",
+            "doi": "10.1186/s12905-023-02319-x",
+            "pub_date": "2023-04-06",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37193038",
+            "type": "evidence",
+            "title": "A global federated real-world data and analytics platform for research.",
+            "pmcid": "PMC10182857",
+            "doi": "10.1093/jamiaopen/ooad035",
+            "pub_date": "2023-05-13",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37217471",
+            "type": "evidence",
+            "title": "Long COVID risk and pre-COVID vaccination in an EHR-based cohort study from the RECOVER program.",
+            "pmcid": "PMC10201472",
+            "doi": "10.1038/s41467-023-38388-7",
+            "pub_date": "2023-05-22",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37880596",
+            "type": "evidence",
+            "title": "Risk factors associated with post-acute sequelae of SARS-CoV-2: an N3C and NIH RECOVER study.",
+            "pmcid": "PMC10601201",
+            "doi": "10.1186/s12889-023-16916-w",
+            "pub_date": "2023-10-25",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:32805036",
+            "target_id": "pmid:32450107",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC7454687",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "The recent retractions in The Lancet[20] and The New England Journal of Medicine21 have underscored the need for fully provenanced and reproducible EHR analyses as major policy decisions that can hinge on EHR results."
+          },
+          {
+            "source_id": "pmid:36793086",
+            "target_id": "pmid:32805036",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC9931566",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "The methods for patient identification, data acquisition, ingestion, and harmonization into the N3C Enclave have been described previously [[22]\u201324]."
+          },
+          {
+            "source_id": "pmid:37024841",
+            "target_id": "pmid:32805036",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10077654",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Innovative approaches for data science to research on morbidity and multimorbidity in women could include targeted support modeled on other successful NIH initiatives, such as NCI\u2019s Surveillance, Epidemiology, and End Results (SEER database) or NCATS National COVID Cohort Collabo"
+          },
+          {
+            "source_id": "pmid:37193038",
+            "target_id": "pmid:32805036",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10182857",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "For instance, in the United States, there are i2b2/SHRINE,1 the ACT network,46 OMOP,2 PCORnet,3 and All of Us Research,47 while in Europe, there is eHealth,48 and EHDEN.49 The COVID-19 pandemic led to the rapid development of new ones such as 4CE and N3C.50,[51] TriNetX has becom"
+          },
+          {
+            "source_id": "pmid:37217471",
+            "target_id": "pmid:32805036",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10201472",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "The National COVID Cohort Collaborative (N3C)[13], sponsored by NIH\u2019s National Center for Advancing Translational Sciences, provides access to harmonized electronic health records through the N3C Data Enclave."
+          },
+          {
+            "source_id": "pmid:37880596",
+            "target_id": "pmid:32805036",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10601201",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "N3C structure, access, and analytic capabilities have been described in detail previously [[20]]."
+          }
+        ]
+      }
+    },
+    {
+      "chain_id": "chain_03_pmid_23758206_via_34922583",
+      "domain": "Nutrition / Cardiology",
+      "g0": {
+        "pmid": "23758206",
+        "doi": "10.1056/nejmoa1200303",
+        "short_label": "Estruch et al. 2013 (NEJM, PREDIMED original \u2014 retracted & republished)",
+        "retraction_date": "2018-06-13",
+        "domain": "Nutrition / Cardiology",
+        "title": "Mutations in COQ2 in familial and sporadic multiple-system atrophy."
+      },
+      "g1": {
+        "pmid": "34922583",
+        "pmcid": "PMC8684287",
+        "doi": "10.1186/s13024-021-00501-z",
+        "title": "Neuropathology and molecular diagnosis of Synucleinopathies.",
+        "pub_date": "2021-12-18",
+        "cited_by_count": 315,
+        "g0_section": "3.2 Genetics of MSA",
+        "g0_excerpt": "Several small multiplex families from Japan nominated mutations of the COQ2 gene for MSA [[99]].",
+        "g0_context_class": "passing_background",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 15,
+      "g2_xml_verified_count": 7,
+      "g2_downstream_examples": [
+        {
+          "pmid": "37066922",
+          "pmcid": "PMC10200239",
+          "doi": "10.3233/jpd-225111",
+          "title": "Proposal for a Biologic Staging System of Parkinson's Disease.",
+          "pub_date": "2023-01-01",
+          "cites_g0_directly": false,
+          "g1_section": "The proposed staging system does not incorporate multiple system atrophy",
+          "g1_excerpt": "While pathologic asyn and abnormal dopaminergic imaging are present in MSA, pathophysiologically it differs from PD and DLB due to predominantly non-neuronal glial cellular structures involved, distribution of pathology, and strains of asyn implicated [[72]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "36768798",
+          "pmcid": "PMC9916729",
+          "doi": "10.3390/ijms24032477",
+          "title": "The Interplay between \u03b1-Synuclein and Microglia in \u03b1-Synucleinopathies.",
+          "pub_date": "2023-01-27",
+          "cites_g0_directly": false,
+          "g1_section": "1. Introduction",
+          "g1_excerpt": "Synucleinopathies are a group of heterogeneous diseases that are characterized by the accumulation of misfolded \u03b1-synuclein (\u03b1-syn) [[1],2].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "36982988",
+          "pmcid": "PMC10059798",
+          "doi": "10.3390/ijms24065914",
+          "title": "Alpha Synuclein: Neurodegeneration and Inflammation.",
+          "pub_date": "2023-03-21",
+          "cites_g0_directly": false,
+          "g1_section": "2. Alpha-Synuclein Oligomers",
+          "g1_excerpt": "The analysis of fibrils from protein misfolding cyclic amplification starting from PD or MSA tissue homogenate with recombinant \u03b1-Syn showed differences from those generated only from recombinant seeds [[43]].",
+          "g1_context_class": "supportive_reliance",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37951933",
+          "pmcid": "PMC10640762",
+          "doi": "10.1186/s13024-023-00676-7",
+          "title": "Mitochondrial dysfunction in Parkinson's disease - a key disease hallmark with therapeutic potential.",
+          "pub_date": "2023-11-11",
+          "cites_g0_directly": false,
+          "g1_section": "Background",
+          "g1_excerpt": "Neuropathologically, PD is characterized by two imperfectly aligned features: selective neuronal degeneration of vulnerable cell-types within particular brain regions (e.g., midbrain dopaminergic (DA) substantia nigra pars compacta (SNc) neurons [5, [6]]), and the presence of eosinophilic alpha-synu",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38203531",
+          "pmcid": "PMC10778752",
+          "doi": "10.3390/ijms25010360",
+          "title": "Alpha-Synuclein Contribution to Neuronal and Glial Damage in Parkinson's Disease.",
+          "pub_date": "2023-12-26",
+          "cites_g0_directly": false,
+          "g1_section": "1. Introduction",
+          "g1_excerpt": "PD is the most prevalent among \u03b1-synucleinopathies, while other known forms include dementia with Lewy bodies (DLB), PD with dementia (PDD), multiple system atrophy (MSA), and neuroaxonal dystrophy [[5]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38240849",
+          "pmcid": "PMC10799141",
+          "doi": "10.1007/s00401-023-02663-0",
+          "title": "Performance of a seed amplification assay for misfolded alpha-synuclein in cerebrospinal fluid and brain tissue in relation to Lewy body disease stage and pathology burden.",
+          "pub_date": "2024-01-19",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "Lewy body disease (LBD), the second most prevalent neurodegenerative disorder after Alzheimer's disease (AD), is characterized by the misfolding and aggregation of alpha-synuclein (\u03b1Syn), resulting in the formation of cytoplasmatic neuronal inclusion in cell bodies (i.e., Lewy bodies [LBs]) and nerv",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_03_pmid_23758206_via_34922583",
+        "claim_context": "Indirect retraction propagation chain from Estruch et al. 2013 (NEJM, PREDIMED original \u2014 retracted & republished)",
+        "nodes": [
+          {
+            "id": "pmid:23758206",
+            "type": "evidence",
+            "title": "Mutations in COQ2 in familial and sporadic multiple-system atrophy.",
+            "doi": "10.1056/nejmoa1200303",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2018-06-13",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:34922583",
+            "type": "evidence",
+            "title": "Neuropathology and molecular diagnosis of Synucleinopathies.",
+            "pmcid": "PMC8684287",
+            "doi": "10.1186/s13024-021-00501-z",
+            "pub_date": "2021-12-18",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:37066922",
+            "type": "evidence",
+            "title": "Proposal for a Biologic Staging System of Parkinson's Disease.",
+            "pmcid": "PMC10200239",
+            "doi": "10.3233/jpd-225111",
+            "pub_date": "2023-01-01",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:36768798",
+            "type": "evidence",
+            "title": "The Interplay between \u03b1-Synuclein and Microglia in \u03b1-Synucleinopathies.",
+            "pmcid": "PMC9916729",
+            "doi": "10.3390/ijms24032477",
+            "pub_date": "2023-01-27",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:36982988",
+            "type": "evidence",
+            "title": "Alpha Synuclein: Neurodegeneration and Inflammation.",
+            "pmcid": "PMC10059798",
+            "doi": "10.3390/ijms24065914",
+            "pub_date": "2023-03-21",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37951933",
+            "type": "evidence",
+            "title": "Mitochondrial dysfunction in Parkinson's disease - a key disease hallmark with therapeutic potential.",
+            "pmcid": "PMC10640762",
+            "doi": "10.1186/s13024-023-00676-7",
+            "pub_date": "2023-11-11",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:38203531",
+            "type": "evidence",
+            "title": "Alpha-Synuclein Contribution to Neuronal and Glial Damage in Parkinson's Disease.",
+            "pmcid": "PMC10778752",
+            "doi": "10.3390/ijms25010360",
+            "pub_date": "2023-12-26",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:34922583",
+            "target_id": "pmid:23758206",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC8684287",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Several small multiplex families from Japan nominated mutations of the COQ2 gene for MSA [[99]]."
+          },
+          {
+            "source_id": "pmid:37066922",
+            "target_id": "pmid:34922583",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10200239",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "While pathologic asyn and abnormal dopaminergic imaging are present in MSA, pathophysiologically it differs from PD and DLB due to predominantly non-neuronal glial cellular structures involved, distribution of pathology, and strains of asyn implicated [[72]]."
+          },
+          {
+            "source_id": "pmid:36768798",
+            "target_id": "pmid:34922583",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC9916729",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Synucleinopathies are a group of heterogeneous diseases that are characterized by the accumulation of misfolded \u03b1-synuclein (\u03b1-syn) [[1],2]."
+          },
+          {
+            "source_id": "pmid:36982988",
+            "target_id": "pmid:34922583",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10059798",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "The analysis of fibrils from protein misfolding cyclic amplification starting from PD or MSA tissue homogenate with recombinant \u03b1-Syn showed differences from those generated only from recombinant seeds [[43]]."
+          },
+          {
+            "source_id": "pmid:37951933",
+            "target_id": "pmid:34922583",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10640762",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Neuropathologically, PD is characterized by two imperfectly aligned features: selective neuronal degeneration of vulnerable cell-types within particular brain regions (e.g., midbrain dopaminergic (DA) substantia nigra pars compacta (SNc) neurons [5, [6]]), and the presence of eos"
+          },
+          {
+            "source_id": "pmid:38203531",
+            "target_id": "pmid:34922583",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10778752",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "PD is the most prevalent among \u03b1-synucleinopathies, while other known forms include dementia with Lewy bodies (DLB), PD with dementia (PDD), multiple system atrophy (MSA), and neuroaxonal dystrophy [[5]]."
+          }
+        ]
+      }
+    },
+    {
+      "chain_id": "chain_04_pmid_33147084_via_34097466",
+      "domain": "Infectious Disease",
+      "g0": {
+        "pmid": "33147084",
+        "doi": "10.1016/j.ijid.2020.11.003",
+        "short_label": "Elgazzar et al. / Ivermectin retracted trials cluster",
+        "retraction_date": "2021-07-14",
+        "domain": "Infectious Disease",
+        "title": "Changes in Internalized Stigma and HIV Health Outcomes in Individuals New to HIV Care: The Mediating Roles of Depression and Treatment Self-Efficacy."
+      },
+      "g1": {
+        "pmid": "34097466",
+        "pmcid": "PMC8215416",
+        "doi": "10.1089/apc.2020.0236",
+        "title": "Role of Self-Stigma in Pathways from HIV-Related Stigma to Quality of Life Among People Living with HIV.",
+        "pub_date": "2021-06-01",
+        "cited_by_count": 62,
+        "g0_section": "Introduction",
+        "g0_excerpt": "Literature on HIV-related stigma finds its roots in the early work of Erving Goffman (1963),12 who defined stigma as \u201cthe discrediting of individuals based on an undesirable attribute.\u201d(p3) Today, HIV-related stigma is characterized by various forms of stigma that can be encountered by PLHIV, including public stigma an",
+        "g0_context_class": "passing_background",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 15,
+      "g2_xml_verified_count": 8,
+      "g2_downstream_examples": [
+        {
+          "pmid": "36977140",
+          "pmcid": "PMC10056901",
+          "doi": "10.3390/tropicalmed8030138",
+          "title": "Barriers and Facilitators to HIV Treatment Adherence in Indonesia: Perspectives of People Living with HIV and HIV Service Providers.",
+          "pub_date": "2023-02-24",
+          "cites_g0_directly": false,
+          "g1_section": "4. Discussion",
+          "g1_excerpt": "Indeed, our study has shown that the many forms of stigma\u2014perceived, enacted, anticipated, and internalized\u2014serve as barriers to ART adherence and interact with one another [9,13,[62]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37105982",
+          "pmcid": "PMC10134698",
+          "doi": "10.1038/s41598-023-34129-4",
+          "title": "The role of self-esteem as moderator of the relationship between experienced stigma and anxiety and depression among tuberculosis patients.",
+          "pub_date": "2023-04-27",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "Many evidence has shown that stigma can be an important risk factor for depression and anxiety in multiple patient groups, such as people living with human immunodeficiency virus (HIV) and overweight adolescents[27],28.",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37104472",
+          "pmcid": "PMC10138471",
+          "doi": "10.1371/journal.pone.0282193",
+          "title": "Psychometric assessment of HIV stigma in patients attending a tertiary facility: An initial validation of the Berger HIV stigma scale in a Ghanaian perspective.",
+          "pub_date": "2023-04-27",
+          "cites_g0_directly": false,
+          "g1_section": "Discussion",
+          "g1_excerpt": "However, other studies have also found it to be a prevalent issue including one study that revealed that personalised stigma is a prevalent issue in Florida, USA especially among women and non-White Latinos [53] and one that found out that perceived public and experienced stigma were mediated by sel",
+          "g1_context_class": "result_comparison",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37215662",
+          "pmcid": "PMC10192574",
+          "doi": "10.3389/fpsyt.2023.1102946",
+          "title": "Sleep quality, social rhythms, and depression among people living with HIV: a path analysis based on social zeitgeber theory.",
+          "pub_date": "2023-05-04",
+          "cites_g0_directly": false,
+          "g1_section": "Discussion",
+          "g1_excerpt": "Sexual and HIV-related stigma and discrimination remain a source of social vulnerability and social isolation for PLWH, which may lead to reduced perceived social support and greater vulnerability to passive coping styles (82, [83]), resulting in a series of problems such as depression or sleep dist",
+          "g1_context_class": "supportive_reliance",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37488960",
+          "pmcid": "PMC10387684",
+          "doi": "10.1177/15579883231189622",
+          "title": "HIV/AIDS Knowledge, Depression, and HIV-Related Stigma Among Elderly Men in Rural China: A Hierarchical Regression Analysis.",
+          "pub_date": "2023-07-01",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "HIV-related stigma and discrimination in the general population could exacerbate perceived discrimination and self-stigma in HIV/AIDS, which would impair their willingness to HIV testing, adherence to treatment, disclosure decisions, and even their quality of life (Asamoah et al., 2017; French et al",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "39499711",
+          "pmcid": "PMC11537412",
+          "doi": "10.1371/journal.pgph.0003909",
+          "title": "Reported impact of creativity in the Wakakosha ('You're Worth It') internal stigma intervention for young people living with HIV in Harare, Zimbabwe.",
+          "pub_date": "2024-11-05",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "PLHIV experience public stigma\u2014negative beliefs held at the societal level and the abusive actions they can often generate [[6],7].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_04_pmid_33147084_via_34097466",
+        "claim_context": "Indirect retraction propagation chain from Elgazzar et al. / Ivermectin retracted trials cluster",
+        "nodes": [
+          {
+            "id": "pmid:33147084",
+            "type": "evidence",
+            "title": "Changes in Internalized Stigma and HIV Health Outcomes in Individuals New to HIV Care: The Mediating Roles of Depression and Treatment Self-Efficacy.",
+            "doi": "10.1016/j.ijid.2020.11.003",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2021-07-14",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:34097466",
+            "type": "evidence",
+            "title": "Role of Self-Stigma in Pathways from HIV-Related Stigma to Quality of Life Among People Living with HIV.",
+            "pmcid": "PMC8215416",
+            "doi": "10.1089/apc.2020.0236",
+            "pub_date": "2021-06-01",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:36977140",
+            "type": "evidence",
+            "title": "Barriers and Facilitators to HIV Treatment Adherence in Indonesia: Perspectives of People Living with HIV and HIV Service Providers.",
+            "pmcid": "PMC10056901",
+            "doi": "10.3390/tropicalmed8030138",
+            "pub_date": "2023-02-24",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37105982",
+            "type": "evidence",
+            "title": "The role of self-esteem as moderator of the relationship between experienced stigma and anxiety and depression among tuberculosis patients.",
+            "pmcid": "PMC10134698",
+            "doi": "10.1038/s41598-023-34129-4",
+            "pub_date": "2023-04-27",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37104472",
+            "type": "evidence",
+            "title": "Psychometric assessment of HIV stigma in patients attending a tertiary facility: An initial validation of the Berger HIV stigma scale in a Ghanaian perspective.",
+            "pmcid": "PMC10138471",
+            "doi": "10.1371/journal.pone.0282193",
+            "pub_date": "2023-04-27",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37215662",
+            "type": "evidence",
+            "title": "Sleep quality, social rhythms, and depression among people living with HIV: a path analysis based on social zeitgeber theory.",
+            "pmcid": "PMC10192574",
+            "doi": "10.3389/fpsyt.2023.1102946",
+            "pub_date": "2023-05-04",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37488960",
+            "type": "evidence",
+            "title": "HIV/AIDS Knowledge, Depression, and HIV-Related Stigma Among Elderly Men in Rural China: A Hierarchical Regression Analysis.",
+            "pmcid": "PMC10387684",
+            "doi": "10.1177/15579883231189622",
+            "pub_date": "2023-07-01",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:34097466",
+            "target_id": "pmid:33147084",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC8215416",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Literature on HIV-related stigma finds its roots in the early work of Erving Goffman (1963),12 who defined stigma as \u201cthe discrediting of individuals based on an undesirable attribute.\u201d(p3) Today, HIV-related stigma is characterized by various forms of stigma that can be encounte"
+          },
+          {
+            "source_id": "pmid:36977140",
+            "target_id": "pmid:34097466",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10056901",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Indeed, our study has shown that the many forms of stigma\u2014perceived, enacted, anticipated, and internalized\u2014serve as barriers to ART adherence and interact with one another [9,13,[62]]."
+          },
+          {
+            "source_id": "pmid:37105982",
+            "target_id": "pmid:34097466",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10134698",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Many evidence has shown that stigma can be an important risk factor for depression and anxiety in multiple patient groups, such as people living with human immunodeficiency virus (HIV) and overweight adolescents[27],28."
+          },
+          {
+            "source_id": "pmid:37104472",
+            "target_id": "pmid:34097466",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10138471",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "However, other studies have also found it to be a prevalent issue including one study that revealed that personalised stigma is a prevalent issue in Florida, USA especially among women and non-White Latinos [53] and one that found out that perceived public and experienced stigma "
+          },
+          {
+            "source_id": "pmid:37215662",
+            "target_id": "pmid:34097466",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10192574",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Sexual and HIV-related stigma and discrimination remain a source of social vulnerability and social isolation for PLWH, which may lead to reduced perceived social support and greater vulnerability to passive coping styles (82, [83]), resulting in a series of problems such as depr"
+          },
+          {
+            "source_id": "pmid:37488960",
+            "target_id": "pmid:34097466",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10387684",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "HIV-related stigma and discrimination in the general population could exacerbate perceived discrimination and self-stigma in HIV/AIDS, which would impair their willingness to HIV testing, adherence to treatment, disclosure decisions, and even their quality of life (Asamoah et al."
+          }
+        ]
+      }
+    },
+    {
+      "chain_id": "chain_05_pmid_12077603_via_31412678",
+      "domain": "Biomedicine",
+      "g0": {
+        "pmid": "12077603",
+        "doi": "10.1038/nature00870",
+        "short_label": "Pluripotency of mesenchymal stem cells derived from adult marrow.",
+        "retraction_date": "2024-06-17",
+        "domain": "Biomedicine",
+        "title": "Pluripotency of mesenchymal stem cells derived from adult marrow."
+      },
+      "g1": {
+        "pmid": "31412678",
+        "pmcid": "PMC6721852",
+        "doi": "10.3390/cells8080886",
+        "title": "Mesenchymal Stem Cells for Regenerative Medicine.",
+        "pub_date": "2019-08-13",
+        "cited_by_count": 791,
+        "g0_section": "4.1. Bone Regeneration",
+        "g0_excerpt": "Therefore, MSC-based bone regeneration is considered an optimal approach [[53]].",
+        "g0_context_class": "passing_background",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 15,
+      "g2_xml_verified_count": 8,
+      "g2_downstream_examples": [
+        {
+          "pmid": "36911700",
+          "pmcid": "PMC9999104",
+          "doi": "10.3389/fimmu.2023.1141601",
+          "title": "Mesenchymal stem cells in the treatment of spinal cord injury: Mechanisms, current advances and future challenges.",
+          "pub_date": "2023-02-24",
+          "cites_g0_directly": false,
+          "g1_section": "Challenges in the clinical application of MSC therapy",
+          "g1_excerpt": "Dead MSCs release toxic substances that exacerbate SCI damage ([143]).",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "36985857",
+          "pmcid": "PMC10053849",
+          "doi": "10.3390/nano13060963",
+          "title": "Investigation of Soft Matter Nanomechanics by Atomic Force Microscopy and Optical Tweezers: A Comprehensive Review.",
+          "pub_date": "2023-03-07",
+          "cites_g0_directly": false,
+          "g1_section": "1. Introduction",
+          "g1_excerpt": "Cells can be presented as a biological source for regenerative medicine [[30]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "36978165",
+          "pmcid": "PMC10053084",
+          "doi": "10.1186/s13287-023-03275-x",
+          "title": "Engineering exosomes and biomaterial-assisted exosomes as therapeutic carriers for bone regeneration.",
+          "pub_date": "2023-03-29",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "MSCs hold great promise for wide-ranging clinical applications and regenerative medicine, as they retain the potential to differentiate into multilineages under defined conditions and the ability to self-renew [[8], 9].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37038221",
+          "pmcid": "PMC10088151",
+          "doi": "10.1186/s13287-023-03295-7",
+          "title": "Research progress of engineered mesenchymal stem cells and their derived exosomes and their application in autoimmune/inflammatory diseases.",
+          "pub_date": "2023-04-11",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "MSCs have strong multidirectional differentiation potential and proliferation ability and thus have the function of repairing damaged tissues [12, [35]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "39188511",
+          "pmcid": "PMC11235953",
+          "doi": "10.1002/smmd.20230034",
+          "title": "Electrospun fiber-based immune engineering in regenerative medicine.",
+          "pub_date": "2024-02-24",
+          "cites_g0_directly": false,
+          "g1_section": "Biological grafting",
+          "g1_excerpt": "These mediators exhibit diverse anti\u2010inflammatory and immunomodulatory effects.154 Meanwhile, MSCs can differentiate into specific cell types needed for tissue regeneration.155, [156] Unfortunately, these cells have a limited lifespan, hindering their regenerative applications.",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38450204",
+          "pmcid": "PMC10915394",
+          "doi": "10.1016/j.bioactmat.2024.02.021",
+          "title": "Extracellular vesicles in nanomedicine and regenerative medicine: A review over the last decade.",
+          "pub_date": "2024-03-02",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "MSCs have been extensively studied as a regenerative medicine therapy due to their ability to alter the microenvironment and secrete paracrine factors that promote tissue repair [52,[53]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_05_pmid_12077603_via_31412678",
+        "claim_context": "Indirect retraction propagation chain from Pluripotency of mesenchymal stem cells derived from adult marrow.",
+        "nodes": [
+          {
+            "id": "pmid:12077603",
+            "type": "evidence",
+            "title": "Pluripotency of mesenchymal stem cells derived from adult marrow.",
+            "doi": "10.1038/nature00870",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2024-06-17",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:31412678",
+            "type": "evidence",
+            "title": "Mesenchymal Stem Cells for Regenerative Medicine.",
+            "pmcid": "PMC6721852",
+            "doi": "10.3390/cells8080886",
+            "pub_date": "2019-08-13",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:36911700",
+            "type": "evidence",
+            "title": "Mesenchymal stem cells in the treatment of spinal cord injury: Mechanisms, current advances and future challenges.",
+            "pmcid": "PMC9999104",
+            "doi": "10.3389/fimmu.2023.1141601",
+            "pub_date": "2023-02-24",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:36985857",
+            "type": "evidence",
+            "title": "Investigation of Soft Matter Nanomechanics by Atomic Force Microscopy and Optical Tweezers: A Comprehensive Review.",
+            "pmcid": "PMC10053849",
+            "doi": "10.3390/nano13060963",
+            "pub_date": "2023-03-07",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:36978165",
+            "type": "evidence",
+            "title": "Engineering exosomes and biomaterial-assisted exosomes as therapeutic carriers for bone regeneration.",
+            "pmcid": "PMC10053084",
+            "doi": "10.1186/s13287-023-03275-x",
+            "pub_date": "2023-03-29",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37038221",
+            "type": "evidence",
+            "title": "Research progress of engineered mesenchymal stem cells and their derived exosomes and their application in autoimmune/inflammatory diseases.",
+            "pmcid": "PMC10088151",
+            "doi": "10.1186/s13287-023-03295-7",
+            "pub_date": "2023-04-11",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:39188511",
+            "type": "evidence",
+            "title": "Electrospun fiber-based immune engineering in regenerative medicine.",
+            "pmcid": "PMC11235953",
+            "doi": "10.1002/smmd.20230034",
+            "pub_date": "2024-02-24",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:31412678",
+            "target_id": "pmid:12077603",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC6721852",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Therefore, MSC-based bone regeneration is considered an optimal approach [[53]]."
+          },
+          {
+            "source_id": "pmid:36911700",
+            "target_id": "pmid:31412678",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC9999104",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Dead MSCs release toxic substances that exacerbate SCI damage ([143])."
+          },
+          {
+            "source_id": "pmid:36985857",
+            "target_id": "pmid:31412678",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10053849",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Cells can be presented as a biological source for regenerative medicine [[30]]."
+          },
+          {
+            "source_id": "pmid:36978165",
+            "target_id": "pmid:31412678",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10053084",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "MSCs hold great promise for wide-ranging clinical applications and regenerative medicine, as they retain the potential to differentiate into multilineages under defined conditions and the ability to self-renew [[8], 9]."
+          },
+          {
+            "source_id": "pmid:37038221",
+            "target_id": "pmid:31412678",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10088151",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "MSCs have strong multidirectional differentiation potential and proliferation ability and thus have the function of repairing damaged tissues [12, [35]]."
+          },
+          {
+            "source_id": "pmid:39188511",
+            "target_id": "pmid:31412678",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC11235953",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "These mediators exhibit diverse anti\u2010inflammatory and immunomodulatory effects.154 Meanwhile, MSCs can differentiate into specific cell types needed for tissue regeneration.155, [156] Unfortunately, these cells have a limited lifespan, hindering their regenerative applications."
+          }
+        ]
+      }
+    },
+    {
+      "chain_id": "chain_06_pmid_32205204_via_32505227",
+      "domain": "Biomedicine",
+      "g0": {
+        "pmid": "32205204",
+        "doi": "10.1016/j.ijantimicag.2020.105949",
+        "short_label": "RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of",
+        "retraction_date": "2020-07-01",
+        "domain": "Biomedicine",
+        "title": "RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial."
+      },
+      "g1": {
+        "pmid": "32505227",
+        "pmcid": "PMC7200337",
+        "doi": "10.1016/j.immuni.2020.05.002",
+        "title": "Immunology of COVID-19: Current State of the Science.",
+        "pub_date": "2020-05-06",
+        "cited_by_count": 1291,
+        "g0_section": "Evaluation of HCQ Efficacy in Clinical Trials",
+        "g0_excerpt": "They reported that HCQ alone, or in combination with the antibiotic azithromycin (AZ), reduced viral load by day 6 ([Gautret et al., 2020a]).",
+        "g0_context_class": "supportive_reliance",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 15,
+      "g2_xml_verified_count": 7,
+      "g2_downstream_examples": [
+        {
+          "pmid": "36776863",
+          "pmcid": "PMC9911802",
+          "doi": "10.3389/fimmu.2023.1107803",
+          "title": "Defending against SARS-CoV-2: The T cell perspective.",
+          "pub_date": "2023-01-27",
+          "cites_g0_directly": false,
+          "g1_section": "SARS-CoV-2-specific cellular response protects against severe COVID-19",
+          "g1_excerpt": "SARS-CoV-2 capacity to early evade innate immunity (23, [95]) may further limit T cell priming in the elderly.",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37051522",
+          "pmcid": "PMC10083300",
+          "doi": "10.3389/fmicb.2023.1098386",
+          "title": "Role of gut microbiota in infectious and inflammatory diseases.",
+          "pub_date": "2023-03-27",
+          "cites_g0_directly": false,
+          "g1_section": "5.2. The gut microbiota and SARS-CoV-2 infection",
+          "g1_excerpt": "In addition to COVID-19 being a respiratory viral infection, different clinical pictures, and a major feature of the infection\u2019s aggravation is the cytokine storm and the development of an intense inflammatory response ([Vabret et al., 2020]).",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37221158",
+          "pmcid": "PMC10204679",
+          "doi": "10.1038/s41467-023-38751-8",
+          "title": "An mRNA-based T-cell-inducing antigen strengthens COVID-19 vaccine against SARS-CoV-2 variants.",
+          "pub_date": "2023-05-23",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "Nonetheless, accumulating evidence has suggested that transient humoral responses are elicited by vaccination[7], while vaccination-induced neutralizing antibodies may rapidly wane over time8.",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37321233",
+          "pmcid": "PMC10258565",
+          "doi": "10.1016/s0140-6736(23)00810-3",
+          "title": "6-month consequences of COVID-19 in patients discharged from hospital: a cohort study.",
+          "pub_date": "2023-06-12",
+          "cites_g0_directly": false,
+          "g1_section": "Discussion",
+          "g1_excerpt": "Angiotensin-converting enzyme 2\u2014enriched in the renal proximal tubule34, [35]\u2014could mediate the entry of SARS-CoV-2 into epithelial cells to accumulate and cause cytotoxicity and inflammatory cell infiltration.",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37433761",
+          "pmcid": "PMC10336035",
+          "doi": "10.1038/s41467-023-39560-9",
+          "title": "Intranasal influenza-vectored COVID-19 vaccine restrains the SARS-CoV-2 inflammatory response in hamsters.",
+          "pub_date": "2023-07-11",
+          "cites_g0_directly": false,
+          "g1_section": "dNS1-RBD elicits tissue-resident memory T cell response in the upper and lower r",
+          "g1_excerpt": "Previous studies have shown that patients surviving SARS infection generated long-lasting memory T cells29,[30].",
+          "g1_context_class": "supportive_reliance",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37784164",
+          "pmcid": "PMC10544547",
+          "doi": "10.1186/s12964-023-01240-y",
+          "title": "Double-edged sword of JAK/STAT signaling pathway in viral infections: novel insights into virotherapy.",
+          "pub_date": "2023-10-02",
+          "cites_g0_directly": false,
+          "g1_section": "JAK /STAT pathway",
+          "g1_excerpt": "The kinase and pseudokinase domains are constructed by JH1 and JH2, respectively [48, [49]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_06_pmid_32205204_via_32505227",
+        "claim_context": "Indirect retraction propagation chain from RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of",
+        "nodes": [
+          {
+            "id": "pmid:32205204",
+            "type": "evidence",
+            "title": "RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial.",
+            "doi": "10.1016/j.ijantimicag.2020.105949",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2020-07-01",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:32505227",
+            "type": "evidence",
+            "title": "Immunology of COVID-19: Current State of the Science.",
+            "pmcid": "PMC7200337",
+            "doi": "10.1016/j.immuni.2020.05.002",
+            "pub_date": "2020-05-06",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:36776863",
+            "type": "evidence",
+            "title": "Defending against SARS-CoV-2: The T cell perspective.",
+            "pmcid": "PMC9911802",
+            "doi": "10.3389/fimmu.2023.1107803",
+            "pub_date": "2023-01-27",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37051522",
+            "type": "evidence",
+            "title": "Role of gut microbiota in infectious and inflammatory diseases.",
+            "pmcid": "PMC10083300",
+            "doi": "10.3389/fmicb.2023.1098386",
+            "pub_date": "2023-03-27",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37221158",
+            "type": "evidence",
+            "title": "An mRNA-based T-cell-inducing antigen strengthens COVID-19 vaccine against SARS-CoV-2 variants.",
+            "pmcid": "PMC10204679",
+            "doi": "10.1038/s41467-023-38751-8",
+            "pub_date": "2023-05-23",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37321233",
+            "type": "evidence",
+            "title": "6-month consequences of COVID-19 in patients discharged from hospital: a cohort study.",
+            "pmcid": "PMC10258565",
+            "doi": "10.1016/s0140-6736(23)00810-3",
+            "pub_date": "2023-06-12",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37433761",
+            "type": "evidence",
+            "title": "Intranasal influenza-vectored COVID-19 vaccine restrains the SARS-CoV-2 inflammatory response in hamsters.",
+            "pmcid": "PMC10336035",
+            "doi": "10.1038/s41467-023-39560-9",
+            "pub_date": "2023-07-11",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:32505227",
+            "target_id": "pmid:32205204",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC7200337",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "They reported that HCQ alone, or in combination with the antibiotic azithromycin (AZ), reduced viral load by day 6 ([Gautret et al., 2020a])."
+          },
+          {
+            "source_id": "pmid:36776863",
+            "target_id": "pmid:32505227",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC9911802",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "SARS-CoV-2 capacity to early evade innate immunity (23, [95]) may further limit T cell priming in the elderly."
+          },
+          {
+            "source_id": "pmid:37051522",
+            "target_id": "pmid:32505227",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10083300",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "In addition to COVID-19 being a respiratory viral infection, different clinical pictures, and a major feature of the infection\u2019s aggravation is the cytokine storm and the development of an intense inflammatory response ([Vabret et al., 2020])."
+          },
+          {
+            "source_id": "pmid:37221158",
+            "target_id": "pmid:32505227",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10204679",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Nonetheless, accumulating evidence has suggested that transient humoral responses are elicited by vaccination[7], while vaccination-induced neutralizing antibodies may rapidly wane over time8."
+          },
+          {
+            "source_id": "pmid:37321233",
+            "target_id": "pmid:32505227",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10258565",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Angiotensin-converting enzyme 2\u2014enriched in the renal proximal tubule34, [35]\u2014could mediate the entry of SARS-CoV-2 into epithelial cells to accumulate and cause cytotoxicity and inflammatory cell infiltration."
+          },
+          {
+            "source_id": "pmid:37433761",
+            "target_id": "pmid:32505227",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10336035",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Previous studies have shown that patients surviving SARS infection generated long-lasting memory T cells29,[30]."
+          }
+        ]
+      }
+    },
+    {
+      "chain_id": "chain_07_pmid_16541076_via_29843241",
+      "domain": "Biomedicine",
+      "g0": {
+        "pmid": "16541076",
+        "doi": "10.1038/nature04533",
+        "short_label": "A specific amyloid-beta protein assembly in the brain impairs memory.",
+        "retraction_date": "2024-06-24",
+        "domain": "Biomedicine",
+        "title": "A specific amyloid-beta protein assembly in the brain impairs memory."
+      },
+      "g1": {
+        "pmid": "29843241",
+        "pmcid": "PMC6004937",
+        "doi": "10.3233/jad-179941",
+        "title": "The Amyloid-\u03b2 Oligomer Hypothesis: Beginning of the Third Decade.",
+        "pub_date": "2018-01-01",
+        "cited_by_count": 734,
+        "g0_section": "A multitude of A\u03b2O species or just two?",
+        "g0_excerpt": "One specific type 1 A\u03b2O has been identified, the 56 kDa SDS-stable species sometimes referred to as A\u03b2*56 [[44]].",
+        "g0_context_class": "passing_background",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 15,
+      "g2_xml_verified_count": 8,
+      "g2_downstream_examples": [
+        {
+          "pmid": "37400870",
+          "pmcid": "PMC10318843",
+          "doi": "10.1186/s13024-023-00636-1",
+          "title": "Extrasynaptic NMDA receptors in acute and chronic excitotoxicity: implications for preventive treatments of ischemic stroke and late-onset Alzheimer's disease.",
+          "pub_date": "2023-07-03",
+          "cites_g0_directly": false,
+          "g1_section": "Interactions between NMDAR and A\u03b2: alternative consequences of pathogenic events",
+          "g1_excerpt": "A\u03b2 can increase NMDAR activity, Ca2+ influx, and A\u03b2-associated synaptic loss [240\u2013[242]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37762203",
+          "pmcid": "PMC10531090",
+          "doi": "10.3390/ijms241813900",
+          "title": "Treatment of Alzheimer's Disease: Beyond Symptomatic Therapies.",
+          "pub_date": "2023-09-09",
+          "cites_g0_directly": false,
+          "g1_section": "1. Introduction",
+          "g1_excerpt": "Misfolded A\u03b2 and tau proteins accumulate in the AD brain in a neurodegenerative cascade leading to cognitive decline and dementia [4,5,[6],7,8,9].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38378578",
+          "pmcid": "PMC10877934",
+          "doi": "10.1186/s13024-023-00651-2",
+          "title": "Misfolded protein oligomers: mechanisms of formation, cytotoxic effects, and pharmacological approaches against protein misfolding diseases.",
+          "pub_date": "2024-02-20",
+          "cites_g0_directly": false,
+          "g1_section": "Oligomers in protein misfolding diseases",
+          "g1_excerpt": "Nevertheless, conformation-sensitive antibodies have allowed the detection of well-defined oligomers in AD and PD patients relative to aged-matched controls [43\u201345, 121, 243, 281\u2013286] and increased levels of oligomers have been observed in the CSF of AD [[284], 287] and PD cases [45, 288, 289], alth",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38589893",
+          "pmcid": "PMC11003087",
+          "doi": "10.1186/s13024-024-00719-7",
+          "title": "The concept of resilience to Alzheimer's Disease: current definitions and cellular and molecular mechanisms.",
+          "pub_date": "2024-04-08",
+          "cites_g0_directly": false,
+          "g1_section": "Synaptic changes",
+          "g1_excerpt": "Finally, as oA\u03b2 was shown to bind many other targets in the synaptic cleft [[192]], there may be other mechanisms that contribute to the clearance of these oligomers in resilient individuals.",
+          "g1_context_class": "supportive_reliance",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38808033",
+          "pmcid": "PMC11130508",
+          "doi": "10.3389/fnagi.2024.1400544",
+          "title": "Neurotoxic \u03b2-amyloid oligomers cause mitochondrial dysfunction-the trigger for PANoptosis in neurons.",
+          "pub_date": "2024-05-14",
+          "cites_g0_directly": false,
+          "g1_section": "1 Introduction",
+          "g1_excerpt": "Soluble A\u03b2 oligomers (A\u03b2O) are believed to be more harmful than A\u03b2 fibrils and plaques and are considered the main causes of various toxic effects, such as decreased cognitive ability and neuronal death, in brains affected by AD (Lambert et al., 1998; Cline et al., [2018]).",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "39174535",
+          "pmcid": "PMC11344989",
+          "doi": "10.1038/s41392-024-01911-3",
+          "title": "Recent advances in Alzheimer's disease: Mechanisms, clinical trials and new drug development strategies.",
+          "pub_date": "2024-08-23",
+          "cites_g0_directly": false,
+          "g1_section": "Amyloid hypothesis",
+          "g1_excerpt": "While the exact mechanisms remain to be agreed upon, both in vitro and in vivo experiments suggested several potential pathways for APOE\u03b54, including enhancing A\u03b2 production (promoting APP transcription and processing), facilitating A\u03b2 aggregation (interaction with soluble and fibrillary A\u03b2 aids in ",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_07_pmid_16541076_via_29843241",
+        "claim_context": "Indirect retraction propagation chain from A specific amyloid-beta protein assembly in the brain impairs memory.",
+        "nodes": [
+          {
+            "id": "pmid:16541076",
+            "type": "evidence",
+            "title": "A specific amyloid-beta protein assembly in the brain impairs memory.",
+            "doi": "10.1038/nature04533",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2024-06-24",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:29843241",
+            "type": "evidence",
+            "title": "The Amyloid-\u03b2 Oligomer Hypothesis: Beginning of the Third Decade.",
+            "pmcid": "PMC6004937",
+            "doi": "10.3233/jad-179941",
+            "pub_date": "2018-01-01",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:37400870",
+            "type": "evidence",
+            "title": "Extrasynaptic NMDA receptors in acute and chronic excitotoxicity: implications for preventive treatments of ischemic stroke and late-onset Alzheimer's disease.",
+            "pmcid": "PMC10318843",
+            "doi": "10.1186/s13024-023-00636-1",
+            "pub_date": "2023-07-03",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37762203",
+            "type": "evidence",
+            "title": "Treatment of Alzheimer's Disease: Beyond Symptomatic Therapies.",
+            "pmcid": "PMC10531090",
+            "doi": "10.3390/ijms241813900",
+            "pub_date": "2023-09-09",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:38378578",
+            "type": "evidence",
+            "title": "Misfolded protein oligomers: mechanisms of formation, cytotoxic effects, and pharmacological approaches against protein misfolding diseases.",
+            "pmcid": "PMC10877934",
+            "doi": "10.1186/s13024-023-00651-2",
+            "pub_date": "2024-02-20",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:38589893",
+            "type": "evidence",
+            "title": "The concept of resilience to Alzheimer's Disease: current definitions and cellular and molecular mechanisms.",
+            "pmcid": "PMC11003087",
+            "doi": "10.1186/s13024-024-00719-7",
+            "pub_date": "2024-04-08",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:38808033",
+            "type": "evidence",
+            "title": "Neurotoxic \u03b2-amyloid oligomers cause mitochondrial dysfunction-the trigger for PANoptosis in neurons.",
+            "pmcid": "PMC11130508",
+            "doi": "10.3389/fnagi.2024.1400544",
+            "pub_date": "2024-05-14",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:29843241",
+            "target_id": "pmid:16541076",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC6004937",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "One specific type 1 A\u03b2O has been identified, the 56 kDa SDS-stable species sometimes referred to as A\u03b2*56 [[44]]."
+          },
+          {
+            "source_id": "pmid:37400870",
+            "target_id": "pmid:29843241",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10318843",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "A\u03b2 can increase NMDAR activity, Ca2+ influx, and A\u03b2-associated synaptic loss [240\u2013[242]]."
+          },
+          {
+            "source_id": "pmid:37762203",
+            "target_id": "pmid:29843241",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10531090",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Misfolded A\u03b2 and tau proteins accumulate in the AD brain in a neurodegenerative cascade leading to cognitive decline and dementia [4,5,[6],7,8,9]."
+          },
+          {
+            "source_id": "pmid:38378578",
+            "target_id": "pmid:29843241",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10877934",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Nevertheless, conformation-sensitive antibodies have allowed the detection of well-defined oligomers in AD and PD patients relative to aged-matched controls [43\u201345, 121, 243, 281\u2013286] and increased levels of oligomers have been observed in the CSF of AD [[284], 287] and PD cases "
+          },
+          {
+            "source_id": "pmid:38589893",
+            "target_id": "pmid:29843241",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC11003087",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Finally, as oA\u03b2 was shown to bind many other targets in the synaptic cleft [[192]], there may be other mechanisms that contribute to the clearance of these oligomers in resilient individuals."
+          },
+          {
+            "source_id": "pmid:38808033",
+            "target_id": "pmid:29843241",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC11130508",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Soluble A\u03b2 oligomers (A\u03b2O) are believed to be more harmful than A\u03b2 fibrils and plaques and are considered the main causes of various toxic effects, such as decreased cognitive ability and neuronal death, in brains affected by AD (Lambert et al., 1998; Cline et al., [2018])."
+          }
+        ]
+      }
+    },
+    {
+      "chain_id": "chain_08_pmid_18453793_via_26539470",
+      "domain": "Biomedicine",
+      "g0": {
+        "pmid": "18453793",
+        "doi": "10.1111/j.1751-7176.2008.07572.x",
+        "short_label": "Predictive validity of a medication adherence measure in an outpatient setting.",
+        "retraction_date": "2023-08-18",
+        "domain": "Biomedicine",
+        "title": "Predictive validity of a medication adherence measure in an outpatient setting."
+      },
+      "g1": {
+        "pmid": "26539470",
+        "pmcid": "PMC4619779",
+        "doi": "10.1155/2015/217047",
+        "title": "Medication Adherence Measures: An Overview.",
+        "pub_date": "2015-10-11",
+        "cited_by_count": 895,
+        "g0_section": "7. Measures Involving Clinician Assessments and Self-Report",
+        "g0_excerpt": "Nevertheless, their low cost, simplicity, and real-time feedback have contributed to their popularity in clinical practice [4, 38, [39]].",
+        "g0_context_class": "passing_background",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 15,
+      "g2_xml_verified_count": 7,
+      "g2_downstream_examples": [
+        {
+          "pmid": "36812177",
+          "pmcid": "PMC9946219",
+          "doi": "10.1371/journal.pone.0271650",
+          "title": "Ethnic disparities in medication adherence? A systematic review examining the association between ethnicity and antidiabetic medication adherence.",
+          "pub_date": "2023-02-22",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "It can be measured using direct or indirect measurements [[12]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "36900879",
+          "pmcid": "PMC10001153",
+          "doi": "10.3390/ijerph20053869",
+          "title": "Therapeutic Adherence of People with Mental Disorders: An Evolutionary Concept Analysis.",
+          "pub_date": "2023-02-22",
+          "cites_g0_directly": false,
+          "g1_section": "3.5. Pragmatic Utility and Empirical Referents",
+          "g1_excerpt": "Several studies used pill counts [number of dosage units dispensed\u2212number of dosage units remained], laboratory data monitoring and electronic surveillance [[79]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37297629",
+          "pmcid": "PMC10252486",
+          "doi": "10.3390/ijerph20116025",
+          "title": "Antibiotics in Dentistry: A Narrative Review of the Evidence beyond the Myth.",
+          "pub_date": "2023-06-01",
+          "cites_g0_directly": false,
+          "g1_section": "4.4. Dental Patients\u2019 Adherence to Antibiotic Prescription",
+          "g1_excerpt": "In addition, there is a risk of bias if the patient takes the medication just before the measurement [[133]].",
+          "g1_context_class": "critical_dispute",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37452342",
+          "pmcid": "PMC10347818",
+          "doi": "10.1186/s12981-023-00544-w",
+          "title": "What are the determinants of antiretroviral therapy adherence among stable people living with HIV? A cross-sectional study in Cambodia.",
+          "pub_date": "2023-07-14",
+          "cites_g0_directly": false,
+          "g1_section": "Variables and measurements",
+          "g1_excerpt": "In this study, we employed self-reporting adherence questions, the Visual Analogue Scale (VAS), and the knowledge of pill identification test to assess adherence [[26]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37620970",
+          "pmcid": "PMC10464472",
+          "doi": "10.1186/s12913-023-09904-8",
+          "title": "Understanding reasons and determinants of medication non-adherence in community-dwelling adults: a cross-sectional study comparing young and older age groups.",
+          "pub_date": "2023-08-24",
+          "cites_g0_directly": false,
+          "g1_section": "Prevalence of medication non-adherence",
+          "g1_excerpt": "As people tended to under report the frequency of missed dosing [30, [31]], for this analysis, the response of \u201cNever\u201d was coded as \u201cAdherent\u201d, and the other four responses were coded as \u201cNon-adherent\u201d. \u201cNon-adherent\u201d for either question was treated as overall medication non-adherence.",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38628953",
+          "pmcid": "PMC11020230",
+          "doi": "10.1093/ofid/ofae147",
+          "title": "Low Level Viremia Is Associated With Serious non-AIDS Events in People With HIV.",
+          "pub_date": "2024-03-30",
+          "cites_g0_directly": false,
+          "g1_section": "Statistical Considerations",
+          "g1_excerpt": "In this analysis, in addition to the previously described variables, we also adjusted for a measure of adherence (ie, the medication possession ratio [MPR]) [[17]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_08_pmid_18453793_via_26539470",
+        "claim_context": "Indirect retraction propagation chain from Predictive validity of a medication adherence measure in an outpatient setting.",
+        "nodes": [
+          {
+            "id": "pmid:18453793",
+            "type": "evidence",
+            "title": "Predictive validity of a medication adherence measure in an outpatient setting.",
+            "doi": "10.1111/j.1751-7176.2008.07572.x",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2023-08-18",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:26539470",
+            "type": "evidence",
+            "title": "Medication Adherence Measures: An Overview.",
+            "pmcid": "PMC4619779",
+            "doi": "10.1155/2015/217047",
+            "pub_date": "2015-10-11",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:36812177",
+            "type": "evidence",
+            "title": "Ethnic disparities in medication adherence? A systematic review examining the association between ethnicity and antidiabetic medication adherence.",
+            "pmcid": "PMC9946219",
+            "doi": "10.1371/journal.pone.0271650",
+            "pub_date": "2023-02-22",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:36900879",
+            "type": "evidence",
+            "title": "Therapeutic Adherence of People with Mental Disorders: An Evolutionary Concept Analysis.",
+            "pmcid": "PMC10001153",
+            "doi": "10.3390/ijerph20053869",
+            "pub_date": "2023-02-22",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37297629",
+            "type": "evidence",
+            "title": "Antibiotics in Dentistry: A Narrative Review of the Evidence beyond the Myth.",
+            "pmcid": "PMC10252486",
+            "doi": "10.3390/ijerph20116025",
+            "pub_date": "2023-06-01",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37452342",
+            "type": "evidence",
+            "title": "What are the determinants of antiretroviral therapy adherence among stable people living with HIV? A cross-sectional study in Cambodia.",
+            "pmcid": "PMC10347818",
+            "doi": "10.1186/s12981-023-00544-w",
+            "pub_date": "2023-07-14",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37620970",
+            "type": "evidence",
+            "title": "Understanding reasons and determinants of medication non-adherence in community-dwelling adults: a cross-sectional study comparing young and older age groups.",
+            "pmcid": "PMC10464472",
+            "doi": "10.1186/s12913-023-09904-8",
+            "pub_date": "2023-08-24",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:26539470",
+            "target_id": "pmid:18453793",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC4619779",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Nevertheless, their low cost, simplicity, and real-time feedback have contributed to their popularity in clinical practice [4, 38, [39]]."
+          },
+          {
+            "source_id": "pmid:36812177",
+            "target_id": "pmid:26539470",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC9946219",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "It can be measured using direct or indirect measurements [[12]]."
+          },
+          {
+            "source_id": "pmid:36900879",
+            "target_id": "pmid:26539470",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10001153",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Several studies used pill counts [number of dosage units dispensed\u2212number of dosage units remained], laboratory data monitoring and electronic surveillance [[79]]."
+          },
+          {
+            "source_id": "pmid:37297629",
+            "target_id": "pmid:26539470",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10252486",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "In addition, there is a risk of bias if the patient takes the medication just before the measurement [[133]]."
+          },
+          {
+            "source_id": "pmid:37452342",
+            "target_id": "pmid:26539470",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10347818",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "In this study, we employed self-reporting adherence questions, the Visual Analogue Scale (VAS), and the knowledge of pill identification test to assess adherence [[26]]."
+          },
+          {
+            "source_id": "pmid:37620970",
+            "target_id": "pmid:26539470",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10464472",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "As people tended to under report the frequency of missed dosing [30, [31]], for this analysis, the response of \u201cNever\u201d was coded as \u201cAdherent\u201d, and the other four responses were coded as \u201cNon-adherent\u201d. \u201cNon-adherent\u201d for either question was treated as overall medication non-adhe"
+          }
+        ]
+      }
+    },
+    {
+      "chain_id": "chain_09_pmid_23432189_via_26556369",
+      "domain": "Biomedicine",
+      "g0": {
+        "pmid": "23432189",
+        "doi": "10.1056/nejmoa1200303",
+        "short_label": "Primary prevention of cardiovascular disease with a Mediterranean diet.",
+        "retraction_date": "2018-06-13",
+        "domain": "Biomedicine",
+        "title": "Primary prevention of cardiovascular disease with a Mediterranean diet."
+      },
+      "g1": {
+        "pmid": "26556369",
+        "pmcid": "PMC4663587",
+        "doi": "10.3390/nu7115459",
+        "title": "Definition of the Mediterranean Diet; a Literature Review.",
+        "pub_date": "2015-11-05",
+        "cited_by_count": 817,
+        "g0_section": "1. Introduction",
+        "g0_excerpt": "For example, the Greeks in the Seven Countries study consumed an average of 191 g/day of vegetables, in the Prevenci\u00f3n con Dieta Mediterr\u00e1nea (PREDIMED) study participants in the intervention group consumed approximately 350 g/day, and the Greeks enrolled in EPIC consumed over 500 g/day [11,[15],16].",
+        "g0_context_class": "passing_background",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 15,
+      "g2_xml_verified_count": 8,
+      "g2_downstream_examples": [
+        {
+          "pmid": "36774515",
+          "pmcid": "PMC9921707",
+          "doi": "10.1186/s40168-023-01469-2",
+          "title": "The diet rapidly and differentially affects the gut microbiota and host lipid mediators in a healthy population.",
+          "pub_date": "2023-02-11",
+          "cites_g0_directly": false,
+          "g1_section": "Controlled feeding intervention",
+          "g1_excerpt": "It contained higher amounts of monounsaturated fatty acids (MUFAs), omega-3 PUFA, and fibers, with less saturated fatty acids (SFAs) and red meat [[30]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37432307",
+          "pmcid": "PMC10180651",
+          "doi": "10.3390/nu15092150",
+          "title": "The Effects of the Mediterranean Diet on Health and Gut Microbiota.",
+          "pub_date": "2023-04-29",
+          "cites_g0_directly": false,
+          "g1_section": "3. Definition of a Mediterranean Diet",
+          "g1_excerpt": "A relatively recent review of the literature attempted to unify a definition for the MD [[7]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37614749",
+          "pmcid": "PMC10442661",
+          "doi": "10.3389/fnut.2023.1221438",
+          "title": "Endothelial dysfunction, platelet hyperactivity, hypertension, and the metabolic syndrome: molecular insights and combating strategies.",
+          "pub_date": "2023-08-08",
+          "cites_g0_directly": false,
+          "g1_section": "Dietary strategies",
+          "g1_excerpt": "In addition, olive oil is rich in oleic acid, which has been associated in several studies with beneficial effects on IR, blood lipid profiles, and blood pressure ([215]).",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37623239",
+          "pmcid": "PMC10453126",
+          "doi": "10.3390/cimb45080420",
+          "title": "Oxidative Stress in Type 2 Diabetes: Impacts from Pathogenesis to Lifestyle Modifications.",
+          "pub_date": "2023-08-12",
+          "cites_g0_directly": false,
+          "g1_section": "4. Dietary Strategies to Counteract Oxidative Stress",
+          "g1_excerpt": "The MD emphasises the consumption of vegetables, fruits (1\u20132 portions a day), whole grains, extra virgin olive oil, legumes, and nuts [[65]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37892541",
+          "pmcid": "PMC10609902",
+          "doi": "10.3390/nu15204466",
+          "title": "Roles of Short-Chain Fatty Acids in Inflammatory Bowel Disease.",
+          "pub_date": "2023-10-21",
+          "cites_g0_directly": false,
+          "g1_section": "3.2.2. Mediterranean Diet",
+          "g1_excerpt": "It also involves generous consumption of olive oil and seafood, while limiting the intake of red meat and sugary foods [[79],80].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37958705",
+          "pmcid": "PMC10649239",
+          "doi": "10.3390/ijms242115721",
+          "title": "Common and Trace Metals in Alzheimer's and Parkinson's Diseases.",
+          "pub_date": "2023-10-29",
+          "cites_g0_directly": false,
+          "g1_section": "6. Dietary Approach to Neurodegenerative Diseases",
+          "g1_excerpt": "Over time, the definition of the MD has evolved, although, in general, the MD is a diet high in fruits, vegetables, legumes, grains, nuts, fish, and monounsaturated fatty acids, low in dairy products, and somewhat low in red meats and dairy products [[200]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_09_pmid_23432189_via_26556369",
+        "claim_context": "Indirect retraction propagation chain from Primary prevention of cardiovascular disease with a Mediterranean diet.",
+        "nodes": [
+          {
+            "id": "pmid:23432189",
+            "type": "evidence",
+            "title": "Primary prevention of cardiovascular disease with a Mediterranean diet.",
+            "doi": "10.1056/nejmoa1200303",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2018-06-13",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:26556369",
+            "type": "evidence",
+            "title": "Definition of the Mediterranean Diet; a Literature Review.",
+            "pmcid": "PMC4663587",
+            "doi": "10.3390/nu7115459",
+            "pub_date": "2015-11-05",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:36774515",
+            "type": "evidence",
+            "title": "The diet rapidly and differentially affects the gut microbiota and host lipid mediators in a healthy population.",
+            "pmcid": "PMC9921707",
+            "doi": "10.1186/s40168-023-01469-2",
+            "pub_date": "2023-02-11",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37432307",
+            "type": "evidence",
+            "title": "The Effects of the Mediterranean Diet on Health and Gut Microbiota.",
+            "pmcid": "PMC10180651",
+            "doi": "10.3390/nu15092150",
+            "pub_date": "2023-04-29",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37614749",
+            "type": "evidence",
+            "title": "Endothelial dysfunction, platelet hyperactivity, hypertension, and the metabolic syndrome: molecular insights and combating strategies.",
+            "pmcid": "PMC10442661",
+            "doi": "10.3389/fnut.2023.1221438",
+            "pub_date": "2023-08-08",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37623239",
+            "type": "evidence",
+            "title": "Oxidative Stress in Type 2 Diabetes: Impacts from Pathogenesis to Lifestyle Modifications.",
+            "pmcid": "PMC10453126",
+            "doi": "10.3390/cimb45080420",
+            "pub_date": "2023-08-12",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37892541",
+            "type": "evidence",
+            "title": "Roles of Short-Chain Fatty Acids in Inflammatory Bowel Disease.",
+            "pmcid": "PMC10609902",
+            "doi": "10.3390/nu15204466",
+            "pub_date": "2023-10-21",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:26556369",
+            "target_id": "pmid:23432189",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC4663587",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "For example, the Greeks in the Seven Countries study consumed an average of 191 g/day of vegetables, in the Prevenci\u00f3n con Dieta Mediterr\u00e1nea (PREDIMED) study participants in the intervention group consumed approximately 350 g/day, and the Greeks enrolled in EPIC consumed over 50"
+          },
+          {
+            "source_id": "pmid:36774515",
+            "target_id": "pmid:26556369",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC9921707",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "It contained higher amounts of monounsaturated fatty acids (MUFAs), omega-3 PUFA, and fibers, with less saturated fatty acids (SFAs) and red meat [[30]]."
+          },
+          {
+            "source_id": "pmid:37432307",
+            "target_id": "pmid:26556369",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10180651",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "A relatively recent review of the literature attempted to unify a definition for the MD [[7]]."
+          },
+          {
+            "source_id": "pmid:37614749",
+            "target_id": "pmid:26556369",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10442661",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "In addition, olive oil is rich in oleic acid, which has been associated in several studies with beneficial effects on IR, blood lipid profiles, and blood pressure ([215])."
+          },
+          {
+            "source_id": "pmid:37623239",
+            "target_id": "pmid:26556369",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10453126",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "The MD emphasises the consumption of vegetables, fruits (1\u20132 portions a day), whole grains, extra virgin olive oil, legumes, and nuts [[65]]."
+          },
+          {
+            "source_id": "pmid:37892541",
+            "target_id": "pmid:26556369",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10609902",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "It also involves generous consumption of olive oil and seafood, while limiting the intake of red meat and sugary foods [[79],80]."
+          }
+        ]
+      }
+    },
+    {
+      "chain_id": "chain_10_pmid_18589210_via_21560073",
+      "domain": "Biomedicine",
+      "g0": {
+        "pmid": "18589210",
+        "doi": "10.1016/j.ygyno.2008.04.033",
+        "short_label": "MicroRNA signatures of tumor-derived exosomes as diagnostic biomarkers of ovarian can",
+        "retraction_date": "2008-07-01",
+        "domain": "Biomedicine",
+        "title": "MicroRNA signatures of tumor-derived exosomes as diagnostic biomarkers of ovarian cancer."
+      },
+      "g1": {
+        "pmid": "21560073",
+        "pmcid": "PMC3142546",
+        "doi": "10.1007/s00018-011-0689-3",
+        "title": "Membrane vesicles, current state-of-the-art: emerging role of extracellular vesicles.",
+        "pub_date": "2011-05-11",
+        "cited_by_count": 1690,
+        "g0_section": "Medical implications of the extracellular vesicles",
+        "g0_excerpt": "Circulating eMV phenotypic profiles reflect distinct phenotypes of cerebrovascular disease[198\u2013202]Hematologic diseases Paroxysmal nocturnal haemoglobinuriaeMVsElevated levels of eMVs[203] Sickle cell diseaseeMVs, pMVs, erythrocyte-MVs,Elevated levels of total MVs, eMVs, pMVs and erythrocyte MVs, particularly in sickle",
+        "g0_context_class": "passing_background",
+        "g1_mentions_retraction": false
+      },
+      "g2_total_checked": 15,
+      "g2_indirect_without_g0_count": 13,
+      "g2_xml_verified_count": 8,
+      "g2_downstream_examples": [
+        {
+          "pmid": "36624516",
+          "pmcid": "PMC9827705",
+          "doi": "10.1186/s12943-022-01703-9",
+          "title": "Tumor-secreted exosomal miR-141 activates tumor-stroma interactions and controls premetastatic niche formation in ovarian cancer metastasis.",
+          "pub_date": "2023-01-09",
+          "cites_g0_directly": false,
+          "g1_section": "Background",
+          "g1_excerpt": "Extracellular vesicles (EVs), including micro-vesicles, exosomes, and large oncosomes released from malignant cells, have been hypothesized as novel mechanisms of intercellular communication [[20]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "36986835",
+          "pmcid": "PMC10058531",
+          "doi": "10.3390/pharmaceutics15030974",
+          "title": "Plant-Derived Extracellular Vesicles as a Delivery Platform for RNA-Based Vaccine: Feasibility Study of an Oral and Intranasal SARS-CoV-2 Vaccine.",
+          "pub_date": "2023-03-17",
+          "cites_g0_directly": false,
+          "g1_section": "1. Introduction",
+          "g1_excerpt": "Several subsequent studies focused on the exploitation of EVs for drug delivery, with a particular interest in nucleic acids, showing that encapsulated mRNA, non-coding RNA, or DNA can be shared among cells [[13]].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37189671",
+          "pmcid": "PMC10136114",
+          "doi": "10.3390/biomedicines11041053",
+          "title": "Plant-Derived Exosome-like Nanoparticles for Biomedical Applications and Regenerative Therapy.",
+          "pub_date": "2023-03-29",
+          "cites_g0_directly": false,
+          "g1_section": "2. Plant-Derived Exosome-like Nanoparticle as Biomolecules",
+          "g1_excerpt": "Sample preparation for TEM proved to be responsible for the observed morphology variations [[160],161].",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38939735",
+          "pmcid": "PMC11080896",
+          "doi": "10.1002/jex2.115",
+          "title": "Cell culture-derived extracellular vesicles: Considerations for reporting cell culturing parameters.",
+          "pub_date": "2023-10-16",
+          "cites_g0_directly": false,
+          "g1_section": "INTRODUCTION",
+          "g1_excerpt": "Extracellular vesicles (EVs) are heterogenous membrane\u2010delimited particles that are released from cells in physiological and pathological states (Buzas, 2023; Gy\u00f6rgy et al., [2011]; Witwer & Th\u00e9ry, 2019) and include endosome\u2010origin exosomes and plasma membrane\u2010shed ectosomes or microvesicles.",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        },
+        {
+          "pmid": "38375050",
+          "pmcid": "PMC10874762",
+          "doi": "10.1016/j.chmed.2023.11.002",
+          "title": "Consensus statement on research and application of Chinese herbal medicine derived extracellular vesicles-like particles (2023 edition).",
+          "pub_date": "2023-12-14",
+          "cites_g0_directly": false,
+          "g1_section": "Nomenclature approach for CHM vesicles",
+          "g1_excerpt": "(2011)].",
+          "g1_context_class": "ambiguous_uninformative",
+          "xml_verified": true
+        },
+        {
+          "pmid": "37953359",
+          "pmcid": "PMC10767981",
+          "doi": "10.1093/nar/gkad1007",
+          "title": "Vesiclepedia 2024: an extracellular vesicles and extracellular particles repository.",
+          "pub_date": "2024-01-01",
+          "cites_g0_directly": false,
+          "g1_section": "Introduction",
+          "g1_excerpt": "On the contrary, ectosomes (100\u20131000 nm) originate due to budding of plasma membrane (13,[15]).",
+          "g1_context_class": "passing_background",
+          "xml_verified": true
+        }
+      ],
+      "alternative_explanations": [
+        "The G1 systematic review may still reach the same directional conclusion even after sensitivity exclusion of G0 (leave-one-out robustness must be inspected separately).",
+        "Downstream G2 papers may cite G1 for a different outcome or background prevalence statistic rather than the specific G0 effect estimate.",
+        "For retracted-and-republished works (e.g., PREDIMED), corrected reanalysis may have replaced the original publication while legacy PMIDs linger in reference lists."
+      ],
+      "uncertainty_note": "XML-verified <xref> links confirm G0 appears inside G1's body text and G1 appears inside G2's body text; quantitative effect-estimate weight inherited by G2 requires full numerical extraction.",
+      "edx_v0_3_0": {
+        "schema_version": "0.3.0",
+        "format": "EDX",
+        "graph_id": "chain_10_pmid_18589210_via_21560073",
+        "claim_context": "Indirect retraction propagation chain from MicroRNA signatures of tumor-derived exosomes as diagnostic biomarkers of ovarian can",
+        "nodes": [
+          {
+            "id": "pmid:18589210",
+            "type": "evidence",
+            "title": "MicroRNA signatures of tumor-derived exosomes as diagnostic biomarkers of ovarian cancer.",
+            "doi": "10.1016/j.ygyno.2008.04.033",
+            "generation": "G0_RETRACTED_PRIMARY",
+            "retraction_date": "2008-07-01",
+            "is_retracted": true
+          },
+          {
+            "id": "pmid:21560073",
+            "type": "evidence",
+            "title": "Membrane vesicles, current state-of-the-art: emerging role of extracellular vesicles.",
+            "pmcid": "PMC3142546",
+            "doi": "10.1007/s00018-011-0689-3",
+            "pub_date": "2011-05-11",
+            "generation": "G1_SYNTHESIS_REVIEW"
+          },
+          {
+            "id": "pmid:36624516",
+            "type": "evidence",
+            "title": "Tumor-secreted exosomal miR-141 activates tumor-stroma interactions and controls premetastatic niche formation in ovarian cancer metastasis.",
+            "pmcid": "PMC9827705",
+            "doi": "10.1186/s12943-022-01703-9",
+            "pub_date": "2023-01-09",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:36986835",
+            "type": "evidence",
+            "title": "Plant-Derived Extracellular Vesicles as a Delivery Platform for RNA-Based Vaccine: Feasibility Study of an Oral and Intranasal SARS-CoV-2 Vaccine.",
+            "pmcid": "PMC10058531",
+            "doi": "10.3390/pharmaceutics15030974",
+            "pub_date": "2023-03-17",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:37189671",
+            "type": "evidence",
+            "title": "Plant-Derived Exosome-like Nanoparticles for Biomedical Applications and Regenerative Therapy.",
+            "pmcid": "PMC10136114",
+            "doi": "10.3390/biomedicines11041053",
+            "pub_date": "2023-03-29",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:38939735",
+            "type": "evidence",
+            "title": "Cell culture-derived extracellular vesicles: Considerations for reporting cell culturing parameters.",
+            "pmcid": "PMC11080896",
+            "doi": "10.1002/jex2.115",
+            "pub_date": "2023-10-16",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          },
+          {
+            "id": "pmid:38375050",
+            "type": "evidence",
+            "title": "Consensus statement on research and application of Chinese herbal medicine derived extracellular vesicles-like particles (2023 edition).",
+            "pmcid": "PMC10874762",
+            "doi": "10.1016/j.chmed.2023.11.002",
+            "pub_date": "2023-12-14",
+            "generation": "G2_INDIRECT_DOWNSTREAM",
+            "cites_g0_directly": false
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "pmid:21560073",
+            "target_id": "pmid:18589210",
+            "relation_type": "RETRACTION_DEPENDENCY",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.9,
+            "uncertainty": 0.15,
+            "provenance": "ncbi_pmc_xml:PMC3142546",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Circulating eMV phenotypic profiles reflect distinct phenotypes of cerebrovascular disease[198\u2013202]Hematologic diseases Paroxysmal nocturnal haemoglobinuriaeMVsElevated levels of eMVs[203] Sickle cell diseaseeMVs, pMVs, erythrocyte-MVs,Elevated levels of total MVs, eMVs, pMVs and"
+          },
+          {
+            "source_id": "pmid:36624516",
+            "target_id": "pmid:21560073",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC9827705",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Extracellular vesicles (EVs), including micro-vesicles, exosomes, and large oncosomes released from malignant cells, have been hypothesized as novel mechanisms of intercellular communication [[20]]."
+          },
+          {
+            "source_id": "pmid:36986835",
+            "target_id": "pmid:21560073",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10058531",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Several subsequent studies focused on the exploitation of EVs for drug delivery, with a particular interest in nucleic acids, showing that encapsulated mRNA, non-coding RNA, or DNA can be shared among cells [[13]]."
+          },
+          {
+            "source_id": "pmid:37189671",
+            "target_id": "pmid:21560073",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10136114",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Sample preparation for TEM proved to be responsible for the observed morphology variations [[160],161]."
+          },
+          {
+            "source_id": "pmid:38939735",
+            "target_id": "pmid:21560073",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC11080896",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "Extracellular vesicles (EVs) are heterogenous membrane\u2010delimited particles that are released from cells in physiological and pathological states (Buzas, 2023; Gy\u00f6rgy et al., [2011]; Witwer & Th\u00e9ry, 2019) and include endosome\u2010origin exosomes and plasma membrane\u2010shed ectosomes or m"
+          },
+          {
+            "source_id": "pmid:38375050",
+            "target_id": "pmid:21560073",
+            "relation_type": "DERIVATIVE_EVIDENCE",
+            "epistemic_status": "OBSERVED",
+            "dependency_strength": 0.7,
+            "uncertainty": 0.25,
+            "provenance": "ncbi_pmc_xml:PMC10874762",
+            "extraction_method": "jats_xml_xref_bibr_parser",
+            "evidence_excerpt": "(2011)]."
+          }
+        ]
+      }
+    }
+  ],
+  "interpretation_disclaimer": "An indirect citation chain (G0 -> G1 -> G2) demonstrates structural dependency exposure invisible to direct-citation retraction checkers. It does NOT automatically establish that G2's scientific conclusion is false."
+}
