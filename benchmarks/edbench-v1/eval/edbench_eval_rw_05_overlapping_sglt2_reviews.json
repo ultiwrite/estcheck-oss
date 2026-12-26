@@ -1,0 +1,259 @@
+{
+  "schema_version": "estcheck.edbench.case.v1",
+  "edbench_version": "1.0.0",
+  "case_id": "edbench_eval_rw_05_overlapping_sglt2_reviews",
+  "split": "eval",
+  "origin_kind": "real_world_adjudicated",
+  "difficulty": "standard",
+  "claim": "Two systematic reviews of SGLT2 inhibitors both pooling EMPA-REG OUTCOME, CANVAS, and DECLARE-TIMI 58.",
+  "as_of_year": 2026,
+  "papers": [
+    {
+      "id": "sr_sglt2_a",
+      "title": "Meta-analysis A of SGLT2i CV outcomes",
+      "year": 2020,
+      "cites": [
+        "empa_reg",
+        "canvas",
+        "declare"
+      ],
+      "study_type": "systematic_review"
+    },
+    {
+      "id": "sr_sglt2_b",
+      "title": "Meta-analysis B of SGLT2i renal/CV outcomes",
+      "year": 2021,
+      "cites": [
+        "empa_reg",
+        "canvas",
+        "declare"
+      ],
+      "study_type": "systematic_review"
+    }
+  ],
+  "edx_bundle": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "https://schema.org/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "edx": "https://estcheck.com/ns/edx/v0.2#",
+      "id": "@id",
+      "type": "@type",
+      "evidence_items": "edx:evidenceItems",
+      "foundations": "edx:foundations",
+      "relations": "edx:dependencyRelations",
+      "conflicts": "edx:reconciliationConflicts",
+      "corrections": "edx:corrections",
+      "retractions": "edx:retractions",
+      "source_id": {
+        "@id": "prov:entity",
+        "@type": "@id"
+      },
+      "target_id": {
+        "@id": "prov:wasDerivedFrom",
+        "@type": "@id"
+      },
+      "provenance": "prov:wasAttributedTo",
+      "created_at": "prov:generatedAtTime"
+    },
+    "$schema": "https://estcheck.com/schemas/edx/v0.2.schema.json",
+    "edx_version": "0.2.0",
+    "min_compatible_reader": "0.2.0",
+    "id": "urn:estcheck:edbench:edbench_eval_rw_05_overlapping_sglt2_reviews",
+    "type": [
+      "prov:Bundle",
+      "edx:EvidenceDependencyBundle"
+    ],
+    "created_at": "2026-12-25T22:00:00Z",
+    "license": "Apache-2.0",
+    "graph_completeness": "complete",
+    "epistemic_tier": "CONFIRMATORY",
+    "claim_context": "edbench_eval_rw_05_overlapping_sglt2_reviews",
+    "epistemic_contract": {
+      "is_universal_truth_score": false,
+      "is_misconduct_determination": false,
+      "dependency_equated_with_invalidity": false,
+      "contextual_ties_non_sufficient": true
+    },
+    "evidence_items": [
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "sr_sglt2_a",
+        "title": "SGLT2i SR A",
+        "pub_year": 2020,
+        "study_type": "systematic_review"
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "sr_sglt2_b",
+        "title": "SGLT2i SR B",
+        "pub_year": 2021,
+        "study_type": "systematic_review"
+      }
+    ],
+    "foundations": [
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "trial:NCT01131676",
+        "foundation_type": "primary_study",
+        "label": "EMPA-REG OUTCOME"
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "trial:NCT01032629",
+        "foundation_type": "primary_study",
+        "label": "CANVAS"
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "trial:NCT01730534",
+        "foundation_type": "primary_study",
+        "label": "DECLARE-TIMI 58"
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "r1",
+        "source_id": "sr_sglt2_a",
+        "target_id": "trial:NCT01131676",
+        "relation_type": "DERIVATIVE_EVIDENCE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "pmc_table",
+        "valid_from": 2021,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r2",
+        "source_id": "sr_sglt2_a",
+        "target_id": "trial:NCT01032629",
+        "relation_type": "DERIVATIVE_EVIDENCE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "pmc_table",
+        "valid_from": 2021,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r3",
+        "source_id": "sr_sglt2_a",
+        "target_id": "trial:NCT01730534",
+        "relation_type": "DERIVATIVE_EVIDENCE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "pmc_table",
+        "valid_from": 2021,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r4",
+        "source_id": "sr_sglt2_b",
+        "target_id": "trial:NCT01131676",
+        "relation_type": "DERIVATIVE_EVIDENCE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "pmc_table",
+        "valid_from": 2021,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r5",
+        "source_id": "sr_sglt2_b",
+        "target_id": "trial:NCT01032629",
+        "relation_type": "DERIVATIVE_EVIDENCE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "pmc_table",
+        "valid_from": 2021,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r6",
+        "source_id": "sr_sglt2_b",
+        "target_id": "trial:NCT01730534",
+        "relation_type": "DERIVATIVE_EVIDENCE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "pmc_table",
+        "valid_from": 2021,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      }
+    ],
+    "retractions": [],
+    "corrections": [],
+    "integrity": {
+      "canonicalization": "edx-jcs-v1",
+      "content_sha256": "56025240f5e54e0c2515b7bb6db7314da74b581ed2a10b0e244b79d0951d2523",
+      "estcheck_ledger_commitment": null
+    }
+  },
+  "ground_truth": {
+    "primary_class": "OVERLAPPING_SYNTHESIS",
+    "expected_effective_independent_count": 3.0,
+    "is_genuinely_independent_corroboration": false,
+    "requires_unresolved_flag": false,
+    "has_active_integrity_notice_at_cutoff": false,
+    "adjudication_notes": "Classic meta-analysis redundancy: two SGLT2i reviews summarize the exact same 3 landmark trials.",
+    "source_references": [
+      "https://clinicaltrials.gov/study/NCT01131676",
+      "https://clinicaltrials.gov/study/NCT01730534"
+    ]
+  }
+}

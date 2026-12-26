@@ -2,6 +2,33 @@
 
 All notable changes to EstCheck are documented in this file.
 
+## [0.8.0] — 2026-12-25
+
+**Project THEOREMA — Interoperable `EDX v0.2.0` (3 Independent Languages), `EDBench v1.0`, Pre-Registered Campaigns U–Z, Clean-Environment Reproduction & Client-Side Scientific Workspace** (Apache-2.0).
+
+### Added
+- **Normative `EDX v0.2.0` Specification, 3 Independent Language Validators & 26-Fixture Conformance Suite (`docs/edx/EDX-0.2-SPECIFICATION.md`, `docs/edx/edx-v0.2.schema.json`, `site/schemas/edx/v0.2.schema.json`, `packages/edx-js/`, `packages/edx-go/`, `conformance/`)**:
+  - Formal RFC 2119 (`MUST`/`SHOULD`/`MAY`) specification defining `edx-jcs-v1` canonicalization, version negotiation, partial graph exchange, explicit conflict records, forward-compatible unknown-field preservation, `v0.1 -> v0.2` deterministic migration (`migrate_edx_v01_to_v02`), and 14 normative conformance error codes.
+  - Three independently implemented validators — Python (`estcheck/aletheia/edx.py`), zero-dependency Node.js 22 ESM (`packages/edx-js/`), and zero-dependency Go 1.24 stdlib (`packages/edx-go/`) — achieving **26/26 (100%) three-way agreement** on validity, error codes, and bit-exact `edx-jcs-v1` SHA-256 digests (`conformance/run_conformance.py`), plus bit-exact three-way verification on live Campaign O and Campaign V bundles.
+- **Transitive Dataset & Benchmark Ancestry DAG (`estcheck/aletheia/theorema/ancestry.py`)**:
+  - 32 documented AI benchmark and biomedical cohort lineage edges (`SWE-bench Verified -> SWE-bench`, `GSM8K-Symbolic -> GSM8K`, `MMLU-Pro -> MMLU`, `UK Biobank` / `NHANES` / `MIMIC-IV` / `Framingham` / `Nurses' Health Study` derivatives) with cycle-safe root resolution and effective-diversity compression.
+- **`EDBench v1.0` Reference Benchmark (`estcheck/aletheia/theorema/benchmark.py`, `benchmarks/edbench-v1/`)**:
+  - 75 valid `EDX v0.2.0` cases split into `dev` (`25`: 20 synthetic + 5 adjudicated real-world) and `eval` (`50`: 40 synthetic + 10 adjudicated real-world) across 10 epistemic dependency classes, with 4 evaluated reasoning baselines (`conventional_pub_count`: `10.0%`, `citation_aware_heuristic`: `16.0%`, `edx_direct_relations`: `90.0%`, `theorema_dependency_graph_reasoning`: `98.0%`, transparently disclosing residual `E9_OUT_OF_REGISTRY_UNLINKED` miss; `leaderboard_published: false`).
+- **Pre-Registered Scientific Campaigns U–Z & Live Sectigo RFC 3161 Witnessed Ledger (`site/data/theorema_campaigns.json`, `site/data/campaign_v_ancestry.edx.json`, `site/data/theorema-ledger-export.json`, `site/data/theorema-ledger-export.tsr`)**:
+  - Campaign U (evidence laundering through clinical synthesis — `H_U1` falsified: only `2/26 = 7.7%` recycled `>=75%` prior studies), Campaign V (transitive ancestry collapse: `-21.2%` arXiv AI $D_2$, `-50.7%` PMC biomedical $D_2$), Campaign W (97 dated retraction/EoC/correction/control trajectories — `H_W1` falsified at `26.9%` persistent tail, `H_W2` supported: pre-notice velocity Spearman $\rho = 0.5104, p = 0.00021$), Campaign X (`2.027x` multi-model sensitivity envelope), Campaign Y (EDBench synthesis comparison), Campaign Z (6×6 cross-domain transfer matrix).
+  - 9-record signed THEOREMA ledger independently timestamped via **Sectigo RFC 3161 TSA** (`genTime: 2026-12-25T23:38:52Z`, offline-verifiable via `openssl ts -verify`).
+- **Clean-Environment Reproduction Architecture (`reproduce/`)**:
+  - `reproduce/run_clean_reproduction.py`, `reproduce/manifest.json`, `reproduce/requirements-lock.txt`, and `reproduce/README.md` executing end-to-end verification in an isolated temp `HOME` / cache without development caches (`5/5` internal clean-env checks passing, explicitly labeled as internal clean-environment reproduction rather than third-party validation).
+- **Stable Public Python SDK, CLI, & Scientific MCP Tools (`estcheck/sdk.py`, `docs/SDK_COMPATIBILITY.md`, `estcheck/cli.py`, `estcheck/mcp_server.py`)**:
+  - Public `estcheck.sdk` facade including `import_groove_matrix_csv`, CLI commands (`estcheck edx migrate|from-groove`, `estcheck benchmark run`, `estcheck ancestry resolve`), and 4 new MCP scientific tools (`estcheck_edx_validate`, `estcheck_edx_migrate`, `estcheck_edx_assess`, `estcheck_ancestry_resolve` -> 19 total MCP tools).
+- **Client-Side Scientific Workspace, THEOREMA Observatory & Hardened Distribution (`site/workspace.html`, `site/theorema.html`, `docs/TRUST_ARCHITECTURE.md`, `ops/build_release_artifacts.py`, `ops/maintain_observatory.py`)**:
+  - 100% browser-side workspace supporting live Crossref DOI lookup, BibTeX/RIS/GROOVE CSV/`EDX v0.2` ingestion, `edx-jcs-v1` WebCrypto SHA-256 verification, `v0.1 -> v0.2` migration, temporal `as_of_year` slicing, 4-scenario uncertainty switching, foundation removal/weakening perturbation, and 2-collection comparison.
+  - Hardened release builder emitting hash-pinned `requirements-estcheck-<ver>.txt` and `release-manifest.json` to mitigate `--extra-index-url` dependency confusion while `estcheck` remains unclaimed on public PyPI.
+
+### Fixed
+- **Signed `v0.8.0` Scientific Integrity Reconciliation (`corr_v080_theorema_axioma_reconciliation` in `site/data/corrections.json` & `site/data/theorema-ledger-export.json`)**:
+  - Explicitly reconciled `v0.7.0` Campaign O (`raw p = 0.00498`, 12-family BH-FDR `q = 0.0598 > 0.05` -> NOT significant at 5% FDR; preregistered primary gate was single-test `alpha = 0.05` and post-hoc `B = 2000` yields `raw p = 0.0005, q = 0.006`), Campaign R (`n = 39` retraction/EoC/correction separation & temporal alignment), Campaign S (abstract-level vs. full-text judge-model opacity scope), and Kish structural $N_{\text{eff}}$ non-ESS disambiguation.
+
 ## [0.7.0] — 2026-12-25
 
 **Project AXIOMA — First-Class Evidence Independence, EDX v0.1 Standard, Pre-Registered Campaigns O–T & Verified PEP 503 Distribution** (Apache-2.0).

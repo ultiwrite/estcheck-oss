@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://estcheck.com/schemas/edx/v0.2.schema.json",
+  "title": "Evidence Dependency Exchange (EDX) v0.2.0 Bundle",
+  "description": "Open JSON-LD 1.1 / W3C PROV interoperable schema for computable, verifiable scientific evidence-dependency graphs with partial-graph exchange, conflict representation, and extensible domain vocabularies.",
+  "type": "object",
+  "required": [
+    "edx_version",
+    "min_compatible_reader",
+    "id",
+    "created_at",
+    "graph_completeness",
+    "epistemic_contract",
+    "evidence_items",
+    "foundations",
+    "relations",
+    "integrity"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "@context": { "type": ["object", "string", "array"] },
+    "$schema": { "type": "string" },
+    "edx_version": { "type": "string", "pattern": "^0\\.2\\.[0-9]+$" },
+    "min_compatible_reader": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "minLength": 1 },
+    "type": { "type": ["string", "array"] },
+    "created_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "license": { "type": "string" },
+    "epistemic_tier": {
+      "type": "string",
+      "enum": ["PUBLISHED", "VALIDATED", "EXPLORATORY", "NEGATIVE_RESULT", "UNRESOLVED_HYPOTHESIS", "CORRECTED"]
+    },
+    "graph_completeness": {
+      "type": "string",
+      "enum": ["complete", "partial_snapshot", "delta_patch"]
+    },
+    "scope_boundary": {
+      "type": "object",
+      "properties": {
+        "source_corpus": { "type": "string" },
+        "as_of_date": { "type": ["string", "null"] },
+        "unobserved_scope_note": { "type": "string" }
+      }
+    },
+    "claim_context": { "type": "string" },
+    "epistemic_contract": {
+      "type": "object",
+      "required": [
+        "is_universal_truth_score",
+        "is_misconduct_determination",
+        "dependency_equated_with_invalidity",
+        "contextual_ties_non_sufficient"
+      ],
+      "properties": {
+        "is_universal_truth_score": { "const": false },
+        "is_misconduct_determination": { "const": false },
+        "dependency_equated_with_invalidity": { "const": false },
+        "contextual_ties_non_sufficient": { "const": true }
+      }
+    },
+    "custom_relation_vocabularies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relation_type", "epistemic_category", "definition_uri"],
+        "properties": {
+          "relation_type": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,24}:[A-Z][A-Z0-9_]{1,48}$" },
+          "epistemic_category": {
+            "type": "string",
+            "enum": ["primary_epistemic", "contextual_non_sufficient", "corroboration"]
+          },
+          "definition_uri": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "evidence_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id"],
+        "properties": {
+          "evidence_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string" },
+          "doi": { "type": ["string", "null"] },
+          "pub_year": { "type": ["integer", "null"] },
+          "domain": { "type": "string" },
+          "study_type": { "type": "string" },
+          "is_retracted": { "type": "boolean" },
+          "retraction_year": { "type": ["integer", "null"] },
+          "is_corrected": { "type": "boolean" },
+          "correction_year": { "type": ["integer", "null"] },
+          "metadata": { "type": "object" },
+          "extensions": { "type": "object" }
+        }
+      }
+    },
+    "foundations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["foundation_id", "foundation_type"],
+        "properties": {
+          "foundation_id": { "type": "string", "minLength": 1 },
+          "foundation_type": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "canonical_uri": { "type": ["string", "null"] },
+          "parent_foundation_id": { "type": ["string", "null"] },
+          "metadata": { "type": "object" },
+          "extensions": { "type": "object" }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "target_id",
+          "relation_type",
+          "epistemic_status",
+          "dependency_strength",
+          "uncertainty",
+          "provenance"
+        ],
+        "properties": {
+          "relation_id": { "type": "string", "minLength": 1 },
+          "source_id": { "type": "string", "minLength": 1 },
+          "target_id": { "type": "string", "minLength": 1 },
+          "relation_type": { "type": "string", "minLength": 1 },
+          "epistemic_status": { "type": "string", "enum": ["OBSERVED", "INFERRED", "UNRESOLVED"] },
+          "dependency_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+          "uncertainty": { "type": "number", "minimum": 0, "maximum": 1 },
+          "confidence_interval": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "provenance": { "type": "string", "minLength": 1 },
+          "source_uri": { "type": ["string", "null"] },
+          "extraction_method": { "type": "string" },
+          "observed_at": { "type": ["string", "null"] },
+          "valid_from": { "type": ["integer", "null"] },
+          "valid_to": { "type": ["integer", "null"] },
+          "disclosed_year": { "type": ["integer", "null"] },
+          "temporal_relation_to_notice": {
+            "type": ["string", "null"],
+            "enum": ["pre_notice_retrospective_exposure", "post_notice_inclusion", "not_applicable", null]
+          },
+          "evidence_excerpt": { "type": "string" },
+          "extensions": { "type": "object" }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["conflict_id", "relation_ids", "conflict_type", "resolution_state"],
+        "properties": {
+          "conflict_id": { "type": "string", "minLength": 1 },
+          "relation_ids": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "conflict_type": {
+            "type": "string",
+            "enum": ["epistemic_contradiction", "strength_divergence", "identity_ambiguity", "temporal_discrepancy"]
+          },
+          "resolution_state": {
+            "type": "string",
+            "enum": ["open_dispute", "superseded", "adjudicated"]
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "retractions": { "type": "array" },
+    "corrections": { "type": "array" },
+    "migration_provenance": { "type": "object" },
+    "extensions": { "type": "object" },
+    "integrity": {
+      "type": "object",
+      "required": ["canonicalization", "content_sha256"],
+      "properties": {
+        "canonicalization": {
+          "type": "string",
+          "enum": ["edx-jcs-v1", "utf8-sorted-keys-compact-jcs-numbers"]
+        },
+        "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "estcheck_ledger_commitment": { "type": ["object", "null"] }
+      }
+    }
+  }
+}

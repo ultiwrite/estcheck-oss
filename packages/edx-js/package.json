@@ -1,0 +1,36 @@
+{
+  "name": "@estcheck/edx",
+  "version": "0.2.0",
+  "description": "Independent zero-dependency JavaScript/TypeScript reference validator and JCS canonicalizer for Evidence Dependency Exchange (EDX v0.1 & v0.2).",
+  "license": "Apache-2.0",
+  "author": "DWS Offshore Fund",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "edx-validate-js": "./bin/edx-validate.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "edx",
+    "evidence-dependency",
+    "metascience",
+    "json-ld",
+    "w3c-prov",
+    "ro-crate",
+    "jcs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ultiwrite/estcheck-oss.git",
+    "directory": "packages/edx-js"
+  }
+}

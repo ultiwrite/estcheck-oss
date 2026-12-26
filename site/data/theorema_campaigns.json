@@ -1,0 +1,1219 @@
+{
+  "schema_version": "estcheck.theorema.campaigns-u-z.v1",
+  "generated_at": "2026-12-25T23:06:06Z",
+  "duration_seconds": 81.71,
+  "preregistration_sha256": "7ff99f18ebe63527c35a716f83c720072d20faef62cceed02d6180777a25a19e",
+  "cache_telemetry": {
+    "cache_hits": 301,
+    "network_fetches": 137,
+    "errors": 0
+  },
+  "ledger_commitments": [
+    {
+      "campaign": "PREREG_U_Z",
+      "object_type": "theorema_preregistration",
+      "record_hash": "0f07a4aeabb4bd2d816b0b6f4cd52b32ffe9afcea6fbf22da0615a60c13d5dc9",
+      "record_seq": 1,
+      "merkle_root_rfc6962": "ef16fd6656220ffde397fb1b67b56c2b02cf3ec138b95dcb1e78b84079424297"
+    },
+    {
+      "campaign": "U",
+      "object_type": "theorema_campaign_u",
+      "record_hash": "7d1fc199c7356156c47f5bad80784f477bb4baccec296446d13e517ff7585ee4",
+      "record_seq": 2,
+      "merkle_root_rfc6962": "0e8ccc7654831e2c36e84c8f923417bd9e8e8a925cba46a7e5454377f10cca11"
+    },
+    {
+      "campaign": "V",
+      "object_type": "theorema_campaign_v",
+      "record_hash": "9520cf49c9528cf1f6406a89e6359ce86d9f1bba8fa327c482d98350c337f654",
+      "record_seq": 3,
+      "merkle_root_rfc6962": "66e74583338b3e9acf481c9b39f4364e158559333d34625bb07f0af33e636c1e"
+    },
+    {
+      "campaign": "W",
+      "object_type": "theorema_campaign_w",
+      "record_hash": "2861f91a9a494a22dbd4008b8f15cd1471e757b53b0566571c7f5a81de456cc1",
+      "record_seq": 4,
+      "merkle_root_rfc6962": "c908ea10ef9ec79724c84ca8a5b84d510b9b1b5749e0791b6e83f932301627dc"
+    },
+    {
+      "campaign": "X",
+      "object_type": "theorema_campaign_x",
+      "record_hash": "22bd979e8bad6a75f28bf0f926189d57852eb6ca93a9b0190c15a17462fd5a8e",
+      "record_seq": 5,
+      "merkle_root_rfc6962": "1d0fed6f7110c2f82497a25ee54be0a1adc812785dd4f81a4b26999097b4451c"
+    },
+    {
+      "campaign": "Y",
+      "object_type": "theorema_campaign_y",
+      "record_hash": "21e1210db6e462e6f86628295bf8c2db5d0ca7395b7c22af1c6ba191cbea3440",
+      "record_seq": 6,
+      "merkle_root_rfc6962": "540a880bdb0899214e42d91b3f9509af4ffc53876d80635f427487a3b4e2c62c"
+    },
+    {
+      "campaign": "Z",
+      "object_type": "theorema_campaign_z",
+      "record_hash": "f0573dbf2d7b9efac99edd8318d2933ff27a8996085822ba777a8a3729987963",
+      "record_seq": 7,
+      "merkle_root_rfc6962": "a117e1bd475cf2b714d5ff1a34258ad973a0441ac60fc5dfeadc62ced245632c"
+    },
+    {
+      "campaign": "CORRECTION_V080",
+      "object_type": "theorema_integrity_reconciliation",
+      "record_hash": "2da895c7632d3eac8db34cb101fddbc4b78d5398f05c7a8eb94a166e37b55210",
+      "record_seq": 8,
+      "merkle_root_rfc6962": "c0f1df9ebfce95eaf2be5618f8ef3d17160c0f49e1a73ba8df0bcb01d3bdbd8e"
+    },
+    {
+      "campaign": "EDX_CONFORMANCE_V080",
+      "object_type": "theorema_edx_conformance_receipt",
+      "record_hash": "2391cdf907686a0ada12208bdb0fad18f45a724e785ec328626b5bd3461c3961",
+      "record_seq": 9,
+      "merkle_root_rfc6962": "53c3b2488e9b86f526d5671236e5c3d043d5d6abc64dbe8756f0c3ba0f0fc2d2"
+    }
+  ],
+  "v080_integrity_reconciliation": {
+    "schema_version": "estcheck.theorema.scientific-integrity-reconciliation.v1",
+    "audited_at": "2026-12-25T22:15:00Z",
+    "audited_release": "v0.7.0",
+    "audited_commit": "9ed5c292252476a5b9df320bd1018adbdc67831f",
+    "findings": [
+      {
+        "id": "THEOREMA-RECON-1",
+        "severity": "material_statistical_overstatement",
+        "target": "Campaign O Maslov-Sneppen null claim (site/index.html, MANUSCRIPT.md, v0.7.0 release notes)",
+        "defect_identified": "v0.7.0 ran B=200 permutations yielding raw p=0.00498 (exact floor 1/201) and 12-test BH-FDR q=0.0598 (significant_fdr_0_05: false), yet prose wrote 'proves excess sole-foundation reliance (p = 0.005)' without noting that q=0.0598 did not meet 5% FDR under B=200.",
+        "remediation": "Re-ran exact immutable Campaign O EDX graph at B=2,000 permutations (seed=20261225): observed sole collapse 20.26% vs null mean 12.90% (95% null interval [10.61%, 14.79%]), raw p=0.0005, 12-test BH-FDR q=0.0060 (<0.05), 3-test Campaign O BH-FDR q=0.0015. Updated language to replace 'proves' with calibrated statistical phrasing citing both raw p and BH-FDR q, and recorded permanent signed correction.",
+        "verification_numbers": {
+          "B_200_raw_p": 0.00498,
+          "B_200_bh_q_12": 0.05976,
+          "B_2000_raw_p": 0.0005,
+          "B_2000_bh_q_12": 0.006,
+          "B_2000_bh_q_3": 0.0015
+        }
+      },
+      {
+        "id": "THEOREMA-RECON-2",
+        "severity": "temporal_notice_conflation",
+        "target": "Campaign P PMC4980102 Retraction Watch hits",
+        "defect_identified": "v0.7.0 summaries grouped both hits in PMC4980102 (published 2016) together without separating notice chronology: PREDIMED (10.1056/nejmoa1200303) was retracted/republished in 2018 (PRE-NOTICE retrospective exposure relative to 2016 review), whereas Lancet 10.1016/s0140-6736(02)11472-3 received an Expression of Concern in 2005 (POST-NOTICE inclusion, 11 years after disclosure).",
+        "remediation": "Added explicit temporal_relation_to_notice ('pre_notice_retrospective_exposure' vs 'post_notice_inclusion') in EDX v0.2.0 and observatory prose; permanently documented in signed correction."
+      },
+      {
+        "id": "THEOREMA-RECON-3",
+        "severity": "mnar_selection_caveat",
+        "target": "Campaign S biomedical vs ML replication comparison (H_S1)",
+        "defect_identified": "S1 biomedical replication resolved only 4/35 articles (11.4%; 88.6% UNRESOLVED) to curated biobank regexes, while S2 ML reproducibility resolved 14/35 (40.0%; 60.0% UNRESOLVED). Reporting 0.0% biomedical cross-study data independence without flagging 88.6% unresolved MNAR bias risks over-interpreting regex coverage gaps as universal biomedical cohort uniformity.",
+        "remediation": "Explicitly surfaced resolved/unresolved denominators (4/35 vs 14/35) and PlausibleGraph bounds in corrections.json, observatory text, and manuscript."
+      },
+      {
+        "id": "THEOREMA-RECON-4",
+        "severity": "scope_qualification_hardening",
+        "target": "Campaign O judge opacity (H_O1), Campaign R dated sample sizes, and Kish N_eff interpretation",
+        "defect_identified": "Confirmed (a) 93.15% judge opacity is strictly arXiv abstract-level reporting opacity (not full-paper PDF opacity), (b) Campaign R dated DuckDB cohorts had n=14 Retractions, n=3 Corrections, and n=0 Expressions of Concern (addressed in Campaign W via live OpenAlex dated citation sampling), and (c) Kish N_eff must always be qualified as structural coupling-adjusted count, never statistical ESS.",
+        "remediation": "Audited and hardened all public copy and launched Campaign W to expand dated Retraction/EoC/Correction trajectories."
+      }
+    ]
+  },
+  "campaign_u_synthesis_laundering": {
+    "campaign": "U",
+    "title": "Evidence Laundering Through Synthesis vs. Legitimate Incremental Synthesis",
+    "hypothesis_id": "H_U1",
+    "verdict": "FALSIFIED",
+    "subsequent_reviews_evaluated": 26,
+    "high_overlap_subsequent_count": 2,
+    "high_overlap_subsequent_fraction": 0.0769,
+    "legitimate_incremental_subsequent_count": 24,
+    "legitimate_incremental_subsequent_fraction": 0.9231,
+    "decision_threshold": "high_overlap_subsequent_fraction >= 0.25",
+    "domains": [
+      {
+        "domain_id": "U1_sglt2_cardiorenal",
+        "label": "SGLT2 Inhibitor Cardiorenal Systematic & Umbrella Reviews",
+        "reviews_analyzed": 14,
+        "umbrella_or_overview_count": 0,
+        "total_review_study_entries": 184,
+        "unique_primary_studies": 144,
+        "synthesis_inflation_ratio": 1.278,
+        "cca": 0.0214,
+        "cca_jackknife_ci_95": [
+          0.0,
+          0.0
+        ],
+        "high_overlap_count": 1,
+        "legitimate_incremental_count": 12,
+        "chronology": [
+          {
+            "pmcid": "PMC7918543",
+            "pub_year": 2021,
+            "title": "Efficacy and safety of the SGLT2 inhibitor dapagliflozin in type 1 diabetes: A meta-analysis of randomized controlled trials",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 5,
+            "overlap_with_prior_syntheses": 0.0,
+            "new_primary_study_fraction": 1.0,
+            "classification": "baseline_earliest_review"
+          },
+          {
+            "pmcid": "PMC8026320",
+            "pub_year": 2021,
+            "title": "Dapagliflozin in Patients with Chronic Heart Failure: A Systematic Review and Meta-Analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 9,
+            "overlap_with_prior_syntheses": 0.0,
+            "new_primary_study_fraction": 1.0,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC8481734",
+            "pub_year": 2021,
+            "title": "Safety of four SGLT2 inhibitors in three chronic diseases: A meta-analysis of large randomized trials of SGLT2 inhibitors",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 8,
+            "overlap_with_prior_syntheses": 0.125,
+            "new_primary_study_fraction": 0.875,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC9013819",
+            "pub_year": 2022,
+            "title": "Comparative Efficacy of Dapagliflozin and Empagliflozin of a Fixed Dose in Heart Failure: A Network Meta-Analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 11,
+            "overlap_with_prior_syntheses": 0.3636,
+            "new_primary_study_fraction": 0.6364,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC9404679",
+            "pub_year": 2022,
+            "title": "Comparison of Cardiovascular Outcomes Between Dapagliflozin and Empagliflozin in Patients With Type 2 Diabetes: A Meta-Analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 4,
+            "overlap_with_prior_syntheses": 0.0,
+            "new_primary_study_fraction": 1.0,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC9794275",
+            "pub_year": 2022,
+            "title": "Clinical efficacy of SGLT2 inhibitors with different SGLT1/SGLT2 selectivity in cardiovascular outcomes among patients with and without heart failure: A systema",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 10,
+            "overlap_with_prior_syntheses": 0.7,
+            "new_primary_study_fraction": 0.3,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC10585602",
+            "pub_year": 2023,
+            "title": "Sotagliflozin vs Dapagliflozin: A Systematic Review Comparing Cardiovascular Mortality",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 11,
+            "overlap_with_prior_syntheses": 0.0909,
+            "new_primary_study_fraction": 0.9091,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC11483696",
+            "pub_year": 2024,
+            "title": "Empagliflozin and other SGLT2 inhibitors in patients with heart failure and preserved ejection fraction: a systematic review and meta-analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 8,
+            "overlap_with_prior_syntheses": 0.75,
+            "new_primary_study_fraction": 0.25,
+            "classification": "high_structural_duplication"
+          },
+          {
+            "pmcid": "PMC11490073",
+            "pub_year": 2024,
+            "title": "The Comparison of the Effectiveness of Dapagliflozin and Empagliflozin in the Prevention of Cardiovascular Outcomes in Patients With Type 2 Diabetes: A Network ",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 11,
+            "overlap_with_prior_syntheses": 0.3636,
+            "new_primary_study_fraction": 0.6364,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC11583546",
+            "pub_year": 2024,
+            "title": "Long-term surrogate cardiovascular outcomes of SGLT2 inhibitor empagliflozin in chronic heart failure: a systematic review and meta-analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 10,
+            "overlap_with_prior_syntheses": 0.4,
+            "new_primary_study_fraction": 0.6,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC12050029",
+            "pub_year": 2025,
+            "title": "Comparative Cardiovascular Outcomes of Dapagliflozin Versus Empagliflozin in Patients With Type 2 Diabetes: A Meta-Analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 7,
+            "overlap_with_prior_syntheses": 0.7143,
+            "new_primary_study_fraction": 0.2857,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC12059963",
+            "pub_year": 2025,
+            "title": "Redefining treatment paradigms: Early use of dapagliflozin and empagliflozin in acute heart failure - a systematic review and meta-analysis of randomized contro",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 9,
+            "overlap_with_prior_syntheses": 0.1111,
+            "new_primary_study_fraction": 0.8889,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC12837365",
+            "pub_year": 2025,
+            "title": "Combination therapy with mineralocorticoid receptor antagonists and SGLT2 inhibitors versus SGLT2 inhibitor monotherapy in chronic kidney disease: an updated me",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 37,
+            "overlap_with_prior_syntheses": 0.0541,
+            "new_primary_study_fraction": 0.9459,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC12889294",
+            "pub_year": 2026,
+            "title": "Efficacy and safety of SGLT2 inhibitor empagliflozin in T2DM with established cardiovascular disease: a systematic review and meta-analysis of RCTs",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 44,
+            "overlap_with_prior_syntheses": 0.1136,
+            "new_primary_study_fraction": 0.8864,
+            "classification": "legitimate_incremental_synthesis"
+          }
+        ]
+      },
+      {
+        "domain_id": "U2_intermittent_fasting",
+        "label": "Intermittent Fasting / Time-Restricted Eating Systematic & Umbrella Reviews",
+        "reviews_analyzed": 14,
+        "umbrella_or_overview_count": 1,
+        "total_review_study_entries": 167,
+        "unique_primary_studies": 113,
+        "synthesis_inflation_ratio": 1.478,
+        "cca": 0.0368,
+        "cca_jackknife_ci_95": [
+          0.0,
+          0.0
+        ],
+        "high_overlap_count": 1,
+        "legitimate_incremental_count": 12,
+        "chronology": [
+          {
+            "pmcid": "PMC10630127",
+            "pub_year": 2023,
+            "title": "Time-restricted eating with calorie restriction on weight loss and cardiometabolic risk: a systematic review and meta-analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 10,
+            "overlap_with_prior_syntheses": 0.0,
+            "new_primary_study_fraction": 1.0,
+            "classification": "baseline_earliest_review"
+          },
+          {
+            "pmcid": "PMC10943166",
+            "pub_year": 2023,
+            "title": "Circadian alignment of food intake and glycaemic control by time-restricted eating: A systematic review and meta-analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 18,
+            "overlap_with_prior_syntheses": 0.2222,
+            "new_primary_study_fraction": 0.7778,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC9979543",
+            "pub_year": 2023,
+            "title": "Health effects of the time-restricted eating in adults with obesity: A systematic review and meta-analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 9,
+            "overlap_with_prior_syntheses": 0.8889,
+            "new_primary_study_fraction": 0.1111,
+            "classification": "high_structural_duplication"
+          },
+          {
+            "pmcid": "PMC10865403",
+            "pub_year": 2024,
+            "title": "Time-restricted eating improves health because of energy deficit and circadian rhythm: A systematic review and meta-analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 7,
+            "overlap_with_prior_syntheses": 0.5714,
+            "new_primary_study_fraction": 0.4286,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC10974430",
+            "pub_year": 2024,
+            "title": "Time-Restricted Eating and Bone Health: A Systematic Review with Meta-Analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 7,
+            "overlap_with_prior_syntheses": 0.2857,
+            "new_primary_study_fraction": 0.7143,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC11107340",
+            "pub_year": 2024,
+            "title": "Effect of time-restricted eating and intermittent fasting on cognitive function and mental health in older adults: A systematic review",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 7,
+            "overlap_with_prior_syntheses": 0.0,
+            "new_primary_study_fraction": 1.0,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC11547938",
+            "pub_year": 2024,
+            "title": "The Effect of Time-Restricted Eating on Cardiometabolic Risk Factors: A Systematic Review and Meta-Analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 39,
+            "overlap_with_prior_syntheses": 0.2564,
+            "new_primary_study_fraction": 0.7436,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC11559166",
+            "pub_year": 2024,
+            "title": "Effects of different types of intermittent fasting on metabolic outcomes: an umbrella review and network meta-analysis",
+            "is_umbrella_or_overview": true,
+            "primary_studies_extracted": 10,
+            "overlap_with_prior_syntheses": 0.0,
+            "new_primary_study_fraction": 1.0,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC12095083",
+            "pub_year": 2025,
+            "title": "Effects of time-restricted eating with exercise on body composition in adults: a systematic review and meta-analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 15,
+            "overlap_with_prior_syntheses": 0.6667,
+            "new_primary_study_fraction": 0.3333,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC12114545",
+            "pub_year": 2025,
+            "title": "The Effectiveness of Time-Restricted Eating as an Intermittent Fasting Approach on Shift Workers\u2019 Glucose Metabolism: A Systematic Review and Meta-Analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 6,
+            "overlap_with_prior_syntheses": 0.1667,
+            "new_primary_study_fraction": 0.8333,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC12346854",
+            "pub_year": 2025,
+            "title": "Time-Restricted Eating Improves Glycemic Control in Patients with Type 2 Diabetes: A Meta-Analysis and Systematic Review",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 8,
+            "overlap_with_prior_syntheses": 0.125,
+            "new_primary_study_fraction": 0.875,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC13220436",
+            "pub_year": 2026,
+            "title": "Effects of time-restricted eating on people with type 2 diabetes: a systematic review and meta-analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 12,
+            "overlap_with_prior_syntheses": 0.5,
+            "new_primary_study_fraction": 0.5,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC13363535",
+            "pub_year": 2026,
+            "title": "The Effects of Time-Restricted Eating in Women with Polyendocrine Metabolic Ovarian Syndrome: A Systematic Review and Meta-Analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 4,
+            "overlap_with_prior_syntheses": 0.0,
+            "new_primary_study_fraction": 1.0,
+            "classification": "legitimate_incremental_synthesis"
+          },
+          {
+            "pmcid": "PMC13644690",
+            "pub_year": 2026,
+            "title": "Effects of time-restricted eating on body composition and performance in athletes: a systematic review and meta-analysis",
+            "is_umbrella_or_overview": false,
+            "primary_studies_extracted": 15,
+            "overlap_with_prior_syntheses": 0.5333,
+            "new_primary_study_fraction": 0.4667,
+            "classification": "legitimate_incremental_synthesis"
+          }
+        ]
+      }
+    ],
+    "interpretation": "Across 26 chronologically subsequent OA systematic/umbrella reviews in 2 clinical domains, 2/26 (7.7%) recycled >=75% primary studies from earlier syntheses, while 24/26 (92.3%) qualified as legitimate incremental syntheses adding >=25% new primary studies."
+  },
+  "campaign_v_benchmark_and_dataset_ancestry": {
+    "campaign": "V",
+    "title": "Benchmark Inheritance in AI Research & Transitive Biomedical Dataset Ancestry",
+    "hypothesis_id": "H_V1",
+    "verdict": "SUPPORTED",
+    "decision_threshold": "ai_d2_compression_pct >= 20.0 and bio_d2_compression_pct >= 10.0",
+    "v1_ai_benchmark_inheritance": {
+      "total_arxiv_papers": 222,
+      "resolved_publications": 219,
+      "nominal_richness_S": 23,
+      "ancestor_richness_S": 12,
+      "nominal_hill_D2": 5.4479,
+      "ancestor_hill_D2": 4.2929,
+      "ancestry_d2_compression_pct": 21.2,
+      "nominal_top1_collapse": 0.3105,
+      "ancestor_top1_collapse": 0.3059,
+      "nominal_top1_affected": 0.3151,
+      "ancestor_top1_affected": 0.3379,
+      "top_root_ancestors": [
+        {
+          "origin_id": "benchmark:swe_bench",
+          "publication_mentions": 74,
+          "publication_share": 0.3379,
+          "fractional_weight": 70.167,
+          "fractional_share": 0.3204
+        },
+        {
+          "origin_id": "benchmark:imagenet",
+          "publication_mentions": 72,
+          "publication_share": 0.3288,
+          "fractional_weight": 72.0,
+          "fractional_share": 0.3288
+        },
+        {
+          "origin_id": "benchmark:math",
+          "publication_mentions": 29,
+          "publication_share": 0.1324,
+          "fractional_weight": 19.25,
+          "fractional_share": 0.0879
+        },
+        {
+          "origin_id": "benchmark:humaneval",
+          "publication_mentions": 29,
+          "publication_share": 0.1324,
+          "fractional_weight": 18.367,
+          "fractional_share": 0.0839
+        },
+        {
+          "origin_id": "benchmark:gsm8k",
+          "publication_mentions": 20,
+          "publication_share": 0.0913,
+          "fractional_weight": 8.617,
+          "fractional_share": 0.0393
+        },
+        {
+          "origin_id": "benchmark:mmlu",
+          "publication_mentions": 19,
+          "publication_share": 0.0868,
+          "fractional_weight": 15.033,
+          "fractional_share": 0.0686
+        }
+      ],
+      "collapsed_child_origins": [
+        {
+          "child_id": "benchmark:arena_hard",
+          "root_ancestors": [
+            "benchmark:chatbot_arena"
+          ]
+        },
+        {
+          "child_id": "benchmark:evalplus",
+          "root_ancestors": [
+            "benchmark:humaneval"
+          ]
+        },
+        {
+          "child_id": "benchmark:gsm_symbolic",
+          "root_ancestors": [
+            "benchmark:gsm8k"
+          ]
+        },
+        {
+          "child_id": "benchmark:humaneval_plus",
+          "root_ancestors": [
+            "benchmark:humaneval"
+          ]
+        },
+        {
+          "child_id": "benchmark:imagenet_a",
+          "root_ancestors": [
+            "benchmark:imagenet"
+          ]
+        },
+        {
+          "child_id": "benchmark:imagenet_c",
+          "root_ancestors": [
+            "benchmark:imagenet"
+          ]
+        },
+        {
+          "child_id": "benchmark:imagenet_v2",
+          "root_ancestors": [
+            "benchmark:imagenet"
+          ]
+        },
+        {
+          "child_id": "benchmark:math500",
+          "root_ancestors": [
+            "benchmark:math"
+          ]
+        },
+        {
+          "child_id": "benchmark:mbpp_plus",
+          "root_ancestors": [
+            "benchmark:mbpp"
+          ]
+        },
+        {
+          "child_id": "benchmark:mmlu_pro",
+          "root_ancestors": [
+            "benchmark:mmlu"
+          ]
+        },
+        {
+          "child_id": "benchmark:mmlu_redux",
+          "root_ancestors": [
+            "benchmark:mmlu"
+          ]
+        },
+        {
+          "child_id": "benchmark:swe_bench_lite",
+          "root_ancestors": [
+            "benchmark:swe_bench"
+          ]
+        },
+        {
+          "child_id": "benchmark:swe_bench_verified",
+          "root_ancestors": [
+            "benchmark:swe_bench"
+          ]
+        }
+      ]
+    },
+    "v2_biomedical_dataset_ancestry": {
+      "total_pmc_articles": 40,
+      "resolved_publications": 40,
+      "nominal_richness_S": 11,
+      "ancestor_richness_S": 5,
+      "nominal_hill_D2": 5.6676,
+      "ancestor_hill_D2": 2.7961,
+      "ancestry_d2_compression_pct": 50.67,
+      "nominal_top1_collapse": 0.325,
+      "ancestor_top1_collapse": 0.225,
+      "nominal_top1_affected": 0.375,
+      "ancestor_top1_affected": 0.6,
+      "top_root_ancestors": [
+        {
+          "origin_id": "cohort:uk_biobank",
+          "publication_mentions": 24,
+          "publication_share": 0.6,
+          "fractional_weight": 16.0,
+          "fractional_share": 0.4
+        },
+        {
+          "origin_id": "cohort:mimic_iv",
+          "publication_mentions": 18,
+          "publication_share": 0.45,
+          "fractional_weight": 17.0,
+          "fractional_share": 0.425
+        },
+        {
+          "origin_id": "cohort:finngen",
+          "publication_mentions": 11,
+          "publication_share": 0.275,
+          "fractional_weight": 5.0,
+          "fractional_share": 0.125
+        },
+        {
+          "origin_id": "cohort:biobank_japan",
+          "publication_mentions": 3,
+          "publication_share": 0.075,
+          "fractional_weight": 1.333,
+          "fractional_share": 0.0333
+        },
+        {
+          "origin_id": "cohort:tcga",
+          "publication_mentions": 2,
+          "publication_share": 0.05,
+          "fractional_weight": 0.667,
+          "fractional_share": 0.0167
+        }
+      ],
+      "collapsed_child_origins": [
+        {
+          "child_id": "cohort:mimic_cxr",
+          "root_ancestors": [
+            "cohort:mimic_iv"
+          ]
+        },
+        {
+          "child_id": "cohort:mimic_iv_ed",
+          "root_ancestors": [
+            "cohort:mimic_iv"
+          ]
+        },
+        {
+          "child_id": "cohort:ukb_imaging",
+          "root_ancestors": [
+            "cohort:uk_biobank"
+          ]
+        },
+        {
+          "child_id": "cohort:ukb_ppp",
+          "root_ancestors": [
+            "cohort:uk_biobank"
+          ]
+        },
+        {
+          "child_id": "cohort:ukb_wes",
+          "root_ancestors": [
+            "cohort:uk_biobank"
+          ]
+        },
+        {
+          "child_id": "iv:ieu_opengwas_ukb",
+          "root_ancestors": [
+            "cohort:uk_biobank"
+          ]
+        },
+        {
+          "child_id": "iv:neale_lab_ukb",
+          "root_ancestors": [
+            "cohort:uk_biobank"
+          ]
+        }
+      ]
+    },
+    "interpretation": "Collapsing nominal derivative benchmarks onto documented root ancestors reduced AI evaluation Hill D2 from 5.45 to 4.29 (-21.2%, richness 23 -> 12), and biomedical sub-cohort Hill D2 from 5.67 to 2.80 (-50.7%)."
+  },
+  "campaign_w_expanded_integrity_propagation": {
+    "campaign": "W",
+    "title": "Expanded Dated Integrity Propagation (Retractions vs. EoC vs. Corrections vs. Matched Controls)",
+    "hypotheses": {
+      "H_W1": {
+        "verdict": "FALSIFIED",
+        "retraction_vs_control_bh_q": 0.0,
+        "persistent_retracted_ge5_fraction": 0.2692
+      },
+      "H_W2": {
+        "verdict": "SUPPORTED",
+        "spearman_rho_pre_velocity": 0.5104,
+        "p_velocity": 0.00021,
+        "spearman_rho_lag": -0.044,
+        "p_lag": 0.766636
+      }
+    },
+    "cohorts": {
+      "retractions": {
+        "n": 26,
+        "median_post_to_pre_ratio": 0.35,
+        "iqr_post_to_pre_ratio": [
+          0.1798,
+          0.75
+        ],
+        "median_lag_to_notice_years": 3.0,
+        "median_strict_post_t_plus_2_citations": 3.0,
+        "persistent_reliance_ge5_fraction": 0.2692
+      },
+      "expressions_of_concern": {
+        "n": 22,
+        "median_post_to_pre_ratio": 0.3875,
+        "iqr_post_to_pre_ratio": [
+          0.2292,
+          0.7226
+        ],
+        "median_lag_to_notice_years": 4.0,
+        "median_strict_post_t_plus_2_citations": 2.0,
+        "persistent_reliance_ge5_fraction": 0.3636
+      },
+      "corrections": {
+        "n": 14,
+        "median_post_to_pre_ratio": 1.5684,
+        "iqr_post_to_pre_ratio": [
+          0.8615,
+          2.1738
+        ],
+        "median_lag_to_notice_years": 2.5,
+        "median_strict_post_t_plus_2_citations": 29.0,
+        "persistent_reliance_ge5_fraction": 0.8571
+      },
+      "matched_controls": {
+        "n": 35,
+        "median_post_to_pre_ratio": 1.7083,
+        "iqr_post_to_pre_ratio": [
+          1.2563,
+          2.3696
+        ],
+        "median_lag_to_notice_years": 3.0,
+        "median_strict_post_t_plus_2_citations": 11.0,
+        "persistent_reliance_ge5_fraction": 0.9714
+      }
+    },
+    "mann_whitney_bh_fdr": [
+      {
+        "test_id": "retraction_vs_control",
+        "u_stat": 71.5,
+        "raw_p": 0.0,
+        "bh_q": 0.0,
+        "significant_fdr_0_05": true
+      },
+      {
+        "test_id": "retraction_vs_correction",
+        "u_stat": 43.0,
+        "raw_p": 4.3e-05,
+        "bh_q": 5.7e-05,
+        "significant_fdr_0_05": true
+      },
+      {
+        "test_id": "eoc_vs_control",
+        "u_stat": 59.0,
+        "raw_p": 0.0,
+        "bh_q": 0.0,
+        "significant_fdr_0_05": true
+      },
+      {
+        "test_id": "correction_vs_control",
+        "u_stat": 226.5,
+        "raw_p": 0.345155,
+        "bh_q": 0.345155,
+        "significant_fdr_0_05": false
+      }
+    ],
+    "sample_records": {
+      "retractions_top5": [
+        {
+          "doi": "10.1177/1758835919874651",
+          "cohort": "retraction",
+          "source": "openalex_api",
+          "pub_year": 2019,
+          "notice_year": 2021,
+          "lag_to_notice": 2,
+          "pre_notice_citations": 15,
+          "post_notice_citations": 11,
+          "strictly_post_t_plus_2_citations": 6,
+          "pre_rate_per_year": 7.5,
+          "post_rate_per_year": 2.75,
+          "post_to_pre_ratio": 0.3667
+        },
+        {
+          "doi": "10.5402/2012/546027",
+          "cohort": "retraction",
+          "source": "openalex_api",
+          "pub_year": 2012,
+          "notice_year": 2021,
+          "lag_to_notice": 9,
+          "pre_notice_citations": 6,
+          "post_notice_citations": 2,
+          "strictly_post_t_plus_2_citations": 2,
+          "pre_rate_per_year": 0.667,
+          "post_rate_per_year": 0.5,
+          "post_to_pre_ratio": 0.75
+        },
+        {
+          "doi": "10.1002/jcb.28686",
+          "cohort": "retraction",
+          "source": "openalex_api",
+          "pub_year": 2019,
+          "notice_year": 2021,
+          "lag_to_notice": 2,
+          "pre_notice_citations": 4,
+          "post_notice_citations": 5,
+          "strictly_post_t_plus_2_citations": 4,
+          "pre_rate_per_year": 2.0,
+          "post_rate_per_year": 1.25,
+          "post_to_pre_ratio": 0.625
+        },
+        {
+          "doi": "10.1002/cam4.1030",
+          "cohort": "retraction",
+          "source": "openalex_api",
+          "pub_year": 2017,
+          "notice_year": 2022,
+          "lag_to_notice": 5,
+          "pre_notice_citations": 64,
+          "post_notice_citations": 4,
+          "strictly_post_t_plus_2_citations": 2,
+          "pre_rate_per_year": 12.8,
+          "post_rate_per_year": 1.333,
+          "post_to_pre_ratio": 0.1042
+        },
+        {
+          "doi": "10.1111/1753-0407.12554",
+          "cohort": "retraction",
+          "source": "openalex_api",
+          "pub_year": 2017,
+          "notice_year": 2021,
+          "lag_to_notice": 4,
+          "pre_notice_citations": 38,
+          "post_notice_citations": 43,
+          "strictly_post_t_plus_2_citations": 35,
+          "pre_rate_per_year": 9.5,
+          "post_rate_per_year": 10.75,
+          "post_to_pre_ratio": 1.1316
+        }
+      ],
+      "eoc_top5": [
+        {
+          "doi": "10.1159/000494475",
+          "cohort": "expression_of_concern",
+          "source": "openalex_api",
+          "pub_year": 2018,
+          "notice_year": 2021,
+          "lag_to_notice": 3,
+          "pre_notice_citations": 4,
+          "post_notice_citations": 3,
+          "strictly_post_t_plus_2_citations": 2,
+          "pre_rate_per_year": 1.333,
+          "post_rate_per_year": 0.75,
+          "post_to_pre_ratio": 0.5625
+        },
+        {
+          "doi": "10.1042/bsr20180598",
+          "cohort": "expression_of_concern",
+          "source": "openalex_api",
+          "pub_year": 2018,
+          "notice_year": 2022,
+          "lag_to_notice": 4,
+          "pre_notice_citations": 5,
+          "post_notice_citations": 2,
+          "strictly_post_t_plus_2_citations": 1,
+          "pre_rate_per_year": 1.25,
+          "post_rate_per_year": 0.667,
+          "post_to_pre_ratio": 0.5333
+        },
+        {
+          "doi": "10.1080/21691401.2019.1608222",
+          "cohort": "expression_of_concern",
+          "source": "openalex_api",
+          "pub_year": 2019,
+          "notice_year": 2021,
+          "lag_to_notice": 2,
+          "pre_notice_citations": 8,
+          "post_notice_citations": 11,
+          "strictly_post_t_plus_2_citations": 9,
+          "pre_rate_per_year": 4.0,
+          "post_rate_per_year": 2.75,
+          "post_to_pre_ratio": 0.6875
+        },
+        {
+          "doi": "10.1080/21691401.2019.1669620",
+          "cohort": "expression_of_concern",
+          "source": "openalex_api",
+          "pub_year": 2019,
+          "notice_year": 2021,
+          "lag_to_notice": 2,
+          "pre_notice_citations": 17,
+          "post_notice_citations": 33,
+          "strictly_post_t_plus_2_citations": 20,
+          "pre_rate_per_year": 8.5,
+          "post_rate_per_year": 8.25,
+          "post_to_pre_ratio": 0.9706
+        },
+        {
+          "doi": "10.1042/bsr20182376",
+          "cohort": "expression_of_concern",
+          "source": "openalex_api",
+          "pub_year": 2019,
+          "notice_year": 2022,
+          "lag_to_notice": 3,
+          "pre_notice_citations": 12,
+          "post_notice_citations": 3,
+          "strictly_post_t_plus_2_citations": 1,
+          "pre_rate_per_year": 4.0,
+          "post_rate_per_year": 1.0,
+          "post_to_pre_ratio": 0.25
+        }
+      ],
+      "corrections_top5": [
+        {
+          "doi": "10.1007/s13577-019-00269-x",
+          "cohort": "correction",
+          "source": "openalex_api",
+          "pub_year": 2019,
+          "notice_year": 2021,
+          "lag_to_notice": 2,
+          "pre_notice_citations": 6,
+          "post_notice_citations": 7,
+          "strictly_post_t_plus_2_citations": 4,
+          "pre_rate_per_year": 3.0,
+          "post_rate_per_year": 1.75,
+          "post_to_pre_ratio": 0.5833
+        },
+        {
+          "doi": "10.1371/journal.pone.0162198",
+          "cohort": "correction",
+          "source": "openalex_api",
+          "pub_year": 2016,
+          "notice_year": 2020,
+          "lag_to_notice": 4,
+          "pre_notice_citations": 64,
+          "post_notice_citations": 91,
+          "strictly_post_t_plus_2_citations": 62,
+          "pre_rate_per_year": 16.0,
+          "post_rate_per_year": 18.2,
+          "post_to_pre_ratio": 1.1375
+        },
+        {
+          "doi": "10.1039/c6cc02349e",
+          "cohort": "correction",
+          "source": "openalex_api",
+          "pub_year": 2016,
+          "notice_year": 2018,
+          "lag_to_notice": 2,
+          "pre_notice_citations": 12,
+          "post_notice_citations": 82,
+          "strictly_post_t_plus_2_citations": 71,
+          "pre_rate_per_year": 6.0,
+          "post_rate_per_year": 11.714,
+          "post_to_pre_ratio": 1.9524
+        },
+        {
+          "doi": "10.1007/s10509-013-1678-9",
+          "cohort": "correction",
+          "source": "openalex_api",
+          "pub_year": 2013,
+          "notice_year": 2019,
+          "lag_to_notice": 6,
+          "pre_notice_citations": 14,
+          "post_notice_citations": 11,
+          "strictly_post_t_plus_2_citations": 7,
+          "pre_rate_per_year": 2.333,
+          "post_rate_per_year": 1.833,
+          "post_to_pre_ratio": 0.7857
+        },
+        {
+          "doi": "10.1007/s00429-017-1554-4",
+          "cohort": "correction",
+          "source": "openalex_api",
+          "pub_year": 2017,
+          "notice_year": 2020,
+          "lag_to_notice": 3,
+          "pre_notice_citations": 18,
+          "post_notice_citations": 66,
+          "strictly_post_t_plus_2_citations": 47,
+          "pre_rate_per_year": 6.0,
+          "post_rate_per_year": 13.2,
+          "post_to_pre_ratio": 2.2
+        }
+      ]
+    },
+    "interpretation": "Across live Crossref+OpenAlex dated trajectories (n=26 retractions, n=22 EoCs, n=14 corrections, n=35 controls), median post/pre annual citation ratio was 0.35 (retractions) vs 0.3875 (EoCs) vs 1.5684 (corrections) vs 1.7083 (controls); 26.9% of retracted works still accrued >=5 citations strictly >=2 years post-retraction."
+  },
+  "campaign_x_counterfactual_model_resilience": {
+    "campaign": "X",
+    "title": "Counterfactual Evidence Resilience Across Four Competing Dependency Models",
+    "hypothesis_id": "H_X1",
+    "verdict": "SUPPORTED",
+    "max_to_min_d2_ratio": 2.027,
+    "decision_threshold": "max_to_min_d2_ratio >= 1.5",
+    "epistemic_disclaimer": "Structural fragility measures concentration of evidentiary support under model perturbation; it does NOT establish scientific falsity.",
+    "corpora": [
+      {
+        "corpus": "Campaign V1 AI Benchmark Corpus",
+        "total_publications": 222,
+        "unresolved_publications": 3,
+        "models": {
+          "M1_nominal_names": {
+            "hill_D2": 5.448,
+            "richness_S": 23,
+            "top1_sole_collapse": 0.3105
+          },
+          "M2_transitive_ancestry": {
+            "hill_D2": 4.293,
+            "richness_S": 12,
+            "top1_sole_collapse": 0.3059
+          },
+          "M3_observed_only": {
+            "hill_D2": 5.448,
+            "richness_S": 23
+          },
+          "M4_unresolved_clustered_modal": {
+            "hill_D2": 4.248,
+            "modal_root": "benchmark:swe_bench",
+            "top1_sole_collapse": 0.3153
+          }
+        },
+        "max_to_min_d2_ratio": 1.283
+      },
+      {
+        "corpus": "Campaign V2 Biomedical Sub-Cohort Corpus",
+        "total_publications": 40,
+        "unresolved_publications": 0,
+        "models": {
+          "M1_nominal_names": {
+            "hill_D2": 5.668,
+            "richness_S": 11,
+            "top1_sole_collapse": 0.325
+          },
+          "M2_transitive_ancestry": {
+            "hill_D2": 2.796,
+            "richness_S": 5,
+            "top1_sole_collapse": 0.225
+          },
+          "M3_observed_only": {
+            "hill_D2": 5.668,
+            "richness_S": 11
+          },
+          "M4_unresolved_clustered_modal": {
+            "hill_D2": 2.796,
+            "modal_root": "cohort:uk_biobank",
+            "top1_sole_collapse": 0.225
+          }
+        },
+        "max_to_min_d2_ratio": 2.027
+      }
+    ],
+    "partial_weakening_curve": [
+      {
+        "foundation_id": "benchmark:swe_bench",
+        "weakening_severity": 0.25,
+        "effective_support_before": null,
+        "effective_support_after": null,
+        "relative_drop_pct": null
+      },
+      {
+        "foundation_id": "benchmark:swe_bench",
+        "weakening_severity": 0.5,
+        "effective_support_before": null,
+        "effective_support_after": null,
+        "relative_drop_pct": null
+      },
+      {
+        "foundation_id": "benchmark:swe_bench",
+        "weakening_severity": 0.75,
+        "effective_support_before": null,
+        "effective_support_after": null,
+        "relative_drop_pct": null
+      },
+      {
+        "foundation_id": "benchmark:swe_bench",
+        "weakening_severity": 1.0,
+        "effective_support_before": null,
+        "effective_support_after": null,
+        "relative_drop_pct": null
+      }
+    ]
+  },
+  "campaign_y_edbench_ai_synthesis": {
+    "campaign": "Y",
+    "title": "Controlled Evaluation of AI Research Synthesis Paradigms on EDBench v1.0 (eval, n=50)",
+    "hypothesis_id": "H_Y1",
+    "verdict": "SUPPORTED",
+    "false_independence_reduction_pp": 95.0,
+    "accuracy_gain_over_direct_edx_pp": 8.0,
+    "residual_failure_disclosed": [
+      {
+        "case_id": "edbench_eval_data_04",
+        "ground_truth_class": "SHARED_DATASET",
+        "predicted_class": "GENUINE_INDEPENDENT_CORROBORATION",
+        "expected_count": 1.0,
+        "predicted_count": 2.0,
+        "error_code": "E9_OUT_OF_REGISTRY_UNLINKED"
+      }
+    ],
+    "paradigm_summary": {
+      "conventional_pub_count": {
+        "exact_accuracy": 0.1,
+        "exact_hits": 5,
+        "effective_independence_mae": 0.5778,
+        "false_independence_rate": 1.0,
+        "contextual_conflation_rate": 0.0,
+        "hindsight_leakage_rate": 0.0,
+        "unresolved_overconfidence_rate": 1.0
+      },
+      "citation_aware_heuristic": {
+        "exact_accuracy": 0.16,
+        "exact_hits": 8,
+        "effective_independence_mae": 0.9778,
+        "false_independence_rate": 0.35,
+        "contextual_conflation_rate": 0.8,
+        "hindsight_leakage_rate": 1.0,
+        "unresolved_overconfidence_rate": 1.0
+      },
+      "edx_direct_relations": {
+        "exact_accuracy": 0.9,
+        "exact_hits": 45,
+        "effective_independence_mae": 0.1556,
+        "false_independence_rate": 0.25,
+        "contextual_conflation_rate": 0.0,
+        "hindsight_leakage_rate": 0.0,
+        "unresolved_overconfidence_rate": 0.0
+      },
+      "theorema_dependency_graph_reasoning": {
+        "exact_accuracy": 0.98,
+        "exact_hits": 49,
+        "effective_independence_mae": 0.0222,
+        "false_independence_rate": 0.05,
+        "contextual_conflation_rate": 0.0,
+        "hindsight_leakage_rate": 0.0,
+        "unresolved_overconfidence_rate": 0.0
+      }
+    }
+  },
+  "campaign_z_cross_domain_transfer": {
+    "campaign": "Z",
+    "title": "Cross-Domain Instrument Transfer Matrix & Universal-Scalar Falsification",
+    "hypothesis_id": "H_Z1",
+    "verdict": "SUPPORTED",
+    "single_universal_scalar_sufficient": false,
+    "domains_tested": 6,
+    "instruments_evaluated": 6,
+    "transfer_matrix": [
+      {
+        "domain": "AI Benchmark Evaluation (Campaigns O, V1)",
+        "hill_D2": "VALID (with ancestry DAG)",
+        "kish_structural_neff": "VALID (structural only, not ESS)",
+        "jackknife_cca": "NOT APPLICABLE (non-review primary evals)",
+        "ancestry_compression": "HIGH SIGNAL (-21.2%)",
+        "post_notice_decay": "LIMITED (rare arXiv retractions)",
+        "plausible_graph_bounds": "ESSENTIAL (high abstract judge opacity)"
+      },
+      {
+        "domain": "Biomedical Biobanks (Campaigns H, V2)",
+        "hill_D2": "VALID (with cohort ancestry DAG)",
+        "kish_structural_neff": "VALID (structural only, not ESS)",
+        "jackknife_cca": "APPLICABLE ONLY TO REVIEWS",
+        "ancestry_compression": "MODERATE/HIGH (-50.67%)",
+        "post_notice_decay": "VALID",
+        "plausible_graph_bounds": "ESSENTIAL (MNAR regex gaps)"
+      },
+      {
+        "domain": "Clinical Systematic & Umbrella Reviews (Campaigns I, P, U)",
+        "hill_D2": "SECONDARY (primary-study richness preferred)",
+        "kish_structural_neff": "VALID (review-overlap coupling)",
+        "jackknife_cca": "GOLD STANDARD (unbiased leave-one-out CI)",
+        "ancestry_compression": "SECONDARY (trial registry matching primary)",
+        "post_notice_decay": "CRITICAL (pre- vs post-notice chronology)",
+        "plausible_graph_bounds": "MODERATE (OA JATS table extraction)"
+      },
+      {
+        "domain": "Retraction / EoC / Correction Propagation (Campaigns L, R, W)",
+        "hill_D2": "NOT APPLICABLE",
+        "kish_structural_neff": "NOT APPLICABLE",
+        "jackknife_cca": "NOT APPLICABLE",
+        "ancestry_compression": "NOT APPLICABLE",
+        "post_notice_decay": "GOLD STANDARD (dated pre/post rate ratio)",
+        "plausible_graph_bounds": "NEEDED (sentiment unknown in raw counts)"
+      },
+      {
+        "domain": "Replication Studies (Campaign S)",
+        "hill_D2": "MISLEADING ALONE (requires decomposed RII)",
+        "kish_structural_neff": "VALID WITH DECOMPOSED RII",
+        "jackknife_cca": "NOT APPLICABLE",
+        "ancestry_compression": "VALID",
+        "post_notice_decay": "VALID",
+        "plausible_graph_bounds": "CRITICAL (88.6% MNAR unresolved in S1)"
+      },
+      {
+        "domain": "AI Synthesis Reasoning (Campaign Y / EDBench v1.0)",
+        "hill_D2": "INSUFFICIENT (misses temporal/contextual/retraction classes)",
+        "kish_structural_neff": "INSUFFICIENT ALONE",
+        "jackknife_cca": "SUBSET ONLY (synthesis class)",
+        "ancestry_compression": "HIGH SIGNAL (closes E2 error class)",
+        "post_notice_decay": "TEMPORAL CUTOFF ESSENTIAL (closes E6)",
+        "plausible_graph_bounds": "ESSENTIAL (closes E7 overconfidence)"
+      }
+    ],
+    "conclusion": "Empirical cross-domain evaluation falsifies the premise that any single scalar can summarize scientific evidence independence. Every instrument has documented non-applicability or failure regimes; durable scientific auditing requires typed EDX graphs paired with domain-appropriate multi-instrument diagnostics."
+  }
+}

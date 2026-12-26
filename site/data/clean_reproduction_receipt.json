@@ -1,0 +1,82 @@
+{
+  "schema_version": "estcheck.theorema.clean-reproduction-receipt.v1",
+  "reproduction_authority": "internal_clean_env_reproduction_not_third_party_validation",
+  "executed_at": "2026-12-25T23:20:32Z",
+  "duration_seconds": 77.86,
+  "isolated_env_used": true,
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "campaign_o_null_b2000",
+      "passed": true,
+      "observed_top1_sole_collapse": 0.2026,
+      "null_mean_sole_collapse": 0.129,
+      "raw_p": 0.0005,
+      "bh_q_12_worst_case": 0.006
+    },
+    {
+      "id": "campaign_v1_ancestry",
+      "passed": true,
+      "edx_v02_valid": true,
+      "nominal_hill_D2": 5.4479,
+      "ancestor_hill_D2": 4.2929,
+      "ancestry_d2_compression_pct": 21.2
+    },
+    {
+      "id": "campaign_y_edbench_eval",
+      "passed": true,
+      "total_cases": 50,
+      "exact_accuracy": {
+        "conventional_pub_count": 0.1,
+        "citation_aware_heuristic": 0.16,
+        "edx_direct_relations": 0.9,
+        "theorema_dependency_graph_reasoning": 0.98
+      }
+    },
+    {
+      "id": "edx_v02_3lang_conformance",
+      "passed": true,
+      "validators": [
+        "python:estcheck.aletheia.edx",
+        "javascript:packages/edx-js (Node 22 ESM)",
+        "go:packages/edx-go (Go 1.24 stdlib)"
+      ],
+      "fixtures_passed": 26,
+      "fixtures_total": 26
+    },
+    {
+      "id": "public_ledgers_offline_verify_and_tamper_rejection",
+      "passed": true,
+      "ledgers": [
+        {
+          "ledger": "site/data/aletheia-ledger-export.json",
+          "records_count": 15,
+          "offline_verify_passed": true,
+          "tamper_rejected": true,
+          "passed": true
+        },
+        {
+          "ledger": "site/data/episteme-ledger-export.json",
+          "records_count": 9,
+          "offline_verify_passed": true,
+          "tamper_rejected": true,
+          "passed": true
+        },
+        {
+          "ledger": "site/data/axioma-ledger-export.json",
+          "records_count": 8,
+          "offline_verify_passed": true,
+          "tamper_rejected": true,
+          "passed": true
+        },
+        {
+          "ledger": "site/data/theorema-ledger-export.json",
+          "records_count": 9,
+          "offline_verify_passed": true,
+          "tamper_rejected": true,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "EstCheck Evidence Integrity & Verification API",
-  "version": "0.4.0",
+  "version": "0.8.0",
   "summary": "Open evidence integrity and verification infrastructure with explicit uncertainty and abstention.",
   "description": "EstCheck returns what it observed, when, from which source, whether the record is authenticated, what changed, what is attested, and what it could not establish. It does not certify legitimacy, solvency or fulfilment, and no response authorises a commercial transaction. Every response states its own limitations. Absence of an observation is never reported as evidence of absence.\n\nVerification levels used throughout:\n- `signed`: the record carries an Ed25519 signature this ledger can verify.\n- `authenticated`: the signature verifies under a key in the published keyring.\n- `independently_timestamped`: an RFC 3161 authority observed a commitment before a stated time.\nNone of these makes the contents of a record true.",
   "contact": {

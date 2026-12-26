@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific Workspace — Interactive Evidence Dependency &amp; EDX v0.2 Instrument | EstCheck</title>
+  <meta name="description" content="Client-side scientific workspace for live DOI lookup, BibTeX/RIS/GROOVE matrix ingestion, transitive benchmark ancestry collapse, foundation perturbation, temporal slicing, and EDX v0.2.0 verification.">
+  <link rel="canonical" href="https://estcheck.com/workspace">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/workspace-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+            <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+            <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+            <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+            <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+          </svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.8.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/theorema.html">Theorema</a></li>
+          <li><a href="/workspace.html" class="active">Workspace</a></li>
+          <li><a href="/axioma.html">Axioma</a></li>
+          <li><a href="/episteme.html">Episteme</a></li>
+          <li><a href="/methods.html">Methods</a></li>
+          <li><a href="/data.html">Data</a></li>
+          <li><a href="/corrections.html">Corrections</a></li>
+          <li><a href="/funding.html">Funding</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/theorema.html">Project THEOREMA (v0.8.0)</a></li>
+        <li><a href="/workspace.html" class="active">Scientific Workspace</a></li>
+        <li><a href="/axioma.html">Project AXIOMA</a></li>
+        <li><a href="/episteme.html">Project EPISTEME</a></li>
+        <li><a href="/explorer.html">Network Explorer</a></li>
+        <li><a href="/methods.html">Methods</a></li>
+        <li><a href="/research.html">Research</a></li>
+        <li><a href="/data.html">Data</a></li>
+        <li><a href="/corrections.html">Corrections</a></li>
+        <li><a href="/funding.html">Funding</a></li>
+        <li><a href="/verify.html">Verify Ledger</a></li>
+        <li><a href="/developers.html">Developers &amp; CLI</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" data-estcheck-workspace>
+    <section class="ec-hero" style="padding-bottom:28px">
+      <div class="ec-wrap">
+        <div class="ec-hero-frame">
+          <span class="ec-crosshair tl" aria-hidden="true">+</span>
+          <span class="ec-crosshair tr" aria-hidden="true">+</span>
+          <span class="ec-crosshair bl" aria-hidden="true">+</span>
+          <span class="ec-crosshair br" aria-hidden="true">+</span>
+          <div class="ec-hero-grid">
+            <div class="ec-hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Client-Side Scientific Instrument · Zero Server Compute · EDX v0.2.0</div>
+              <h1>Evidence Dependency Workspace</h1>
+            </div>
+            <div class="ec-hero-side">
+              <p class="lead">Inspect live DOIs, ingest BibTeX/RIS/GROOVE matrices or EDX bundles, slice graphs strictly as of historical dates, perturb foundations, compare two evidence collections, and verify <code>edx-jcs-v1</code> digests — entirely inside your browser.</p>
+              <div class="ec-hero-actions">
+                <button type="button" class="ec-btn ec-btn-primary" data-ws-export-btn>Export EDX v0.2.0 JSON ↓</button>
+                <button type="button" class="ec-btn ec-btn-secondary" data-ws-migrate-btn>Migrate v0.1 → v0.2</button>
+                <a class="ec-btn ec-btn-ghost" href="/corrections.html">Signed Corrections →</a>
+              </div>
+            </div>
+          </div>
+          <div class="ec-obs-kpi-strip" data-ws-kpis aria-label="Workspace analytical summary"></div>
+          <div data-ws-validation style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls: Load Dataset / Live DOI / Temporal Slider / Dependency Scenario -->
+    <section class="ec-section" style="padding-top:20px">
+      <div class="ec-wrap">
+        <div class="ec-rule-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+          <div class="ec-rule-item" style="min-width:0">
+            <span class="ec-rule-num">01 / LOAD REAL OR DEMO GRAPH</span>
+            <h3>Published EDX Bundles</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <select data-ws-preset-select aria-label="Select EDX dataset" style="flex:1;min-width:0;max-width:100%;padding:7px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);font-family:var(--font-mono);font-size:12px">
+                <option value="demo_v02">Built-in Multi-State Demo (EDX v0.2.0)</option>
+                <option value="/data/campaign_v_ancestry.edx.json">Live Campaign V1 AI Ancestry (222 arXiv, EDX v0.2.0)</option>
+                <option value="/data/campaign_o_ai_eval.edx.json">Live Campaign O AI Evals (324 arXiv, EDX v0.1.0)</option>
+              </select>
+              <button type="button" class="ec-btn ec-btn-secondary" data-ws-load-preset>Load</button>
+            </div>
+            <p style="margin-top:8px;font-size:12.5px">Try loading Campaign O (EDX v0.1.0) and clicking <strong>Migrate v0.1 → v0.2</strong> to verify live client-side lossless migration.</p>
+          </div>
+
+          <div class="ec-rule-item" style="min-width:0">
+            <span class="ec-rule-num">02 / LIVE DOI INVESTIGATION</span>
+            <h3>Fetch Public Crossref Metadata</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <input type="text" data-ws-doi-input placeholder="10.1056/NEJMoa1200303" value="10.1056/NEJMoa1200303" aria-label="DOI to investigate" style="flex:1;min-width:0;max-width:100%;padding:7px;border:1px solid var(--border-strong);border-radius:4px;font-family:var(--font-mono);font-size:12px;background:var(--surface)">
+              <button type="button" class="ec-btn ec-btn-secondary" data-ws-doi-fetch>Investigate</button>
+            </div>
+            <div data-ws-doi-status class="mono" style="margin-top:8px;font-size:11.5px;color:var(--ink-3);overflow-wrap:anywhere">Queries public Crossref REST API directly from your browser; funders are tagged CONTEXTUAL (non-sufficient).</div>
+          </div>
+
+          <div class="ec-rule-item" style="min-width:0">
+            <span class="ec-rule-num">03 / TEMPORAL &amp; MODEL CONTROLS</span>
+            <h3>Hindsight-Free Slicing &amp; Scenarios</h3>
+            <label style="display:block;margin-top:8px;font-size:12.5px">
+              Historical Cutoff <code>as_of_year</code>: <strong class="mono" data-ws-year-readout>2026</strong>
+              <input type="range" min="2015" max="2026" step="1" value="2026" data-ws-year-slider style="width:100%;margin-top:4px">
+            </label>
+            <label style="display:block;margin-top:8px;font-size:12.5px">
+              Dependency Model Scenario (Analytical Interpretation):
+              <select data-ws-scenario style="width:100%;max-width:100%;margin-top:4px;padding:6px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);font-family:var(--font-mono);font-size:12px">
+                <option value="M2_transitive_ancestry" selected>M2: Transitive Ancestry DAG (Recommended)</option>
+                <option value="M1_nominal_names">M1: Nominal Names Only (No Ancestry Collapse)</option>
+                <option value="M3_observed_only">M3: Strictly OBSERVED Edges Only</option>
+                <option value="M4_unresolved_clustered">M4: Worst-Case Unresolved Clustered on Modal Root</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Foundation Perturbation & Epistemic Relation Table -->
+    <section class="ec-section ec-section-alt">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:14px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Counterfactual Perturbation · Structural Fragility ≠ Scientific Falsity</div>
+            <h2 style="margin-top:6px">Foundations &amp; Interactive Removal / Weakening</h2>
+          </div>
+          <button type="button" class="ec-btn ec-btn-secondary" data-ws-reset-perturb>Reset Perturbations</button>
+        </div>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto;margin-bottom:24px">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Foundation ID</th>
+                <th>Dependent Studies</th>
+                <th>Sole-Foundation Collapse %</th>
+                <th>Partial Weakening</th>
+                <th>Counterfactual Action</th>
+              </tr>
+            </thead>
+            <tbody data-ws-foundations-tbody></tbody>
+          </table>
+        </div>
+
+        <div class="ec-section-header" style="margin-bottom:12px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Typed Epistemic Graph Inspector</div>
+            <h2 style="margin-top:6px">Observations, Inferences, Unresolved Gaps &amp; Contextual Ties</h2>
+          </div>
+        </div>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Source Study</th>
+                <th>Relation Type</th>
+                <th>Target Foundation</th>
+                <th>Epistemic Badge</th>
+                <th>Temporal / Provenance</th>
+              </tr>
+            </thead>
+            <tbody data-ws-relations-tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bibliography / GROOVE CSV / EDX Import & Two-Collection Comparison -->
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-rule-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+          <div class="ec-rule-item" style="min-width:0">
+            <span class="ec-rule-num">04 / BIBLIOGRAPHY &amp; GROOVE MATRIX INGESTION</span>
+            <h3>Import BibTeX, RIS, GROOVE CSV, or EDX JSON</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+              <select data-ws-format-select aria-label="Import format" style="flex:1;min-width:0;max-width:100%;padding:6px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);font-family:var(--font-mono);font-size:12px">
+                <option value="groove_csv">GROOVE / RevMan Overlap Matrix CSV</option>
+                <option value="bibtex">BibTeX (.bib)</option>
+                <option value="ris">RIS (.ris)</option>
+                <option value="edx_json">Raw EDX v0.1 / v0.2 JSON</option>
+              </select>
+              <button type="button" class="ec-btn ec-btn-primary" data-ws-import-btn>Parse &amp; Analyze</button>
+            </div>
+            <textarea data-ws-paste-input rows="6" aria-label="Paste bibliography or matrix" style="width:100%;max-width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--border-strong);border-radius:4px;font-family:var(--font-mono);font-size:11.5px;background:var(--surface)">Primary_Study,Review_A,Review_B,Review_C
+EMPA_REG_OUTCOME,1,1,1
+CANVAS,1,1,0
+DECLARE_TIMI_58,0,1,1
+CREDENCE,0,0,1</textarea>
+          </div>
+
+          <div class="ec-rule-item" style="min-width:0">
+            <span class="ec-rule-num">05 / TWO-COLLECTION COMPARISON</span>
+            <h3>Detect Hidden Transitive Overlap</h3>
+            <label style="display:block;font-size:12px;margin-top:8px">Collection A Foundations (comma or newline separated):
+              <textarea data-ws-col-a rows="2" style="width:100%;max-width:100%;box-sizing:border-box;margin-top:4px;padding:6px;border:1px solid var(--border-strong);border-radius:4px;font-family:var(--font-mono);font-size:11.5px;background:var(--surface)">benchmark:swe_bench_lite, benchmark:mmlu_pro, cohort:ukb_imaging</textarea>
+            </label>
+            <label style="display:block;font-size:12px;margin-top:8px">Collection B Foundations:
+              <textarea data-ws-col-b rows="2" style="width:100%;max-width:100%;box-sizing:border-box;margin-top:4px;padding:6px;border:1px solid var(--border-strong);border-radius:4px;font-family:var(--font-mono);font-size:11.5px;background:var(--surface)">benchmark:swe_bench_verified, benchmark:gpqa, iv:ieu_opengwas_ukb</textarea>
+            </label>
+            <button type="button" class="ec-btn ec-btn-secondary" style="margin-top:8px" data-ws-compare-btn>Compare Root Ancestry Overlap</button>
+            <div data-ws-compare-result style="margin-top:10px;overflow-wrap:anywhere"></div>
+          </div>
+        </div>
+
+        <div class="ec-rule-grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+          <div class="ec-rule-item" style="min-width:0">
+            <span class="ec-rule-num">06 / INDEPENDENT REPRODUCTION COMMANDS</span>
+            <h3>Verify Offline in Python, Node.js, or Go</h3>
+            <pre style="margin-top:8px;padding:10px;background:var(--surface-alt);border:1px solid var(--border);border-radius:4px;overflow-x:auto;max-width:100%;font-size:11.5px"><code data-ws-cli-cmd></code></pre>
+          </div>
+          <div class="ec-rule-item" style="min-width:0">
+            <span class="ec-rule-num">07 / PERMANENT CITATION</span>
+            <h3>BibTeX Reference &amp; Provenance</h3>
+            <pre style="margin-top:8px;padding:10px;background:var(--surface-alt);border:1px solid var(--border);border-radius:4px;overflow-x:auto;max-width:100%;font-size:11.5px"><code data-ws-citation-box></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-bottom">
+        <span>EstCheck v0.8.0 (Project THEOREMA) · Apache-2.0 · Copyright 2026 DWS Offshore Fund · Zero server tracking</span>
+        <span><a href="/theorema.html">Theorema</a> · <a href="/corrections.html">Corrections</a> · <a href="/data.html">Public Data</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

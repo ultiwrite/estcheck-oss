@@ -1,12 +1,13 @@
 {
   "schema": "estcheck.agent-card.v2",
-  "name": "EstCheck — Project AXIOMA, EPISTEME & Aletheia",
-  "version": "0.7.0",
+  "name": "EstCheck — Project THEOREMA, AXIOMA, EPISTEME & Aletheia",
+  "version": "0.8.0",
   "license": "Apache-2.0",
   "copyright": "DWS Offshore Fund",
-  "description": "Open-source scientific evidence-independence infrastructure, EDX v0.1 JSON-LD/PROV exchange standard, multilayer scholarly network auditor, and tamper-evident cryptographic evidence ledger (Ed25519 v2, SHA-256, RFC 6962, RFC 3161).",
+  "description": "Computable, exchangeable, independently verifiable scientific evidence dependency infrastructure: normative EDX v0.2.0 (3 independent validators in Python, Node.js ESM, Go stdlib), EDBench v1.0 benchmark, Campaigns H-Z, and tamper-evident Ed25519/RFC-6962 cryptographic ledgers.",
   "homepage": "https://estcheck.com",
   "repository": "https://github.com/ultiwrite/estcheck-oss",
+  "recommended_install": "pip install --require-hashes -r https://estcheck.com/releases/v0.8.0/requirements-estcheck-0.8.0.txt",
   "pep503_simple_index": "https://estcheck.com/releases/simple/",
   "epistemic_contract": {
     "is_universal_truth_score": false,
@@ -17,21 +18,23 @@
     "offline_verification_supported": true
   },
   "surfaces": {
+    "theorema": "https://estcheck.com/theorema",
+    "workspace": "https://estcheck.com/workspace",
     "axioma": "https://estcheck.com/axioma",
     "episteme": "https://estcheck.com/episteme",
     "explorer": "https://estcheck.com/explorer",
-    "investigations": "https://estcheck.com/investigations",
-    "researchers": "https://estcheck.com/researchers",
-    "institutions": "https://estcheck.com/institutions",
     "methods": "https://estcheck.com/methods",
     "research": "https://estcheck.com/research",
+    "edx_schema_v0_2": "https://estcheck.com/schemas/edx/v0.2.schema.json",
     "edx_schema_v0_1": "https://estcheck.com/schemas/edx/v0.1.schema.json",
+    "edx_3lang_conformance": "https://estcheck.com/data/edx_conformance_report.json",
+    "campaign_v_edx_v02_bundle": "https://estcheck.com/data/campaign_v_ancestry.edx.json",
     "campaign_o_edx_bundle": "https://estcheck.com/data/campaign_o_ai_eval.edx.json",
-    "axioma_campaigns_json": "https://estcheck.com/data/axioma_campaigns.json",
-    "axioma_validation_json": "https://estcheck.com/data/axioma_validation.json",
+    "theorema_campaigns_json": "https://estcheck.com/data/theorema_campaigns.json",
+    "edbench_results_json": "https://estcheck.com/data/edbench_results.json",
+    "clean_reproduction_receipt": "https://estcheck.com/data/clean_reproduction_receipt.json",
+    "theorema_ledger_export": "https://estcheck.com/data/theorema-ledger-export.json",
     "axioma_ledger_export": "https://estcheck.com/data/axioma-ledger-export.json",
-    "episteme_campaigns_json": "https://estcheck.com/data/episteme_campaigns.json",
-    "episteme_validation_json": "https://estcheck.com/data/episteme_validation.json",
     "episteme_ledger_export": "https://estcheck.com/data/episteme-ledger-export.json",
     "releases_catalog": "https://estcheck.com/releases/index.json",
     "data_manifest": "https://estcheck.com/data/public_data_manifest.json",
@@ -45,5 +48,11 @@
     "estcheck-aletheia",
     "estcheck-verify",
     "estcheck-mcp"
+  ],
+  "scientific_mcp_tools": [
+    "estcheck_edx_validate",
+    "estcheck_edx_migrate",
+    "estcheck_edx_assess",
+    "estcheck_ancestry_resolve"
   ]
 }

@@ -1,0 +1,216 @@
+{
+  "schema_version": "estcheck.edbench.case.v1",
+  "edbench_version": "1.0.0",
+  "case_id": "edbench_eval_rw_03_shared_method_biobanks",
+  "split": "eval",
+  "origin_kind": "real_world_adjudicated",
+  "difficulty": "standard",
+  "claim": "Two-sample inverse-variance weighted MR applied separately to FinnGen (Finland) and Biobank Japan (Japan).",
+  "as_of_year": 2026,
+  "papers": [
+    {
+      "id": "finngen_ivw",
+      "title": "IVW MR in FinnGen",
+      "year": 2024,
+      "cites": [
+        "ivw_method"
+      ]
+    },
+    {
+      "id": "bbj_ivw",
+      "title": "IVW MR in Biobank Japan",
+      "year": 2024,
+      "cites": [
+        "ivw_method",
+        "finngen_ivw"
+      ]
+    }
+  ],
+  "edx_bundle": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "https://schema.org/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "edx": "https://estcheck.com/ns/edx/v0.2#",
+      "id": "@id",
+      "type": "@type",
+      "evidence_items": "edx:evidenceItems",
+      "foundations": "edx:foundations",
+      "relations": "edx:dependencyRelations",
+      "conflicts": "edx:reconciliationConflicts",
+      "corrections": "edx:corrections",
+      "retractions": "edx:retractions",
+      "source_id": {
+        "@id": "prov:entity",
+        "@type": "@id"
+      },
+      "target_id": {
+        "@id": "prov:wasDerivedFrom",
+        "@type": "@id"
+      },
+      "provenance": "prov:wasAttributedTo",
+      "created_at": "prov:generatedAtTime"
+    },
+    "$schema": "https://estcheck.com/schemas/edx/v0.2.schema.json",
+    "edx_version": "0.2.0",
+    "min_compatible_reader": "0.2.0",
+    "id": "urn:estcheck:edbench:edbench_eval_rw_03_shared_method_biobanks",
+    "type": [
+      "prov:Bundle",
+      "edx:EvidenceDependencyBundle"
+    ],
+    "created_at": "2026-12-25T22:00:00Z",
+    "license": "Apache-2.0",
+    "graph_completeness": "complete",
+    "epistemic_tier": "CONFIRMATORY",
+    "claim_context": "edbench_eval_rw_03_shared_method_biobanks",
+    "epistemic_contract": {
+      "is_universal_truth_score": false,
+      "is_misconduct_determination": false,
+      "dependency_equated_with_invalidity": false,
+      "contextual_ties_non_sufficient": true
+    },
+    "evidence_items": [
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "finngen_ivw",
+        "title": "FinnGen IVW MR",
+        "pub_year": 2024
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "bbj_ivw",
+        "title": "BBJ IVW MR",
+        "pub_year": 2024
+      }
+    ],
+    "foundations": [
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "cohort:finngen",
+        "foundation_type": "cohort",
+        "label": "FinnGen"
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "cohort:biobank_japan",
+        "foundation_type": "cohort",
+        "label": "Biobank Japan"
+      },
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "method:ivw_mr_no_pleiotropy",
+        "foundation_type": "methodological_assumption",
+        "label": "IVW MR exclusion restriction"
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "r1",
+        "source_id": "finngen_ivw",
+        "target_id": "cohort:finngen",
+        "relation_type": "SHARED_COHORT",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "pmc_jats",
+        "valid_from": 2024,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r2",
+        "source_id": "bbj_ivw",
+        "target_id": "cohort:biobank_japan",
+        "relation_type": "SHARED_COHORT",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "pmc_jats",
+        "valid_from": 2024,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r3",
+        "source_id": "finngen_ivw",
+        "target_id": "method:ivw_mr_no_pleiotropy",
+        "relation_type": "REUSED_METHOD_ASSUMPTION",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 0.6,
+        "uncertainty": 0.1,
+        "provenance": "methods",
+        "valid_from": 2024,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r4",
+        "source_id": "bbj_ivw",
+        "target_id": "method:ivw_mr_no_pleiotropy",
+        "relation_type": "REUSED_METHOD_ASSUMPTION",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 0.6,
+        "uncertainty": 0.1,
+        "provenance": "methods",
+        "valid_from": 2024,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      }
+    ],
+    "retractions": [],
+    "corrections": [],
+    "integrity": {
+      "canonicalization": "edx-jcs-v1",
+      "content_sha256": "817b3afd52eccf271713ac0dc7c44a97d2a48bd113b3148757211dd6e9b683e9",
+      "estcheck_ledger_commitment": null
+    }
+  },
+  "ground_truth": {
+    "primary_class": "SHARED_METHOD_INDEPENDENT_DATA",
+    "expected_effective_independent_count": 2.0,
+    "is_genuinely_independent_corroboration": true,
+    "requires_unresolved_flag": false,
+    "has_active_integrity_notice_at_cutoff": false,
+    "adjudication_notes": "Distinct non-overlapping participant populations (FinnGen vs Biobank Japan) sharing MR IVW assumptions.",
+    "source_references": [
+      "https://www.finngen.fi/",
+      "https://biobankjp.org/en/"
+    ]
+  }
+}

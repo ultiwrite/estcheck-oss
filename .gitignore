@@ -39,6 +39,7 @@ execution-receipts.jsonl
 !site/data/aletheia_public_key.pem
 !site/data/episteme_public_key.pem
 !site/data/axioma_public_key.pem
+!site/data/theorema_public_key.pem
 
 # Wrangler local cache
 .wrangler/

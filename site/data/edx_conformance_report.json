@@ -1,0 +1,419 @@
+{
+  "schema_version": "estcheck.edx.conformance-report.v2",
+  "validators": [
+    "python:estcheck.aletheia.edx",
+    "javascript:packages/edx-js (Node 22 ESM)",
+    "go:packages/edx-go (Go 1.24 stdlib)"
+  ],
+  "all_passed": true,
+  "fixtures_passed": 26,
+  "fixtures_total": 26,
+  "live_campaign_o_3way": {
+    "all_ok": true,
+    "sha256_3way_equal": true,
+    "sha256": "5142d76cfe04ee972f9b2adde5a7164234285dfa74bc432a8ead1294b3effb78"
+  },
+  "v01_to_v02_migration_py_js_bit_exact": true,
+  "migrated_v02_sha256": "5950f08d76c63c4aedc1bd1b8b7c6163f8c5309641c282c846dd0429f3fa6d0a",
+  "results": [
+    {
+      "file": "01_valid_v02_minimal.edx.json",
+      "category": "valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "02_valid_v02_partial_snapshot_with_scope.edx.json",
+      "category": "valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "03_valid_v02_conflict_reconciliation.edx.json",
+      "category": "valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "04_valid_v02_custom_vocab_and_extensions.edx.json",
+      "category": "valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "05_valid_v02_contextual_non_conflation.edx.json",
+      "category": "valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "06_valid_v02_delta_patch_and_ci.edx.json",
+      "category": "valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "07_valid_v01_backward_compat.edx.json",
+      "category": "valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "08_valid_v02_unicode_and_jcs_numbers.edx.json",
+      "category": "valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "09_boundary_strength_zero_and_one.edx.json",
+      "category": "boundary",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "10_ambiguous_unresolved_zero_foundations.edx.json",
+      "category": "ambiguous",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "11_adversarial_circular_support_cycle.edx.json",
+      "category": "adversarial_valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "12_adversarial_proto_key_in_extensions.edx.json",
+      "category": "adversarial_valid",
+      "expected_ok": true,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [],
+      "js_codes": [],
+      "go_codes": []
+    },
+    {
+      "file": "13_invalid_root_array.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "INVALID_ROOT"
+      ],
+      "js_codes": [
+        "INVALID_ROOT"
+      ],
+      "go_codes": [
+        "INVALID_ROOT"
+      ]
+    },
+    {
+      "file": "14_invalid_unsupported_version.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "UNSUPPORTED_VERSION"
+      ],
+      "js_codes": [
+        "UNSUPPORTED_VERSION"
+      ],
+      "go_codes": [
+        "UNSUPPORTED_VERSION"
+      ]
+    },
+    {
+      "file": "15_invalid_future_min_reader.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "UNSUPPORTED_VERSION"
+      ],
+      "js_codes": [
+        "UNSUPPORTED_VERSION"
+      ],
+      "go_codes": [
+        "UNSUPPORTED_VERSION"
+      ]
+    },
+    {
+      "file": "16_invalid_missing_completeness.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "INVALID_COMPLETENESS",
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "js_codes": [
+        "INVALID_COMPLETENESS",
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "go_codes": [
+        "INVALID_COMPLETENESS",
+        "MISSING_REQUIRED_FIELD"
+      ]
+    },
+    {
+      "file": "17_invalid_contextual_conflation_contract.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "INVALID_CONTRACT"
+      ],
+      "js_codes": [
+        "INVALID_CONTRACT"
+      ],
+      "go_codes": [
+        "INVALID_CONTRACT"
+      ]
+    },
+    {
+      "file": "18_invalid_contextual_edge_marked_primary.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "INVALID_CONTRACT"
+      ],
+      "js_codes": [
+        "INVALID_CONTRACT"
+      ],
+      "go_codes": [
+        "INVALID_CONTRACT"
+      ]
+    },
+    {
+      "file": "19_invalid_undeclared_custom_relation.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "INVALID_RELATION_TYPE"
+      ],
+      "js_codes": [
+        "INVALID_RELATION_TYPE"
+      ],
+      "go_codes": [
+        "INVALID_RELATION_TYPE"
+      ]
+    },
+    {
+      "file": "20_invalid_bad_custom_vocab_syntax.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "INVALID_CUSTOM_VOCAB"
+      ],
+      "js_codes": [
+        "INVALID_CUSTOM_VOCAB"
+      ],
+      "go_codes": [
+        "INVALID_CUSTOM_VOCAB"
+      ]
+    },
+    {
+      "file": "21_invalid_dangling_target_ref.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "DANGLING_REFERENCE"
+      ],
+      "js_codes": [
+        "DANGLING_REFERENCE"
+      ],
+      "go_codes": [
+        "DANGLING_REFERENCE"
+      ]
+    },
+    {
+      "file": "22_invalid_duplicate_evidence_id.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "DUPLICATE_ID"
+      ],
+      "js_codes": [
+        "DUPLICATE_ID"
+      ],
+      "go_codes": [
+        "DUPLICATE_ID"
+      ]
+    },
+    {
+      "file": "23_invalid_inverted_temporal_range.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "INVALID_TEMPORAL_RANGE"
+      ],
+      "js_codes": [
+        "INVALID_TEMPORAL_RANGE"
+      ],
+      "go_codes": [
+        "INVALID_TEMPORAL_RANGE"
+      ]
+    },
+    {
+      "file": "24_invalid_out_of_range_ci.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "INVALID_RANGE"
+      ],
+      "js_codes": [
+        "INVALID_RANGE"
+      ],
+      "go_codes": [
+        "INVALID_RANGE"
+      ]
+    },
+    {
+      "file": "25_invalid_conflict_dangling_relation.edx.json",
+      "category": "invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "DANGLING_REFERENCE"
+      ],
+      "js_codes": [
+        "DANGLING_REFERENCE"
+      ],
+      "go_codes": [
+        "DANGLING_REFERENCE"
+      ]
+    },
+    {
+      "file": "26_invalid_tampered_sha256.edx.json",
+      "category": "adversarial_invalid",
+      "expected_ok": false,
+      "ok_3way_agree": true,
+      "error_codes_3way_agree": true,
+      "sha256_3way_agree": true,
+      "passed": true,
+      "py_codes": [
+        "INTEGRITY_MISMATCH"
+      ],
+      "js_codes": [
+        "INTEGRITY_MISMATCH"
+      ],
+      "go_codes": [
+        "INTEGRITY_MISMATCH"
+      ]
+    }
+  ]
+}

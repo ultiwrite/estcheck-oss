@@ -137,11 +137,35 @@ def rebuild_pep503_index(releases_dir: Path) -> dict[str, Any]:
         + "\n</body></html>\n",
         encoding="utf-8",
     )
+    latest_ver = versions[-1]["version"] if versions else ""
+    latest_whl = ""
+    latest_whl_sha = ""
+    if versions:
+        for f in versions[-1]["files"]:
+            if f["filename"].endswith(".whl"):
+                latest_whl = f["filename"]
+                latest_whl_sha = f["sha256"]
+                break
+    direct_url_cmd = (
+        f'pip install "https://estcheck.com/releases/v{latest_ver}/{latest_whl}#sha256={latest_whl_sha}"'
+        if latest_whl
+        else ""
+    )
     catalog = {
-        "schema_version": "estcheck.releases.catalog.v1",
+        "schema_version": "estcheck.releases.catalog.v2",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "pep503_simple_index": "https://estcheck.com/releases/simple/",
-        "install_command": f"pip install --extra-index-url https://estcheck.com/releases/simple/ estcheck=={versions[-1]['version']}" if versions else "",
+        "dependency_confusion_notice": (
+            "While the `estcheck` name remains unclaimed on public PyPI, prefer the direct hash-pinned wheel URL "
+            "or `pip install --require-hashes -r requirements-estcheck-<ver>.txt` instead of bare `--extra-index-url`."
+        ),
+        "recommended_install_command": direct_url_cmd,
+        "require_hashes_command": (
+            f"pip install --no-deps --require-hashes -r https://estcheck.com/releases/v{latest_ver}/requirements-estcheck-{latest_ver}.txt"
+            if latest_ver
+            else ""
+        ),
+        "install_command": direct_url_cmd,
         "releases": versions,
     }
     (releases_dir / "index.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
@@ -149,9 +173,9 @@ def rebuild_pep503_index(releases_dir: Path) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build reproducible release dists, SBOM, and PEP 503 index.")
+    parser = argparse.ArgumentParser(description="Build reproducible release dists, SBOM, hash-pinned requirements, and PEP 503 index.")
     parser.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent))
-    parser.add_argument("--version", required=True, help="Release version without leading v (e.g. 0.7.0)")
+    parser.add_argument("--version", required=True, help="Release version without leading v (e.g. 0.8.0)")
     parser.add_argument("--source-date-epoch", default="1766620800", help="Fixed UNIX timestamp for reproducible builds")
     parser.add_argument("--allow-rebuild-unreleased", action="store_true")
     args = parser.parse_args()
@@ -165,6 +189,10 @@ def main() -> int:
 
     env = dict(os.environ)
     env["SOURCE_DATE_EPOCH"] = str(args.source_date_epoch)
+    whl_name = ""
+    whl_sha = ""
+    sdist_name = ""
+    sdist_sha = ""
     with tempfile.TemporaryDirectory(prefix="estcheck_repro_build_") as tmp:
         out_tmp = Path(tmp) / "dist"
         subprocess.run(
@@ -178,11 +206,50 @@ def main() -> int:
             if fp.is_file():
                 dst = target_dir / fp.name
                 shutil.copy2(fp, dst)
-                checksum_lines.append(f"{sha256_file(dst)}  {dst.name}")
+                dg = sha256_file(dst)
+                checksum_lines.append(f"{dg}  {dst.name}")
+                if dst.name.endswith(".whl"):
+                    whl_name, whl_sha = dst.name, dg
+                elif dst.name.endswith(".tar.gz"):
+                    sdist_name, sdist_sha = dst.name, dg
 
     sbom_path = target_dir / "sbom.cdx.json"
     generate_cyclonedx_sbom(repo_root, args.version, sbom_path)
     checksum_lines.append(f"{sha256_file(sbom_path)}  {sbom_path.name}")
+
+    # Emit hash-pinned direct wheel requirement file (mitigates --extra-index-url dependency confusion!)
+    req_path = target_dir / f"requirements-estcheck-{args.version}.txt"
+    req_lines = [
+        f"# SPDX-License-Identifier: Apache-2.0",
+        f"# Hash-pinned direct wheel install for EstCheck v{args.version} (immune to PyPI --extra-index-url confusion).",
+        f"# Usage: pip install --no-deps --require-hashes -r https://estcheck.com/releases/v{args.version}/{req_path.name}",
+        f"estcheck @ https://estcheck.com/releases/v{args.version}/{whl_name} \\",
+        f"    --hash=sha256:{whl_sha}",
+    ]
+    req_path.write_text("\n".join(req_lines) + "\n", encoding="utf-8")
+    checksum_lines.append(f"{sha256_file(req_path)}  {req_path.name}")
+
+    # Emit machine-readable release-manifest.json
+    manifest_path = target_dir / "release-manifest.json"
+    manifest_doc = {
+        "schema_version": "estcheck.release-manifest.v1",
+        "version": args.version,
+        "tag": f"v{args.version}",
+        "license": "Apache-2.0",
+        "copyright": "2026 DWS Offshore Fund",
+        "source_date_epoch": int(args.source_date_epoch),
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "artifacts": {
+            "wheel": {"filename": whl_name, "sha256": whl_sha, "url": f"https://estcheck.com/releases/v{args.version}/{whl_name}"},
+            "sdist": {"filename": sdist_name, "sha256": sdist_sha, "url": f"https://estcheck.com/releases/v{args.version}/{sdist_name}"},
+            "sbom": {"filename": sbom_path.name, "sha256": sha256_file(sbom_path)},
+            "requirements_hash_pinned": {"filename": req_path.name, "sha256": sha256_file(req_path)},
+        },
+        "direct_verified_install": f'pip install "https://estcheck.com/releases/v{args.version}/{whl_name}#sha256={whl_sha}"',
+    }
+    manifest_path.write_text(json.dumps(manifest_doc, indent=2) + "\n", encoding="utf-8")
+    checksum_lines.append(f"{sha256_file(manifest_path)}  {manifest_path.name}")
+
     (target_dir / "SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
 
     catalog = rebuild_pep503_index(releases_dir)

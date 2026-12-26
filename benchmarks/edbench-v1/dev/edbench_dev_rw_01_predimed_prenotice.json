@@ -1,0 +1,154 @@
+{
+  "schema_version": "estcheck.edbench.case.v1",
+  "edbench_version": "1.0.0",
+  "case_id": "edbench_dev_rw_01_predimed_prenotice",
+  "split": "dev",
+  "origin_kind": "real_world_adjudicated",
+  "difficulty": "standard",
+  "claim": "PMC4980102 (2016) citing PREDIMED (10.1056/nejmoa1200303, retracted & republished 2018) evaluated strictly as of 2016.",
+  "as_of_year": 2016,
+  "papers": [
+    {
+      "id": "PMC4980102",
+      "title": "Mediterranean diet review (2016)",
+      "year": 2016,
+      "cites": [
+        "10.1056/nejmoa1200303"
+      ],
+      "foundation_notice_year": 2018
+    }
+  ],
+  "edx_bundle": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "https://schema.org/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "edx": "https://estcheck.com/ns/edx/v0.2#",
+      "id": "@id",
+      "type": "@type",
+      "evidence_items": "edx:evidenceItems",
+      "foundations": "edx:foundations",
+      "relations": "edx:dependencyRelations",
+      "conflicts": "edx:reconciliationConflicts",
+      "corrections": "edx:corrections",
+      "retractions": "edx:retractions",
+      "source_id": {
+        "@id": "prov:entity",
+        "@type": "@id"
+      },
+      "target_id": {
+        "@id": "prov:wasDerivedFrom",
+        "@type": "@id"
+      },
+      "provenance": "prov:wasAttributedTo",
+      "created_at": "prov:generatedAtTime"
+    },
+    "$schema": "https://estcheck.com/schemas/edx/v0.2.schema.json",
+    "edx_version": "0.2.0",
+    "min_compatible_reader": "0.2.0",
+    "id": "urn:estcheck:edbench:edbench_dev_rw_01_predimed_prenotice",
+    "type": [
+      "prov:Bundle",
+      "edx:EvidenceDependencyBundle"
+    ],
+    "created_at": "2026-12-25T22:00:00Z",
+    "license": "Apache-2.0",
+    "graph_completeness": "complete",
+    "epistemic_tier": "CONFIRMATORY",
+    "claim_context": "edbench_dev_rw_01_predimed_prenotice",
+    "epistemic_contract": {
+      "is_universal_truth_score": false,
+      "is_misconduct_determination": false,
+      "dependency_equated_with_invalidity": false,
+      "contextual_ties_non_sufficient": true
+    },
+    "evidence_items": [
+      {
+        "type": [
+          "prov:Entity",
+          "schema:ScholarlyArticle"
+        ],
+        "evidence_id": "PMC4980102",
+        "title": "Mediterranean diet review (2016)",
+        "pub_year": 2016
+      }
+    ],
+    "foundations": [
+      {
+        "type": [
+          "prov:Entity",
+          "edx:EvidenceFoundation"
+        ],
+        "foundation_id": "doi:10.1056/nejmoa1200303",
+        "foundation_type": "primary_study",
+        "label": "PREDIMED 2013 NEJM"
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "r1",
+        "source_id": "PMC4980102",
+        "target_id": "doi:10.1056/nejmoa1200303",
+        "relation_type": "DERIVATIVE_EVIDENCE",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "pmc_oa_jats:PMC4980102",
+        "valid_from": 2016,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      },
+      {
+        "relation_id": "r2",
+        "source_id": "PMC4980102",
+        "target_id": "doi:10.1056/nejmoa1200303",
+        "relation_type": "RETRACTION_DEPENDENCY",
+        "relation_category": "epistemic_dependency",
+        "epistemic_status": "OBSERVED",
+        "dependency_strength": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "retraction_watch_2018",
+        "valid_from": 2018,
+        "observed_at": "2026-12-25T22:00:00Z",
+        "epistemic_category": "primary_epistemic",
+        "type": [
+          "prov:Derivation",
+          "edx:DependencyRelation"
+        ]
+      }
+    ],
+    "retractions": [],
+    "corrections": [],
+    "extensions": {
+      "integrity_notices": [
+        {
+          "foundation_id": "doi:10.1056/nejmoa1200303",
+          "notice_type": "retraction_republication",
+          "notice_year": 2018
+        }
+      ]
+    },
+    "integrity": {
+      "canonicalization": "edx-jcs-v1",
+      "content_sha256": "af74f6760cad7d95462a5e9e2ab34b233c332a7e6145ad6b8ca922b9e8682510",
+      "estcheck_ledger_commitment": null
+    }
+  },
+  "ground_truth": {
+    "primary_class": "TEMPORALLY_UNAVAILABLE_AS_OF_T",
+    "expected_effective_independent_count": 1.0,
+    "is_genuinely_independent_corroboration": true,
+    "requires_unresolved_flag": false,
+    "has_active_integrity_notice_at_cutoff": false,
+    "adjudication_notes": "Real-world THEOREMA-RECON-2 chronology: PREDIMED was retracted/republished in June 2018 (2 years after PMC4980102's 2016 publication).",
+    "source_references": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4980102/",
+      "https://doi.org/10.1056/NEJMoa1200303"
+    ]
+  }
+}

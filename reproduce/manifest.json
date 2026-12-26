@@ -1,0 +1,98 @@
+{
+  "schema_version": "estcheck.theorema.reproduction-manifest.v1",
+  "release_version": "0.8.0",
+  "license": "Apache-2.0",
+  "dependency_lock": "reproduce/requirements-lock.txt",
+  "clean_reproduction_command": "python3 reproduce/run_clean_reproduction.py --out /tmp/estcheck-repro-receipt.json",
+  "third_party_validation_status": "not_yet_independently_reproduced_by_third_party",
+  "public_ledgers": [
+    "site/data/aletheia-ledger-export.json",
+    "site/data/episteme-ledger-export.json",
+    "site/data/axioma-ledger-export.json",
+    "site/data/theorema-ledger-export.json"
+  ],
+  "reproducible_studies": {
+    "campaign_o_null_b2000": {
+      "title": "Campaign O AI Benchmark Sole-Foundation Excess vs. Maslov-Sneppen Null (B=2,000, THEOREMA-RECON-1)",
+      "hypothesis": "Observed top-1 sole-foundation collapse in Campaign O exceeds degree-preserving Maslov-Sneppen bipartite null models at 5% BH-FDR (B=2,000 permutations).",
+      "preregistration_commit_ledger": "site/data/theorema-ledger-export.json",
+      "inclusion_criteria": "Live arXiv cs.CL/cs.LG/cs.SE/cs.AI evaluation papers in immutable Campaign O EDX bundle.",
+      "exclusion_criteria": "Full-text PDF tables outside arXiv abstracts.",
+      "source_acquisition": "Immutable derived EDX bundle site/data/campaign_o_ai_eval.edx.json (arXiv Public API).",
+      "dataset_version": "axioma-v0.7.0 / reconciled-v0.8.0",
+      "artifact_path": "site/data/campaign_o_ai_eval.edx.json",
+      "exact_command": "python3 reproduce/run_clean_reproduction.py",
+      "random_seed": 20261225,
+      "statistical_methodology": "Maslov-Sneppen bipartite edge-swapping null (B=2,000) with one-sided empirical p and 12-test Benjamini-Hochberg FDR.",
+      "expected_output": {
+        "observed_top1_sole_collapse": 0.2026,
+        "raw_p_upper_bound": 0.002,
+        "bh_q_12_upper_bound": 0.025
+      },
+      "tolerance": {
+        "observed_top1_sole_collapse": 0.002
+      },
+      "known_limitations": "Abstract-level benchmark detection; 93.15% judge opacity is strictly abstract-level reporting opacity."
+    },
+    "campaign_v1_ancestry": {
+      "title": "Campaign V1 AI Benchmark Inheritance & Transitive Ancestry Compression (EDX v0.2.0)",
+      "hypothesis": "H_V1: Collapsing nominal derivative AI benchmarks onto documented root ancestors reduces Hill D2 by >= 20%.",
+      "preregistration_commit_ledger": "site/data/theorema-ledger-export.json",
+      "inclusion_criteria": "Live arXiv AI evaluation papers naming derivative benchmark variants (SWE-bench-Lite/Verified/Multimodal, MMLU-Pro/Redux, HumanEval+/EvalPlus, ImageNet-A/R/V2/C/Sketch, GSM-Symbolic/Plus, Arena-Hard/MT-Bench/AlpacaEval2).",
+      "exclusion_criteria": "Uncatalogued private benchmark aliases outside the documented ancestry DAG.",
+      "source_acquisition": "arXiv Public API -> exported as normative EDX v0.2.0 bundle site/data/campaign_v_ancestry.edx.json.",
+      "dataset_version": "theorema-v0.8.0",
+      "artifact_path": "site/data/campaign_v_ancestry.edx.json",
+      "exact_command": "estcheck edx validate site/data/campaign_v_ancestry.edx.json && python3 reproduce/run_clean_reproduction.py",
+      "random_seed": 20261225,
+      "statistical_methodology": "Inverse-Simpson Hill effective origin diversity D2 before and after transitive DAG root projection.",
+      "expected_output": {
+        "nominal_hill_D2": 5.45,
+        "ancestor_hill_D2": 4.29,
+        "ancestry_d2_compression_pct": 21.2
+      },
+      "tolerance": {
+        "hill_D2": 0.05,
+        "compression_pct": 0.3
+      },
+      "known_limitations": "Abstract-level lexical matching; lower bound on true benchmark lineage overlap."
+    },
+    "campaign_y_edbench_eval": {
+      "title": "Campaign Y Controlled AI Synthesis Evaluation on EDBench v1.0 (Held-Out eval Split, n=50)",
+      "hypothesis": "H_Y1: Explicit dependency-graph reasoning cuts false-independence by >= 50 pp vs. publication counting and improves exact accuracy by >= 5 pp over direct-only EDX.",
+      "preregistration_commit_ledger": "site/data/theorema-ledger-export.json",
+      "inclusion_criteria": "All 50 held-out eval cases (40 synthetic ground-truth + 10 adjudicated real-world cases across 10 epistemic classes).",
+      "exclusion_criteria": "25 dev split cases held strictly separate in benchmarks/edbench-v1/dev/.",
+      "source_acquisition": "Self-contained public Apache-2.0 JSON fixtures in benchmarks/edbench-v1/eval/.",
+      "dataset_version": "edbench-v1.0.0",
+      "artifact_path": "benchmarks/edbench-v1",
+      "exact_command": "estcheck benchmark run --split eval",
+      "random_seed": 20261225,
+      "statistical_methodology": "Deterministic exact class + effective-count (|delta| <= 0.25) scoring and 9-code error taxonomy.",
+      "expected_output": {
+        "exact_accuracy": {
+          "conventional_pub_count": 0.1,
+          "citation_aware_heuristic": 0.16,
+          "edx_direct_relations": 0.9,
+          "theorema_dependency_graph_reasoning": 0.98
+        }
+      },
+      "tolerance": {
+        "exact_accuracy": 0.0001
+      },
+      "known_limitations": "Reference baselines are deterministic symbolic evaluators; external LLM agents should be evaluated on the same split without leaking ground-truth labels."
+    }
+  },
+  "external_live_registries_not_redistributed": [
+    {
+      "campaign": "U",
+      "source": "NCBI PMC Open Access JATS XML (E-utilities)",
+      "reconstruction": "Query OA systematic/umbrella reviews on SGLT2 inhibitors and intermittent fasting; parsed primary-study overlap summaries are published in site/data/theorema_campaigns.json."
+    },
+    {
+      "campaign": "W",
+      "source": "Crossref Public REST API (update-type: retraction / expression_of_concern / correction) + OpenAlex & Europe PMC dated citation counts",
+      "reconstruction": "DOIs and dated pre/post citation trajectories are summarized in site/data/theorema_campaigns.json; raw full-text articles are not redistributed."
+    }
+  ]
+}

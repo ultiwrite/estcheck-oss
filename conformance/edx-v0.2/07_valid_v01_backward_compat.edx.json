@@ -1,0 +1,48 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.1#"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.1.schema.json",
+  "edx_version": "0.1.0",
+  "id": "urn:edx:07_v01",
+  "created_at": "2026-12-25T20:00:00Z",
+  "claim_context": "v0.1 backward compatibility fixture",
+  "epistemic_contract": {
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "doi:10.1000/v01a",
+      "title": "Legacy Study",
+      "pub_year": 2023
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "dataset:mnist",
+      "foundation_type": "benchmark",
+      "label": "MNIST"
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "doi:10.1000/v01a",
+      "target_id": "dataset:mnist",
+      "relation_type": "REUSED_BENCHMARK",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "arxiv"
+    }
+  ],
+  "retractions": [],
+  "corrections": [],
+  "integrity": {
+    "canonicalization": "utf8-sorted-keys-compact-jcs-numbers",
+    "content_sha256": "243c3aa4d7de6693e4cb1a201871cc4633a0f49103df2f53004850ace0b6c792",
+    "estcheck_ledger_commitment": null
+  }
+}

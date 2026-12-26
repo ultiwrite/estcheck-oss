@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Hash-pinned direct wheel install for EstCheck v0.8.0 (immune to PyPI --extra-index-url confusion).
+# Usage: pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.8.0/requirements-estcheck-0.8.0.txt
+estcheck @ https://estcheck.com/releases/v0.8.0/estcheck-0.8.0-py3-none-any.whl \
+    --hash=sha256:fddf8ab108b62b223e90160095929c5dd4814c93eadcee9ea0eb0b39da4a06c1

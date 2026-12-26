@@ -9,36 +9,46 @@ and prepares PyPI Trusted Publishing and durable scholarly archival.
 ## 1. Installing Verified Releases Today (Zero Account Required)
 
 EstCheck publishes verified wheels, source distributions, SHA-256 checksums,
-and CycloneDX 1.5 Software Bills of Materials (SBOMs) on an immutable static
-[PEP 503 Simple Repository Index](https://estcheck.com/releases/simple/):
+hash-pinned requirements files, `release-manifest.json`, and CycloneDX 1.5
+Software Bills of Materials (SBOMs) on an immutable static
+[PEP 503 Simple Repository Index](https://estcheck.com/releases/simple/).
+
+> **Security Notice — Avoiding `--extra-index-url` Dependency Confusion:**
+> While the `estcheck` package name remains unclaimed on public PyPI (`HTTP 404`),
+> **do not** use bare `pip install --extra-index-url https://estcheck.com/releases/simple/ estcheck`:
+> if an unrelated third party were to register `estcheck` on PyPI with a higher version,
+> `pip` could resolve it from PyPI. Always prefer **hash-pinned direct wheel URLs**
+> or `requirements-estcheck-<version>.txt` with `--require-hashes`:
 
 ```bash
-# Core cryptographic ledger + offline verifier + researcher CLI
-pip install --extra-index-url https://estcheck.com/releases/simple/ estcheck==0.7.0
+# Recommended: direct hash-pinned wheel install (immune to PyPI name hijacking)
+pip install --no-deps --require-hashes \
+  -r https://estcheck.com/releases/v0.8.0/requirements-estcheck-0.8.0.txt
+pip install cryptography>=42.0.0
 
-# Optional scientific network & dependency analytics extras
-pip install --extra-index-url https://estcheck.com/releases/simple/ "estcheck[aletheia]==0.7.0"
+# Or install the exact wheel URL with inline SHA-256 fragment (see SHA256SUMS.txt):
+# pip install "https://estcheck.com/releases/v0.8.0/estcheck-0.8.0-py3-none-any.whl#sha256=<WHEEL_SHA256>"
 
-# Optional Model Context Protocol (MCP) server extras
-pip install --extra-index-url https://estcheck.com/releases/simple/ "estcheck[mcp]==0.7.0"
+# Optional scientific analytics or MCP extras from a verified source checkout:
+# pip install ".[aletheia]"   # or pip install ".[mcp]"
 ```
 
-Every wheel and source distribution URL in `/releases/simple/estcheck/` embeds
+Every wheel and source distribution URL in `/releases/simple/estcheck/` also embeds
 its exact `#sha256=<digest>` fragment so `pip` automatically rejects corrupted
 or modified archives.
 
 ### Verify Checksums Manually
 
 ```bash
-curl -fsSLO https://estcheck.com/releases/v0.7.0/SHA256SUMS.txt
-curl -fsSLO https://estcheck.com/releases/v0.7.0/estcheck-0.7.0-py3-none-any.whl
+curl -fsSLO https://estcheck.com/releases/v0.8.0/SHA256SUMS.txt
+curl -fsSLO https://estcheck.com/releases/v0.8.0/estcheck-0.8.0-py3-none-any.whl
 sha256sum -c --ignore-missing SHA256SUMS.txt
 ```
 
 ## 2. Immutability Policy
 
 1. **Git tags are immutable.** Published release tags (`v0.4.0`, `v0.5.0`,
-   `v0.6.0`, `v0.7.0`, ...) are never force-moved or deleted. Any defect
+   `v0.6.0`, `v0.7.0`, `v0.8.0`, ...) are never force-moved or deleted. Any defect
    requires a new semantic version plus an append-only correction record in
    `site/data/corrections.json`.
 2. **Release archives are immutable.** `ops/build_release_artifacts.py` refuses
@@ -50,7 +60,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt
 
 ```bash
 python3 ops/build_release_artifacts.py \
-  --version 0.7.0 \
+  --version 0.8.0 \
   --source-date-epoch 1766620800
 ```
 
@@ -60,10 +70,10 @@ This script:
    deterministic.
 2. Builds `estcheck-<version>-py3-none-any.whl` and `estcheck-<version>.tar.gz`
    via `python -m build`.
-3. Computes SHA-256 digests into `site/releases/v<version>/SHA256SUMS.txt`.
-4. Emits a CycloneDX 1.5 JSON SBOM (`site/releases/v<version>/sbom.cdx.json`)
-   enumerating declared core, `[aletheia]`, and `[mcp]` dependencies with
-   SPDX license expressions.
+3. Emits a CycloneDX 1.5 JSON SBOM (`site/releases/v<version>/sbom.cdx.json`),
+   hash-pinned `requirements-estcheck-<version>.txt`, and machine-readable
+   `release-manifest.json`.
+4. Computes SHA-256 digests for all artifacts into `site/releases/v<version>/SHA256SUMS.txt`.
 5. Regenerates the PEP 503 Simple Index (`site/releases/simple/index.html`,
    `site/releases/simple/estcheck/index.html`) and machine-readable catalog
    (`site/releases/index.json`) across all archived versions.
