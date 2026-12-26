@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Lineage Explorer — Indirect Retraction Chains (G0→G1→G2) &amp; Trial Fragility | EstCheck</title>
+  <meta name="description" content="Interactive progressive-disclosure explorer for XML-verified G0→G1→G2 indirect retraction propagation chains and ClinicalTrials.gov v2 multi-publication cluster fragility.">
+  <link rel="canonical" href="https://estcheck.com/lineage">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/lineage-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+            <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+            <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+            <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+            <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+          </svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.11.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/anagnorisis.html">Anagnorisis</a></li>
+          <li><a href="/lineage.html" class="active">Lineage</a></li>
+          <li><a href="/workspace.html">Workspace</a></li>
+          <li><a href="/reproduce.html">Reproduce</a></li>
+          <li><a href="/praxis.html">Praxis</a></li>
+          <li><a href="/methods.html">Methods</a></li>
+          <li><a href="/corrections.html">Corrections</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/anagnorisis.html">Project ANAGNORISIS (v0.11.0)</a></li>
+        <li><a href="/lineage.html" class="active">Evidence Lineage Explorer</a></li>
+        <li><a href="/workspace.html">Scientific Workspace</a></li>
+        <li><a href="/reproduce.html">Reproduction Tiers</a></li>
+        <li><a href="/praxis.html">Project PRAXIS (v0.10.0)</a></li>
+        <li><a href="/arche.html">Project ARCHĒ (v0.9.0)</a></li>
+        <li><a href="/methods.html">Methods</a></li>
+        <li><a href="/corrections.html">Corrections</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" class="ec-wrap" style="padding:36px 20px 64px">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Progressive-Disclosure Evidence Lineage · EDX v0.3.0</div>
+    <h1 style="margin:8px 0 12px;font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.15">Indirect Retraction &amp; Fragility Lineage Explorer</h1>
+    <p class="lead" style="max-width:740px;margin-bottom:24px">
+      Inspect real <code>G0 (retracted primary) → G1 (systematic review / meta-analysis) → G2 (2023–2026 downstream paper)</code> chains where downstream studies cite <code>G1</code> without citing <code>G0</code> directly, alongside 20 ClinicalTrials.gov v2 therapeutic clusters. Every structural link is exportable as EDX v0.3.0 JSON. Structural exposure does <strong>not</strong> establish scientific falsity.
+    </p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px;max-width:100%">
+      <label style="font-size:0.85rem;font-family:var(--font-mono);max-width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+        <span>Chain selector:</span>
+        <select id="chain-select" style="max-width:100%;width:100%;min-width:0;padding:6px 10px;border:1px solid var(--border);background:var(--surface);color:var(--ink)"></select>
+      </label>
+      <label style="font-size:0.85rem;font-family:var(--font-mono);display:inline-flex;align-items:center;gap:6px">
+        <input type="checkbox" id="filter-xml-only"> XML-verified G2 only
+      </label>
+      <button type="button" id="btn-export-edx" class="ec-btn ec-btn-secondary">Download EDX v0.3.0 JSON</button>
+      <a class="ec-btn ec-btn-primary" href="/workspace.html">Open in Workspace &rarr;</a>
+    </div>
+
+    <section aria-labelledby="chain-heading" style="border:1px solid var(--border);background:var(--surface);padding:20px;margin-bottom:28px;overflow-x:auto">
+      <h2 id="chain-heading" style="margin:0 0 8px;font-size:1.15rem">G0 → G1 → G2 Propagation Diagram</h2>
+      <p id="chain-summary" style="font-size:0.9rem;color:var(--muted);margin:0 0 16px">Loading verified chains from <code>/data/anagnorisis_indirect_chains.json</code>...</p>
+      <div id="chain-diagram" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:start"></div>
+      <div id="context-inspector" style="margin-top:20px;border-top:1px solid var(--border);padding-top:14px">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Click-for-Context XML Evidence Inspector</div>
+        <div id="context-body" style="font-size:0.9rem;line-height:1.5">Select any G1 review or G2 downstream node above to inspect its verbatim NCBI PMC XML citing sentence, section heading, and alternative explanations.</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="chain-table-heading" style="margin-bottom:36px;overflow-x:auto">
+      <h2 id="chain-table-heading" style="font-size:1.15rem;margin-bottom:10px">Accessible Chain Table Fallback</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.86rem">
+        <thead>
+          <tr style="border-bottom:2px solid var(--ink);text-align:left">
+            <th style="padding:8px">Generation</th>
+            <th style="padding:8px">PMID / PMCID</th>
+            <th style="padding:8px">Date</th>
+            <th style="padding:8px">Direct G0 Cite?</th>
+            <th style="padding:8px">XML Verified</th>
+            <th style="padding:8px">Context Class</th>
+          </tr>
+        </thead>
+        <tbody id="chain-table-body"></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="fragility-heading" style="overflow-x:auto">
+      <h2 id="fragility-heading" style="font-size:1.15rem;margin-bottom:8px">ClinicalTrials.gov v2 Therapeutic Cluster Fragility (NN-GLS vs Kish vs Unclamped GLS)</h2>
+      <p id="fragility-summary" style="font-size:0.88rem;color:var(--muted);margin:0 0 12px">Loading 20 real therapeutic clusters...</p>
+      <label style="font-size:0.85rem;font-family:var(--font-mono);display:inline-flex;align-items:center;gap:6px;margin-bottom:12px">
+        <input type="checkbox" id="filter-suppressor"> Show suppressor-regime clusters only (unclamped GLS &gt; N or negative weights)
+      </label>
+      <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
+        <thead>
+          <tr style="border-bottom:2px solid var(--ink);text-align:left">
+            <th style="padding:8px">Condition</th>
+            <th style="padding:8px">Papers (N)</th>
+            <th style="padding:8px">Trials (S)</th>
+            <th style="padding:8px">N / S</th>
+            <th style="padding:8px">Kish</th>
+            <th style="padding:8px">NN-GLS</th>
+            <th style="padding:8px">GLS Raw</th>
+            <th style="padding:8px">Suppressor?</th>
+            <th style="padding:8px">Top-1 Loss</th>
+          </tr>
+        </thead>
+        <tbody id="fragility-table-body"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

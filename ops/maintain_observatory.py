@@ -47,6 +47,7 @@ LEDGER_PAIRS = (
     ("theorema", "site/data/theorema-ledger-export.json", "site/data/theorema_public_key.pem"),
     ("arche", "site/data/arche-ledger-export.json", "site/data/arche_public_key.pem"),
     ("praxis", "site/data/praxis-ledger-export.json", "site/data/praxis_public_key.pem"),
+    ("anagnorisis", "site/data/anagnorisis-ledger-export.json", "site/data/anagnorisis_public_key.pem"),
 )
 
 TSA_PAIRS = (
@@ -54,6 +55,8 @@ TSA_PAIRS = (
     ("arche_tsa", "site/data/arche-ledger-export.json", "site/data/arche-ledger-export.tsr"),
     ("praxis_prereg_tsa", "site/data/praxis_preregistration.json", "site/data/praxis_preregistration.tsr"),
     ("praxis_ledger_tsa", "site/data/praxis-ledger-export.json", "site/data/praxis-ledger-export.tsr"),
+    ("anagnorisis_prereg_tsa", "site/data/anagnorisis_preregistration.json", "site/data/anagnorisis_preregistration.tsr"),
+    ("anagnorisis_ledger_tsa", "site/data/anagnorisis-ledger-export.json", "site/data/anagnorisis-ledger-export.tsr"),
 )
 
 HREF_RE = re.compile(r'href="(/[^"#?]*)"')

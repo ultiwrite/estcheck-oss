@@ -118,6 +118,12 @@ def recommend_next_evidence(
         if cited_by > 0:
             rationale_parts.append(f"{cited_by} citations (high literature visibility)")
 
+        # Cost/availability-aware adaptive VOI fields (additive, backward-compatible)
+        est_cost = float(meta.get("estimated_query_cost") or (1.0 if enode.doi else 2.0))
+        avail_prior = float(meta.get("availability_prior") or (0.90 if est_cost <= 1.5 else 0.78))
+        p_novel_i = max(0.05, min(0.90, p_novel_prior * (1.0 - 0.50 * p_hub)))
+        adaptive_voi_per_cost = round((avail_prior * (guaranteed_width_drop * (0.5 + p_novel_i))) / max(est_cost, 0.25), 4)
+
         recommendations.append(
             {
                 "query_type": "resolve_unresolved_study_origin",
@@ -127,6 +133,9 @@ def recommend_next_evidence(
                 "expected_width_reduction": round(guaranteed_width_drop, 4),
                 "minimax_width_reduction": round(guaranteed_width_drop, 4),
                 "estimated_hub_overlap_prior": round(p_hub, 4),
+                "estimated_query_cost": round(est_cost, 2),
+                "availability_prior": round(avail_prior, 2),
+                "adaptive_voi_per_cost": adaptive_voi_per_cost,
                 "fragility_leverage": fragility_leverage,
                 "voi_priority_score": voi_score,
                 "recommended_action": (

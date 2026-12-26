@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-26T21:13:28Z",
+  "key_id": "f558a6f68be15b04",
+  "ledger_export": "site/data/anagnorisis-ledger-export.json",
+  "public_key_pem": "site/data/anagnorisis_public_key.pem",
+  "corrections_count": 8,
+  "records": [
+    {
+      "id": "corr_v011",
+      "seq": 1,
+      "record_hash": "f8a6c08fcb6d470e9a584772bbc207c32ddcb139d2c5310c545986575b470d5c"
+    },
+    {
+      "id": "anagnorisis_empirical",
+      "seq": 2,
+      "record_hash": "e7e544008b30bd7836adebcb9b166742c57fa52332d8ed7625bb3e6f287bcf0d"
+    },
+    {
+      "id": "indirect_chains_10",
+      "seq": 3,
+      "record_hash": "c7bcf742eb2fc27fe5669de0ac5094e7f8b2b99201cf560a4ba9bd9c50053185"
+    },
+    {
+      "id": "edbench_v4",
+      "seq": 4,
+      "record_hash": "de2dc15a3fbf8afdc02f7b2b8564c8638eb9a53174f94c56fe209eeea42a4098"
+    },
+    {
+      "id": "scaling_and_conformance",
+      "seq": 5,
+      "record_hash": "5e5589db632ae9a5aa786e61782ba09ff8f3ab373db7e1d28cbec9eeb7550a13"
+    }
+  ],
+  "sectigo_rfc3161_tsa": {
+    "tsa_url": "http://timestamp.sectigo.com",
+    "target_file": "site/data/anagnorisis-ledger-export.json",
+    "target_sha256": "585eaaeee814b29c76b1e2693f5eaff232bf9f788274bf381d92be55bf9894ed",
+    "tsr_file": "site/data/anagnorisis-ledger-export.tsr",
+    "tsr_bytes": 6625,
+    "time_stamp_text": "Dec 26 21:13:29 2026 GMT",
+    "openssl_verify_stdout": "Verification: OK"
+  }
+}

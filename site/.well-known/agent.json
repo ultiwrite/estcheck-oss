@@ -1,7 +1,7 @@
 {
   "schema": "estcheck.agent-card.v2",
-  "name": "EstCheck — Project PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia",
-  "version": "0.10.0",
+  "name": "EstCheck \u2014 Project PRAXIS, ARCH\u0112, THEOREMA, AXIOMA, EPISTEME & Aletheia",
+  "version": "0.11.0",
   "license": "Apache-2.0",
   "copyright": "DWS Offshore Fund",
   "description": "Computable, exchangeable, independently verifiable scientific evidence dependency infrastructure: monotone GLS effective evidence N_opt, Value-of-Information (VOI) provenance triage, pre-acquisition RFC 3161 timestamped 16,178-record empirical program across 5 registries and 12 disciplines, equal-label-space EDBench v3.0 (220 cases, zero-import scorer), normative EDX v0.3.0 (286/286 conformance + 0/14 adversarial 3-language parity across Python, Node 22 ESM, Go 1.24 stdlib), and RFC 3161 TSA-stamped Ed25519 cryptographic ledgers.",
@@ -73,5 +73,7 @@
     "estcheck_praxis_assess",
     "estcheck_recommend_next_evidence"
   ],
-  "total_mcp_tools": 21
+  "total_mcp_tools": 21,
+  "anagnorisis_observatory": "https://estcheck.com/anagnorisis",
+  "lineage_explorer": "https://estcheck.com/lineage"
 }

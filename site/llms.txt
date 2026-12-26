@@ -1,3 +1,10 @@
+# EstCheck v0.11.0 — Project ANAGNORISIS
+- Observatory: https://estcheck.com/anagnorisis
+- Evidence Lineage Explorer (G0->G1->G2 indirect retraction chains & CTgov v2 fragility): https://estcheck.com/lineage
+- Scientific Workspace: https://estcheck.com/workspace
+- Releases (PEP 503): https://estcheck.com/releases/simple/estcheck/
+- Highlights: Exact nonnegative NN-GLS (eliminating suppressor paradoxes found in 7/20 real CTgov v2 clusters), 10 XML-verified G0->G1->G2 indirect retraction chains (148/150 downstream 2023-2026 G2 papers never cite G0 directly), 1,481 substantive NCBI PMC XML <xref> citation contexts (96.19% uncritical reliance), 9-language extraction, EDBench v4.0 (520 cases separating Winkler PI vs partial-ID Hausdorff), 23 MCP tools (stdio-verified), and Permanent Signed Correction #8.
+
 # EstCheck — Project PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia (v0.10.0)
 > Computable, exchangeable, independently verifiable scientific evidence dependency: monotone GLS effective evidence `N_opt = 1ᵀR⁻¹1`, Value-of-Information (VOI) provenance triage, pre-acquisition Sectigo RFC 3161 timestamped 16,178-record empirical study across 5 public registries & 12 disciplines, equal-label-space `EDBench v3.0` (220 cases, zero-import scorer), normative `EDX v0.3.0` (286/286 conformance + 0/14 adversarial 3-language parity across Python, Node 22 ESM, Go 1.24 stdlib), and RFC 3161 TSA-stamped Ed25519 ledgers (Apache-2.0, Copyright 2026 DWS Offshore Fund).
 

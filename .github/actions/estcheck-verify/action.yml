@@ -23,16 +23,20 @@ runs:
         python-version: ${{ inputs.python-version }}
     - name: Install EstCheck
       shell: bash
-      run: python3 -m pip install --no-deps "${{ inputs.estcheck-ref }}"
+      env:
+        ESTCHECK_REF: ${{ inputs.estcheck-ref }}
+      run: python3 -m pip install "$ESTCHECK_REF"
     - name: Validate EDX Bundles
       shell: bash
+      env:
+        EDX_FILES: ${{ inputs.files }}
       run: |
         python3 - << 'PY'
-        import glob, json, sys
+        import glob, json, os, sys
         from pathlib import Path
         from estcheck.aletheia.edx import validate_edx_bytes
 
-        patterns = "${{ inputs.files }}".split()
+        patterns = os.environ.get("EDX_FILES", "").split()
         paths = []
         for pat in patterns:
             matched = sorted(glob.glob(pat, recursive=True))

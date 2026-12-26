@@ -1,0 +1,265 @@
+{
+  "schema_version": "estcheck.anagnorisis.research.v1",
+  "generated_at_utc": "2026-12-26T21:08:02.421490+00:00",
+  "preregistration_tsa_timestamp_utc": "2026-12-26T20:30:55Z",
+  "alpha_fdr": 0.05,
+  "verdict_counts": {
+    "SUPPORTED": 5,
+    "FALSIFIED": 2,
+    "PRACTICALLY_NEGLIGIBLE": 1
+  },
+  "corpus_totals": {
+    "retracted_works": 1050,
+    "corrections": 220,
+    "expressions_of_concern": 110,
+    "matched_unretracted_controls": 550,
+    "total_citation_edges": 83348,
+    "pmc_xml_articles_parsed": 599,
+    "pmc_xml_substantive_contexts": 1481,
+    "ctgov_clusters": 20,
+    "ctgov_papers": 997,
+    "ctgov_unique_trials": 326,
+    "indirect_chains_traced": 10,
+    "multilingual_natural_records": 192
+  },
+  "hypotheses": [
+    {
+      "id": "H_A1",
+      "title": "Post-notice citation persistence (>=12m after retraction >= 20%)",
+      "observed_summary": "26.75% (14,458/54,056) dated citations >=12m post-notice; 95% CI [0.2637, 0.2712]",
+      "raw_p": 1e-300,
+      "raw_p_display": "1.000e-300",
+      "bh_q": 8e-300,
+      "bh_q_display": "8.000e-300",
+      "effect_threshold_met": true,
+      "verdict": "SUPPORTED",
+      "note": "Target >= 0.20; matched control median ratio missing due to pre>=3 / OA sampling asymmetry (noted honestly)."
+    },
+    {
+      "id": "H_A2",
+      "title": "Full-text PMC XML detects more awareness than abstract regex; uncritical reliance > 50%",
+      "observed_summary": "FT=3.71% vs Abs=1.49% (McNemar p=0.000216804); uncritical=96.19% (n=1444)",
+      "raw_p": 0.00021680385841747665,
+      "raw_p_display": "0.000216804",
+      "bh_q": 0.0005781436224466044,
+      "bh_q_display": "0.000578144",
+      "effect_threshold_met": true,
+      "verdict": "SUPPORTED",
+      "note": "Exact two-sided McNemar paired test + exact binomial test over substantive XML-parsed contexts."
+    },
+    {
+      "id": "H_A3",
+      "title": "Cross-registry retraction indexing discrepancy (Crossref vs Europe PMC >= 5%)",
+      "observed_summary": "3/133 = 2.26% (EPMC->CR: 3/115; CR->EPMC: 0/18)",
+      "raw_p": 0.9647909527256879,
+      "raw_p_display": "0.964791",
+      "bh_q": 1.0,
+      "bh_q_display": "1",
+      "effect_threshold_met": false,
+      "verdict": "FALSIFIED",
+      "note": "HONEST NEGATIVE RESULT: discrepancy rate 2.26% < preregistered 5.0% threshold."
+    },
+    {
+      "id": "H_A4",
+      "title": "Indirect retraction propagation (G0->G1->G2 without direct G0 citation >= 50%)",
+      "observed_summary": "10 traceable EDX v0.3.0 chains; 148/150 (98.7%) G2 papers never cite G0 directly; 76 XML-verified G2s",
+      "raw_p": 7.935553203471866e-42,
+      "raw_p_display": "7.936e-42",
+      "bh_q": 3.1742212813887464e-41,
+      "bh_q_display": "3.174e-41",
+      "effect_threshold_met": true,
+      "verdict": "SUPPORTED",
+      "note": "Exact binomial test vs <= 0.50; 0/N G1 reviews mentioned retraction."
+    },
+    {
+      "id": "H_A5",
+      "title": "Notice-type stratification (retraction attenuation < corrections)",
+      "observed_summary": "Retraction ratio=0.2946 (n=87) vs Correction=663.0 (n=25), EoC=27.0 (n=20)",
+      "raw_p": 0.0004997501249375312,
+      "raw_p_display": "0.00049975",
+      "bh_q": 0.00079960019990005,
+      "bh_q_display": "0.0007996",
+      "effect_threshold_met": true,
+      "verdict": "SUPPORTED",
+      "note": "Caveat: Correction/EoC records measured at notice-record level rather than original-article target level; never pooled."
+    },
+    {
+      "id": "H_A6",
+      "title": "Consensus fragility (median N/S >= 1.5 AND mean top-1 NN-GLS loss >= 20%)",
+      "observed_summary": "median N/S=2.6392x (p=0.00049975), 7/20 suppressor regimes; mean top-1 loss=7.19% (p=1)",
+      "raw_p": 1.0,
+      "raw_p_display": "1",
+      "bh_q": 1.0,
+      "bh_q_display": "1",
+      "effect_threshold_met": false,
+      "verdict": "FALSIFIED",
+      "note": "HONEST PARTIAL REFUTATION: inflation prong strongly supported (2.64x, p=0.0005), top-1 loss prong falsified (7.19% < 20%) because broad disease queries span 11-22 trials."
+    },
+    {
+      "id": "H_A7",
+      "title": "Adaptive VOI beats Random and PRAXIS v0.10 static VOI under MNAR + variable cost",
+      "observed_summary": "Adaptive=0.05527 vs Random=0.06479 vs v0.10=0.06154 vs Oracle=0.04597 (Cheapest=0.05522 nearly ties Adaptive!)",
+      "raw_p": 0.0004997501249375312,
+      "raw_p_display": "0.00049975",
+      "bh_q": 0.00079960019990005,
+      "bh_q_display": "0.0007996",
+      "effect_threshold_met": true,
+      "verdict": "SUPPORTED",
+      "note": "Paired permutation test over 400 MNAR realizations; cost-awareness dominates heuristic hub cues."
+    },
+    {
+      "id": "H_A8",
+      "title": "Multilingual 9-lang extractor beats EN-only baseline by >= +0.25 on natural EPMC records",
+      "observed_summary": "Natural EPMC (N=192): 0.7865 -> 0.8073 (+0.0208); Native-script 11-OOD golden F1: 0.1538 -> 1.0",
+      "raw_p": 0.12493753123438281,
+      "raw_p_display": "0.124938",
+      "bh_q": 0.16658337497917708,
+      "bh_q_display": "0.166583",
+      "effect_threshold_met": false,
+      "verdict": "PRACTICALLY_NEGLIGIBLE",
+      "note": "HONEST NEGATIVE RESULT on natural EPMC delta (+0.021 < +0.25, p=0.125) because EPMC provides parallel English abstracts; pure native-script F1 jumps 0.1538 -> 1.0000."
+    }
+  ],
+  "retraction_afterlife_details": {
+    "mcnemar_2x2": {
+      "both_aware": 0,
+      "fulltext_only_aware": 55,
+      "abstract_only_aware": 22,
+      "both_unaware": 1404,
+      "exact_mcnemar_p": "0.000216804"
+    },
+    "class_counts": {
+      "passing_background": 1037,
+      "supportive_reliance": 250,
+      "explicit_retraction_aware": 45,
+      "result_comparison": 96,
+      "critical_dispute": 10,
+      "ambiguous_uninformative": 37,
+      "methodological_use": 6
+    },
+    "top_sections": {
+      "Introduction": 275,
+      "Discussion": 212,
+      "1. Introduction": 58,
+      "body": 38,
+      "INTRODUCTION": 30,
+      "DISCUSSION": 24,
+      "Background": 18,
+      "4. Discussion": 18,
+      "4 Discussion": 8,
+      "3. Discussion": 8,
+      "1 Introduction": 7,
+      "Hydroxychloroquine": 6
+    },
+    "sample_excerpts": [
+      {
+        "citing_pmcid": "PMC11662714",
+        "citing_pmid": "39707356",
+        "target_id": "10.1038/nature00870",
+        "section": "Background",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Despite these advantages, the neural differentiation potential of HUCMSCs is relatively limited, and the process of inducing neural differentiation is complex and time-consuming [[9], 10]."
+      },
+      {
+        "citing_pmcid": "PMC11662714",
+        "citing_pmid": "39707356",
+        "target_id": "12077603",
+        "section": "Background",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Despite these advantages, the neural differentiation potential of HUCMSCs is relatively limited, and the process of inducing neural differentiation is complex and time-consuming [[9], 10]."
+      },
+      {
+        "citing_pmcid": "PMC13337273",
+        "citing_pmid": "42031006",
+        "target_id": "32205204",
+        "section": "Introduction",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "[2] Similarly, the case of Dr."
+      },
+      {
+        "citing_pmcid": "PMC13337273",
+        "citing_pmid": "42031006",
+        "target_id": "10.1016/j.ijantimicag.2020.105949",
+        "section": "Introduction",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "[2] Similarly, the case of Dr."
+      },
+      {
+        "citing_pmcid": "PMC12037698",
+        "citing_pmid": "40296331",
+        "target_id": "12077603",
+        "section": "Discussion",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Notably, only a small percentage of amniotic stem cells tested positive for OCT4 [[39]]."
+      },
+      {
+        "citing_pmcid": "PMC12037698",
+        "citing_pmid": "40296331",
+        "target_id": "10.1038/nature00870",
+        "section": "Discussion",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Notably, only a small percentage of amniotic stem cells tested positive for OCT4 [[39]]."
+      },
+      {
+        "citing_pmcid": "PMC12909280",
+        "citing_pmid": "41699407",
+        "target_id": "32205204",
+        "section": "Introduction",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Different therapeutic classes were clinically evaluated, including antibiotics [4], antivirals [5, 6, 7, 8, 9, 10, 11, 12], antiparasitics [13, 14, 15, [16], 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29] and calcium channel blockers ["
+      },
+      {
+        "citing_pmcid": "PMC12909280",
+        "citing_pmid": "41699407",
+        "target_id": "10.1016/j.ijantimicag.2020.105949",
+        "section": "Introduction",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Different therapeutic classes were clinically evaluated, including antibiotics [4], antivirals [5, 6, 7, 8, 9, 10, 11, 12], antiparasitics [13, 14, 15, [16], 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29] and calcium channel blockers ["
+      },
+      {
+        "citing_pmcid": "PMC12909280",
+        "citing_pmid": "41699407",
+        "target_id": "32205204",
+        "section": "Introduction",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Non\u2010randomized and non\u2010comparative trials were subject to confounding biases [[16], 34]."
+      },
+      {
+        "citing_pmcid": "PMC12909280",
+        "citing_pmid": "41699407",
+        "target_id": "10.1016/j.ijantimicag.2020.105949",
+        "section": "Introduction",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Non\u2010randomized and non\u2010comparative trials were subject to confounding biases [[16], 34]."
+      },
+      {
+        "citing_pmcid": "PMC12909280",
+        "citing_pmid": "41699407",
+        "target_id": "32205204",
+        "section": "Use of Isolated Cell Lines Without Validation in Complex Models, for Example, Hu",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Both were heavily promoted as potential treatments [15, [16]]."
+      },
+      {
+        "citing_pmcid": "PMC12909280",
+        "citing_pmid": "41699407",
+        "target_id": "10.1016/j.ijantimicag.2020.105949",
+        "section": "Use of Isolated Cell Lines Without Validation in Complex Models, for Example, Hu",
+        "fulltext_class": "passing_background",
+        "abstract_aware": false,
+        "excerpt": "Both were heavily promoted as potential treatments [15, [16]]."
+      }
+    ]
+  }
+}

@@ -321,6 +321,19 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
                         )
                         steps.append(
                             _run_step(
+                                "clean_venv_verify_anagnorisis_ledger",
+                                [
+                                    vverify,
+                                    "site/data/anagnorisis-ledger-export.json",
+                                    "--public-key",
+                                    "site/data/anagnorisis_public_key.pem",
+                                ],
+                                repo_root,
+                                env=env,
+                            )
+                        )
+                        steps.append(
+                            _run_step(
                                 "clean_venv_episteme_schema_cli",
                                 [valetheia, "episteme-schema"],
                                 repo_root,
@@ -371,6 +384,22 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
         _run_step(
             "praxis_5min_quick_reproduction",
             [sys.executable, "reproduce/praxis_challenge/run_quick_reproduction.py"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "anagnorisis_tier1_quick_verify",
+            [sys.executable, "reproduce/anagnorisis_tiers/tier1_quick_verify.py"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "anagnorisis_tier3_zero_import",
+            [sys.executable, "-I", "reproduce/anagnorisis_tiers/tier3_independent_reference.py"],
             repo_root,
             env=env,
         )
