@@ -631,16 +631,17 @@ def cli_dispatch(argv: list[str] | None = None) -> int:
     p_aud.add_argument("--out")
 
     # Group 2: estcheck edx <subcommand>
-    p_edx = sub.add_parser("edx", help="Evidence Dependency Exchange (EDX v0.1 & v0.2) validation, migration, and RO-Crate tools")
+    p_edx = sub.add_parser("edx", help="Evidence Dependency Exchange (EDX v0.1, v0.2 & v0.3) validation, migration, and RO-Crate tools")
     edx_sub = p_edx.add_subparsers(dest="edx_cmd", required=True)
 
-    p_ev = edx_sub.add_parser("validate", help="Validate an EDX v0.1 or v0.2 bundle against normative rules and edx-jcs-v1 SHA-256")
+    p_ev = edx_sub.add_parser("validate", help="Validate an EDX v0.1/v0.2/v0.3 bundle against normative rules and RFC 8785 JCS SHA-256")
     p_ev.add_argument("edx_file")
 
-    p_mig = edx_sub.add_parser("migrate", help="Deterministically migrate an EDX v0.1.x bundle to EDX v0.2.0")
+    p_mig = edx_sub.add_parser("migrate", help="Deterministically migrate an EDX bundle to v0.2.0 or v0.3.0")
     p_mig.add_argument("edx_file")
     p_mig.add_argument("--completeness", default="partial_snapshot", choices=["complete", "partial_snapshot", "delta_patch"])
-    p_mig.add_argument("--out", help="Write migrated EDX v0.2.0 JSON to path")
+    p_mig.add_argument("--target-version", default="0.2.0", choices=["0.2.0", "0.3.0"], help="Target EDX version (0.2.0 or 0.3.0)")
+    p_mig.add_argument("--out", help="Write migrated EDX JSON to path")
 
     p_grv = edx_sub.add_parser("from-groove", help="Convert a GROOVE/RevMan primary-study overlap matrix CSV to EDX v0.2.0")
     p_grv.add_argument("csv_file")
@@ -654,9 +655,9 @@ def cli_dispatch(argv: list[str] | None = None) -> int:
     p_as.add_argument("edx_file")
 
     # Group 3: estcheck benchmark <subcommand>
-    p_bm = sub.add_parser("benchmark", help="Run EDBench v1.0 evidence-dependency reasoning benchmarks")
+    p_bm = sub.add_parser("benchmark", help="Run EDBench evidence-dependency reasoning benchmarks")
     bm_sub = p_bm.add_subparsers(dest="bm_cmd", required=True)
-    p_bm_run = bm_sub.add_parser("run", help="Evaluate all 4 reference baselines on EDBench v1.0 dev or eval split")
+    p_bm_run = bm_sub.add_parser("run", help="Evaluate all reference baselines on EDBench dev or eval split")
     p_bm_run.add_argument("--split", default="eval", choices=["dev", "eval"])
     p_bm_run.add_argument("--bench-dir", default="benchmarks/edbench-v1")
     p_bm_run.add_argument("--out", help="Write evaluation report JSON to path")
@@ -679,16 +680,22 @@ def cli_dispatch(argv: list[str] | None = None) -> int:
                 Path(args.out).write_text(txt, encoding="utf-8")
             print(json.dumps({"reviews_count": res["reviews_count"], "unique_primary_studies": res["unique_primary_studies"], "cca": res["cca"], "edx_sha256": res["edx_bundle"]["integrity"]["content_sha256"]}, indent=2))
             return 0
-        doc = json.loads(Path(args.edx_file).read_text(encoding="utf-8"))
         if args.edx_cmd == "validate":
-            res = validate_edx_bundle(doc)
+            from estcheck.aletheia.edx import validate_edx_bytes
+
+            res = validate_edx_bytes(Path(args.edx_file).read_bytes())
             print(json.dumps(res, indent=2))
             return 0 if res["ok"] else 1
+        doc = json.loads(Path(args.edx_file).read_text(encoding="utf-8"))
         if args.edx_cmd == "migrate":
-            from estcheck.aletheia.edx import migrate_v01_to_v02
+            from estcheck.aletheia.edx import migrate_to_v03, migrate_v01_to_v02
 
-            v02 = migrate_v01_to_v02(doc, graph_completeness=args.completeness)
-            txt = json.dumps(v02, indent=2, ensure_ascii=False) + "\n"
+            migrated = (
+                migrate_to_v03(doc, graph_completeness=args.completeness)
+                if args.target_version == "0.3.0"
+                else migrate_v01_to_v02(doc, graph_completeness=args.completeness)
+            )
+            txt = json.dumps(migrated, indent=2, ensure_ascii=False) + "\n"
             if args.out:
                 Path(args.out).write_text(txt, encoding="utf-8")
             print(txt)
@@ -707,9 +714,24 @@ def cli_dispatch(argv: list[str] | None = None) -> int:
             return 0
 
     if args.group == "benchmark" and args.bm_cmd == "run":
-        from estcheck.aletheia.theorema.benchmark import evaluate_all_baselines
+        bdir = Path(args.bench_dir)
+        manifest_path = bdir / "manifest.json"
+        is_v2 = False
+        if manifest_path.exists():
+            try:
+                m_doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if str(m_doc.get("benchmark_version", "")).startswith("2."):
+                    is_v2 = True
+            except Exception:
+                pass
+        if is_v2 or "edbench-v2" in str(bdir):
+            from estcheck.aletheia.arche.benchmark_v2 import evaluate_edbench_v2
 
-        rep = evaluate_all_baselines(args.bench_dir, split=args.split)
+            rep = evaluate_edbench_v2(split=args.split, bench_dir=bdir)
+        else:
+            from estcheck.aletheia.theorema.benchmark import evaluate_all_baselines
+
+            rep = evaluate_all_baselines(args.bench_dir, split=args.split)
         txt = json.dumps(rep, indent=2) + "\n"
         if args.out:
             Path(args.out).write_text(txt, encoding="utf-8")

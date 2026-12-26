@@ -1,0 +1,72 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.3#",
+    "cito": "http://purl.org/spar/cito/",
+    "datacite": "http://purl.org/spar/datacite/"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.3.schema.json",
+  "edx_version": "0.3.0",
+  "min_compatible_reader": "0.3.0",
+  "id": "urn:edx:v03:temp_nonleap_feb29",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-26T00:00:00Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "graph_completeness": "complete",
+  "claim_context": "EDX v0.3.0 conformance fixture",
+  "epistemic_contract": {
+    "is_universal_truth_score": false,
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "doi:10.1000/study1",
+      "title": "Primary Cohort Study 1",
+      "pub_year": 2024
+    },
+    {
+      "evidence_id": "doi:10.1000/study2",
+      "title": "Primary Cohort Study 2",
+      "pub_year": 2025
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "cohort:uk_biobank",
+      "foundation_type": "cohort",
+      "label": "UK Biobank"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:0001",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "pmc_jats_xml",
+      "observed_at": "2026-12-26T00:00:00Z",
+      "valid_from": 2024,
+      "valid_to": 2025,
+      "valid_from_date": "2023-02-29",
+      "valid_to_date": "2025-06-30"
+    }
+  ],
+  "ancestry_edges": [],
+  "withdrawals": [],
+  "retractions": [],
+  "corrections": [],
+  "integrity": {
+    "canonicalization": "rfc8785-jcs",
+    "content_sha256": "f34a439d9f2ee94e689ec21bc482497b86bc6e5564e3a086ec64b270623727b5",
+    "estcheck_ledger_commitment": null
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "estcheck.edx.v03-conformance-receipt.v1",
+  "edx_specification_version": "0.3.0",
+  "validators": [
+    {
+      "language": "Python 3.12",
+      "module": "estcheck/aletheia/edx.py"
+    },
+    {
+      "language": "JavaScript/ESM (Node 22, zero deps)",
+      "module": "packages/edx-js/src/index.mjs"
+    },
+    {
+      "language": "Go 1.24 (stdlib only)",
+      "module": "packages/edx-go/cmd/edx-validate/main.go"
+    }
+  ],
+  "suite_dir": "conformance/edx-v0.3",
+  "total_fixtures": 286,
+  "passed_3way": 286,
+  "failed_3way": 0,
+  "elapsed_seconds": 39.999,
+  "by_category": {
+    "valid_minimal": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "complex_dependency_graphs": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0
+    },
+    "invalid_identifiers": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    "malformed_relations": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0
+    },
+    "duplicate_nodes": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "cyclic_ancestry": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "deeply_nested": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "unicode_edge_cases": {
+      "total": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    "floating_point_boundaries": {
+      "total": 24,
+      "passed": 24,
+      "failed": 0
+    },
+    "canonical_serialization": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "unknown_extensions": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "unsupported_versions": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "temporal_inconsistencies": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    "partial_graph_imports": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "syntax_and_resource_exhaustion": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    "fuzz_regression_bank": {
+      "total": 28,
+      "passed": 28,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "property_based_differential_fuzz": {
+    "trials": 200,
+    "seed": 20260901,
+    "valid_trials": 62,
+    "invalid_trials": 138,
+    "disagreements_count": 0,
+    "disagreements": [],
+    "elapsed_seconds": 29.542
+  },
+  "oversized_10mib_ceiling_check": {
+    "byte_size": 10485859,
+    "passed_3way": true,
+    "py_codes": [
+      "RESOURCE_LIMIT_EXCEEDED"
+    ],
+    "js_codes": [
+      "RESOURCE_LIMIT_EXCEEDED"
+    ],
+    "go_codes": [
+      "RESOURCE_LIMIT_EXCEEDED"
+    ]
+  },
+  "standalone_runner_verification": {
+    "runner": "conformance/edx-conformance-runner.py",
+    "js_passed": "286/286",
+    "js_all_passed": true,
+    "go_passed": "286/286",
+    "go_all_passed": true
+  },
+  "all_passed": true
+}

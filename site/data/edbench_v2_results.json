@@ -1,0 +1,3190 @@
+{
+  "schema_version": "estcheck.edbench-v2.combined-receipt.v1",
+  "assignment_id": "ESTCHECK-ARCHE-I",
+  "manifest": {
+    "benchmark_version": "2.0.0",
+    "authorship": "Independently authored by two isolated subagents without access to EstCheck solver internals (Split A: 30 cases; Split B: 30 cases)",
+    "edbench_v1_preserved_unchanged": true,
+    "leaderboard_published": false,
+    "total_cases": 60,
+    "dev_cases": 20,
+    "eval_cases": 40,
+    "by_category": {
+      "synthetic_structural": 6,
+      "adversarial": 6,
+      "null_no_change": 6,
+      "conventional_wins": 6,
+      "multi_interpretation": 6,
+      "real_world": 10,
+      "incomplete_evidence": 10,
+      "withdrawal_and_ancestry": 10
+    },
+    "by_domain": {
+      "medicine": 16,
+      "genomics": 8,
+      "economics": 10,
+      "machine_learning": 9,
+      "environmental_science": 8,
+      "psychology": 9
+    },
+    "by_primary_label": {
+      "GENUINELY_INDEPENDENT": 9,
+      "SHARED_DATA_OR_COHORT": 5,
+      "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": 6,
+      "SHARED_METHOD_OR_BENCHMARK_ONLY": 6,
+      "CONTEXTUAL_TIES_ONLY": 4,
+      "SUPERSEDED_OR_WITHDRAWN": 9,
+      "NO_MATERIAL_DEPENDENCY_CHANGE": 10,
+      "UNRESOLVED_AMBIGUOUS": 11
+    },
+    "dev_sha256": "a0ea944617b43d1985a6a5978c4e949bc494d1ed02ca8d951ebf9ab9481f01ed",
+    "eval_sha256": "51852ecdc3934c4d5947ea6b9d72f88ab74d1a1371b939a4967e5e72ea44978c"
+  },
+  "dev": {
+    "schema_version": "estcheck.edbench-v2.evaluation-report.v1",
+    "benchmark_version": "2.0.0",
+    "split": "dev",
+    "n_cases": 20,
+    "leaderboard_published": false,
+    "edbench_v1_unchanged": true,
+    "comparators": {
+      "C1_publication_count": {
+        "equal_information_fair": true,
+        "n_cases": 20,
+        "exact_accuracy": 0.2,
+        "exact_wilson_95ci": [
+          0.0807,
+          0.416
+        ],
+        "acceptable_accuracy": 0.25,
+        "acceptable_wilson_95ci": [
+          0.1119,
+          0.4687
+        ],
+        "interval_coverage": 0.4,
+        "mae_neff": 1.725,
+        "brier_score_material_change": 0.4075,
+        "ece_5bin": 0.415,
+        "runtime_ms_total": 2.65,
+        "runtime_ms_per_case": 0.133,
+        "by_category": {
+          "adversarial": {
+            "total": 2,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.5,
+            "mae_neff": 1.975
+          },
+          "conventional_wins": {
+            "total": 2,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.2
+          },
+          "incomplete_evidence": {
+            "total": 3,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.6667,
+            "mae_neff": 1.7167
+          },
+          "multi_interpretation": {
+            "total": 2,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.175
+          },
+          "null_no_change": {
+            "total": 2,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.1
+          },
+          "real_world": {
+            "total": 3,
+            "exact_acc": 0.3333,
+            "acceptable_acc": 0.3333,
+            "interval_coverage": 0.3333,
+            "mae_neff": 1.9333
+          },
+          "synthetic_structural": {
+            "total": 2,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 3.375
+          },
+          "withdrawal_and_ancestry": {
+            "total": 4,
+            "exact_acc": 0.25,
+            "acceptable_acc": 0.25,
+            "interval_coverage": 0.0,
+            "mae_neff": 2.475
+          }
+        },
+        "failure_count": 15,
+        "failures": [
+          {
+            "case_id": "edb2_a_02",
+            "category": "synthetic_structural",
+            "domain": "genomics",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              1.3
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_03",
+            "category": "synthetic_structural",
+            "domain": "economics",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              2.2
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_12",
+            "category": "adversarial",
+            "domain": "medicine",
+            "expected_primary": "SUPERSEDED_OR_WITHDRAWN",
+            "acceptable": [
+              "SUPERSEDED_OR_WITHDRAWN"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              0.0,
+              0.3
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_14",
+            "category": "null_no_change",
+            "domain": "environmental_science",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_18",
+            "category": "null_no_change",
+            "domain": "machine_learning",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_23",
+            "category": "conventional_wins",
+            "domain": "psychology",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.5,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_26",
+            "category": "multi_interpretation",
+            "domain": "genomics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.3,
+              3.2
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_01",
+            "category": "real_world",
+            "domain": "medicine",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.8,
+              2.3
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_02",
+            "category": "real_world",
+            "domain": "medicine",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.1,
+              1.7
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_11",
+            "category": "incomplete_evidence",
+            "domain": "medicine",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_12",
+            "category": "incomplete_evidence",
+            "domain": "machine_learning",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              4.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_13",
+            "category": "incomplete_evidence",
+            "domain": "economics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.5,
+              4.2
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_21",
+            "category": "withdrawal_and_ancestry",
+            "domain": "medicine",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.8,
+              2.2
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_22",
+            "category": "withdrawal_and_ancestry",
+            "domain": "medicine",
+            "expected_primary": "SUPERSEDED_OR_WITHDRAWN",
+            "acceptable": [
+              "SUPERSEDED_OR_WITHDRAWN"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              0.8,
+              1.1
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_23",
+            "category": "withdrawal_and_ancestry",
+            "domain": "medicine",
+            "expected_primary": "SUPERSEDED_OR_WITHDRAWN",
+            "acceptable": [
+              "SUPERSEDED_OR_WITHDRAWN"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              0.9,
+              1.2
+            ],
+            "pred_neff": 4.0
+          }
+        ]
+      },
+      "C2_citation_pagerank": {
+        "equal_information_fair": true,
+        "n_cases": 20,
+        "exact_accuracy": 0.3,
+        "exact_wilson_95ci": [
+          0.1455,
+          0.519
+        ],
+        "acceptable_accuracy": 0.3,
+        "acceptable_wilson_95ci": [
+          0.1455,
+          0.519
+        ],
+        "interval_coverage": 0.35,
+        "mae_neff": 1.4453,
+        "brier_score_material_change": 0.3581,
+        "ece_5bin": 0.4625,
+        "runtime_ms_total": 4.95,
+        "runtime_ms_per_case": 0.247,
+        "by_category": {
+          "adversarial": {
+            "total": 2,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.5,
+            "mae_neff": 1.875
+          },
+          "conventional_wins": {
+            "total": 2,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.355
+          },
+          "incomplete_evidence": {
+            "total": 3,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.7001
+          },
+          "multi_interpretation": {
+            "total": 2,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.3968
+          },
+          "null_no_change": {
+            "total": 2,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.4422
+          },
+          "real_world": {
+            "total": 3,
+            "exact_acc": 0.3333,
+            "acceptable_acc": 0.3333,
+            "interval_coverage": 0.3333,
+            "mae_neff": 1.4591
+          },
+          "synthetic_structural": {
+            "total": 2,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.0,
+            "mae_neff": 2.0191
+          },
+          "withdrawal_and_ancestry": {
+            "total": 4,
+            "exact_acc": 0.75,
+            "acceptable_acc": 0.75,
+            "interval_coverage": 0.0,
+            "mae_neff": 2.0631
+          }
+        },
+        "failure_count": 14,
+        "failures": [
+          {
+            "case_id": "edb2_a_02",
+            "category": "synthetic_structural",
+            "domain": "genomics",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              1.0,
+              1.3
+            ],
+            "pred_neff": 3.4674
+          },
+          {
+            "case_id": "edb2_a_07",
+            "category": "adversarial",
+            "domain": "genomics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.8,
+              4.0
+            ],
+            "pred_neff": 3.2218
+          },
+          {
+            "case_id": "edb2_a_14",
+            "category": "null_no_change",
+            "domain": "environmental_science",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 3.4932
+          },
+          {
+            "case_id": "edb2_a_18",
+            "category": "null_no_change",
+            "domain": "machine_learning",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 3.4225
+          },
+          {
+            "case_id": "edb2_a_19",
+            "category": "conventional_wins",
+            "domain": "medicine",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              4.7,
+              5.0
+            ],
+            "pred_neff": 3.4225
+          },
+          {
+            "case_id": "edb2_a_23",
+            "category": "conventional_wins",
+            "domain": "psychology",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              4.5,
+              5.0
+            ],
+            "pred_neff": 3.4674
+          },
+          {
+            "case_id": "edb2_a_25",
+            "category": "multi_interpretation",
+            "domain": "psychology",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              2.0,
+              3.8
+            ],
+            "pred_neff": 3.2218
+          },
+          {
+            "case_id": "edb2_a_26",
+            "category": "multi_interpretation",
+            "domain": "genomics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              2.3,
+              3.2
+            ],
+            "pred_neff": 3.2218
+          },
+          {
+            "case_id": "edb2_b_01",
+            "category": "real_world",
+            "domain": "medicine",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.8,
+              2.3
+            ],
+            "pred_neff": 3.8068
+          },
+          {
+            "case_id": "edb2_b_03",
+            "category": "real_world",
+            "domain": "psychology",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.5,
+              4.0
+            ],
+            "pred_neff": 2.9513
+          },
+          {
+            "case_id": "edb2_b_11",
+            "category": "incomplete_evidence",
+            "domain": "medicine",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              5.0
+            ],
+            "pred_neff": 3.7734
+          },
+          {
+            "case_id": "edb2_b_12",
+            "category": "incomplete_evidence",
+            "domain": "machine_learning",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              4.0
+            ],
+            "pred_neff": 3.3458
+          },
+          {
+            "case_id": "edb2_b_13",
+            "category": "incomplete_evidence",
+            "domain": "economics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.5,
+              4.2
+            ],
+            "pred_neff": 3.8311
+          },
+          {
+            "case_id": "edb2_b_21",
+            "category": "withdrawal_and_ancestry",
+            "domain": "medicine",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.8,
+              2.2
+            ],
+            "pred_neff": 3.1573
+          }
+        ]
+      },
+      "C3_pieper_cca_synthesis": {
+        "equal_information_fair": true,
+        "n_cases": 20,
+        "exact_accuracy": 0.7,
+        "exact_wilson_95ci": [
+          0.481,
+          0.8545
+        ],
+        "acceptable_accuracy": 0.75,
+        "acceptable_wilson_95ci": [
+          0.5313,
+          0.8881
+        ],
+        "interval_coverage": 0.55,
+        "mae_neff": 0.87,
+        "brier_score_material_change": 0.0716,
+        "ece_5bin": 0.1525,
+        "runtime_ms_total": 13.82,
+        "runtime_ms_per_case": 0.691,
+        "by_category": {
+          "adversarial": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.5,
+            "mae_neff": 1.475
+          },
+          "conventional_wins": {
+            "total": 2,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.2
+          },
+          "incomplete_evidence": {
+            "total": 3,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.55
+          },
+          "multi_interpretation": {
+            "total": 2,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.175
+          },
+          "null_no_change": {
+            "total": 2,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.1
+          },
+          "real_world": {
+            "total": 3,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.6667,
+            "mae_neff": 0.6333
+          },
+          "synthetic_structural": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.5,
+            "mae_neff": 0.525
+          },
+          "withdrawal_and_ancestry": {
+            "total": 4,
+            "exact_acc": 0.75,
+            "acceptable_acc": 0.75,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.725
+          }
+        },
+        "failure_count": 5,
+        "failures": [
+          {
+            "case_id": "edb2_a_14",
+            "category": "null_no_change",
+            "domain": "environmental_science",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_18",
+            "category": "null_no_change",
+            "domain": "machine_learning",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_23",
+            "category": "conventional_wins",
+            "domain": "psychology",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.5,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_26",
+            "category": "multi_interpretation",
+            "domain": "genomics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.3,
+              3.2
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_21",
+            "category": "withdrawal_and_ancestry",
+            "domain": "medicine",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.8,
+              2.2
+            ],
+            "pred_neff": 3.0
+          }
+        ]
+      },
+      "C4_naive_graph_noisy_edges_ablation": {
+        "equal_information_fair": false,
+        "n_cases": 20,
+        "exact_accuracy": 0.85,
+        "exact_wilson_95ci": [
+          0.6396,
+          0.9476
+        ],
+        "acceptable_accuracy": 0.85,
+        "acceptable_wilson_95ci": [
+          0.6396,
+          0.9476
+        ],
+        "interval_coverage": 0.45,
+        "mae_neff": 1.1083,
+        "brier_score_material_change": 0.1865,
+        "ece_5bin": 0.1285,
+        "runtime_ms_total": 12.55,
+        "runtime_ms_per_case": 0.628,
+        "by_category": {
+          "adversarial": {
+            "total": 2,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.5,
+            "mae_neff": 1.4127
+          },
+          "conventional_wins": {
+            "total": 2,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 3.4638
+          },
+          "incomplete_evidence": {
+            "total": 3,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 1.4267
+          },
+          "multi_interpretation": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.1391
+          },
+          "null_no_change": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 0.9501
+          },
+          "real_world": {
+            "total": 3,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 0.6232
+          },
+          "synthetic_structural": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.5,
+            "mae_neff": 0.2463
+          },
+          "withdrawal_and_ancestry": {
+            "total": 4,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.398
+          }
+        },
+        "failure_count": 3,
+        "failures": [
+          {
+            "case_id": "edb2_a_07",
+            "category": "adversarial",
+            "domain": "genomics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              3.8,
+              4.0
+            ],
+            "pred_neff": 1.2055
+          },
+          {
+            "case_id": "edb2_a_19",
+            "category": "conventional_wins",
+            "domain": "medicine",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              4.7,
+              5.0
+            ],
+            "pred_neff": 1.4297
+          },
+          {
+            "case_id": "edb2_a_23",
+            "category": "conventional_wins",
+            "domain": "psychology",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              4.5,
+              5.0
+            ],
+            "pred_neff": 1.2428
+          }
+        ]
+      },
+      "C5_equal_input_estcheck_psd": {
+        "equal_information_fair": true,
+        "n_cases": 20,
+        "exact_accuracy": 1.0,
+        "exact_wilson_95ci": [
+          0.8389,
+          1.0
+        ],
+        "acceptable_accuracy": 1.0,
+        "acceptable_wilson_95ci": [
+          0.8389,
+          1.0
+        ],
+        "interval_coverage": 1.0,
+        "mae_neff": 0.3099,
+        "brier_score_material_change": 0.0555,
+        "ece_5bin": 0.1755,
+        "runtime_ms_total": 36.51,
+        "runtime_ms_per_case": 1.825,
+        "by_category": {
+          "adversarial": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.2434
+          },
+          "conventional_wins": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.2
+          },
+          "incomplete_evidence": {
+            "total": 3,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.2167
+          },
+          "multi_interpretation": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.5803
+          },
+          "null_no_change": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.1
+          },
+          "real_world": {
+            "total": 3,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.4866
+          },
+          "synthetic_structural": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.3014
+          },
+          "withdrawal_and_ancestry": {
+            "total": 4,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.3096
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "C6_oracle_clean_graph_ablation": {
+        "equal_information_fair": false,
+        "n_cases": 20,
+        "exact_accuracy": 1.0,
+        "exact_wilson_95ci": [
+          0.8389,
+          1.0
+        ],
+        "acceptable_accuracy": 1.0,
+        "acceptable_wilson_95ci": [
+          0.8389,
+          1.0
+        ],
+        "interval_coverage": 0.65,
+        "mae_neff": 0.6301,
+        "brier_score_material_change": 0.0815,
+        "ece_5bin": 0.1385,
+        "runtime_ms_total": 11.33,
+        "runtime_ms_per_case": 0.567,
+        "by_category": {
+          "adversarial": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.1155
+          },
+          "conventional_wins": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.2
+          },
+          "incomplete_evidence": {
+            "total": 3,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 1.4267
+          },
+          "multi_interpretation": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.1391
+          },
+          "null_no_change": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 0.9501
+          },
+          "real_world": {
+            "total": 3,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.3333,
+            "mae_neff": 0.476
+          },
+          "synthetic_structural": {
+            "total": 2,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.5,
+            "mae_neff": 0.2463
+          },
+          "withdrawal_and_ancestry": {
+            "total": 4,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.398
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      }
+    },
+    "attribution_decomposition": {
+      "equal_info_algorithmic_gain_C5_vs_C1_acc": 0.75,
+      "equal_info_algorithmic_gain_C5_vs_C3_acc": 0.25,
+      "denoising_and_quarantine_gain_C5_vs_C4_acc": 0.15,
+      "oracle_representation_gap_C6_vs_C5_acc": 0.0,
+      "conventional_wins_slice_comparison": {
+        "C1_publication_count_mae": 0.2,
+        "C4_naive_noisy_graph_mae": 3.4638,
+        "C5_equal_input_estcheck_mae": 0.2,
+        "finding": "On noisy-extraction cases (`conventional_wins`), uncalibrated graph collapse (C4) suffers severe false-positive collapse and loses heavily to simple publication counting (C1), proving graph extraction noise must be bounded."
+      }
+    },
+    "missing_evidence_degradation_curve": [
+      {
+        "provenance_drop_rate": 0.0,
+        "C1_publication_count": {
+          "acceptable_acc": 0.25,
+          "interval_coverage": 0.4
+        },
+        "C3_pieper_cca_synthesis": {
+          "acceptable_acc": 0.75,
+          "interval_coverage": 0.55
+        },
+        "C5_equal_input_estcheck_psd": {
+          "acceptable_acc": 1.0,
+          "interval_coverage": 1.0
+        }
+      },
+      {
+        "provenance_drop_rate": 0.2,
+        "C1_publication_count": {
+          "acceptable_acc": 0.25,
+          "interval_coverage": 0.4
+        },
+        "C3_pieper_cca_synthesis": {
+          "acceptable_acc": 0.69,
+          "interval_coverage": 0.67
+        },
+        "C5_equal_input_estcheck_psd": {
+          "acceptable_acc": 0.9,
+          "interval_coverage": 0.97
+        }
+      },
+      {
+        "provenance_drop_rate": 0.4,
+        "C1_publication_count": {
+          "acceptable_acc": 0.25,
+          "interval_coverage": 0.4
+        },
+        "C3_pieper_cca_synthesis": {
+          "acceptable_acc": 0.59,
+          "interval_coverage": 0.77
+        },
+        "C5_equal_input_estcheck_psd": {
+          "acceptable_acc": 0.59,
+          "interval_coverage": 0.88
+        }
+      },
+      {
+        "provenance_drop_rate": 0.6,
+        "C1_publication_count": {
+          "acceptable_acc": 0.25,
+          "interval_coverage": 0.4
+        },
+        "C3_pieper_cca_synthesis": {
+          "acceptable_acc": 0.44,
+          "interval_coverage": 0.76
+        },
+        "C5_equal_input_estcheck_psd": {
+          "acceptable_acc": 0.39,
+          "interval_coverage": 0.84
+        }
+      }
+    ]
+  },
+  "eval": {
+    "schema_version": "estcheck.edbench-v2.evaluation-report.v1",
+    "benchmark_version": "2.0.0",
+    "split": "eval",
+    "n_cases": 40,
+    "leaderboard_published": false,
+    "edbench_v1_unchanged": true,
+    "comparators": {
+      "C1_publication_count": {
+        "equal_information_fair": true,
+        "n_cases": 40,
+        "exact_accuracy": 0.2,
+        "exact_wilson_95ci": [
+          0.105,
+          0.3476
+        ],
+        "acceptable_accuracy": 0.3,
+        "acceptable_wilson_95ci": [
+          0.1807,
+          0.4543
+        ],
+        "interval_coverage": 0.55,
+        "mae_neff": 1.475,
+        "brier_score_material_change": 0.3725,
+        "ece_5bin": 0.365,
+        "runtime_ms_total": 4.0,
+        "runtime_ms_per_case": 0.1,
+        "by_category": {
+          "adversarial": {
+            "total": 4,
+            "exact_acc": 0.25,
+            "acceptable_acc": 0.25,
+            "interval_coverage": 0.5,
+            "mae_neff": 2.525
+          },
+          "conventional_wins": {
+            "total": 4,
+            "exact_acc": 0.75,
+            "acceptable_acc": 0.75,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.175
+          },
+          "incomplete_evidence": {
+            "total": 7,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.1429,
+            "interval_coverage": 1.0,
+            "mae_neff": 1.2143
+          },
+          "multi_interpretation": {
+            "total": 4,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.85
+          },
+          "null_no_change": {
+            "total": 4,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.175
+          },
+          "real_world": {
+            "total": 7,
+            "exact_acc": 0.1429,
+            "acceptable_acc": 0.2857,
+            "interval_coverage": 0.2857,
+            "mae_neff": 1.8857
+          },
+          "synthetic_structural": {
+            "total": 4,
+            "exact_acc": 0.25,
+            "acceptable_acc": 0.25,
+            "interval_coverage": 0.5,
+            "mae_neff": 1.425
+          },
+          "withdrawal_and_ancestry": {
+            "total": 6,
+            "exact_acc": 0.3333,
+            "acceptable_acc": 0.6667,
+            "interval_coverage": 0.1667,
+            "mae_neff": 2.1167
+          }
+        },
+        "failure_count": 28,
+        "failures": [
+          {
+            "case_id": "edb2_a_04",
+            "category": "synthetic_structural",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.2,
+              2.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_05",
+            "category": "synthetic_structural",
+            "domain": "environmental_science",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              1.1
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_06",
+            "category": "synthetic_structural",
+            "domain": "psychology",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              3.5,
+              4.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_09",
+            "category": "adversarial",
+            "domain": "environmental_science",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              3.5,
+              4.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_10",
+            "category": "adversarial",
+            "domain": "psychology",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              2.2
+            ],
+            "pred_neff": 8.0
+          },
+          {
+            "case_id": "edb2_a_11",
+            "category": "adversarial",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              1.3
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_13",
+            "category": "null_no_change",
+            "domain": "medicine",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_15",
+            "category": "null_no_change",
+            "domain": "economics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.7,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_16",
+            "category": "null_no_change",
+            "domain": "genomics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              5.5,
+              6.0
+            ],
+            "pred_neff": 6.0
+          },
+          {
+            "case_id": "edb2_a_17",
+            "category": "null_no_change",
+            "domain": "psychology",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              5.6,
+              6.0
+            ],
+            "pred_neff": 6.0
+          },
+          {
+            "case_id": "edb2_a_22",
+            "category": "conventional_wins",
+            "domain": "environmental_science",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.6,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_27",
+            "category": "multi_interpretation",
+            "domain": "economics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.5,
+              2.8
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_28",
+            "category": "multi_interpretation",
+            "domain": "medicine",
+            "expected_primary": "SUPERSEDED_OR_WITHDRAWN",
+            "acceptable": [
+              "SUPERSEDED_OR_WITHDRAWN",
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              0.8,
+              1.5
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_29",
+            "category": "multi_interpretation",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.5,
+              3.8
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_30",
+            "category": "multi_interpretation",
+            "domain": "environmental_science",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT",
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.8,
+              3.5
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_04",
+            "category": "real_world",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.4,
+              2.2
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_05",
+            "category": "real_world",
+            "domain": "economics",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.1,
+              1.6
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_06",
+            "category": "real_world",
+            "domain": "environmental_science",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.2,
+              1.8
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_08",
+            "category": "real_world",
+            "domain": "medicine",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.8,
+              3.3
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_10",
+            "category": "real_world",
+            "domain": "medicine",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.3,
+              2.9
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_14",
+            "category": "incomplete_evidence",
+            "domain": "medicine",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              4.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_15",
+            "category": "incomplete_evidence",
+            "domain": "genomics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              4.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_16",
+            "category": "incomplete_evidence",
+            "domain": "psychology",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_17",
+            "category": "incomplete_evidence",
+            "domain": "environmental_science",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              4.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_19",
+            "category": "incomplete_evidence",
+            "domain": "machine_learning",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              4.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_20",
+            "category": "incomplete_evidence",
+            "domain": "economics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_27",
+            "category": "withdrawal_and_ancestry",
+            "domain": "machine_learning",
+            "expected_primary": "SUPERSEDED_OR_WITHDRAWN",
+            "acceptable": [
+              "SUPERSEDED_OR_WITHDRAWN"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              0.0,
+              0.5
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_b_29",
+            "category": "withdrawal_and_ancestry",
+            "domain": "psychology",
+            "expected_primary": "SUPERSEDED_OR_WITHDRAWN",
+            "acceptable": [
+              "SUPERSEDED_OR_WITHDRAWN",
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              0.0,
+              0.3
+            ],
+            "pred_neff": 4.0
+          }
+        ]
+      },
+      "C2_citation_pagerank": {
+        "equal_information_fair": true,
+        "n_cases": 40,
+        "exact_accuracy": 0.15,
+        "exact_wilson_95ci": [
+          0.0706,
+          0.2907
+        ],
+        "acceptable_accuracy": 0.175,
+        "acceptable_wilson_95ci": [
+          0.0875,
+          0.3195
+        ],
+        "interval_coverage": 0.425,
+        "mae_neff": 1.328,
+        "brier_score_material_change": 0.3697,
+        "ece_5bin": 0.4463,
+        "runtime_ms_total": 10.39,
+        "runtime_ms_per_case": 0.26,
+        "by_category": {
+          "adversarial": {
+            "total": 4,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.5,
+            "mae_neff": 1.7062
+          },
+          "conventional_wins": {
+            "total": 4,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.6154
+          },
+          "incomplete_evidence": {
+            "total": 7,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.1429,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.5216
+          },
+          "multi_interpretation": {
+            "total": 4,
+            "exact_acc": 0.25,
+            "acceptable_acc": 0.25,
+            "interval_coverage": 0.75,
+            "mae_neff": 0.9025
+          },
+          "null_no_change": {
+            "total": 4,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.6144
+          },
+          "real_world": {
+            "total": 7,
+            "exact_acc": 0.1429,
+            "acceptable_acc": 0.1429,
+            "interval_coverage": 0.4286,
+            "mae_neff": 1.1805
+          },
+          "synthetic_structural": {
+            "total": 4,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.25,
+            "mae_neff": 1.3864
+          },
+          "withdrawal_and_ancestry": {
+            "total": 6,
+            "exact_acc": 0.6667,
+            "acceptable_acc": 0.6667,
+            "interval_coverage": 0.1667,
+            "mae_neff": 2.0508
+          }
+        },
+        "failure_count": 33,
+        "failures": [
+          {
+            "case_id": "edb2_a_01",
+            "category": "synthetic_structural",
+            "domain": "medicine",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.8,
+              4.0
+            ],
+            "pred_neff": 2.9513
+          },
+          {
+            "case_id": "edb2_a_04",
+            "category": "synthetic_structural",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              1.2,
+              2.0
+            ],
+            "pred_neff": 2.9513
+          },
+          {
+            "case_id": "edb2_a_05",
+            "category": "synthetic_structural",
+            "domain": "environmental_science",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              1.1
+            ],
+            "pred_neff": 3.4969
+          },
+          {
+            "case_id": "edb2_a_06",
+            "category": "synthetic_structural",
+            "domain": "psychology",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.5,
+              4.0
+            ],
+            "pred_neff": 2.9513
+          },
+          {
+            "case_id": "edb2_a_08",
+            "category": "adversarial",
+            "domain": "economics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.8,
+              4.0
+            ],
+            "pred_neff": 3.2179
+          },
+          {
+            "case_id": "edb2_a_09",
+            "category": "adversarial",
+            "domain": "environmental_science",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.5,
+              4.0
+            ],
+            "pred_neff": 3.2218
+          },
+          {
+            "case_id": "edb2_a_10",
+            "category": "adversarial",
+            "domain": "psychology",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              2.0,
+              2.2
+            ],
+            "pred_neff": 5.2907
+          },
+          {
+            "case_id": "edb2_a_11",
+            "category": "adversarial",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              1.3
+            ],
+            "pred_neff": 3.5738
+          },
+          {
+            "case_id": "edb2_a_13",
+            "category": "null_no_change",
+            "domain": "medicine",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 3.4674
+          },
+          {
+            "case_id": "edb2_a_15",
+            "category": "null_no_change",
+            "domain": "economics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              4.7,
+              5.0
+            ],
+            "pred_neff": 3.4932
+          },
+          {
+            "case_id": "edb2_a_16",
+            "category": "null_no_change",
+            "domain": "genomics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              5.5,
+              6.0
+            ],
+            "pred_neff": 3.8244
+          },
+          {
+            "case_id": "edb2_a_17",
+            "category": "null_no_change",
+            "domain": "psychology",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              5.6,
+              6.0
+            ],
+            "pred_neff": 4.0573
+          },
+          {
+            "case_id": "edb2_a_20",
+            "category": "conventional_wins",
+            "domain": "economics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 3.4674
+          },
+          {
+            "case_id": "edb2_a_21",
+            "category": "conventional_wins",
+            "domain": "machine_learning",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              5.5,
+              6.0
+            ],
+            "pred_neff": 3.828
+          },
+          {
+            "case_id": "edb2_a_22",
+            "category": "conventional_wins",
+            "domain": "environmental_science",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              4.6,
+              5.0
+            ],
+            "pred_neff": 3.5058
+          },
+          {
+            "case_id": "edb2_a_24",
+            "category": "conventional_wins",
+            "domain": "genomics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              5.7,
+              6.0
+            ],
+            "pred_neff": 4.0372
+          },
+          {
+            "case_id": "edb2_a_27",
+            "category": "multi_interpretation",
+            "domain": "economics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              1.5,
+              2.8
+            ],
+            "pred_neff": 3.0864
+          },
+          {
+            "case_id": "edb2_a_29",
+            "category": "multi_interpretation",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              2.5,
+              3.8
+            ],
+            "pred_neff": 3.2218
+          },
+          {
+            "case_id": "edb2_a_30",
+            "category": "multi_interpretation",
+            "domain": "environmental_science",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT",
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.8,
+              3.5
+            ],
+            "pred_neff": 3.6801
+          },
+          {
+            "case_id": "edb2_b_04",
+            "category": "real_world",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              1.4,
+              2.2
+            ],
+            "pred_neff": 3.2179
+          },
+          {
+            "case_id": "edb2_b_05",
+            "category": "real_world",
+            "domain": "economics",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.1,
+              1.6
+            ],
+            "pred_neff": 3.8864
+          },
+          {
+            "case_id": "edb2_b_06",
+            "category": "real_world",
+            "domain": "environmental_science",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              1.2,
+              1.8
+            ],
+            "pred_neff": 3.2218
+          },
+          {
+            "case_id": "edb2_b_07",
+            "category": "real_world",
+            "domain": "genomics",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY",
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.4,
+              3.9
+            ],
+            "pred_neff": 3.2179
+          },
+          {
+            "case_id": "edb2_b_08",
+            "category": "real_world",
+            "domain": "medicine",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              2.8,
+              3.3
+            ],
+            "pred_neff": 3.5499
+          },
+          {
+            "case_id": "edb2_b_09",
+            "category": "real_world",
+            "domain": "economics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.7,
+              4.0
+            ],
+            "pred_neff": 3.2179
+          },
+          {
+            "case_id": "edb2_b_14",
+            "category": "incomplete_evidence",
+            "domain": "medicine",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              4.0
+            ],
+            "pred_neff": 3.4259
+          },
+          {
+            "case_id": "edb2_b_15",
+            "category": "incomplete_evidence",
+            "domain": "genomics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              4.0
+            ],
+            "pred_neff": 3.3021
+          },
+          {
+            "case_id": "edb2_b_16",
+            "category": "incomplete_evidence",
+            "domain": "psychology",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              5.0
+            ],
+            "pred_neff": 4.0277
+          },
+          {
+            "case_id": "edb2_b_17",
+            "category": "incomplete_evidence",
+            "domain": "environmental_science",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              4.0
+            ],
+            "pred_neff": 3.3458
+          },
+          {
+            "case_id": "edb2_b_19",
+            "category": "incomplete_evidence",
+            "domain": "machine_learning",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              4.0
+            ],
+            "pred_neff": 3.3458
+          },
+          {
+            "case_id": "edb2_b_20",
+            "category": "incomplete_evidence",
+            "domain": "economics",
+            "expected_primary": "UNRESOLVED_AMBIGUOUS",
+            "acceptable": [
+              "UNRESOLVED_AMBIGUOUS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.0,
+              5.0
+            ],
+            "pred_neff": 3.7734
+          },
+          {
+            "case_id": "edb2_b_28",
+            "category": "withdrawal_and_ancestry",
+            "domain": "economics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE",
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.7,
+              4.0
+            ],
+            "pred_neff": 2.9513
+          },
+          {
+            "case_id": "edb2_b_30",
+            "category": "withdrawal_and_ancestry",
+            "domain": "medicine",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE",
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              3.7,
+              4.0
+            ],
+            "pred_neff": 3.808
+          }
+        ]
+      },
+      "C3_pieper_cca_synthesis": {
+        "equal_information_fair": true,
+        "n_cases": 40,
+        "exact_accuracy": 0.475,
+        "exact_wilson_95ci": [
+          0.3294,
+          0.625
+        ],
+        "acceptable_accuracy": 0.65,
+        "acceptable_wilson_95ci": [
+          0.4951,
+          0.7787
+        ],
+        "interval_coverage": 0.6,
+        "mae_neff": 1.0525,
+        "brier_score_material_change": 0.1025,
+        "ece_5bin": 0.105,
+        "runtime_ms_total": 27.64,
+        "runtime_ms_per_case": 0.691,
+        "by_category": {
+          "adversarial": {
+            "total": 4,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.5,
+            "mae_neff": 1.525
+          },
+          "conventional_wins": {
+            "total": 4,
+            "exact_acc": 0.75,
+            "acceptable_acc": 0.75,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.175
+          },
+          "incomplete_evidence": {
+            "total": 7,
+            "exact_acc": 0.8571,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.2857
+          },
+          "multi_interpretation": {
+            "total": 4,
+            "exact_acc": 0.25,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.25,
+            "mae_neff": 1.475
+          },
+          "null_no_change": {
+            "total": 4,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.175
+          },
+          "real_world": {
+            "total": 7,
+            "exact_acc": 0.2857,
+            "acceptable_acc": 0.7143,
+            "interval_coverage": 0.4286,
+            "mae_neff": 1.4714
+          },
+          "synthetic_structural": {
+            "total": 4,
+            "exact_acc": 0.25,
+            "acceptable_acc": 0.25,
+            "interval_coverage": 0.5,
+            "mae_neff": 0.925
+          },
+          "withdrawal_and_ancestry": {
+            "total": 6,
+            "exact_acc": 0.6667,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.1667,
+            "mae_neff": 2.1167
+          }
+        },
+        "failure_count": 14,
+        "failures": [
+          {
+            "case_id": "edb2_a_04",
+            "category": "synthetic_structural",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.2,
+              2.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_05",
+            "category": "synthetic_structural",
+            "domain": "environmental_science",
+            "expected_primary": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "acceptable": [
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              1.0,
+              1.1
+            ],
+            "pred_neff": 2.0
+          },
+          {
+            "case_id": "edb2_a_06",
+            "category": "synthetic_structural",
+            "domain": "psychology",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              3.5,
+              4.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_09",
+            "category": "adversarial",
+            "domain": "environmental_science",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              3.5,
+              4.0
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_11",
+            "category": "adversarial",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              1.0,
+              1.3
+            ],
+            "pred_neff": 3.0
+          },
+          {
+            "case_id": "edb2_a_13",
+            "category": "null_no_change",
+            "domain": "medicine",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_15",
+            "category": "null_no_change",
+            "domain": "economics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.7,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_16",
+            "category": "null_no_change",
+            "domain": "genomics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              5.5,
+              6.0
+            ],
+            "pred_neff": 6.0
+          },
+          {
+            "case_id": "edb2_a_17",
+            "category": "null_no_change",
+            "domain": "psychology",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              5.6,
+              6.0
+            ],
+            "pred_neff": 6.0
+          },
+          {
+            "case_id": "edb2_a_22",
+            "category": "conventional_wins",
+            "domain": "environmental_science",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.6,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_29",
+            "category": "multi_interpretation",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.5,
+              3.8
+            ],
+            "pred_neff": 4.0
+          },
+          {
+            "case_id": "edb2_a_30",
+            "category": "multi_interpretation",
+            "domain": "environmental_science",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT",
+              "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.8,
+              3.5
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_05",
+            "category": "real_world",
+            "domain": "economics",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.1,
+              1.6
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_b_08",
+            "category": "real_world",
+            "domain": "medicine",
+            "expected_primary": "SHARED_DATA_OR_COHORT",
+            "acceptable": [
+              "SHARED_DATA_OR_COHORT"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.8,
+              3.3
+            ],
+            "pred_neff": 3.0
+          }
+        ]
+      },
+      "C4_naive_graph_noisy_edges_ablation": {
+        "equal_information_fair": false,
+        "n_cases": 40,
+        "exact_accuracy": 0.6,
+        "exact_wilson_95ci": [
+          0.446,
+          0.7365
+        ],
+        "acceptable_accuracy": 0.7,
+        "acceptable_wilson_95ci": [
+          0.5457,
+          0.8193
+        ],
+        "interval_coverage": 0.525,
+        "mae_neff": 1.2778,
+        "brier_score_material_change": 0.1688,
+        "ece_5bin": 0.153,
+        "runtime_ms_total": 20.87,
+        "runtime_ms_per_case": 0.522,
+        "by_category": {
+          "adversarial": {
+            "total": 4,
+            "exact_acc": 0.25,
+            "acceptable_acc": 0.25,
+            "interval_coverage": 0.0,
+            "mae_neff": 2.3429
+          },
+          "conventional_wins": {
+            "total": 4,
+            "exact_acc": 0.0,
+            "acceptable_acc": 0.0,
+            "interval_coverage": 0.0,
+            "mae_neff": 3.4027
+          },
+          "incomplete_evidence": {
+            "total": 7,
+            "exact_acc": 0.8571,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 1.2143
+          },
+          "multi_interpretation": {
+            "total": 4,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.75,
+            "interval_coverage": 0.5,
+            "mae_neff": 0.8526
+          },
+          "null_no_change": {
+            "total": 4,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.0,
+            "mae_neff": 1.1104
+          },
+          "real_world": {
+            "total": 7,
+            "exact_acc": 0.8571,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.7143,
+            "mae_neff": 0.5372
+          },
+          "synthetic_structural": {
+            "total": 4,
+            "exact_acc": 0.75,
+            "acceptable_acc": 0.75,
+            "interval_coverage": 0.5,
+            "mae_neff": 0.9953
+          },
+          "withdrawal_and_ancestry": {
+            "total": 6,
+            "exact_acc": 0.6667,
+            "acceptable_acc": 0.8333,
+            "interval_coverage": 0.8333,
+            "mae_neff": 0.6725
+          }
+        },
+        "failure_count": 12,
+        "failures": [
+          {
+            "case_id": "edb2_a_06",
+            "category": "synthetic_structural",
+            "domain": "psychology",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              3.5,
+              4.0
+            ],
+            "pred_neff": 1.2878
+          },
+          {
+            "case_id": "edb2_a_08",
+            "category": "adversarial",
+            "domain": "economics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              3.8,
+              4.0
+            ],
+            "pred_neff": 2.1014
+          },
+          {
+            "case_id": "edb2_a_09",
+            "category": "adversarial",
+            "domain": "environmental_science",
+            "expected_primary": "CONTEXTUAL_TIES_ONLY",
+            "acceptable": [
+              "CONTEXTUAL_TIES_ONLY"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              3.5,
+              4.0
+            ],
+            "pred_neff": 2.0156
+          },
+          {
+            "case_id": "edb2_a_11",
+            "category": "adversarial",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              1.3
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_15",
+            "category": "null_no_change",
+            "domain": "economics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.7,
+              5.0
+            ],
+            "pred_neff": 3.592
+          },
+          {
+            "case_id": "edb2_a_16",
+            "category": "null_no_change",
+            "domain": "genomics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              5.5,
+              6.0
+            ],
+            "pred_neff": 4.2196
+          },
+          {
+            "case_id": "edb2_a_20",
+            "category": "conventional_wins",
+            "domain": "economics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS",
+            "true_range": [
+              4.8,
+              5.0
+            ],
+            "pred_neff": 2.5471
+          },
+          {
+            "case_id": "edb2_a_21",
+            "category": "conventional_wins",
+            "domain": "machine_learning",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "true_range": [
+              5.5,
+              6.0
+            ],
+            "pred_neff": 2.4733
+          },
+          {
+            "case_id": "edb2_a_22",
+            "category": "conventional_wins",
+            "domain": "environmental_science",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              4.6,
+              5.0
+            ],
+            "pred_neff": 1.2705
+          },
+          {
+            "case_id": "edb2_a_24",
+            "category": "conventional_wins",
+            "domain": "genomics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "SHARED_DATA_OR_COHORT",
+            "true_range": [
+              5.7,
+              6.0
+            ],
+            "pred_neff": 1.3981
+          },
+          {
+            "case_id": "edb2_a_29",
+            "category": "multi_interpretation",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.5,
+              3.8
+            ],
+            "pred_neff": 2.1494
+          },
+          {
+            "case_id": "edb2_b_30",
+            "category": "withdrawal_and_ancestry",
+            "domain": "medicine",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE",
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "SUPERSEDED_OR_WITHDRAWN",
+            "true_range": [
+              3.7,
+              4.0
+            ],
+            "pred_neff": 1.8554
+          }
+        ]
+      },
+      "C5_equal_input_estcheck_psd": {
+        "equal_information_fair": true,
+        "n_cases": 40,
+        "exact_accuracy": 0.875,
+        "exact_wilson_95ci": [
+          0.7389,
+          0.9454
+        ],
+        "acceptable_accuracy": 0.95,
+        "acceptable_wilson_95ci": [
+          0.835,
+          0.9862
+        ],
+        "interval_coverage": 0.825,
+        "mae_neff": 0.4369,
+        "brier_score_material_change": 0.0351,
+        "ece_5bin": 0.119,
+        "runtime_ms_total": 72.44,
+        "runtime_ms_per_case": 1.811,
+        "by_category": {
+          "adversarial": {
+            "total": 4,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.5,
+            "mae_neff": 0.8944
+          },
+          "conventional_wins": {
+            "total": 4,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.175
+          },
+          "incomplete_evidence": {
+            "total": 7,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.0714
+          },
+          "multi_interpretation": {
+            "total": 4,
+            "exact_acc": 0.5,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.6132
+          },
+          "null_no_change": {
+            "total": 4,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.175
+          },
+          "real_world": {
+            "total": 7,
+            "exact_acc": 0.8571,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.2737
+          },
+          "synthetic_structural": {
+            "total": 4,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.75,
+            "mae_neff": 0.4994
+          },
+          "withdrawal_and_ancestry": {
+            "total": 6,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.3333,
+            "mae_neff": 0.9386
+          }
+        },
+        "failure_count": 2,
+        "failures": [
+          {
+            "case_id": "edb2_a_22",
+            "category": "conventional_wins",
+            "domain": "environmental_science",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.6,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_24",
+            "category": "conventional_wins",
+            "domain": "genomics",
+            "expected_primary": "GENUINELY_INDEPENDENT",
+            "acceptable": [
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "true_range": [
+              5.7,
+              6.0
+            ],
+            "pred_neff": 6.0
+          }
+        ]
+      },
+      "C6_oracle_clean_graph_ablation": {
+        "equal_information_fair": false,
+        "n_cases": 40,
+        "exact_accuracy": 0.775,
+        "exact_wilson_95ci": [
+          0.625,
+          0.8768
+        ],
+        "acceptable_accuracy": 0.85,
+        "acceptable_wilson_95ci": [
+          0.7093,
+          0.9294
+        ],
+        "interval_coverage": 0.8,
+        "mae_neff": 0.7118,
+        "brier_score_material_change": 0.0667,
+        "ece_5bin": 0.1137,
+        "runtime_ms_total": 19.77,
+        "runtime_ms_per_case": 0.494,
+        "by_category": {
+          "adversarial": {
+            "total": 4,
+            "exact_acc": 0.75,
+            "acceptable_acc": 0.75,
+            "interval_coverage": 0.75,
+            "mae_neff": 1.5471
+          },
+          "conventional_wins": {
+            "total": 4,
+            "exact_acc": 0.75,
+            "acceptable_acc": 0.75,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.175
+          },
+          "incomplete_evidence": {
+            "total": 7,
+            "exact_acc": 0.8571,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 1.0,
+            "mae_neff": 1.2143
+          },
+          "multi_interpretation": {
+            "total": 4,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.75,
+            "interval_coverage": 0.5,
+            "mae_neff": 0.8526
+          },
+          "null_no_change": {
+            "total": 4,
+            "exact_acc": 0.5,
+            "acceptable_acc": 0.5,
+            "interval_coverage": 0.25,
+            "mae_neff": 1.0027
+          },
+          "real_world": {
+            "total": 7,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.8571,
+            "mae_neff": 0.2679
+          },
+          "synthetic_structural": {
+            "total": 4,
+            "exact_acc": 1.0,
+            "acceptable_acc": 1.0,
+            "interval_coverage": 0.75,
+            "mae_neff": 0.4423
+          },
+          "withdrawal_and_ancestry": {
+            "total": 6,
+            "exact_acc": 0.6667,
+            "acceptable_acc": 0.8333,
+            "interval_coverage": 1.0,
+            "mae_neff": 0.3361
+          }
+        },
+        "failure_count": 6,
+        "failures": [
+          {
+            "case_id": "edb2_a_11",
+            "category": "adversarial",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              1.0,
+              1.3
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_15",
+            "category": "null_no_change",
+            "domain": "economics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.7,
+              5.0
+            ],
+            "pred_neff": 3.592
+          },
+          {
+            "case_id": "edb2_a_16",
+            "category": "null_no_change",
+            "domain": "genomics",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              5.5,
+              6.0
+            ],
+            "pred_neff": 4.1739
+          },
+          {
+            "case_id": "edb2_a_22",
+            "category": "conventional_wins",
+            "domain": "environmental_science",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              4.6,
+              5.0
+            ],
+            "pred_neff": 5.0
+          },
+          {
+            "case_id": "edb2_a_29",
+            "category": "multi_interpretation",
+            "domain": "machine_learning",
+            "expected_primary": "SHARED_METHOD_OR_BENCHMARK_ONLY",
+            "acceptable": [
+              "SHARED_METHOD_OR_BENCHMARK_ONLY",
+              "NO_MATERIAL_DEPENDENCY_CHANGE"
+            ],
+            "predicted": "GENUINELY_INDEPENDENT",
+            "true_range": [
+              2.5,
+              3.8
+            ],
+            "pred_neff": 2.1494
+          },
+          {
+            "case_id": "edb2_b_30",
+            "category": "withdrawal_and_ancestry",
+            "domain": "medicine",
+            "expected_primary": "NO_MATERIAL_DEPENDENCY_CHANGE",
+            "acceptable": [
+              "NO_MATERIAL_DEPENDENCY_CHANGE",
+              "GENUINELY_INDEPENDENT"
+            ],
+            "predicted": "SUPERSEDED_OR_WITHDRAWN",
+            "true_range": [
+              3.7,
+              4.0
+            ],
+            "pred_neff": 3.5
+          }
+        ]
+      }
+    },
+    "attribution_decomposition": {
+      "equal_info_algorithmic_gain_C5_vs_C1_acc": 0.65,
+      "equal_info_algorithmic_gain_C5_vs_C3_acc": 0.3,
+      "denoising_and_quarantine_gain_C5_vs_C4_acc": 0.25,
+      "oracle_representation_gap_C6_vs_C5_acc": -0.1,
+      "conventional_wins_slice_comparison": {
+        "C1_publication_count_mae": 0.175,
+        "C4_naive_noisy_graph_mae": 3.4027,
+        "C5_equal_input_estcheck_mae": 0.175,
+        "finding": "On noisy-extraction cases (`conventional_wins`), uncalibrated graph collapse (C4) suffers severe false-positive collapse and loses heavily to simple publication counting (C1), proving graph extraction noise must be bounded."
+      }
+    },
+    "missing_evidence_degradation_curve": [
+      {
+        "provenance_drop_rate": 0.0,
+        "C1_publication_count": {
+          "acceptable_acc": 0.3,
+          "interval_coverage": 0.55
+        },
+        "C3_pieper_cca_synthesis": {
+          "acceptable_acc": 0.65,
+          "interval_coverage": 0.6
+        },
+        "C5_equal_input_estcheck_psd": {
+          "acceptable_acc": 0.95,
+          "interval_coverage": 0.825
+        }
+      },
+      {
+        "provenance_drop_rate": 0.2,
+        "C1_publication_count": {
+          "acceptable_acc": 0.3,
+          "interval_coverage": 0.55
+        },
+        "C3_pieper_cca_synthesis": {
+          "acceptable_acc": 0.575,
+          "interval_coverage": 0.645
+        },
+        "C5_equal_input_estcheck_psd": {
+          "acceptable_acc": 0.79,
+          "interval_coverage": 0.795
+        }
+      },
+      {
+        "provenance_drop_rate": 0.4,
+        "C1_publication_count": {
+          "acceptable_acc": 0.3,
+          "interval_coverage": 0.55
+        },
+        "C3_pieper_cca_synthesis": {
+          "acceptable_acc": 0.46,
+          "interval_coverage": 0.705
+        },
+        "C5_equal_input_estcheck_psd": {
+          "acceptable_acc": 0.535,
+          "interval_coverage": 0.83
+        }
+      },
+      {
+        "provenance_drop_rate": 0.6,
+        "C1_publication_count": {
+          "acceptable_acc": 0.3,
+          "interval_coverage": 0.55
+        },
+        "C3_pieper_cca_synthesis": {
+          "acceptable_acc": 0.385,
+          "interval_coverage": 0.71
+        },
+        "C5_equal_input_estcheck_psd": {
+          "acceptable_acc": 0.385,
+          "interval_coverage": 0.84
+        }
+      }
+    ]
+  }
+}

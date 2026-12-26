@@ -1,0 +1,244 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.3#",
+    "cito": "http://purl.org/spar/cito/",
+    "datacite": "http://purl.org/spar/datacite/"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.3.schema.json",
+  "edx_version": "0.3.0",
+  "min_compatible_reader": "0.3.0",
+  "id": "urn:edx:v03:all_17_core_relations",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-26T00:00:00Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "graph_completeness": "complete",
+  "claim_context": "EDX v0.3.0 conformance fixture",
+  "epistemic_contract": {
+    "is_universal_truth_score": false,
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "doi:10.1000/study1",
+      "title": "Primary Cohort Study 1",
+      "pub_year": 2024
+    },
+    {
+      "evidence_id": "doi:10.1000/study2",
+      "title": "Primary Cohort Study 2",
+      "pub_year": 2025
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "cohort:uk_biobank",
+      "foundation_type": "cohort",
+      "label": "UK Biobank"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:core_01",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_02",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_03",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_EXPERIMENTAL_INFRASTRUCTURE",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_04",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_ANALYTICAL_PIPELINE",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_05",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "REUSED_METHOD_ASSUMPTION",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_06",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "REUSED_BENCHMARK",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_07",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_FOUNDATIONAL_REF",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_08",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "DERIVATIVE_EVIDENCE",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_09",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "CIRCULAR_SUPPORT",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_10",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "RETRACTION_DEPENDENCY",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_11",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "CORRECTION_DEPENDENCY",
+      "epistemic_category": "primary_epistemic",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_12",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_FUNDING",
+      "epistemic_category": "contextual_non_sufficient",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_13",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_INSTITUTIONAL_LINEAGE",
+      "epistemic_category": "contextual_non_sufficient",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_14",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "cohort:uk_biobank",
+      "relation_type": "SHARED_AUTHORSHIP",
+      "epistemic_category": "contextual_non_sufficient",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_15",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "doi:10.1000/study2",
+      "relation_type": "DIRECT_REPLICATION",
+      "epistemic_category": "corroboration",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_16",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "doi:10.1000/study2",
+      "relation_type": "CONCEPTUAL_REPLICATION",
+      "epistemic_category": "corroboration",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    },
+    {
+      "relation_id": "rel:core_17",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "doi:10.1000/study2",
+      "relation_type": "INDEPENDENT_CORROBORATION",
+      "epistemic_category": "corroboration",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.75,
+      "uncertainty": 0.15,
+      "provenance": "audit"
+    }
+  ],
+  "ancestry_edges": [],
+  "withdrawals": [],
+  "retractions": [],
+  "corrections": [],
+  "integrity": {
+    "canonicalization": "rfc8785-jcs",
+    "content_sha256": "dd537a4755f7cbd0ffae8002d8c8607f7baa21e1e3b1902b32644a755667e597",
+    "estcheck_ledger_commitment": null
+  }
+}

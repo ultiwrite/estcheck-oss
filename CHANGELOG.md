@@ -2,6 +2,27 @@
 
 All notable changes to EstCheck are documented in this file.
 
+## [0.9.0] — 2026-12-26
+
+**Project ARCHĒ — Normative `EDX v0.3.0` (286/286 3-Lang Conformance), Equal-Information `EDBench v2.0`, Guaranteed-PSD Kish + Manski Partial-Identification Bounds, Preregistered Directions A–D & Signed Correction #6** (Apache-2.0).
+
+### Added
+- **Normative `EDX v0.3.0` Specification, 286-Fixture Differential Conformance Suite & Standalone Runner (`docs/edx/EDX-0.3-SPECIFICATION.md`, `docs/edx/edx-v0.3.schema.json`, `site/schemas/edx/v0.3.schema.json`, `docs/edx/IMPLEMENTATION-GUIDE.md`, `conformance/edx-v0.3/`, `conformance/edx-conformance-runner.py`)**:
+  - Upgraded to strict RFC 8785 JCS (`rfc8785-jcs`, zero NFC mutation, UTF-16 code-unit sorting, ECMA-262 shortest float serialization), raw-JSON duplicate-key rejection (`DUPLICATE_JSON_KEY`), non-finite/overflow float rejection (`1e400`), depth-32 and 10 MiB resource ceilings (`RESOURCE_LIMIT_EXCEEDED`), acyclic `ancestry_edges[]`, ISO `YYYY-MM-DD` `withdrawals[]`, and `missingness_bounds`.
+  - Three zero-shared-code validators (Python `estcheck/aletheia/edx.py`, zero-dep Node.js ESM `packages/edx-js` `0.3.0`, zero-dep Go 1.24 stdlib `packages/edx-go`) achieved **286/286 (100%) three-way agreement**, **200/200** zero-disagreement seeded property-based differential fuzz trials, **0/1,039** IEEE-754 float boundary diffs, and **26/26** backward compatibility on immutable `conformance/edx-v0.2/`.
+- **Equal-Information `EDBench v2.0` (`benchmarks/edbench-v2/`, `estcheck/aletheia/arche/benchmark_v2.py`)**:
+  - Preserved `benchmarks/edbench-v1/` unchanged; created 60 isolated-author cases (`20 dev`, `40 eval`) across 8 categories & 10 domains with strict `as_of_date` notice masking and 6 comparators (`C1–C6`).
+  - Zero-shot eval: `C5_equal_input_estcheck_psd` achieved **95.0%** acceptable accuracy (95% Wilson CI `[83.5%, 98.6%]`, MAE `0.437`, Brier `0.035`) vs. `C1` (`30.0%`, MAE `1.475`) and `C3` Pieper CCA (`65.0%`, MAE `1.052`), while honestly losing to `C1` (`0.50` vs `0.75`) on the noisy-extractor `conventional_wins` slice where uncalibrated noisy graph collapse (`C4`) scored `0.00` (MAE `3.403`). No premature leaderboard published.
+- **Preregistered ARCHĒ Scientific Research Directions A–D (`estcheck/aletheia/arche/investigations.py`, `site/data/arche_research.json`)**:
+  - Analyzed 400 unbiased recent OpenAlex works across 5 disciplines (Medicine, Psychology, Economics, Machine Learning, Environmental Science), `B = 2,000` permutations, and 6,000 MCAR/MNAR masking trials: **5/7** hypotheses supported (`H_A1`, `H_B1`, `H_C1`, `H_D1`, `H_D2`) and **2/7** honestly falsified under the preregistered BH-FDR gate (`H_A2`, `H_C2`). Manski partial-ID bounds achieved `100.0%` coverage vs `0.06%` within-10% coverage for naive point estimates.
+- **Upgraded Scientific Workspace, `/arche` Observatory, AI/RAG Layer & Standalone Examples (`site/workspace.html`, `site/arche.html`, `examples/ai_rag_corroboration/`, `examples/python/`, `examples/js/`, `examples/go/`, `paper/`, `.zenodo.json`, `GOVERNANCE.md`)**:
+  - Interactive client-side SVG dependency graph, ISO `YYYY-MM-DD` temporal cutoff + Surgisphere pre/post-retraction preset, editable MNAR $\delta \in [0, 1]$ slider, explicit Missing Provenance banner, and reproducible analytical receipt JSON export.
+  - Dedicated Ed25519 ARCHĒ ledger (`site/data/arche-ledger-export.json`, key `7e1fb175ebc2e4cb`) externally stamped by **Sectigo RFC 3161 TSA** (`site/data/arche-ledger-export.tsr`, `genTime: 2026-12-26T04:23:34Z`, `openssl ts -verify: OK`).
+
+### Fixed
+- **Signed Permanent Correction #6 (`corr_v090_arche_theorema_adversarial_audit` in `site/data/corrections.json`)**:
+  - Remediated 20 concrete findings from the independent v0.8.0 adversarial audit: removed `round(q, 6)` truncation producing misleading `q = 0.000000`; replaced non-PSD pairwise-max similarity matrix in Kish $N_{\text{eff}}$ with guaranteed-PSD Gram-factor kernel $R = X X^T + \operatorname{diag}(1 - \|x_i\|_2^2)$; eliminated silent imputation of unresolved studies as independent via resolved-only Kish + Manski `[L, U]` intervals; added transitive ancestry expansion + monotone remaining support in foundation removal; removed dummy `[0.5]*11` BH-FDR padding in `reproduce/run_clean_reproduction.py`; fixed full ISO date notice granularity and trailing empty-string regex bug in `classify_retraction_citation_context`; promoted `numpy>=1.26.0` to core `pyproject.toml` dependencies so clean `pip install estcheck` executes all scientific CLI/SDK workflows immediately.
+
 ## [0.8.0] — 2026-12-25
 
 **Project THEOREMA — Interoperable `EDX v0.2.0` (3 Independent Languages), `EDBench v1.0`, Pre-Registered Campaigns U–Z, Clean-Environment Reproduction & Client-Side Scientific Workspace** (Apache-2.0).

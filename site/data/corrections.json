@@ -1,8 +1,21 @@
 {
-  "generated_at": "2026-12-25T23:06:06Z",
-  "methodology_version": "0.8.0-theorema",
-  "count": 5,
+  "generated_at": "2026-12-26T04:23:33Z",
+  "methodology_version": "0.9.0-arche",
+  "count": 6,
   "corrections": [
+    {
+      "correction_id": "corr_v090_arche_theorema_adversarial_audit",
+      "target_type": "methodology_scope",
+      "target_id": "theorema_v0.8.0_methods_and_benchmark",
+      "correction_type": "analytical_error_correction",
+      "summary": "v0.9.0 (Project ARCH\u0112) independent adversarial methodological audit of v0.8.0 THEOREMA (20 findings remediated): (1) Removed 6-decimal truncation producing misleading q=0.000000 outputs; all p/q values now report scientific notation and explicit permutation floor <= 1/(B+1). (2) Replaced non-PSD pairwise-max similarity matrix in Kish N_eff with a guaranteed-PSD Gram-factor kernel (min eigenvalue >= 0 verified across all runs). (3) Eliminated silent imputation of unresolved studies as independent; outputs now report resolved-only Kish N_eff alongside Manski partial-identification [L, U] bounds. (4) Fixed non-monotone foundation removal by expanding transitive ancestry and enforcing exact monotone remaining support (0 violations across 5 ecosystems). (5) Removed dummy [0.5]*11 BH-FDR padding in reproduce/run_clean_reproduction.py, fixed full ISO YYYY-MM-DD notice date granularity and the trailing empty-string regex bug in classify_retraction_citation_context, and introduced equal-information EDBench v2.0 (60 isolated-author cases) exposing representational asymmetry in EDBench v1.0.",
+      "evidence_url": "https://estcheck.com/arche",
+      "status": "applied",
+      "submitted_at": "2026-12-26T04:23:33Z",
+      "resolved_at": "2026-12-26T04:23:33Z",
+      "ledger_export": "data/arche-ledger-export.json",
+      "estcheck_record_hash": "bf4bcf0cf8c10ca20ab851c80b3eced420284c7c052b99ea4acc016237942e43"
+    },
     {
       "correction_id": "corr_v080_theorema_axioma_reconciliation",
       "target_type": "methodology_scope",

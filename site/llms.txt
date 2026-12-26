@@ -1,47 +1,46 @@
-# EstCheck — Project THEOREMA, AXIOMA, EPISTEME & Aletheia (v0.8.0)
-> Computable, exchangeable, independently verifiable scientific evidence dependency (`EDX v0.2.0`), `EDBench v1.0` reference benchmark, multilayer scholarly network auditor, and tamper-evident cryptographic ledger (Apache-2.0, Copyright 2026 DWS Offshore Fund).
+# EstCheck — Project ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia (v0.9.0)
+> Computable, exchangeable, independently verifiable scientific evidence dependency (`EDX v0.3.0`, 286/286 3-language conformance), equal-information `EDBench v2.0` (60 isolated-author cases), Manski partial-identification bounds, and RFC 3161 TSA-stamped Ed25519 ledgers (Apache-2.0, Copyright 2026 DWS Offshore Fund).
 
 ## Flagship Scientific Observatory Surfaces
 - Home & Live Corpus Coverage: https://estcheck.com/
-- Project THEOREMA Observatory (EDX v0.2.0 3-Lang Conformance, EDBench v1.0, Campaigns U-Z): https://estcheck.com/theorema
-- Client-Side Scientific Evidence Dependency Workspace (DOI / BibTeX / RIS / GROOVE CSV / EDX v0.2): https://estcheck.com/workspace
-- Project AXIOMA Evidence-Independence Observatory (Campaigns O-T): https://estcheck.com/axioma
-- Project EPISTEME Evidence-Dependency Observatory (Campaigns H-N): https://estcheck.com/episteme
+- Project ARCHĒ Observatory (v0.9.0 — EDX v0.3.0 286/286, EDBench v2.0, Directions A–D, Correction #6): https://estcheck.com/arche
+- Client-Side Scientific Evidence Dependency Workspace (DOI / BibTeX / RIS / GROOVE CSV / SVG Graph / MNAR Bounds / EDX v0.3): https://estcheck.com/workspace
+- Project THEOREMA Observatory (v0.8.0 — EDX v0.2.0, EDBench v1.0, Campaigns U–Z): https://estcheck.com/theorema
+- Project AXIOMA Evidence-Independence Observatory (v0.7.0 — Campaigns O–T): https://estcheck.com/axioma
+- Project EPISTEME Evidence-Dependency Observatory (v0.6.0 — Campaigns H–N): https://estcheck.com/episteme
 - Interactive Multilayer Network Explorer: https://estcheck.com/explorer
 - Methodology, 17-Class Ontology, Calibrated Instruments & Version History: https://estcheck.com/methods
 - Empirical Research, Five-Tier Validation & Falsification: https://estcheck.com/research
 - Open Data, Manifests & Browser WebCrypto Ledger Verification: https://estcheck.com/data
-- Public Corrections Register (5 Signed Append-Only Corrections): https://estcheck.com/corrections
+- Public Corrections Register (6 Permanent Signed Append-Only Corrections): https://estcheck.com/corrections
 - Public-Interest Mission & Funding: https://estcheck.com/funding
 
 ## Verified Package Distribution (Hash-Pinned Recommended)
-- Note: `estcheck` is currently unclaimed on public PyPI (HTTP 404). To prevent `--extra-index-url` dependency confusion, prefer hash-pinned direct wheel URLs or `--require-hashes`:
-- Release Requirements (Hash-Pinned, v0.8.0): https://estcheck.com/releases/v0.8.0/requirements-estcheck-0.8.0.txt
-- Signed Release Manifest (v0.8.0): https://estcheck.com/releases/v0.8.0/release-manifest.json
-- CycloneDX 1.5 SBOM (v0.8.0): https://estcheck.com/releases/v0.8.0/sbom.cdx.json
-- Release SHA-256 Checksums (v0.8.0): https://estcheck.com/releases/v0.8.0/SHA256SUMS.txt
+- Note: `estcheck` is currently unclaimed on public PyPI (HTTP 404). Prefer hash-pinned direct wheel URLs or `--require-hashes`:
+- Release Requirements (Hash-Pinned, v0.9.0): https://estcheck.com/releases/v0.9.0/requirements-estcheck-0.9.0.txt
+- Signed Release Manifest (v0.9.0): https://estcheck.com/releases/v0.9.0/release-manifest.json
+- CycloneDX 1.5 SBOM (v0.9.0): https://estcheck.com/releases/v0.9.0/sbom.cdx.json
+- Release SHA-256 Checksums (v0.9.0): https://estcheck.com/releases/v0.9.0/SHA256SUMS.txt
 - PEP 503 Simple Repository Index: https://estcheck.com/releases/simple/
 
-## EDX v0.2.0, EDBench v1.0 & Derived Scientific Datasets (Apache-2.0 / CC0)
-- EDX v0.2.0 JSON Schema (Draft 2020-12): https://estcheck.com/schemas/edx/v0.2.schema.json
+## EDX v0.3.0, EDBench v2.0 & Derived Scientific Datasets (Apache-2.0 / CC0)
+- EDX v0.3.0 JSON Schema (Draft 2020-12, RFC 8785 JCS): https://estcheck.com/schemas/edx/v0.3.schema.json
+- EDX v0.2.0 JSON Schema (Backward Compatible): https://estcheck.com/schemas/edx/v0.2.schema.json
 - EDX v0.1.0 JSON Schema (Backward Compatible): https://estcheck.com/schemas/edx/v0.1.schema.json
-- 3-Language EDX v0.2.0 Conformance Report (Python / Node 22 / Go 1.24 — 26/26): https://estcheck.com/data/edx_conformance_report.json
-- Live Campaign V1 AI Benchmark Ancestry EDX v0.2.0 Bundle: https://estcheck.com/data/campaign_v_ancestry.edx.json
-- Project THEOREMA Campaigns U-Z & §2 Integrity Reconciliation: https://estcheck.com/data/theorema_campaigns.json
-- EDBench v1.0 Held-Out Evaluation Results (4 Paradigms, n=50): https://estcheck.com/data/edbench_results.json
-- Clean-Environment Reproduction Receipt (Internal, Not Third-Party): https://estcheck.com/data/clean_reproduction_receipt.json
-- Signed Project THEOREMA Ledger Export (9/9 Authenticated): https://estcheck.com/data/theorema-ledger-export.json
-- Pinned Ed25519 Public Key (THEOREMA): https://estcheck.com/data/theorema_public_key.pem
-- Signed Project AXIOMA Ledger Export (8/8 Authenticated): https://estcheck.com/data/axioma-ledger-export.json
-- Signed Project EPISTEME Ledger Export (9/9 Authenticated): https://estcheck.com/data/episteme-ledger-export.json
-- Signed Project Aletheia Ledger Export (15/15 Authenticated): https://estcheck.com/data/aletheia-ledger-export.json
-- Corrections Register (5 Signed Records): https://estcheck.com/data/corrections.json
+- 3-Language EDX v0.3.0 Conformance Report (Python / Node 22 / Go 1.24 — 286/286 + 200 Fuzz Trials): https://estcheck.com/data/edx_v03_conformance_report.json
+- EDBench v2.0 Equal-Information Evaluation Results (60 Isolated-Author Cases, C1–C6): https://estcheck.com/data/edbench_v2_results.json
+- Project ARCHĒ Directions A–D Research Results (400 OpenAlex Works, 5/7 Supported, 2/7 Falsified): https://estcheck.com/data/arche_research.json
+- Signed Project ARCHĒ Ledger Export (4/4 Authenticated) + Sectigo RFC 3161 TSA: https://estcheck.com/data/arche-ledger-export.json
+- Sectigo RFC 3161 Timestamp Token (ARCHĒ): https://estcheck.com/data/arche-ledger-export.tsr
+- Pinned Ed25519 Public Key (ARCHĒ): https://estcheck.com/data/arche_public_key.pem
+- Historical Immutable Ledgers: THEOREMA (`/data/theorema-ledger-export.json`), AXIOMA (`/data/axioma-ledger-export.json`), EPISTEME (`/data/episteme-ledger-export.json`), Aletheia (`/data/aletheia-ledger-export.json`)
+- Corrections Register (6 Signed Records): https://estcheck.com/data/corrections.json
 - Public Data Release Manifest (SHA-256 checksums): https://estcheck.com/data/public_data_manifest.json
 
 ## Quick Installation & Independent Offline Verification
 ```bash
-pip install --require-hashes -r https://estcheck.com/releases/v0.8.0/requirements-estcheck-0.8.0.txt
-estcheck edx validate site/data/campaign_v_ancestry.edx.json
-estcheck benchmark run --split eval
-estcheck-verify site/data/theorema-ledger-export.json --public-key site/data/theorema_public_key.pem
+pip install --require-hashes -r https://estcheck.com/releases/v0.9.0/requirements-estcheck-0.9.0.txt
+estcheck edx validate conformance/edx-v0.3/001_valid_minimal_v03.edx.json
+estcheck benchmark run --bench-dir benchmarks/edbench-v2 --split eval
+estcheck-verify site/data/arche-ledger-export.json --public-key site/data/arche_public_key.pem
 ```

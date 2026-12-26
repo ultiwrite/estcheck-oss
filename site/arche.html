@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project ARCHĒ (v0.9.0) — EDX v0.3.0, EDBench v2.0 &amp; Directions A–D | EstCheck</title>
+  <meta name="description" content="EstCheck v0.9.0 (Project ARCHĒ): 20-defect independent THEOREMA audit & permanent signed correction #6, normative EDX v0.3.0 verified 286/286 across Python/JS/Go, equal-information EDBench v2.0 (60 isolated-author cases), preregistered Directions A–D, and Sectigo RFC 3161 TSA timestamped ledger.">
+  <link rel="canonical" href="https://estcheck.com/arche">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/verifier.js" defer></script>
+  <script src="/assets/arche-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+            <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+            <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+            <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+            <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+          </svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.9.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/arche.html" class="active">Archē</a></li>
+          <li><a href="/workspace.html">Workspace</a></li>
+          <li><a href="/theorema.html">Theorema</a></li>
+          <li><a href="/axioma.html">Axioma</a></li>
+          <li><a href="/methods.html">Methods</a></li>
+          <li><a href="/data.html">Data</a></li>
+          <li><a href="/corrections.html">Corrections</a></li>
+          <li><a href="/funding.html">Funding</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/arche.html" class="active">Project ARCHĒ (v0.9.0)</a></li>
+        <li><a href="/workspace.html">Scientific Workspace</a></li>
+        <li><a href="/theorema.html">Project THEOREMA (v0.8.0)</a></li>
+        <li><a href="/axioma.html">Project AXIOMA</a></li>
+        <li><a href="/episteme.html">Project EPISTEME</a></li>
+        <li><a href="/explorer.html">Network Explorer</a></li>
+        <li><a href="/methods.html">Methods</a></li>
+        <li><a href="/research.html">Research</a></li>
+        <li><a href="/data.html">Data</a></li>
+        <li><a href="/corrections.html">Corrections</a></li>
+        <li><a href="/funding.html">Funding</a></li>
+        <li><a href="/verify.html">Verify Ledger</a></li>
+        <li><a href="/developers.html">Developers &amp; CLI</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" data-arche-observatory>
+    <section class="ec-hero" style="padding-bottom:32px">
+      <div class="ec-wrap">
+        <div class="ec-hero-frame">
+          <span class="ec-crosshair tl" aria-hidden="true">+</span>
+          <span class="ec-crosshair tr" aria-hidden="true">+</span>
+          <span class="ec-crosshair bl" aria-hidden="true">+</span>
+          <span class="ec-crosshair br" aria-hidden="true">+</span>
+          <div class="ec-hero-grid">
+            <div class="ec-hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Project ARCHĒ · EstCheck v0.9.0 · Open Scientific Infrastructure</div>
+              <h1>Independent evidence sovereignty, verifiable across languages and incomplete provenance.</h1>
+            </div>
+            <div class="ec-hero-side">
+              <p class="lead">EstCheck v0.9.0 hardens <strong>EDX v0.3.0</strong> with <strong>286/286</strong> 3-language conformance (Python, JS, Go) and 200 zero-disagreement fuzz trials, introduces equal-information <strong>EDBench v2.0</strong> (60 isolated-author cases), executes preregistered <strong>Directions A–D</strong> across 400 OpenAlex works (5 supported, 2 honestly falsified), and commits permanent <strong>Correction #6</strong> stamped by Sectigo RFC 3161 TSA.</p>
+              <div class="ec-hero-actions">
+                <a class="ec-btn ec-btn-primary" href="/workspace.html">Open v0.9.0 Workspace →</a>
+                <button type="button" class="ec-btn ec-btn-secondary" data-verify-arche-ledger>Verify ARCHĒ Ledger (WebCrypto)</button>
+              </div>
+            </div>
+          </div>
+          <div class="ec-obs-kpi-strip" data-arche-kpis aria-label="Project ARCHĒ metrics">
+            <div class="ec-obs-kpi"><span class="ec-obs-kpi-num">…</span><span class="ec-obs-kpi-label">Loading ARCHĒ datasets</span></div>
+          </div>
+          <div data-verify-arche-result></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §2 Adversarial Audit & Permanent Correction #6 -->
+    <section class="ec-section" style="padding-top:24px">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:14px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Section 2 · Isolated Methodological Audit · Permanent Signed Correction #6</div>
+            <h2 style="margin-top:6px">Adversarial Reconciliation of v0.8.0 (THEOREMA)</h2>
+            <p style="max-width:74ch;margin-top:6px">Before extending functionality, an isolated reviewer audited v0.8.0 and documented 20 concrete code and statistical defects. All historical releases remain immutable; remediations are committed to <code>/data/corrections.json</code> and <code>/data/arche-ledger-export.json</code>.</p>
+          </div>
+          <a class="ec-btn ec-btn-secondary" href="/corrections.html">All 6 Signed Corrections →</a>
+        </div>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Defect Domain</th>
+                <th>v0.8.0 Issue Identified</th>
+                <th>v0.9.0 Normative Remediation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">P/Q Truncation</td>
+                <td><code>round(q, 6)</code> printed misleading <code>q = 0.000000</code> values, implying exact zero probability.</td>
+                <td>Removed 6-decimal truncation; reports scientific notation and explicit permutation floor <code>&le; 1/(B+1)</code>.</td>
+              </tr>
+              <tr>
+                <td class="mono">Non-PSD Kernel</td>
+                <td>Pairwise-max similarity matrix in Kish N_eff was not guaranteed positive semidefinite (PSD).</td>
+                <td>Replaced with guaranteed-PSD Gram-factor kernel <code>R = X X^T + diag(1 - ||x_i||^2)</code> (min eigenvalue &ge; 0 verified).</td>
+              </tr>
+              <tr>
+                <td class="mono">Unresolved Imputation</td>
+                <td>Studies with missing provenance were silently treated as independent in naive Kish point estimates.</td>
+                <td>Surfaces <code>kish_resolved_only</code> alongside Manski partial-identification <code>[L, U]</code> bounds and MNAR &delta; sensitivity.</td>
+              </tr>
+              <tr>
+                <td class="mono">Removal Monotonicity</td>
+                <td>Foundation removal could violate monotonicity when child ancestry nodes were not transitively expanded.</td>
+                <td>Transitive ancestry expansion + exact monotone remaining support (<code>0</code> violations across 5 ecosystems).</td>
+              </tr>
+              <tr>
+                <td class="mono">Benchmark Asymmetry</td>
+                <td>EDBench v1.0 gave graph baseline structured <code>primary_relations</code> unavailable to count/citation baselines.</td>
+                <td>Preserved EDBench v1.0 immutably; built isolated-author equal-information EDBench v2.0 (60 cases, C1–C6 ablations).</td>
+              </tr>
+              <tr>
+                <td class="mono">Notice &amp; Clean Repro</td>
+                <td>Year-only notice cutoffs, trailing empty-string regex wildcard, and fabricated <code>[0.5]*11</code> BH-FDR padding.</td>
+                <td>Full ISO <code>YYYY-MM-DD</code> chronology, strict regex matching, and transparent Bonferroni + <code>B=2000</code> bounds.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- §3–§4 EDX v0.3.0 Conformance -->
+    <section class="ec-section ec-section-alt" id="edx-conformance">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:14px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Sections 3–4 · Cross-Language Interoperability · RFC 8785 JCS</div>
+            <h2 style="margin-top:6px">EDX v0.3.0 Differential Conformance (Python · Node.js · Go)</h2>
+            <p style="max-width:74ch;margin-top:6px">Three zero-shared-code implementations verified across 286 distinct fixtures, 200 seeded differential fuzz trials, 1,039 IEEE-754 float edge values, a 10 MiB resource-exhaustion ceiling, and 26/26 backward compatibility on immutable <code>conformance/edx-v0.2/</code>.</p>
+          </div>
+          <a class="ec-btn ec-btn-secondary" href="/schemas/edx/v0.3.schema.json">EDX v0.3 JSON Schema ↓</a>
+        </div>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Conformance Category</th>
+                <th>Fixtures</th>
+                <th>3-Way Pass</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody data-arche-conf-tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- §5 EDBench v2.0 Equal-Information Evaluation -->
+    <section class="ec-section" id="edbench-v2">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:14px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Section 5 · Isolated Authorship · Equal Information · No Premature Leaderboard</div>
+            <h2 style="margin-top:6px">EDBench v2.0 Held-Out Evaluation (n = 40 Zero-Shot)</h2>
+            <p style="max-width:74ch;margin-top:6px">All fair comparators read identical raw evidence packets with strict <code>as_of_date</code> notice filtering. On the <code>conventional_wins</code> noisy-extractor slice, simple publication counting (<code>C1: 0.75</code>) honestly outperformed EstCheck (<code>C5: 0.50</code>) and crushed uncalibrated noisy graph collapse (<code>C4: 0.00</code>, MAE <code>3.40</code>).</p>
+          </div>
+          <a class="ec-btn ec-btn-secondary" href="/data/edbench_v2_results.json">Full Raw Results JSON ↓</a>
+        </div>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Comparator</th>
+                <th>Equal-Info Fair?</th>
+                <th>Exact Acc</th>
+                <th>Acceptable Acc (95% Wilson CI)</th>
+                <th>Interval Cov</th>
+                <th>MAE (N_eff)</th>
+                <th>Brier</th>
+                <th>ms/case</th>
+              </tr>
+            </thead>
+            <tbody data-arche-bench-tbody></tbody>
+          </table>
+        </div>
+        <div data-arche-missing-curve style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <!-- §6 Preregistered Scientific Research Directions A–D -->
+    <section class="ec-section ec-section-alt" id="directions-a-d">
+      <div class="ec-wrap">
+        <div class="ec-section-header" style="margin-bottom:14px">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Section 6 · Preregistered Confirmatory Hypotheses · 400 Unbiased OpenAlex Works</div>
+            <h2 style="margin-top:6px">Directions A–D: Concentration, Removal, Transfer &amp; Partial Identification</h2>
+            <p style="max-width:74ch;margin-top:6px">Hypotheses, statistical tests, and BH-FDR thresholds were frozen prior to corpus ingestion. Five hypotheses were supported and two (<code>H_A2</code>, <code>H_C2</code>) were honestly falsified under the preregistered confirmatory gate — reported without post-hoc test switching.</p>
+          </div>
+          <a class="ec-btn ec-btn-secondary" href="/data/arche_research.json">Directions A–D JSON ↓</a>
+        </div>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto;margin-bottom:20px">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Direction</th>
+                <th>Preregistered Hypothesis</th>
+                <th>Observed Statistic</th>
+                <th>p-value</th>
+                <th>BH q-value</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody data-arche-hyp-tbody></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom:10px">Direction C — Cross-Disciplinary Opacity &amp; Partial-Identification Intervals (n = 80 / discipline)</h3>
+        <div class="al-table-pane" style="border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto">
+          <table class="al-table">
+            <thead>
+              <tr>
+                <th>Discipline</th>
+                <th>Strict Origin Rate</th>
+                <th>Any Primary Resolved</th>
+                <th>Naive Kish</th>
+                <th>Resolved-Only Kish</th>
+                <th>Inflation Ratio</th>
+                <th>Manski [L, U]</th>
+                <th>PSD Min &lambda;</th>
+              </tr>
+            </thead>
+            <tbody data-arche-disc-tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cryptographic Custody & External TSA Verification -->
+    <section class="ec-section">
+      <div class="ec-wrap">
+        <div class="ec-rule-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+          <div class="ec-rule-item" style="min-width:0">
+            <span class="ec-rule-num">CRYPTOGRAPHIC CUSTODY · RFC 3161 TSA</span>
+            <h3>Independent Offline Verification</h3>
+            <p style="font-size:13px;margin-top:6px">Every ARCHĒ receipt is signed by Ed25519 key <code>7e1fb175ebc2e4cb</code> and externally timestamped by Sectigo Public Time Stamping Signer R37.</p>
+            <pre style="margin-top:8px;padding:10px;background:var(--surface-alt);border:1px solid var(--border);border-radius:4px;overflow-x:auto;max-width:100%;font-size:11.5px"><code># Verify Ed25519 ledger + hash chain offline
+estcheck-verify site/data/arche-ledger-export.json \
+  --public-key site/data/arche_public_key.pem
+
+# Verify external Sectigo RFC 3161 timestamp
+openssl ts -verify \
+  -in site/data/arche-ledger-export.tsr \
+  -data site/data/arche-ledger-export.json \
+  -CAfile /etc/ssl/certs/ca-certificates.crt</code></pre>
+          </div>
+          <div class="ec-rule-item" style="min-width:0">
+            <span class="ec-rule-num">DOWNLOADABLE ARCHĒ ARTIFACTS</span>
+            <h3>Signed Ledger, Conformance &amp; Benchmarks</h3>
+            <ul class="mono" style="margin-top:8px;font-size:12px;line-height:1.9;padding-left:18px">
+              <li><a href="/data/arche-ledger-export.json">/data/arche-ledger-export.json</a> (Ed25519 signed)</li>
+              <li><a href="/data/arche-ledger-export.tsr">/data/arche-ledger-export.tsr</a> (Sectigo RFC 3161 TSA)</li>
+              <li><a href="/data/arche_public_key.pem">/data/arche_public_key.pem</a> (Public trust anchor)</li>
+              <li><a href="/data/edx_v03_conformance_report.json">/data/edx_v03_conformance_report.json</a> (286/286)</li>
+              <li><a href="/data/edbench_v2_results.json">/data/edbench_v2_results.json</a> (60 cases, C1–C6)</li>
+              <li><a href="/data/arche_research.json">/data/arche_research.json</a> (Directions A–D, 400 works)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap">
+      <div class="ec-footer-bottom">
+        <span>EstCheck v0.9.0 (Project ARCHĒ) · Apache-2.0 · Copyright 2026 DWS Offshore Fund</span>
+        <span><a href="/workspace.html">Workspace</a> · <a href="/theorema.html">Theorema</a> · <a href="/corrections.html">Corrections</a> · <a href="/data.html">Data</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -360,10 +360,12 @@
         <div class="ec-grid-2">
           <div class="ec-panel">
             <div class="eyebrow"><span class="eyebrow-dot"></span>Verified Release Artifacts · PEP 503 Index + SBOM</div>
-            <h3 style="margin-top:6px">Install EstCheck v0.7.0 in 60 Seconds</h3>
+            <h3 style="margin-top:6px">Install EstCheck (Hash-Pinned, Safe Against PyPI Name Confusion)</h3>
             <div class="ec-codebox" style="margin-top:10px">
               <div class="ec-code-pane active">
-                <pre><code>pip install --extra-index-url https://estcheck.com/releases/simple/ "estcheck[aletheia]==0.7.0"
+                <pre><code># Hash-pinned direct wheel install (avoid bare --extra-index-url while PyPI name is unclaimed)
+pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.8.0/requirements-estcheck-0.8.0.txt
+pip install "cryptography&gt;=42.0.0" "requests&gt;=2.31.0"
 
 # Validate &amp; assess an EDX bundle offline
 estcheck edx validate campaign_o_ai_eval.edx.json

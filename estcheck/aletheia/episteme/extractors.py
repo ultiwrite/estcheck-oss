@@ -260,15 +260,28 @@ def parse_jats_article_metadata(root: ET.Element) -> dict[str, Any]:
     journal = _elem_text(journal_el)
 
     pub_year = None
+    pub_date_iso = None
     if article_meta is not None:
+        prio_order = {"epub": 0, "ppub": 1, "ecorrected": 2, "collection": 3}
+        candidates: list[tuple[int, int, int, int]] = []
         for pdate in article_meta.findall("pub-date"):
             yr_el = pdate.find("year")
             if yr_el is not None and (yr_el.text or "").strip().isdigit():
                 yr = int(yr_el.text.strip())
                 if 1900 <= yr <= 2030:
-                    pub_year = yr
-                    if pdate.attrib.get("pub-type") in ("epub", "collection", "ppub"):
-                        break
+                    mo_el = pdate.find("month")
+                    dy_el = pdate.find("day")
+                    mo = int(mo_el.text.strip()) if (mo_el is not None and (mo_el.text or "").strip().isdigit()) else 12
+                    dy = int(dy_el.text.strip()) if (dy_el is not None and (dy_el.text or "").strip().isdigit()) else 28
+                    mo = max(1, min(12, mo))
+                    dy = max(1, min(31, dy))
+                    ptype = (pdate.attrib.get("pub-type") or pdate.attrib.get("date-type") or "").lower()
+                    candidates.append((prio_order.get(ptype, 5), yr, mo, dy))
+        if candidates:
+            candidates.sort()
+            _, yr, mo, dy = candidates[0]
+            pub_year = yr
+            pub_date_iso = f"{yr:04d}-{mo:02d}-{dy:02d}"
 
     affiliations = []
     for aff in root.findall(".//article-meta//aff"):
@@ -283,6 +296,7 @@ def parse_jats_article_metadata(root: ET.Element) -> dict[str, Any]:
         "title": title,
         "journal": journal,
         "pub_year": pub_year,
+        "pub_date_iso": pub_date_iso,
         "affiliations": affiliations[:8],
     }
 
@@ -517,8 +531,10 @@ RETRACT_ACK_RE = re.compile(
     re.I,
 )
 CRITICAL_RE = re.compile(
-    r"\b(?:fail(?:ed|s|ing)?\s+to\s+replicate|cannot\s+be\s+replicated|contradict(?:s|ed|ing)?|"
-    r"inconsistent\s+with|flawed|disputed|refute[ds]?|debunked|unreliable|erroneous|"
+    r"\b(?:fail(?:ed|s|ing)?\s+to\s+replicate|failed\s+replications?|replication\s+attempts?\s+failed|"
+    r"unable\s+to\s+replicate|cannot\s+be\s+replicated|non-?replicab(?:le|ility)|"
+    r"cast\s+into\s+doubt|contradict(?:s|ed|ing)?|inconsistent\s+with|flawed|disputed|refute[ds]?|"
+    r"debunked|unreliable|erroneous|underpowered|discrepan(?:cy|cies|t)|"
     r"serious\s+limitations?|methodological\s+(?:flaw|error|concern)|questioned\s+the\s+validity|"
     r"contrary\s+to|artifact(?:ual)?|spurious)\b",
     re.I,
@@ -580,15 +596,15 @@ def classify_retraction_citation_context(
         cues.append(f"reliance:{m_rel.group(0).lower()}")
         return {"context_class": "uncritical_reliance", "confidence": 0.84, "trigger_cues": cues}
 
-    # If a substantive post-disclosure sentence in Discussion/Results/Intro states a claim citing the work
-    if len(sent) >= 55 and any(k in sec_lo for k in ("discuss", "result", "intro", "background", "body", "")):
-        # Distinguish bare citation lists vs declarative sentences
+    # Only fall back to low-confidence reliance if an explicit known narrative section is present
+    # (never match empty section_name via "" fallback; unclassified sentences stay ambiguous).
+    if sec_lo and len(sent) >= 55 and any(k in sec_lo for k in ("discuss", "result", "intro", "background")):
         alpha_tokens = re.findall(r"[A-Za-z]{3,}", sent)
         if len(alpha_tokens) >= 8:
             return {
-                "context_class": "uncritical_reliance",
-                "confidence": 0.68,
-                "trigger_cues": ["post_disclosure_declarative_without_caveat"],
+                "context_class": "ambiguous",
+                "confidence": 0.58,
+                "trigger_cues": ["post_disclosure_declarative_no_explicit_reliance_cue"],
             }
 
     return {"context_class": "ambiguous", "confidence": 0.55, "trigger_cues": ["insufficient_lexical_cue"]}

@@ -72,20 +72,26 @@ def run_reproduction(manifest_path: Path) -> dict[str, Any]:
         obs_sole = float(null_res["observed"]["top1_sole_collapse"])
         null_mean = float(null_res["degree_preserving_null_mean"]["top1_sole_collapse"])
         raw_p = float(null_res["empirical_p_values"]["top1_sole_collapse_ge_null"])
-        bh_q_12 = benjamini_hochberg_fdr([raw_p] + [0.5] * 11)[0]
+        # Note: B=2000 is a post-hoc Monte Carlo resolution sensitivity check (pre-registered confirmatory run was B=200, q=0.0598 NS at 5% FDR).
+        # Using exact 12-test Bonferroni upper bound (m * raw_p >= exact BH q for rank-1) without fabricating 11 dummy p-values.
+        bonf_12_upper_bound = min(1.0, 12.0 * raw_p)
         o_ok = (
             _within(obs_sole, exp_o["expected_output"]["observed_top1_sole_collapse"], exp_o["tolerance"]["observed_top1_sole_collapse"])
             and raw_p <= exp_o["expected_output"]["raw_p_upper_bound"]
-            and bh_q_12 < 0.05
+            and bonf_12_upper_bound < 0.05
         )
         checks.append(
             {
-                "id": "campaign_o_null_b2000",
+                "id": "campaign_o_null_b2000_posthoc_precision",
+                "analysis_tier": "post_hoc_monte_carlo_precision_sensitivity",
+                "preregistered_confirmatory_note": "Pre-registered B=200 run yielded raw p=0.00498 (1/201 floor), 12-test BH q=0.0598 (NOT significant at 5% FDR).",
                 "passed": o_ok,
                 "observed_top1_sole_collapse": round(obs_sole, 4),
                 "null_mean_sole_collapse": round(null_mean, 4),
-                "raw_p": round(raw_p, 6),
-                "bh_q_12_worst_case": round(float(bh_q_12), 6),
+                "raw_p": raw_p,
+                "raw_p_formatted": f"{raw_p:.3e}",
+                "bonferroni_12_upper_bound": bonf_12_upper_bound,
+                "caveat": "In v0.7.0 Campaign O, 20.26% sole collapse reflects judge:generic_llm_judge (abstract opacity); excluding generic_llm_judge yields benchmark:swe_bench sole collapse 21.77% vs 12.52% null (p=4.998e-4).",
             }
         )
 

@@ -1,0 +1,157 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.3#",
+    "cito": "http://purl.org/spar/cito/",
+    "datacite": "http://purl.org/spar/datacite/"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.3.schema.json",
+  "edx_version": "0.3.0",
+  "min_compatible_reader": "0.3.0",
+  "id": "urn:edx:v03:all_7_derivation_kinds",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-26T00:00:00Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "graph_completeness": "complete",
+  "claim_context": "EDX v0.3.0 conformance fixture",
+  "epistemic_contract": {
+    "is_universal_truth_score": false,
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "doi:10.1000/study1",
+      "title": "Primary Cohort Study 1",
+      "pub_year": 2024
+    },
+    {
+      "evidence_id": "doi:10.1000/study2",
+      "title": "Primary Cohort Study 2",
+      "pub_year": 2025
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "root:0",
+      "foundation_type": "dataset",
+      "label": "Root"
+    },
+    {
+      "foundation_id": "child:1",
+      "foundation_type": "dataset",
+      "label": "derived_summary"
+    },
+    {
+      "foundation_id": "child:2",
+      "foundation_type": "dataset",
+      "label": "filtered_corpus"
+    },
+    {
+      "foundation_id": "child:3",
+      "foundation_type": "dataset",
+      "label": "item_subset"
+    },
+    {
+      "foundation_id": "child:4",
+      "foundation_type": "dataset",
+      "label": "partial_cohort_overlap"
+    },
+    {
+      "foundation_id": "child:5",
+      "foundation_type": "dataset",
+      "label": "reannotated_subset"
+    },
+    {
+      "foundation_id": "child:6",
+      "foundation_type": "dataset",
+      "label": "shared_harness_only"
+    },
+    {
+      "foundation_id": "child:7",
+      "foundation_type": "dataset",
+      "label": "shared_ontology_only"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:0001",
+      "source_id": "doi:10.1000/study1",
+      "target_id": "child:1",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 1.0,
+      "uncertainty": 0.0,
+      "provenance": "pmc_jats_xml",
+      "observed_at": "2026-12-26T00:00:00Z",
+      "valid_from": 2024,
+      "valid_to": 2025,
+      "valid_from_date": "2024-01-15",
+      "valid_to_date": "2025-06-30"
+    }
+  ],
+  "ancestry_edges": [
+    {
+      "edge_id": "e:1",
+      "child_foundation_id": "child:1",
+      "parent_foundation_id": "root:0",
+      "derivation_kind": "derived_summary",
+      "overlap_weight": 0.75
+    },
+    {
+      "edge_id": "e:2",
+      "child_foundation_id": "child:2",
+      "parent_foundation_id": "root:0",
+      "derivation_kind": "filtered_corpus",
+      "overlap_weight": 0.75
+    },
+    {
+      "edge_id": "e:3",
+      "child_foundation_id": "child:3",
+      "parent_foundation_id": "root:0",
+      "derivation_kind": "item_subset",
+      "overlap_weight": 0.75
+    },
+    {
+      "edge_id": "e:4",
+      "child_foundation_id": "child:4",
+      "parent_foundation_id": "root:0",
+      "derivation_kind": "partial_cohort_overlap",
+      "overlap_weight": 0.75
+    },
+    {
+      "edge_id": "e:5",
+      "child_foundation_id": "child:5",
+      "parent_foundation_id": "root:0",
+      "derivation_kind": "reannotated_subset",
+      "overlap_weight": 0.75
+    },
+    {
+      "edge_id": "e:6",
+      "child_foundation_id": "child:6",
+      "parent_foundation_id": "root:0",
+      "derivation_kind": "shared_harness_only",
+      "overlap_weight": 0.75
+    },
+    {
+      "edge_id": "e:7",
+      "child_foundation_id": "child:7",
+      "parent_foundation_id": "root:0",
+      "derivation_kind": "shared_ontology_only",
+      "overlap_weight": 0.75
+    }
+  ],
+  "withdrawals": [],
+  "retractions": [],
+  "corrections": [],
+  "integrity": {
+    "canonicalization": "rfc8785-jcs",
+    "content_sha256": "1d45a12e204c431f1059d2ddf52818b847314d305515ffed68531e026d33379d",
+    "estcheck_ledger_commitment": null
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "edx": "https://estcheck.com/ns/edx/v0.3#",
+    "cito": "http://purl.org/spar/cito/",
+    "datacite": "http://purl.org/spar/datacite/"
+  },
+  "$schema": "https://estcheck.com/schemas/edx/v0.3.schema.json",
+  "edx_version": "0.3.0",
+  "min_compatible_reader": "0.3.0",
+  "id": "urn:edx:v03:fuzz_01",
+  "type": [
+    "prov:Bundle",
+    "edx:EvidenceDependencyBundle"
+  ],
+  "created_at": "2026-12-26T00:00:00Z",
+  "license": "CC0-1.0",
+  "epistemic_tier": "VALIDATED",
+  "graph_completeness": "complete",
+  "claim_context": "EDX v0.3.0 conformance fixture",
+  "epistemic_contract": {
+    "is_universal_truth_score": false,
+    "is_misconduct_determination": false,
+    "dependency_equated_with_invalidity": false,
+    "contextual_ties_non_sufficient": true
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "doi:10.9999/f1_e0",
+      "title": "Fuzz 1 E0",
+      "pub_year": 2018
+    },
+    {
+      "evidence_id": "doi:10.9999/f1_e1",
+      "title": "Fuzz 1 E1",
+      "pub_year": 2024
+    }
+  ],
+  "foundations": [
+    {
+      "foundation_id": "ds:f1_n0",
+      "foundation_type": "dataset",
+      "label": "F1 N0"
+    },
+    {
+      "foundation_id": "ds:f1_n1",
+      "foundation_type": "dataset",
+      "label": "F1 N1"
+    },
+    {
+      "foundation_id": "ds:f1_n2",
+      "foundation_type": "dataset",
+      "label": "F1 N2"
+    },
+    {
+      "foundation_id": "ds:f1_n3",
+      "foundation_type": "dataset",
+      "label": "F1 N3"
+    },
+    {
+      "foundation_id": "ds:f1_n4",
+      "foundation_type": "dataset",
+      "label": "F1 N4"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:f1_0",
+      "source_id": "doi:10.9999/f1_e0",
+      "target_id": "ds:f1_n1",
+      "relation_type": "SHARED_COHORT",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.623784,
+      "uncertainty": 0.205557,
+      "provenance": "seeded_property_fuzzer",
+      "valid_from_date": "2022-03-28",
+      "valid_to_date": "2026-01-12"
+    },
+    {
+      "relation_id": "rel:f1_1",
+      "source_id": "doi:10.9999/f1_e0",
+      "target_id": "ds:f1_n4",
+      "relation_type": "SHARED_DATASET",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.489654,
+      "uncertainty": 0.44855,
+      "provenance": "seeded_property_fuzzer",
+      "valid_from_date": "2020-07-13",
+      "valid_to_date": "2025-07-20"
+    },
+    {
+      "relation_id": "rel:f1_2",
+      "source_id": "doi:10.9999/f1_e0",
+      "target_id": "ds:f1_n0",
+      "relation_type": "SHARED_EXPERIMENTAL_INFRASTRUCTURE",
+      "epistemic_status": "INFERRED",
+      "dependency_strength": 0.853163,
+      "uncertainty": 0.768979,
+      "provenance": "seeded_property_fuzzer",
+      "valid_from_date": "2020-11-26",
+      "valid_to_date": "2024-03-15"
+    },
+    {
+      "relation_id": "rel:f1_3",
+      "source_id": "doi:10.9999/f1_e1",
+      "target_id": "ds:f1_n3",
+      "relation_type": "REUSED_METHOD_ASSUMPTION",
+      "epistemic_status": "OBSERVED",
+      "dependency_strength": 0.848134,
+      "uncertainty": 0.038527,
+      "provenance": "seeded_property_fuzzer",
+      "valid_from_date": "2019-08-27",
+      "valid_to_date": "2025-09-09"
+    }
+  ],
+  "ancestry_edges": [
+    {
+      "edge_id": "anc:f1_1_0",
+      "child_foundation_id": "ds:f1_n1",
+      "parent_foundation_id": "ds:f1_n0",
+      "derivation_kind": "item_subset",
+      "overlap_weight": 0.1056
+    },
+    {
+      "edge_id": "anc:f1_3_0",
+      "child_foundation_id": "ds:f1_n3",
+      "parent_foundation_id": "ds:f1_n0",
+      "derivation_kind": "partial_cohort_overlap",
+      "overlap_weight": 0.7222
+    },
+    {
+      "edge_id": "anc:f1_4_0",
+      "child_foundation_id": "ds:f1_n4",
+      "parent_foundation_id": "ds:f1_n0",
+      "derivation_kind": "derived_summary",
+      "overlap_weight": 0.248
+    }
+  ],
+  "withdrawals": [],
+  "retractions": [],
+  "corrections": [],
+  "extensions": {
+    "f_small": 1e+20,
+    "f_rand": -23846.743484028382,
+    "": 1,
+    "😀": "fuzz",
+    "café": "nfd_1"
+  },
+  "integrity": {
+    "canonicalization": "rfc8785-jcs",
+    "content_sha256": "10f048ef463a348eee033c55508ff8592c23b21396ac54aff942d2d6dfeba3fa",
+    "estcheck_ledger_commitment": null
+  }
+}

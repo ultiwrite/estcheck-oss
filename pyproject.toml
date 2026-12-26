@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "estcheck"
-version = "0.8.0"
-description = "Computable, exchangeable, independently verifiable scientific evidence dependency (Project THEOREMA, EDX v0.2.0, EDBench v1.0, AXIOMA, EPISTEME & Aletheia) and tamper-evident Ed25519 / RFC 6962 cryptographic ledger."
+version = "0.9.0"
+description = "Computable, exchangeable, independently verifiable scientific evidence dependency (Project ARCHĒ, EDX v0.3.0, EDBench v2.0, THEOREMA, AXIOMA, EPISTEME & Aletheia) and RFC 3161 TSA-stamped Ed25519 / RFC 6962 cryptographic ledger."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -30,6 +30,7 @@ keywords = [
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
     "Intended Audience :: Financial and Insurance Industry",
     "Intended Audience :: Information Technology",
     "Operating System :: OS Independent",
@@ -43,6 +44,7 @@ classifiers = [
 ]
 dependencies = [
     "cryptography>=42.0.0",
+    "numpy>=1.26.0",
     "requests>=2.31.0",
 ]
 

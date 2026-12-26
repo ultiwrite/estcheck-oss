@@ -1,0 +1,39 @@
+{
+  "benchmark_version": "2.0.0",
+  "authorship": "Independently authored by two isolated subagents without access to EstCheck solver internals (Split A: 30 cases; Split B: 30 cases)",
+  "edbench_v1_preserved_unchanged": true,
+  "leaderboard_published": false,
+  "total_cases": 60,
+  "dev_cases": 20,
+  "eval_cases": 40,
+  "by_category": {
+    "synthetic_structural": 6,
+    "adversarial": 6,
+    "null_no_change": 6,
+    "conventional_wins": 6,
+    "multi_interpretation": 6,
+    "real_world": 10,
+    "incomplete_evidence": 10,
+    "withdrawal_and_ancestry": 10
+  },
+  "by_domain": {
+    "medicine": 16,
+    "genomics": 8,
+    "economics": 10,
+    "machine_learning": 9,
+    "environmental_science": 8,
+    "psychology": 9
+  },
+  "by_primary_label": {
+    "GENUINELY_INDEPENDENT": 9,
+    "SHARED_DATA_OR_COHORT": 5,
+    "DERIVATIVE_OR_OVERLAPPING_SYNTHESIS": 6,
+    "SHARED_METHOD_OR_BENCHMARK_ONLY": 6,
+    "CONTEXTUAL_TIES_ONLY": 4,
+    "SUPERSEDED_OR_WITHDRAWN": 9,
+    "NO_MATERIAL_DEPENDENCY_CHANGE": 10,
+    "UNRESOLVED_AMBIGUOUS": 11
+  },
+  "dev_sha256": "a0ea944617b43d1985a6a5978c4e949bc494d1ed02ca8d951ebf9ab9481f01ed",
+  "eval_sha256": "51852ecdc3934c4d5947ea6b9d72f88ab74d1a1371b939a4967e5e72ea44978c"
+}

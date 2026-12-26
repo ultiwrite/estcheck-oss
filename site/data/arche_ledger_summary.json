@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-26T04:23:33Z",
+  "key_id": "7e1fb175ebc2e4cb",
+  "ledger_export": "site/data/arche-ledger-export.json",
+  "public_key_pem": "site/data/arche_public_key.pem",
+  "corrections_count": 6,
+  "records": [
+    {
+      "id": "corr_v090",
+      "seq": 1,
+      "record_hash": "bf4bcf0cf8c10ca20ab851c80b3eced420284c7c052b99ea4acc016237942e43",
+      "merkle_root": "e80d53a502e7570ae5ed32f76b4d84bd061b100e72f61aecfa2663ba5a7397d2"
+    },
+    {
+      "id": "edx_v03_286",
+      "seq": 2,
+      "record_hash": "0eec6cc75c6c1bd6c5c77e9f0776684a1a3af548d75f15070dc4021437063a0d",
+      "merkle_root": "e2a9fea1a02894ce84fb2c3c35cfb76b1f4eeab097a83d50f6fa1a90dfc64d08"
+    },
+    {
+      "id": "edbench_v2",
+      "seq": 3,
+      "record_hash": "d6ddf84d2dfcffdf59ac19f8b84b7e1c2a97b13cc873e1cce3b3194aa3d977a9",
+      "merkle_root": "fef7471834883cf1c546626719235e4600ee8bc44d02aa0bc3d60e517513be34"
+    },
+    {
+      "id": "directions_a_d",
+      "seq": 4,
+      "record_hash": "0f9f61683ef062ff31d5982fa6967cb029e57aaac2d3abe12cac34db44cc83dc",
+      "merkle_root": "d6d9095972548785beaf3c21ae99dacfcf2e0ca16e63ed87c6ee0e86388fcefc"
+    }
+  ],
+  "sectigo_rfc3161_tsa": {
+    "tsa_url": "http://timestamp.sectigo.com",
+    "target_file": "site/data/arche-ledger-export.json",
+    "target_sha256": "266cd31c8dfdb55fcc7cb204d0d4873935b52b608677fcc6efc5548b3e625151",
+    "tsr_file": "site/data/arche-ledger-export.tsr",
+    "tsr_bytes": 6635,
+    "openssl_verify_exit_code": 0,
+    "openssl_verify_stdout": "Verification: OK",
+    "openssl_verify_stderr": "Using configuration from /usr/lib/ssl/openssl.cnf",
+    "token_text_excerpt": "Status info:\nStatus: Granted.\nStatus description: unspecified\nFailure info: unspecified\n\nTST info:\nVersion: 1\nPolicy OID: 1.3.6.1.4.1.6449.2.1.1\nHash Algorithm: sha256\nMessage data:\n    0000 - 26 6c d3 1c 8d fd b5 5f-cc 7c b2 04 d0 d4 87 39   &l....._.|.....9\n    0010 - 35 b5 2b 60 86 77 fc c6-ef c5 54 8b 3e 62 51 51   5.+`.w....T.>bQQ\nSerial number: 0x563A7719C14D4931B4BD1F43DE1FF7E7D77CAB92\nTime stamp: Dec 26 04:23:34 2026 GMT\nAccuracy: unspecified\nOrdering: no\nNonce: 0x2A76497C66490666\nTSA: DirName:/C=GB/ST=Greater London/O=Sectigo Limited/CN=Sectigo Public Time Stamping Signer R37\nExtensions:"
+  }
+}
