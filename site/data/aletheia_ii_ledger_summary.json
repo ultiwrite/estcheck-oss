@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-27T00:10:22Z",
+  "key_id": "d8573e31b815fda9",
+  "ledger_export": "site/data/aletheia-ii-ledger-export.json",
+  "public_key_pem": "site/data/aletheia_ii_public_key.pem",
+  "corrections_count": 9,
+  "records": [
+    {
+      "id": "corr_v012",
+      "seq": 1,
+      "record_hash": "d56d68b7afa81e40b52a4c94042b82279d5ce9ffcded500bc1ddb6153576d9a5"
+    },
+    {
+      "id": "aletheia_ii_empirical",
+      "seq": 2,
+      "record_hash": "4e3ac3b2149732a7a5d6e4b94a72a712733b38980739a43e0638f45975a791c0"
+    },
+    {
+      "id": "pmc_reconstructions",
+      "seq": 3,
+      "record_hash": "008239a8151ec8f81a4b5f8cdfd86bde009ab2d031fb5c9fee630be179940f5c"
+    },
+    {
+      "id": "edbench_v5",
+      "seq": 4,
+      "record_hash": "2e6f464ffcaf47c96bc0304b280d3cdeaf08dd5d68e9bf5f4c7111dd66c43e53"
+    }
+  ],
+  "sectigo_rfc3161_tsa": {
+    "tsa_url": "http://timestamp.sectigo.com",
+    "target_file": "site/data/aletheia-ii-ledger-export.json",
+    "target_sha256": "ee925bb85170bf5fb6f45a1ed67f3cb4f04dcebb9119fc4a118dbf9e3d3edd19",
+    "tsr_file": "site/data/aletheia-ii-ledger-export.tsr",
+    "tsr_bytes": 6624,
+    "time_stamp_text": "Dec 27 00:10:23 2026 GMT",
+    "openssl_verify_stdout": "Verification: OK"
+  }
+}

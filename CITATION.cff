@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use EstCheck, Project PRAXIS, EDX v0.3.0, EDBench v3.0, Project ARCHĒ, Project THEOREMA, Project AXIOMA, Project EPISTEME, or Project Aletheia in research or audits, please cite this software using the metadata below."
-title: "EstCheck: Computable Scientific Evidence Dependency Infrastructure, Monotone GLS, EDX v0.3.0 Standard, EDBench v3.0 & Cryptographic Verification Ledger"
+title: "EstCheck: The Global Scientific Evidence Dependency Observatory (Project ALETHEIA II — Counterfactual Meta-Analysis Reconstruction, MERS Fragility, EDX v0.3.0 & Cryptographic Ledger)"
 type: software
-version: "0.11.0"
+version: "0.12.0"
 date-released: "2026-12-26"
 license: Apache-2.0
 repository-code: "https://github.com/ultiwrite/estcheck-oss"

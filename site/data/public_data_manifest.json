@@ -1,8 +1,8 @@
 {
   "schema_version": "estcheck.public-data-manifest.v1",
-  "release": "v0.11.0",
-  "generated_at": "2026-12-26T21:13:28Z",
-  "file_count": 51,
+  "release": "v0.12.0",
+  "generated_at": "2026-12-27T00:10:22Z",
+  "file_count": 61,
   "files": [
     {
       "filename": "ablation_results.json",
@@ -11,10 +11,64 @@
       "sha256": "ddd1f91250f68a7a2efd0ec55617dba97ef1b601bd9d979a88b94db787645637"
     },
     {
+      "filename": "aletheia-ii-ledger-export.json",
+      "path": "/data/aletheia-ii-ledger-export.json",
+      "bytes": 13490,
+      "sha256": "ee925bb85170bf5fb6f45a1ed67f3cb4f04dcebb9119fc4a118dbf9e3d3edd19"
+    },
+    {
+      "filename": "aletheia-ii-ledger-export.tsr",
+      "path": "/data/aletheia-ii-ledger-export.tsr",
+      "bytes": 6624,
+      "sha256": "f6cdad68ce25a6ee15c4d3beb1d7f26c9e15aa4b36e85bf59b8e8af66d18ea07"
+    },
+    {
       "filename": "aletheia-ledger-export.json",
       "path": "/data/aletheia-ledger-export.json",
       "bytes": 41115,
       "sha256": "878205472fd6ec5928e61d07d688b1aa7d177caa59f0c41232c8db99ff8fd27d"
+    },
+    {
+      "filename": "aletheia_ii_ledger_summary.json",
+      "path": "/data/aletheia_ii_ledger_summary.json",
+      "bytes": 1248,
+      "sha256": "47559229b4dcb486cde8fd1d0e802e87688e1c5a836e22399296d9539c6dd3a3"
+    },
+    {
+      "filename": "aletheia_ii_preregistration.json",
+      "path": "/data/aletheia_ii_preregistration.json",
+      "bytes": 12899,
+      "sha256": "51a1bff380233f04815b8c4368f51c87392969520a6caa905c017a619e0a0607"
+    },
+    {
+      "filename": "aletheia_ii_preregistration.tsr",
+      "path": "/data/aletheia_ii_preregistration.tsr",
+      "bytes": 6625,
+      "sha256": "5db0ea53bfd695d4c0173446a7387782ff49e302707df22e51d757654db963c0"
+    },
+    {
+      "filename": "aletheia_ii_public_key.pem",
+      "path": "/data/aletheia_ii_public_key.pem",
+      "bytes": 113,
+      "sha256": "d8573e31b815fda93b1d36840cf8e8478e4591e631c9c091960d301b2a03e6c7"
+    },
+    {
+      "filename": "aletheia_ii_reconstructions.json",
+      "path": "/data/aletheia_ii_reconstructions.json",
+      "bytes": 289037,
+      "sha256": "a0b32b813866ac7f1f2509187e7a7fd0d3064556f194b46dacad3b8935276ecc"
+    },
+    {
+      "filename": "aletheia_ii_research.json",
+      "path": "/data/aletheia_ii_research.json",
+      "bytes": 9023,
+      "sha256": "1f3de9cab884a00d327dec561e61ca2ec28a920f8056b0688b3c4b28a5a82974"
+    },
+    {
+      "filename": "aletheia_ii_temporal_snapshots.json",
+      "path": "/data/aletheia_ii_temporal_snapshots.json",
+      "bytes": 6161,
+      "sha256": "90e2f024e5d41005e2b5ac12f32d37555fe34de73968faf4be71b4a2af7ec208"
     },
     {
       "filename": "aletheia_public_key.pem",
@@ -157,8 +211,8 @@
     {
       "filename": "corrections.json",
       "path": "/data/corrections.json",
-      "bytes": 11653,
-      "sha256": "320d27011aef3f7df031cf13069009883fb07cb1bed7f35af27df51d411572dd"
+      "bytes": 13136,
+      "sha256": "ff0dee65cb5b9402a0b70334cf8d141d7f3e3aac351406c57a3c328611693cb1"
     },
     {
       "filename": "edbench_results.json",
@@ -183,6 +237,12 @@
       "path": "/data/edbench_v4_results.json",
       "bytes": 4805,
       "sha256": "709df2ef4f0551974f63425a363d8455ddca727c136b1b23378848b00422e9b1"
+    },
+    {
+      "filename": "edbench_v5_results.json",
+      "path": "/data/edbench_v5_results.json",
+      "bytes": 5263,
+      "sha256": "048595615e9886c727e509c0ac4ea51605083639fb84a9038ccf2b98ded78ec4"
     },
     {
       "filename": "edx_conformance_report.json",

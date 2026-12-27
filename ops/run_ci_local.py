@@ -256,6 +256,19 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
                         )
                         steps.append(
                             _run_step(
+                                "clean_venv_verify_aletheia_ii_ledger",
+                                [
+                                    vverify,
+                                    "site/data/aletheia-ii-ledger-export.json",
+                                    "--public-key",
+                                    "site/data/aletheia_ii_public_key.pem",
+                                ],
+                                repo_root,
+                                env=env,
+                            )
+                        )
+                        steps.append(
+                            _run_step(
                                 "clean_venv_edx_validate_campaign_o",
                                 [
                                     str(venv_dir / "bin" / "estcheck"),
@@ -400,6 +413,30 @@ def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
         _run_step(
             "anagnorisis_tier3_zero_import",
             [sys.executable, "-I", "reproduce/anagnorisis_tiers/tier3_independent_reference.py"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "aletheia_ii_tier1_quick_verify",
+            [sys.executable, "reproduce/aletheia_ii_tiers/tier1_quick_verify.py"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "aletheia_ii_tier2_reconstruction_verify",
+            [sys.executable, "reproduce/aletheia_ii_tiers/tier2_reconstruction_verify.py"],
+            repo_root,
+            env=env,
+        )
+    )
+    steps.append(
+        _run_step(
+            "aletheia_ii_tier3_zero_import",
+            [sys.executable, "-I", "reproduce/aletheia_ii_tiers/tier3_zero_import_meta_reference.py"],
             repo_root,
             env=env,
         )

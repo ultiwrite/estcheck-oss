@@ -1,0 +1,4997 @@
+[
+  {
+    "case_id": "edb5_00_dev_000",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_000",
+    "pub_year": 2014,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.7867,
+          "vi": 0.027,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_000"
+        },
+        {
+          "id": "s1",
+          "yi": 0.1406,
+          "vi": 0.05016,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_000"
+        },
+        {
+          "id": "s2",
+          "yi": -0.0251,
+          "vi": 0.05892,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_000"
+        },
+        {
+          "id": "s3",
+          "yi": 0.1209,
+          "vi": 0.08624,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_000"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": -0.2108
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_001",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_001",
+    "pub_year": 2012,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.8043,
+          "vi": 0.02115,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_001"
+        },
+        {
+          "id": "s1",
+          "yi": -0.1466,
+          "vi": 0.08181,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_001"
+        },
+        {
+          "id": "s2",
+          "yi": -0.2657,
+          "vi": 0.08642,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_001"
+        },
+        {
+          "id": "s3",
+          "yi": 0.1012,
+          "vi": 0.06844,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_001"
+        },
+        {
+          "id": "s4",
+          "yi": 0.0125,
+          "vi": 0.0485,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_001"
+        },
+        {
+          "id": "s5",
+          "yi": -0.0546,
+          "vi": 0.08441,
+          "retracted": false,
+          "cluster": "c5_edb5_00_dev_001"
+        },
+        {
+          "id": "s6",
+          "yi": -0.0883,
+          "vi": 0.06639,
+          "retracted": false,
+          "cluster": "c6_edb5_00_dev_001"
+        },
+        {
+          "id": "s7",
+          "yi": 0.0072,
+          "vi": 0.06631,
+          "retracted": false,
+          "cluster": "c7_edb5_00_dev_001"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": 0.13949
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_002",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_002",
+    "pub_year": 2020,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.8747,
+          "vi": 0.01833,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_002"
+        },
+        {
+          "id": "s1",
+          "yi": 0.1883,
+          "vi": 0.05101,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_002"
+        },
+        {
+          "id": "s2",
+          "yi": 0.0954,
+          "vi": 0.04059,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_002"
+        },
+        {
+          "id": "s3",
+          "yi": 0.174,
+          "vi": 0.07607,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_002"
+        },
+        {
+          "id": "s4",
+          "yi": 0.0036,
+          "vi": 0.08772,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_002"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": -0.18604
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_003",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_003",
+    "pub_year": 2014,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.6821,
+          "vi": 0.02498,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_003"
+        },
+        {
+          "id": "s1",
+          "yi": 0.0572,
+          "vi": 0.07151,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_003"
+        },
+        {
+          "id": "s2",
+          "yi": -0.2007,
+          "vi": 0.07704,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_003"
+        },
+        {
+          "id": "s3",
+          "yi": 0.1219,
+          "vi": 0.06521,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_003"
+        },
+        {
+          "id": "s4",
+          "yi": -0.3441,
+          "vi": 0.06424,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_003"
+        },
+        {
+          "id": "s5",
+          "yi": 0.166,
+          "vi": 0.06416,
+          "retracted": false,
+          "cluster": "c5_edb5_00_dev_003"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": 0.14264
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_004",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_004",
+    "pub_year": 2020,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.689,
+          "vi": 0.01924,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_004"
+        },
+        {
+          "id": "s1",
+          "yi": 0.2127,
+          "vi": 0.08344,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_004"
+        },
+        {
+          "id": "s2",
+          "yi": 0.2416,
+          "vi": 0.05555,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_004"
+        },
+        {
+          "id": "s3",
+          "yi": 0.2417,
+          "vi": 0.08332,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_004"
+        },
+        {
+          "id": "s4",
+          "yi": -0.0891,
+          "vi": 0.05771,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_004"
+        },
+        {
+          "id": "s5",
+          "yi": 0.2243,
+          "vi": 0.07049,
+          "retracted": false,
+          "cluster": "c5_edb5_00_dev_004"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": true,
+      "delta_theta": -0.13987
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_005",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_005",
+    "pub_year": 2017,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -1.0763,
+          "vi": 0.02081,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_005"
+        },
+        {
+          "id": "s1",
+          "yi": -0.0575,
+          "vi": 0.04951,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_005"
+        },
+        {
+          "id": "s2",
+          "yi": -0.0479,
+          "vi": 0.08889,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_005"
+        },
+        {
+          "id": "s3",
+          "yi": 0.0802,
+          "vi": 0.06112,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_005"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": 0.29603
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_006",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_006",
+    "pub_year": 2020,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.6577,
+          "vi": 0.01671,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_006"
+        },
+        {
+          "id": "s1",
+          "yi": 0.0046,
+          "vi": 0.04362,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_006"
+        },
+        {
+          "id": "s2",
+          "yi": -0.0228,
+          "vi": 0.05345,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_006"
+        },
+        {
+          "id": "s3",
+          "yi": -0.2438,
+          "vi": 0.05169,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_006"
+        },
+        {
+          "id": "s4",
+          "yi": -0.1489,
+          "vi": 0.06143,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_006"
+        },
+        {
+          "id": "s5",
+          "yi": -0.0805,
+          "vi": 0.04924,
+          "retracted": false,
+          "cluster": "c5_edb5_00_dev_006"
+        },
+        {
+          "id": "s6",
+          "yi": 0.1021,
+          "vi": 0.07423,
+          "retracted": false,
+          "cluster": "c6_edb5_00_dev_006"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": -0.13869
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_007",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_007",
+    "pub_year": 2012,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -1.0879,
+          "vi": 0.0273,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_007"
+        },
+        {
+          "id": "s1",
+          "yi": 0.0734,
+          "vi": 0.08709,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_007"
+        },
+        {
+          "id": "s2",
+          "yi": -0.0599,
+          "vi": 0.05739,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_007"
+        },
+        {
+          "id": "s3",
+          "yi": 0.0241,
+          "vi": 0.08021,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_007"
+        },
+        {
+          "id": "s4",
+          "yi": 0.0168,
+          "vi": 0.04343,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_007"
+        },
+        {
+          "id": "s5",
+          "yi": 0.1317,
+          "vi": 0.04624,
+          "retracted": false,
+          "cluster": "c5_edb5_00_dev_007"
+        },
+        {
+          "id": "s6",
+          "yi": -0.2054,
+          "vi": 0.06507,
+          "retracted": false,
+          "cluster": "c6_edb5_00_dev_007"
+        },
+        {
+          "id": "s7",
+          "yi": 0.3247,
+          "vi": 0.05405,
+          "retracted": false,
+          "cluster": "c7_edb5_00_dev_007"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": 0.16841
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_008",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_008",
+    "pub_year": 2016,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.8967,
+          "vi": 0.02111,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_008"
+        },
+        {
+          "id": "s1",
+          "yi": -0.0488,
+          "vi": 0.07137,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_008"
+        },
+        {
+          "id": "s2",
+          "yi": -0.0122,
+          "vi": 0.05724,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_008"
+        },
+        {
+          "id": "s3",
+          "yi": -0.0013,
+          "vi": 0.08984,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_008"
+        },
+        {
+          "id": "s4",
+          "yi": 0.1174,
+          "vi": 0.07867,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_008"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": -0.21926
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_009",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_009",
+    "pub_year": 2012,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.6172,
+          "vi": 0.015,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_009"
+        },
+        {
+          "id": "s1",
+          "yi": 0.139,
+          "vi": 0.08464,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_009"
+        },
+        {
+          "id": "s2",
+          "yi": 0.0283,
+          "vi": 0.05642,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_009"
+        },
+        {
+          "id": "s3",
+          "yi": 0.0493,
+          "vi": 0.05986,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_009"
+        },
+        {
+          "id": "s4",
+          "yi": 0.0435,
+          "vi": 0.05303,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_009"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": 0.1774
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_010",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_010",
+    "pub_year": 2014,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.7179,
+          "vi": 0.02641,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_010"
+        },
+        {
+          "id": "s1",
+          "yi": 0.1213,
+          "vi": 0.05187,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_010"
+        },
+        {
+          "id": "s2",
+          "yi": 0.1528,
+          "vi": 0.08929,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_010"
+        },
+        {
+          "id": "s3",
+          "yi": 0.0488,
+          "vi": 0.05251,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_010"
+        },
+        {
+          "id": "s4",
+          "yi": -0.1344,
+          "vi": 0.04952,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_010"
+        },
+        {
+          "id": "s5",
+          "yi": 0.2365,
+          "vi": 0.06744,
+          "retracted": false,
+          "cluster": "c5_edb5_00_dev_010"
+        },
+        {
+          "id": "s6",
+          "yi": -0.1187,
+          "vi": 0.0685,
+          "retracted": false,
+          "cluster": "c6_edb5_00_dev_010"
+        },
+        {
+          "id": "s7",
+          "yi": -0.2653,
+          "vi": 0.04182,
+          "retracted": false,
+          "cluster": "c7_edb5_00_dev_010"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": -0.12861
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_011",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_011",
+    "pub_year": 2019,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.7055,
+          "vi": 0.02531,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_011"
+        },
+        {
+          "id": "s1",
+          "yi": 0.1346,
+          "vi": 0.08892,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_011"
+        },
+        {
+          "id": "s2",
+          "yi": -0.2649,
+          "vi": 0.07074,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_011"
+        },
+        {
+          "id": "s3",
+          "yi": 0.0198,
+          "vi": 0.04574,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_011"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": 0.20299
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_012",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_012",
+    "pub_year": 2020,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.8313,
+          "vi": 0.02304,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_012"
+        },
+        {
+          "id": "s1",
+          "yi": 0.0664,
+          "vi": 0.07783,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_012"
+        },
+        {
+          "id": "s2",
+          "yi": 0.0253,
+          "vi": 0.04179,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_012"
+        },
+        {
+          "id": "s3",
+          "yi": 0.0647,
+          "vi": 0.06198,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_012"
+        },
+        {
+          "id": "s4",
+          "yi": -0.0478,
+          "vi": 0.08482,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_012"
+        },
+        {
+          "id": "s5",
+          "yi": -0.1765,
+          "vi": 0.04696,
+          "retracted": false,
+          "cluster": "c5_edb5_00_dev_012"
+        },
+        {
+          "id": "s6",
+          "yi": 0.0743,
+          "vi": 0.05722,
+          "retracted": false,
+          "cluster": "c6_edb5_00_dev_012"
+        },
+        {
+          "id": "s7",
+          "yi": 0.1522,
+          "vi": 0.08851,
+          "retracted": false,
+          "cluster": "c7_edb5_00_dev_012"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": -0.14084
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_013",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_013",
+    "pub_year": 2017,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.7471,
+          "vi": 0.01513,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_013"
+        },
+        {
+          "id": "s1",
+          "yi": 0.0872,
+          "vi": 0.06535,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_013"
+        },
+        {
+          "id": "s2",
+          "yi": 0.1472,
+          "vi": 0.06153,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_013"
+        },
+        {
+          "id": "s3",
+          "yi": 0.1047,
+          "vi": 0.08832,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_013"
+        },
+        {
+          "id": "s4",
+          "yi": 0.0002,
+          "vi": 0.0618,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_013"
+        },
+        {
+          "id": "s5",
+          "yi": -0.0808,
+          "vi": 0.07297,
+          "retracted": false,
+          "cluster": "c5_edb5_00_dev_013"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": 0.17754
+    }
+  },
+  {
+    "case_id": "edb5_00_dev_014",
+    "category": "counterfactual_sig_flip",
+    "split": "dev",
+    "family_id": "fam_00_D_014",
+    "pub_year": 2016,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.9249,
+          "vi": 0.02544,
+          "retracted": true,
+          "cluster": "c0_edb5_00_dev_014"
+        },
+        {
+          "id": "s1",
+          "yi": -0.0924,
+          "vi": 0.07373,
+          "retracted": false,
+          "cluster": "c1_edb5_00_dev_014"
+        },
+        {
+          "id": "s2",
+          "yi": -0.0538,
+          "vi": 0.06366,
+          "retracted": false,
+          "cluster": "c2_edb5_00_dev_014"
+        },
+        {
+          "id": "s3",
+          "yi": 0.148,
+          "vi": 0.07658,
+          "retracted": false,
+          "cluster": "c3_edb5_00_dev_014"
+        },
+        {
+          "id": "s4",
+          "yi": -0.0632,
+          "vi": 0.06497,
+          "retracted": false,
+          "cluster": "c4_edb5_00_dev_014"
+        },
+        {
+          "id": "s5",
+          "yi": 0.1618,
+          "vi": 0.0686,
+          "retracted": false,
+          "cluster": "c5_edb5_00_dev_014"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "MATERIAL_CHANGE",
+      "sig_flip": false,
+      "delta_theta": -0.18576
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_000",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_000",
+    "pub_year": 2013,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.5837,
+          "vi": 0.09947,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_000"
+        },
+        {
+          "id": "s1",
+          "yi": 0.4751,
+          "vi": 0.04731,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_000"
+        },
+        {
+          "id": "s2",
+          "yi": 0.5958,
+          "vi": 0.02927,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_000"
+        },
+        {
+          "id": "s3",
+          "yi": 0.5725,
+          "vi": 0.04493,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_000"
+        },
+        {
+          "id": "s4",
+          "yi": 0.514,
+          "vi": 0.02011,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_000"
+        },
+        {
+          "id": "s5",
+          "yi": 0.6354,
+          "vi": 0.04089,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_000"
+        },
+        {
+          "id": "s6",
+          "yi": 0.6652,
+          "vi": 0.03212,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_000"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": -0.00051
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_001",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_001",
+    "pub_year": 2020,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.5092,
+          "vi": 0.08282,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_001"
+        },
+        {
+          "id": "s1",
+          "yi": -0.5639,
+          "vi": 0.02336,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_001"
+        },
+        {
+          "id": "s2",
+          "yi": -0.6261,
+          "vi": 0.03956,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_001"
+        },
+        {
+          "id": "s3",
+          "yi": -0.5809,
+          "vi": 0.04441,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_001"
+        },
+        {
+          "id": "s4",
+          "yi": -0.5761,
+          "vi": 0.03772,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_001"
+        },
+        {
+          "id": "s5",
+          "yi": -0.5839,
+          "vi": 0.0435,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_001"
+        },
+        {
+          "id": "s6",
+          "yi": -0.5848,
+          "vi": 0.04879,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_001"
+        },
+        {
+          "id": "s7",
+          "yi": -0.6211,
+          "vi": 0.02216,
+          "retracted": false,
+          "cluster": "c7_edb5_01_dev_001"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": -0.00458
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_002",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_002",
+    "pub_year": 2016,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.8896,
+          "vi": 0.10438,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_002"
+        },
+        {
+          "id": "s1",
+          "yi": 0.7225,
+          "vi": 0.027,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_002"
+        },
+        {
+          "id": "s2",
+          "yi": 0.8818,
+          "vi": 0.03385,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_002"
+        },
+        {
+          "id": "s3",
+          "yi": 0.7954,
+          "vi": 0.02775,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_002"
+        },
+        {
+          "id": "s4",
+          "yi": 0.8256,
+          "vi": 0.03745,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_002"
+        },
+        {
+          "id": "s5",
+          "yi": 0.7464,
+          "vi": 0.03375,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_002"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": -0.00564
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_003",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_003",
+    "pub_year": 2019,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.7423,
+          "vi": 0.16671,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_003"
+        },
+        {
+          "id": "s1",
+          "yi": -0.6171,
+          "vi": 0.03654,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_003"
+        },
+        {
+          "id": "s2",
+          "yi": -0.5892,
+          "vi": 0.02698,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_003"
+        },
+        {
+          "id": "s3",
+          "yi": -0.6823,
+          "vi": 0.02629,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_003"
+        },
+        {
+          "id": "s4",
+          "yi": -0.5768,
+          "vi": 0.02106,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_003"
+        },
+        {
+          "id": "s5",
+          "yi": -0.7442,
+          "vi": 0.02565,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_003"
+        },
+        {
+          "id": "s6",
+          "yi": -0.5905,
+          "vi": 0.02376,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_003"
+        },
+        {
+          "id": "s7",
+          "yi": -0.6611,
+          "vi": 0.04529,
+          "retracted": false,
+          "cluster": "c7_edb5_01_dev_003"
+        },
+        {
+          "id": "s8",
+          "yi": -0.7659,
+          "vi": 0.03158,
+          "retracted": false,
+          "cluster": "c8_edb5_01_dev_003"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": 0.00193
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_004",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_004",
+    "pub_year": 2012,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.6925,
+          "vi": 0.16501,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_004"
+        },
+        {
+          "id": "s1",
+          "yi": 0.6084,
+          "vi": 0.02447,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_004"
+        },
+        {
+          "id": "s2",
+          "yi": 0.669,
+          "vi": 0.02746,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_004"
+        },
+        {
+          "id": "s3",
+          "yi": 0.6367,
+          "vi": 0.04182,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_004"
+        },
+        {
+          "id": "s4",
+          "yi": 0.671,
+          "vi": 0.03108,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_004"
+        },
+        {
+          "id": "s5",
+          "yi": 0.6279,
+          "vi": 0.03533,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_004"
+        },
+        {
+          "id": "s6",
+          "yi": 0.6596,
+          "vi": 0.02148,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_004"
+        },
+        {
+          "id": "s7",
+          "yi": 0.6306,
+          "vi": 0.02132,
+          "retracted": false,
+          "cluster": "c7_edb5_01_dev_004"
+        },
+        {
+          "id": "s8",
+          "yi": 0.5853,
+          "vi": 0.03575,
+          "retracted": false,
+          "cluster": "c8_edb5_01_dev_004"
+        },
+        {
+          "id": "s9",
+          "yi": 0.637,
+          "vi": 0.04156,
+          "retracted": false,
+          "cluster": "c9_edb5_01_dev_004"
+        },
+        {
+          "id": "s10",
+          "yi": 0.6907,
+          "vi": 0.04298,
+          "retracted": false,
+          "cluster": "c10_edb5_01_dev_004"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": -0.00092
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_005",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_005",
+    "pub_year": 2019,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.667,
+          "vi": 0.19412,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_005"
+        },
+        {
+          "id": "s1",
+          "yi": -0.8298,
+          "vi": 0.03333,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_005"
+        },
+        {
+          "id": "s2",
+          "yi": -0.9368,
+          "vi": 0.03176,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_005"
+        },
+        {
+          "id": "s3",
+          "yi": -0.7757,
+          "vi": 0.02358,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_005"
+        },
+        {
+          "id": "s4",
+          "yi": -0.7826,
+          "vi": 0.03252,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_005"
+        },
+        {
+          "id": "s5",
+          "yi": -0.8499,
+          "vi": 0.04142,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_005"
+        },
+        {
+          "id": "s6",
+          "yi": -0.8754,
+          "vi": 0.02193,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_005"
+        },
+        {
+          "id": "s7",
+          "yi": -0.8941,
+          "vi": 0.04256,
+          "retracted": false,
+          "cluster": "c7_edb5_01_dev_005"
+        },
+        {
+          "id": "s8",
+          "yi": -0.7059,
+          "vi": 0.02088,
+          "retracted": false,
+          "cluster": "c8_edb5_01_dev_005"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": -0.00284
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_006",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_006",
+    "pub_year": 2017,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.5223,
+          "vi": 0.16265,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_006"
+        },
+        {
+          "id": "s1",
+          "yi": 0.6259,
+          "vi": 0.0272,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_006"
+        },
+        {
+          "id": "s2",
+          "yi": 0.5449,
+          "vi": 0.0303,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_006"
+        },
+        {
+          "id": "s3",
+          "yi": 0.5959,
+          "vi": 0.03324,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_006"
+        },
+        {
+          "id": "s4",
+          "yi": 0.5816,
+          "vi": 0.03533,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_006"
+        },
+        {
+          "id": "s5",
+          "yi": 0.5797,
+          "vi": 0.02647,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_006"
+        },
+        {
+          "id": "s6",
+          "yi": 0.5881,
+          "vi": 0.02973,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_006"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": 0.00192
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_007",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_007",
+    "pub_year": 2019,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.6924,
+          "vi": 0.16168,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_007"
+        },
+        {
+          "id": "s1",
+          "yi": -0.6429,
+          "vi": 0.02315,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_007"
+        },
+        {
+          "id": "s2",
+          "yi": -0.6644,
+          "vi": 0.04786,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_007"
+        },
+        {
+          "id": "s3",
+          "yi": -0.7935,
+          "vi": 0.02107,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_007"
+        },
+        {
+          "id": "s4",
+          "yi": -0.6966,
+          "vi": 0.0424,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_007"
+        },
+        {
+          "id": "s5",
+          "yi": -0.8383,
+          "vi": 0.0378,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_007"
+        },
+        {
+          "id": "s6",
+          "yi": -0.7489,
+          "vi": 0.04025,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_007"
+        },
+        {
+          "id": "s7",
+          "yi": -0.7259,
+          "vi": 0.03708,
+          "retracted": false,
+          "cluster": "c7_edb5_01_dev_007"
+        },
+        {
+          "id": "s8",
+          "yi": -0.7316,
+          "vi": 0.02443,
+          "retracted": false,
+          "cluster": "c8_edb5_01_dev_007"
+        },
+        {
+          "id": "s9",
+          "yi": -0.7383,
+          "vi": 0.02576,
+          "retracted": false,
+          "cluster": "c9_edb5_01_dev_007"
+        },
+        {
+          "id": "s10",
+          "yi": -0.7961,
+          "vi": 0.03968,
+          "retracted": false,
+          "cluster": "c10_edb5_01_dev_007"
+        },
+        {
+          "id": "s11",
+          "yi": -0.7315,
+          "vi": 0.04427,
+          "retracted": false,
+          "cluster": "c11_edb5_01_dev_007"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": -0.0008
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_008",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_008",
+    "pub_year": 2019,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.7576,
+          "vi": 0.12316,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_008"
+        },
+        {
+          "id": "s1",
+          "yi": 0.8417,
+          "vi": 0.03116,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_008"
+        },
+        {
+          "id": "s2",
+          "yi": 0.7705,
+          "vi": 0.02923,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_008"
+        },
+        {
+          "id": "s3",
+          "yi": 0.8183,
+          "vi": 0.04145,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_008"
+        },
+        {
+          "id": "s4",
+          "yi": 0.684,
+          "vi": 0.02697,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_008"
+        },
+        {
+          "id": "s5",
+          "yi": 0.7593,
+          "vi": 0.02414,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_008"
+        },
+        {
+          "id": "s6",
+          "yi": 0.7538,
+          "vi": 0.03092,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_008"
+        },
+        {
+          "id": "s7",
+          "yi": 0.7379,
+          "vi": 0.03748,
+          "retracted": false,
+          "cluster": "c7_edb5_01_dev_008"
+        },
+        {
+          "id": "s8",
+          "yi": 0.643,
+          "vi": 0.04987,
+          "retracted": false,
+          "cluster": "c8_edb5_01_dev_008"
+        },
+        {
+          "id": "s9",
+          "yi": 0.7371,
+          "vi": 0.02831,
+          "retracted": false,
+          "cluster": "c9_edb5_01_dev_008"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": -0.00017
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_009",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_009",
+    "pub_year": 2016,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.7622,
+          "vi": 0.16604,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_009"
+        },
+        {
+          "id": "s1",
+          "yi": -0.6587,
+          "vi": 0.0339,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_009"
+        },
+        {
+          "id": "s2",
+          "yi": -0.6892,
+          "vi": 0.02389,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_009"
+        },
+        {
+          "id": "s3",
+          "yi": -0.7516,
+          "vi": 0.03564,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_009"
+        },
+        {
+          "id": "s4",
+          "yi": -0.8148,
+          "vi": 0.03267,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_009"
+        },
+        {
+          "id": "s5",
+          "yi": -0.7647,
+          "vi": 0.02181,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_009"
+        },
+        {
+          "id": "s6",
+          "yi": -0.7593,
+          "vi": 0.04228,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_009"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": 0.0007
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_010",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_010",
+    "pub_year": 2013,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.664,
+          "vi": 0.16629,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_010"
+        },
+        {
+          "id": "s1",
+          "yi": 0.718,
+          "vi": 0.03858,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_010"
+        },
+        {
+          "id": "s2",
+          "yi": 0.6788,
+          "vi": 0.03483,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_010"
+        },
+        {
+          "id": "s3",
+          "yi": 0.7178,
+          "vi": 0.03936,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_010"
+        },
+        {
+          "id": "s4",
+          "yi": 0.6764,
+          "vi": 0.02169,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_010"
+        },
+        {
+          "id": "s5",
+          "yi": 0.7194,
+          "vi": 0.03063,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_010"
+        },
+        {
+          "id": "s6",
+          "yi": 0.7009,
+          "vi": 0.03963,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_010"
+        },
+        {
+          "id": "s7",
+          "yi": 0.7711,
+          "vi": 0.03598,
+          "retracted": false,
+          "cluster": "c7_edb5_01_dev_010"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": 0.00124
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_011",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_011",
+    "pub_year": 2012,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.7247,
+          "vi": 0.09454,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_011"
+        },
+        {
+          "id": "s1",
+          "yi": -0.6546,
+          "vi": 0.04876,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_011"
+        },
+        {
+          "id": "s2",
+          "yi": -0.5838,
+          "vi": 0.02117,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_011"
+        },
+        {
+          "id": "s3",
+          "yi": -0.6267,
+          "vi": 0.02433,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_011"
+        },
+        {
+          "id": "s4",
+          "yi": -0.6986,
+          "vi": 0.04348,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_011"
+        },
+        {
+          "id": "s5",
+          "yi": -0.7558,
+          "vi": 0.03835,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_011"
+        },
+        {
+          "id": "s6",
+          "yi": -0.6121,
+          "vi": 0.02878,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_011"
+        },
+        {
+          "id": "s7",
+          "yi": -0.6938,
+          "vi": 0.02412,
+          "retracted": false,
+          "cluster": "c7_edb5_01_dev_011"
+        },
+        {
+          "id": "s8",
+          "yi": -0.6285,
+          "vi": 0.02215,
+          "retracted": false,
+          "cluster": "c8_edb5_01_dev_011"
+        },
+        {
+          "id": "s9",
+          "yi": -0.6998,
+          "vi": 0.04733,
+          "retracted": false,
+          "cluster": "c9_edb5_01_dev_011"
+        },
+        {
+          "id": "s10",
+          "yi": -0.7997,
+          "vi": 0.02373,
+          "retracted": false,
+          "cluster": "c10_edb5_01_dev_011"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": 0.00165
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_012",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_012",
+    "pub_year": 2014,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.7444,
+          "vi": 0.1308,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_012"
+        },
+        {
+          "id": "s1",
+          "yi": 0.7812,
+          "vi": 0.03304,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_012"
+        },
+        {
+          "id": "s2",
+          "yi": 0.6368,
+          "vi": 0.0309,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_012"
+        },
+        {
+          "id": "s3",
+          "yi": 0.7595,
+          "vi": 0.03821,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_012"
+        },
+        {
+          "id": "s4",
+          "yi": 0.7876,
+          "vi": 0.03523,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_012"
+        },
+        {
+          "id": "s5",
+          "yi": 0.87,
+          "vi": 0.04729,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_012"
+        },
+        {
+          "id": "s6",
+          "yi": 0.8034,
+          "vi": 0.02172,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_012"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": 0.001
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_013",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_013",
+    "pub_year": 2019,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": -0.7182,
+          "vi": 0.1405,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_013"
+        },
+        {
+          "id": "s1",
+          "yi": -0.7647,
+          "vi": 0.04025,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_013"
+        },
+        {
+          "id": "s2",
+          "yi": -0.7077,
+          "vi": 0.02139,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_013"
+        },
+        {
+          "id": "s3",
+          "yi": -0.8222,
+          "vi": 0.04814,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_013"
+        },
+        {
+          "id": "s4",
+          "yi": -0.6502,
+          "vi": 0.03136,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_013"
+        },
+        {
+          "id": "s5",
+          "yi": -0.8329,
+          "vi": 0.04114,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_013"
+        },
+        {
+          "id": "s6",
+          "yi": -0.7867,
+          "vi": 0.04005,
+          "retracted": false,
+          "cluster": "c6_edb5_01_dev_013"
+        },
+        {
+          "id": "s7",
+          "yi": -0.7922,
+          "vi": 0.04812,
+          "retracted": false,
+          "cluster": "c7_edb5_01_dev_013"
+        },
+        {
+          "id": "s8",
+          "yi": -0.8059,
+          "vi": 0.04716,
+          "retracted": false,
+          "cluster": "c8_edb5_01_dev_013"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": -0.00127
+    }
+  },
+  {
+    "case_id": "edb5_01_dev_014",
+    "category": "counterfactual_robust_retraction",
+    "split": "dev",
+    "family_id": "fam_01_D_014",
+    "pub_year": 2019,
+    "input": {
+      "studies": [
+        {
+          "id": "s0",
+          "yi": 0.8263,
+          "vi": 0.10884,
+          "retracted": true,
+          "cluster": "c0_edb5_01_dev_014"
+        },
+        {
+          "id": "s1",
+          "yi": 0.8898,
+          "vi": 0.03141,
+          "retracted": false,
+          "cluster": "c1_edb5_01_dev_014"
+        },
+        {
+          "id": "s2",
+          "yi": 0.9071,
+          "vi": 0.04199,
+          "retracted": false,
+          "cluster": "c2_edb5_01_dev_014"
+        },
+        {
+          "id": "s3",
+          "yi": 0.9498,
+          "vi": 0.04469,
+          "retracted": false,
+          "cluster": "c3_edb5_01_dev_014"
+        },
+        {
+          "id": "s4",
+          "yi": 0.9086,
+          "vi": 0.02901,
+          "retracted": false,
+          "cluster": "c4_edb5_01_dev_014"
+        },
+        {
+          "id": "s5",
+          "yi": 0.8109,
+          "vi": 0.02768,
+          "retracted": false,
+          "cluster": "c5_edb5_01_dev_014"
+        }
+      ],
+      "target_remove": [
+        "s0"
+      ]
+    },
+    "gold": {
+      "label": "ROBUST",
+      "sig_flip": false,
+      "delta_theta": 0.00352
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_000",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_000",
+    "pub_year": 2015,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.5765,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_000"
+        },
+        {
+          "id": "d1",
+          "yi": 0.5317,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_000"
+        },
+        {
+          "id": "i0",
+          "yi": 0.0065,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_000"
+        },
+        {
+          "id": "i1",
+          "yi": 0.0063,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_000"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0253,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_000"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_000"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 2
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_001",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_001",
+    "pub_year": 2016,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.7176,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_001"
+        },
+        {
+          "id": "d1",
+          "yi": 0.6856,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_001"
+        },
+        {
+          "id": "d2",
+          "yi": 0.6851,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_001"
+        },
+        {
+          "id": "d3",
+          "yi": 0.6715,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_001"
+        },
+        {
+          "id": "i0",
+          "yi": 0.0125,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_001"
+        },
+        {
+          "id": "i1",
+          "yi": 0.0479,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_001"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0177,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_001"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_001"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 4
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_002",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_002",
+    "pub_year": 2017,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.7736,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_002"
+        },
+        {
+          "id": "d1",
+          "yi": 0.7332,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_002"
+        },
+        {
+          "id": "d2",
+          "yi": 0.7312,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_002"
+        },
+        {
+          "id": "d3",
+          "yi": 0.7344,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_002"
+        },
+        {
+          "id": "i0",
+          "yi": 0.003,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_002"
+        },
+        {
+          "id": "i1",
+          "yi": 0.0256,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_002"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0126,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_002"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_002"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 4
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_003",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_003",
+    "pub_year": 2018,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.5712,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_003"
+        },
+        {
+          "id": "d1",
+          "yi": 0.5571,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_003"
+        },
+        {
+          "id": "i0",
+          "yi": 0.0632,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_003"
+        },
+        {
+          "id": "i1",
+          "yi": -0.0729,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_003"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0976,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_003"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_003"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 2
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_004",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_004",
+    "pub_year": 2020,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.5005,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_004"
+        },
+        {
+          "id": "d1",
+          "yi": 0.5069,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_004"
+        },
+        {
+          "id": "i0",
+          "yi": -0.0269,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_004"
+        },
+        {
+          "id": "i1",
+          "yi": -0.0022,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_004"
+        },
+        {
+          "id": "i2",
+          "yi": -0.0069,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_004"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_004"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 2
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_005",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_005",
+    "pub_year": 2020,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.6431,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_005"
+        },
+        {
+          "id": "d1",
+          "yi": 0.6141,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_005"
+        },
+        {
+          "id": "d2",
+          "yi": 0.6025,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_005"
+        },
+        {
+          "id": "d3",
+          "yi": 0.6429,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_005"
+        },
+        {
+          "id": "i0",
+          "yi": 0.0239,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_005"
+        },
+        {
+          "id": "i1",
+          "yi": -0.017,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_005"
+        },
+        {
+          "id": "i2",
+          "yi": 0.027,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_005"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_005"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 4
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_006",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_006",
+    "pub_year": 2019,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.5505,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_006"
+        },
+        {
+          "id": "d1",
+          "yi": 0.5176,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_006"
+        },
+        {
+          "id": "i0",
+          "yi": 0.0285,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_006"
+        },
+        {
+          "id": "i1",
+          "yi": 0.0378,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_006"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0133,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_006"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_006"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 2
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_007",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_007",
+    "pub_year": 2017,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.4705,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_007"
+        },
+        {
+          "id": "i0",
+          "yi": -0.027,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_007"
+        },
+        {
+          "id": "i1",
+          "yi": 0.0068,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_007"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0198,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_007"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_007"
+    },
+    "gold": {
+      "label": "STUDY_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 1
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_008",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_008",
+    "pub_year": 2012,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.7046,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_008"
+        },
+        {
+          "id": "d1",
+          "yi": 0.7173,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_008"
+        },
+        {
+          "id": "d2",
+          "yi": 0.7216,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_008"
+        },
+        {
+          "id": "d3",
+          "yi": 0.7205,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_008"
+        },
+        {
+          "id": "i0",
+          "yi": 0.0142,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_008"
+        },
+        {
+          "id": "i1",
+          "yi": -0.0023,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_008"
+        },
+        {
+          "id": "i2",
+          "yi": -0.0145,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_008"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_008"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 4
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_009",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_009",
+    "pub_year": 2017,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.7086,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_009"
+        },
+        {
+          "id": "d1",
+          "yi": 0.6573,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_009"
+        },
+        {
+          "id": "d2",
+          "yi": 0.6507,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_009"
+        },
+        {
+          "id": "d3",
+          "yi": 0.6398,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_009"
+        },
+        {
+          "id": "i0",
+          "yi": -0.02,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_009"
+        },
+        {
+          "id": "i1",
+          "yi": 0.0152,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_009"
+        },
+        {
+          "id": "i2",
+          "yi": -0.0201,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_009"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_009"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 4
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_010",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_010",
+    "pub_year": 2012,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.6647,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_010"
+        },
+        {
+          "id": "d1",
+          "yi": 0.7088,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_010"
+        },
+        {
+          "id": "i0",
+          "yi": 0.0747,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_010"
+        },
+        {
+          "id": "i1",
+          "yi": 0.0247,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_010"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0185,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_010"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_010"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 2
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_011",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_011",
+    "pub_year": 2020,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.6464,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_011"
+        },
+        {
+          "id": "i0",
+          "yi": -0.0417,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_011"
+        },
+        {
+          "id": "i1",
+          "yi": -0.0165,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_011"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0682,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_011"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_011"
+    },
+    "gold": {
+      "label": "STUDY_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 1
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_012",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_012",
+    "pub_year": 2020,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.4819,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_012"
+        },
+        {
+          "id": "d1",
+          "yi": 0.4758,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_012"
+        },
+        {
+          "id": "i0",
+          "yi": 0.0113,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_012"
+        },
+        {
+          "id": "i1",
+          "yi": 0.0158,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_012"
+        },
+        {
+          "id": "i2",
+          "yi": -0.0056,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_012"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_012"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 2
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_013",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_013",
+    "pub_year": 2017,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.4921,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_013"
+        },
+        {
+          "id": "d1",
+          "yi": 0.4988,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_013"
+        },
+        {
+          "id": "i0",
+          "yi": -0.0101,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_013"
+        },
+        {
+          "id": "i1",
+          "yi": -0.0243,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_013"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0138,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_013"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_013"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 2
+    }
+  },
+  {
+    "case_id": "edb5_02_dev_014",
+    "category": "mers_cluster_vs_study_fragility",
+    "split": "dev",
+    "family_id": "fam_02_D_014",
+    "pub_year": 2014,
+    "input": {
+      "studies": [
+        {
+          "id": "d0",
+          "yi": 0.6629,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_014"
+        },
+        {
+          "id": "d1",
+          "yi": 0.6489,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "SHARED_edb5_02_dev_014"
+        },
+        {
+          "id": "i0",
+          "yi": 0.023,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I0_edb5_02_dev_014"
+        },
+        {
+          "id": "i1",
+          "yi": -0.0112,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I1_edb5_02_dev_014"
+        },
+        {
+          "id": "i2",
+          "yi": 0.0664,
+          "vi": 0.04,
+          "retracted": false,
+          "cluster": "I2_edb5_02_dev_014"
+        }
+      ],
+      "shared_cluster": "SHARED_edb5_02_dev_014"
+    },
+    "gold": {
+      "label": "CLUSTER_FRAGILE",
+      "expected_f_cluster": 1,
+      "dup_k": 2
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_000",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_000",
+    "pub_year": 2017,
+    "input": {
+      "n_studies": 7,
+      "s_clusters": 3,
+      "ratio": 2.3333
+    },
+    "gold": {
+      "label": "INFLATED",
+      "ratio_ge_1_5": true
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_001",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_001",
+    "pub_year": 2019,
+    "input": {
+      "n_studies": 9,
+      "s_clusters": 9,
+      "ratio": 1.0
+    },
+    "gold": {
+      "label": "INDEPENDENT",
+      "ratio_ge_1_5": false
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_002",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_002",
+    "pub_year": 2013,
+    "input": {
+      "n_studies": 9,
+      "s_clusters": 4,
+      "ratio": 2.25
+    },
+    "gold": {
+      "label": "INFLATED",
+      "ratio_ge_1_5": true
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_003",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_003",
+    "pub_year": 2015,
+    "input": {
+      "n_studies": 7,
+      "s_clusters": 7,
+      "ratio": 1.0
+    },
+    "gold": {
+      "label": "INDEPENDENT",
+      "ratio_ge_1_5": false
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_004",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_004",
+    "pub_year": 2019,
+    "input": {
+      "n_studies": 7,
+      "s_clusters": 3,
+      "ratio": 2.3333
+    },
+    "gold": {
+      "label": "INFLATED",
+      "ratio_ge_1_5": true
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_005",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_005",
+    "pub_year": 2015,
+    "input": {
+      "n_studies": 7,
+      "s_clusters": 7,
+      "ratio": 1.0
+    },
+    "gold": {
+      "label": "INDEPENDENT",
+      "ratio_ge_1_5": false
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_006",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_006",
+    "pub_year": 2015,
+    "input": {
+      "n_studies": 7,
+      "s_clusters": 2,
+      "ratio": 3.5
+    },
+    "gold": {
+      "label": "INFLATED",
+      "ratio_ge_1_5": true
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_007",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_007",
+    "pub_year": 2017,
+    "input": {
+      "n_studies": 8,
+      "s_clusters": 8,
+      "ratio": 1.0
+    },
+    "gold": {
+      "label": "INDEPENDENT",
+      "ratio_ge_1_5": false
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_008",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_008",
+    "pub_year": 2018,
+    "input": {
+      "n_studies": 8,
+      "s_clusters": 4,
+      "ratio": 2.0
+    },
+    "gold": {
+      "label": "INFLATED",
+      "ratio_ge_1_5": true
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_009",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_009",
+    "pub_year": 2019,
+    "input": {
+      "n_studies": 7,
+      "s_clusters": 7,
+      "ratio": 1.0
+    },
+    "gold": {
+      "label": "INDEPENDENT",
+      "ratio_ge_1_5": false
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_010",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_010",
+    "pub_year": 2016,
+    "input": {
+      "n_studies": 4,
+      "s_clusters": 1,
+      "ratio": 4.0
+    },
+    "gold": {
+      "label": "INFLATED",
+      "ratio_ge_1_5": true
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_011",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_011",
+    "pub_year": 2016,
+    "input": {
+      "n_studies": 7,
+      "s_clusters": 7,
+      "ratio": 1.0
+    },
+    "gold": {
+      "label": "INDEPENDENT",
+      "ratio_ge_1_5": false
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_012",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_012",
+    "pub_year": 2016,
+    "input": {
+      "n_studies": 5,
+      "s_clusters": 2,
+      "ratio": 2.5
+    },
+    "gold": {
+      "label": "INFLATED",
+      "ratio_ge_1_5": true
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_013",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_013",
+    "pub_year": 2014,
+    "input": {
+      "n_studies": 9,
+      "s_clusters": 9,
+      "ratio": 1.0
+    },
+    "gold": {
+      "label": "INDEPENDENT",
+      "ratio_ge_1_5": false
+    }
+  },
+  {
+    "case_id": "edb5_03_dev_014",
+    "category": "shared_cohort_inflation",
+    "split": "dev",
+    "family_id": "fam_03_D_014",
+    "pub_year": 2020,
+    "input": {
+      "n_studies": 9,
+      "s_clusters": 1,
+      "ratio": 9.0
+    },
+    "gold": {
+      "label": "INFLATED",
+      "ratio_ge_1_5": true
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_000",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_000",
+    "pub_year": 2018,
+    "input": {
+      "g0_retraction_date": "2020-06-15",
+      "g1_pub_date": "2017-09-01"
+    },
+    "gold": {
+      "label": "PRE_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_001",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_001",
+    "pub_year": 2019,
+    "input": {
+      "g0_retraction_date": "2016-06-15",
+      "g1_pub_date": "2019-09-01"
+    },
+    "gold": {
+      "label": "POST_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_002",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_002",
+    "pub_year": 2020,
+    "input": {
+      "g0_retraction_date": "2020-06-15",
+      "g1_pub_date": "2017-09-01"
+    },
+    "gold": {
+      "label": "PRE_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_003",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_003",
+    "pub_year": 2019,
+    "input": {
+      "g0_retraction_date": "2016-06-15",
+      "g1_pub_date": "2017-09-01"
+    },
+    "gold": {
+      "label": "POST_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_004",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_004",
+    "pub_year": 2016,
+    "input": {
+      "g0_retraction_date": "2017-06-15",
+      "g1_pub_date": "2016-09-01"
+    },
+    "gold": {
+      "label": "PRE_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_005",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_005",
+    "pub_year": 2015,
+    "input": {
+      "g0_retraction_date": "2018-06-15",
+      "g1_pub_date": "2019-09-01"
+    },
+    "gold": {
+      "label": "POST_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_006",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_006",
+    "pub_year": 2014,
+    "input": {
+      "g0_retraction_date": "2019-06-15",
+      "g1_pub_date": "2018-09-01"
+    },
+    "gold": {
+      "label": "PRE_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_007",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_007",
+    "pub_year": 2013,
+    "input": {
+      "g0_retraction_date": "2019-06-15",
+      "g1_pub_date": "2020-09-01"
+    },
+    "gold": {
+      "label": "POST_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_008",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_008",
+    "pub_year": 2019,
+    "input": {
+      "g0_retraction_date": "2016-06-15",
+      "g1_pub_date": "2015-09-01"
+    },
+    "gold": {
+      "label": "PRE_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_009",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_009",
+    "pub_year": 2012,
+    "input": {
+      "g0_retraction_date": "2018-06-15",
+      "g1_pub_date": "2021-09-01"
+    },
+    "gold": {
+      "label": "POST_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_010",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_010",
+    "pub_year": 2016,
+    "input": {
+      "g0_retraction_date": "2016-06-15",
+      "g1_pub_date": "2014-09-01"
+    },
+    "gold": {
+      "label": "PRE_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_011",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_011",
+    "pub_year": 2017,
+    "input": {
+      "g0_retraction_date": "2021-06-15",
+      "g1_pub_date": "2022-09-01"
+    },
+    "gold": {
+      "label": "POST_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_012",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_012",
+    "pub_year": 2020,
+    "input": {
+      "g0_retraction_date": "2018-06-15",
+      "g1_pub_date": "2016-09-01"
+    },
+    "gold": {
+      "label": "PRE_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_013",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_013",
+    "pub_year": 2016,
+    "input": {
+      "g0_retraction_date": "2022-06-15",
+      "g1_pub_date": "2025-09-01"
+    },
+    "gold": {
+      "label": "POST_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_04_dev_014",
+    "category": "pre_vs_post_notice_chronology",
+    "split": "dev",
+    "family_id": "fam_04_D_014",
+    "pub_year": 2012,
+    "input": {
+      "g0_retraction_date": "2018-06-15",
+      "g1_pub_date": "2015-09-01"
+    },
+    "gold": {
+      "label": "PRE_NOTICE"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_000",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_000",
+    "pub_year": 2017,
+    "input": {
+      "notice_nature": "Correction",
+      "doi": "10.5555/edb5_05_dev_000"
+    },
+    "gold": {
+      "label": "UPDATED_ACTIVE"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_001",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_001",
+    "pub_year": 2018,
+    "input": {
+      "notice_nature": "Correction",
+      "doi": "10.5555/edb5_05_dev_001"
+    },
+    "gold": {
+      "label": "UPDATED_ACTIVE"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_002",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_002",
+    "pub_year": 2017,
+    "input": {
+      "notice_nature": "Expression of concern",
+      "doi": "10.5555/edb5_05_dev_002"
+    },
+    "gold": {
+      "label": "PROVISIONAL_CAUTION"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_003",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_003",
+    "pub_year": 2019,
+    "input": {
+      "notice_nature": "Expression of concern",
+      "doi": "10.5555/edb5_05_dev_003"
+    },
+    "gold": {
+      "label": "PROVISIONAL_CAUTION"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_004",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_004",
+    "pub_year": 2014,
+    "input": {
+      "notice_nature": "Expression of concern",
+      "doi": "10.5555/edb5_05_dev_004"
+    },
+    "gold": {
+      "label": "PROVISIONAL_CAUTION"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_005",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_005",
+    "pub_year": 2017,
+    "input": {
+      "notice_nature": "Retraction",
+      "doi": "10.5555/edb5_05_dev_005"
+    },
+    "gold": {
+      "label": "INVALIDATED"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_006",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_006",
+    "pub_year": 2019,
+    "input": {
+      "notice_nature": "Retraction",
+      "doi": "10.5555/edb5_05_dev_006"
+    },
+    "gold": {
+      "label": "INVALIDATED"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_007",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_007",
+    "pub_year": 2013,
+    "input": {
+      "notice_nature": "Expression of concern",
+      "doi": "10.5555/edb5_05_dev_007"
+    },
+    "gold": {
+      "label": "PROVISIONAL_CAUTION"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_008",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_008",
+    "pub_year": 2012,
+    "input": {
+      "notice_nature": "Correction",
+      "doi": "10.5555/edb5_05_dev_008"
+    },
+    "gold": {
+      "label": "UPDATED_ACTIVE"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_009",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_009",
+    "pub_year": 2016,
+    "input": {
+      "notice_nature": "Correction",
+      "doi": "10.5555/edb5_05_dev_009"
+    },
+    "gold": {
+      "label": "UPDATED_ACTIVE"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_010",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_010",
+    "pub_year": 2016,
+    "input": {
+      "notice_nature": "Expression of concern",
+      "doi": "10.5555/edb5_05_dev_010"
+    },
+    "gold": {
+      "label": "PROVISIONAL_CAUTION"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_011",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_011",
+    "pub_year": 2013,
+    "input": {
+      "notice_nature": "Correction",
+      "doi": "10.5555/edb5_05_dev_011"
+    },
+    "gold": {
+      "label": "UPDATED_ACTIVE"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_012",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_012",
+    "pub_year": 2018,
+    "input": {
+      "notice_nature": "Correction",
+      "doi": "10.5555/edb5_05_dev_012"
+    },
+    "gold": {
+      "label": "UPDATED_ACTIVE"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_013",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_013",
+    "pub_year": 2020,
+    "input": {
+      "notice_nature": "Retraction",
+      "doi": "10.5555/edb5_05_dev_013"
+    },
+    "gold": {
+      "label": "INVALIDATED"
+    }
+  },
+  {
+    "case_id": "edb5_05_dev_014",
+    "category": "notice_type_stratification",
+    "split": "dev",
+    "family_id": "fam_05_D_014",
+    "pub_year": 2017,
+    "input": {
+      "notice_nature": "Retraction",
+      "doi": "10.5555/edb5_05_dev_014"
+    },
+    "gold": {
+      "label": "INVALIDATED"
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_000",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_000",
+    "pub_year": 2013,
+    "input": {
+      "retracted_omit_rate": 0.9502,
+      "control_omit_rate": 0.9406
+    },
+    "gold": {
+      "label": "BASELINE_NORMAL",
+      "abs_diff": 0.0096
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_001",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_001",
+    "pub_year": 2019,
+    "input": {
+      "retracted_omit_rate": 0.7078,
+      "control_omit_rate": 0.9118
+    },
+    "gold": {
+      "label": "EXCESS_DIVERGENCE",
+      "abs_diff": 0.204
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_002",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_002",
+    "pub_year": 2015,
+    "input": {
+      "retracted_omit_rate": 0.9233,
+      "control_omit_rate": 0.934
+    },
+    "gold": {
+      "label": "BASELINE_NORMAL",
+      "abs_diff": 0.0108
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_003",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_003",
+    "pub_year": 2018,
+    "input": {
+      "retracted_omit_rate": 0.6784,
+      "control_omit_rate": 0.9516
+    },
+    "gold": {
+      "label": "EXCESS_DIVERGENCE",
+      "abs_diff": 0.2732
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_004",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_004",
+    "pub_year": 2018,
+    "input": {
+      "retracted_omit_rate": 0.9121,
+      "control_omit_rate": 0.9205
+    },
+    "gold": {
+      "label": "BASELINE_NORMAL",
+      "abs_diff": 0.0084
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_005",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_005",
+    "pub_year": 2016,
+    "input": {
+      "retracted_omit_rate": 0.7057,
+      "control_omit_rate": 0.9784
+    },
+    "gold": {
+      "label": "EXCESS_DIVERGENCE",
+      "abs_diff": 0.2727
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_006",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_006",
+    "pub_year": 2019,
+    "input": {
+      "retracted_omit_rate": 0.9149,
+      "control_omit_rate": 0.9303
+    },
+    "gold": {
+      "label": "BASELINE_NORMAL",
+      "abs_diff": 0.0154
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_007",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_007",
+    "pub_year": 2020,
+    "input": {
+      "retracted_omit_rate": 0.7077,
+      "control_omit_rate": 0.9167
+    },
+    "gold": {
+      "label": "EXCESS_DIVERGENCE",
+      "abs_diff": 0.209
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_008",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_008",
+    "pub_year": 2018,
+    "input": {
+      "retracted_omit_rate": 0.9078,
+      "control_omit_rate": 0.9089
+    },
+    "gold": {
+      "label": "BASELINE_NORMAL",
+      "abs_diff": 0.0011
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_009",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_009",
+    "pub_year": 2012,
+    "input": {
+      "retracted_omit_rate": 0.6684,
+      "control_omit_rate": 0.9008
+    },
+    "gold": {
+      "label": "EXCESS_DIVERGENCE",
+      "abs_diff": 0.2324
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_010",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_010",
+    "pub_year": 2015,
+    "input": {
+      "retracted_omit_rate": 1.0,
+      "control_omit_rate": 0.9856
+    },
+    "gold": {
+      "label": "BASELINE_NORMAL",
+      "abs_diff": 0.0144
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_011",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_011",
+    "pub_year": 2020,
+    "input": {
+      "retracted_omit_rate": 0.6139,
+      "control_omit_rate": 0.903
+    },
+    "gold": {
+      "label": "EXCESS_DIVERGENCE",
+      "abs_diff": 0.2891
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_012",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_012",
+    "pub_year": 2019,
+    "input": {
+      "retracted_omit_rate": 0.9673,
+      "control_omit_rate": 0.987
+    },
+    "gold": {
+      "label": "BASELINE_NORMAL",
+      "abs_diff": 0.0197
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_013",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_013",
+    "pub_year": 2018,
+    "input": {
+      "retracted_omit_rate": 0.7143,
+      "control_omit_rate": 0.9524
+    },
+    "gold": {
+      "label": "EXCESS_DIVERGENCE",
+      "abs_diff": 0.2381
+    }
+  },
+  {
+    "case_id": "edb5_06_dev_014",
+    "category": "matched_control_omission",
+    "split": "dev",
+    "family_id": "fam_06_D_014",
+    "pub_year": 2014,
+    "input": {
+      "retracted_omit_rate": 0.9644,
+      "control_omit_rate": 0.9712
+    },
+    "gold": {
+      "label": "BASELINE_NORMAL",
+      "abs_diff": 0.0068
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_000",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_000",
+    "pub_year": 2014,
+    "input": {
+      "excerpt": "Study 0: 89,105 patients, aOR = 1.93 (1.60-2.41), mortality HR = 2.48 (1.62-3.47).",
+      "in_table": true,
+      "in_pooled_model": true
+    },
+    "gold": {
+      "label": "quantitative_evidence_incorporation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_001",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_001",
+    "pub_year": 2016,
+    "input": {
+      "excerpt": "Prior investigations discussed clinical risk profiles in hospitalized cohorts [12, 13, 1].",
+      "in_table": false,
+      "in_pooled_model": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_002",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_002",
+    "pub_year": 2014,
+    "input": {
+      "excerpt": "Study 2: 89,105 patients, aOR = 1.93 (1.60-2.41), mortality HR = 2.48 (1.62-3.47).",
+      "in_table": true,
+      "in_pooled_model": true
+    },
+    "gold": {
+      "label": "quantitative_evidence_incorporation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_003",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_003",
+    "pub_year": 2017,
+    "input": {
+      "excerpt": "Prior investigations discussed clinical risk profiles in hospitalized cohorts [12, 13, 3].",
+      "in_table": false,
+      "in_pooled_model": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_004",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_004",
+    "pub_year": 2013,
+    "input": {
+      "excerpt": "Study 4: 89,105 patients, aOR = 1.93 (1.60-2.41), mortality HR = 2.48 (1.62-3.47).",
+      "in_table": true,
+      "in_pooled_model": true
+    },
+    "gold": {
+      "label": "quantitative_evidence_incorporation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_005",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_005",
+    "pub_year": 2015,
+    "input": {
+      "excerpt": "Prior investigations discussed clinical risk profiles in hospitalized cohorts [12, 13, 5].",
+      "in_table": false,
+      "in_pooled_model": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_006",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_006",
+    "pub_year": 2012,
+    "input": {
+      "excerpt": "Study 6: 89,105 patients, aOR = 1.93 (1.60-2.41), mortality HR = 2.48 (1.62-3.47).",
+      "in_table": true,
+      "in_pooled_model": true
+    },
+    "gold": {
+      "label": "quantitative_evidence_incorporation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_007",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_007",
+    "pub_year": 2016,
+    "input": {
+      "excerpt": "Prior investigations discussed clinical risk profiles in hospitalized cohorts [12, 13, 7].",
+      "in_table": false,
+      "in_pooled_model": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_008",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_008",
+    "pub_year": 2014,
+    "input": {
+      "excerpt": "Study 8: 89,105 patients, aOR = 1.93 (1.60-2.41), mortality HR = 2.48 (1.62-3.47).",
+      "in_table": true,
+      "in_pooled_model": true
+    },
+    "gold": {
+      "label": "quantitative_evidence_incorporation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_009",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_009",
+    "pub_year": 2018,
+    "input": {
+      "excerpt": "Prior investigations discussed clinical risk profiles in hospitalized cohorts [12, 13, 9].",
+      "in_table": false,
+      "in_pooled_model": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_010",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_010",
+    "pub_year": 2016,
+    "input": {
+      "excerpt": "Study 10: 89,105 patients, aOR = 1.93 (1.60-2.41), mortality HR = 2.48 (1.62-3.47).",
+      "in_table": true,
+      "in_pooled_model": true
+    },
+    "gold": {
+      "label": "quantitative_evidence_incorporation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_011",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_011",
+    "pub_year": 2017,
+    "input": {
+      "excerpt": "Prior investigations discussed clinical risk profiles in hospitalized cohorts [12, 13, 11].",
+      "in_table": false,
+      "in_pooled_model": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_012",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_012",
+    "pub_year": 2014,
+    "input": {
+      "excerpt": "Study 12: 89,105 patients, aOR = 1.93 (1.60-2.41), mortality HR = 2.48 (1.62-3.47).",
+      "in_table": true,
+      "in_pooled_model": true
+    },
+    "gold": {
+      "label": "quantitative_evidence_incorporation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_013",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_013",
+    "pub_year": 2015,
+    "input": {
+      "excerpt": "Prior investigations discussed clinical risk profiles in hospitalized cohorts [12, 13, 13].",
+      "in_table": false,
+      "in_pooled_model": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_07_dev_014",
+    "category": "table_vs_passing_background",
+    "split": "dev",
+    "family_id": "fam_07_D_014",
+    "pub_year": 2012,
+    "input": {
+      "excerpt": "Study 14: 89,105 patients, aOR = 1.93 (1.60-2.41), mortality HR = 2.48 (1.62-3.47).",
+      "in_table": true,
+      "in_pooled_model": true
+    },
+    "gold": {
+      "label": "quantitative_evidence_incorporation"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_000",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_000",
+    "pub_year": 2019,
+    "input": {
+      "excerpt": "This article was subsequently retracted due to data fabrication concerns [14].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_001",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_001",
+    "pub_year": 2017,
+    "input": {
+      "excerpt": "Subsequent randomized trials failed to replicate these findings and refuted the effect [22].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "explicit_rejection_or_criticism"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_002",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_002",
+    "pub_year": 2020,
+    "input": {
+      "excerpt": "We performed a secondary analysis using the same UK Biobank participant population [9].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "dataset_reuse"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_003",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_003",
+    "pub_year": 2016,
+    "input": {
+      "excerpt": "Assay normalization followed the protocol of Smith et al. as described by prior authors [5].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "methodological_dependence"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_004",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_004",
+    "pub_year": 2016,
+    "input": {
+      "excerpt": "Smith et al. demonstrated that the intervention significantly reduced mortality [8].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "substantive_claim_dependence"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_005",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_005",
+    "pub_year": 2018,
+    "input": {
+      "excerpt": "This seminal paper first described the phenomenon in 1998 [1].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "historical_acknowledgement"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_006",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_006",
+    "pub_year": 2019,
+    "input": {
+      "excerpt": "This article was subsequently retracted due to data fabrication concerns [14].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_007",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_007",
+    "pub_year": 2013,
+    "input": {
+      "excerpt": "Subsequent randomized trials failed to replicate these findings and refuted the effect [22].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "explicit_rejection_or_criticism"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_008",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_008",
+    "pub_year": 2019,
+    "input": {
+      "excerpt": "We performed a secondary analysis using the same UK Biobank participant population [9].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "dataset_reuse"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_009",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_009",
+    "pub_year": 2014,
+    "input": {
+      "excerpt": "Assay normalization followed the protocol of Smith et al. as described by prior authors [5].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "methodological_dependence"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_010",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_010",
+    "pub_year": 2019,
+    "input": {
+      "excerpt": "Smith et al. demonstrated that the intervention significantly reduced mortality [8].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "substantive_claim_dependence"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_011",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_011",
+    "pub_year": 2014,
+    "input": {
+      "excerpt": "This seminal paper first described the phenomenon in 1998 [1].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "historical_acknowledgement"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_012",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_012",
+    "pub_year": 2017,
+    "input": {
+      "excerpt": "This article was subsequently retracted due to data fabrication concerns [14].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_013",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_013",
+    "pub_year": 2015,
+    "input": {
+      "excerpt": "Subsequent randomized trials failed to replicate these findings and refuted the effect [22].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "explicit_rejection_or_criticism"
+    }
+  },
+  {
+    "case_id": "edb5_08_dev_014",
+    "category": "claim_level_12_class",
+    "split": "dev",
+    "family_id": "fam_08_D_014",
+    "pub_year": 2020,
+    "input": {
+      "excerpt": "We performed a secondary analysis using the same UK Biobank participant population [9].",
+      "in_table": false,
+      "in_pooled_model": false,
+      "counterfactual_flip": false
+    },
+    "gold": {
+      "label": "dataset_reuse"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_000",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_000",
+    "pub_year": 2015,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 1,
+      "sig_flip_at_t2": true
+    },
+    "gold": {
+      "label": "SIGNIFICANCE_FLIPPED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_001",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_001",
+    "pub_year": 2018,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 0,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "STABLE_UNFLAGGED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_002",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_002",
+    "pub_year": 2013,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 1,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "AFFECTED_ROBUST"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_003",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_003",
+    "pub_year": 2017,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 0,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "STABLE_UNFLAGGED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_004",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_004",
+    "pub_year": 2013,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 1,
+      "sig_flip_at_t2": true
+    },
+    "gold": {
+      "label": "SIGNIFICANCE_FLIPPED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_005",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_005",
+    "pub_year": 2012,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 0,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "STABLE_UNFLAGGED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_006",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_006",
+    "pub_year": 2017,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 1,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "AFFECTED_ROBUST"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_007",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_007",
+    "pub_year": 2017,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 0,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "STABLE_UNFLAGGED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_008",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_008",
+    "pub_year": 2013,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 1,
+      "sig_flip_at_t2": true
+    },
+    "gold": {
+      "label": "SIGNIFICANCE_FLIPPED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_009",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_009",
+    "pub_year": 2015,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 0,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "STABLE_UNFLAGGED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_010",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_010",
+    "pub_year": 2017,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 1,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "AFFECTED_ROBUST"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_011",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_011",
+    "pub_year": 2017,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 0,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "STABLE_UNFLAGGED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_012",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_012",
+    "pub_year": 2013,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 1,
+      "sig_flip_at_t2": true
+    },
+    "gold": {
+      "label": "SIGNIFICANCE_FLIPPED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_013",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_013",
+    "pub_year": 2018,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 0,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "STABLE_UNFLAGGED"
+    }
+  },
+  {
+    "case_id": "edb5_09_dev_014",
+    "category": "temporal_snapshot_transition",
+    "split": "dev",
+    "family_id": "fam_09_D_014",
+    "pub_year": 2016,
+    "input": {
+      "retracted_at_t1": 0,
+      "retracted_at_t2": 1,
+      "sig_flip_at_t2": false
+    },
+    "gold": {
+      "label": "AFFECTED_ROBUST"
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_000",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_000",
+    "pub_year": 2017,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_001",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_001",
+    "pub_year": 2017,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.9,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.405
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_002",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_002",
+    "pub_year": 2015,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.5,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "MODERATE_UNCERTAINTY",
+      "min_width_ratio": 1.225
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_003",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_003",
+    "pub_year": 2012,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.9,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.405
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_004",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_004",
+    "pub_year": 2015,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_005",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_005",
+    "pub_year": 2018,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_006",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_006",
+    "pub_year": 2013,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.9,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.405
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_007",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_007",
+    "pub_year": 2018,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_008",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_008",
+    "pub_year": 2017,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_009",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_009",
+    "pub_year": 2013,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_010",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_010",
+    "pub_year": 2015,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_011",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_011",
+    "pub_year": 2015,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_012",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_012",
+    "pub_year": 2018,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.5,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "MODERATE_UNCERTAINTY",
+      "min_width_ratio": 1.225
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_013",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_013",
+    "pub_year": 2019,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_10_dev_014",
+    "category": "covariance_uncertainty_bound",
+    "split": "dev",
+    "family_id": "fam_10_D_014",
+    "pub_year": 2018,
+    "input": {
+      "rho_min": 0.0,
+      "rho_max": 0.7,
+      "n_clusters": 3,
+      "studies_per_cluster": 3
+    },
+    "gold": {
+      "label": "WIDE_UNCERTAINTY",
+      "min_width_ratio": 1.315
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_000",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_000",
+    "pub_year": 2015,
+    "input": {
+      "excerpt": "Although widely cited, the retracted 2020 study was excluded from our pooled meta-analysis.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_001",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_001",
+    "pub_year": 2019,
+    "input": {
+      "excerpt": "No retraction notice was found; citing background overview in introduction.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_002",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_002",
+    "pub_year": 2019,
+    "input": {
+      "excerpt": "Although widely cited, the retracted 2020 study was excluded from our pooled meta-analysis.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_003",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_003",
+    "pub_year": 2015,
+    "input": {
+      "excerpt": "No retraction notice was found; citing background overview in introduction.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_004",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_004",
+    "pub_year": 2012,
+    "input": {
+      "excerpt": "Although widely cited, the retracted 2020 study was excluded from our pooled meta-analysis.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_005",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_005",
+    "pub_year": 2013,
+    "input": {
+      "excerpt": "No retraction notice was found; citing background overview in introduction.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_006",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_006",
+    "pub_year": 2018,
+    "input": {
+      "excerpt": "Although widely cited, the retracted 2020 study was excluded from our pooled meta-analysis.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_007",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_007",
+    "pub_year": 2018,
+    "input": {
+      "excerpt": "No retraction notice was found; citing background overview in introduction.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_008",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_008",
+    "pub_year": 2013,
+    "input": {
+      "excerpt": "Although widely cited, the retracted 2020 study was excluded from our pooled meta-analysis.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_009",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_009",
+    "pub_year": 2016,
+    "input": {
+      "excerpt": "No retraction notice was found; citing background overview in introduction.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_010",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_010",
+    "pub_year": 2015,
+    "input": {
+      "excerpt": "Although widely cited, the retracted 2020 study was excluded from our pooled meta-analysis.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_011",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_011",
+    "pub_year": 2012,
+    "input": {
+      "excerpt": "No retraction notice was found; citing background overview in introduction.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_012",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_012",
+    "pub_year": 2019,
+    "input": {
+      "excerpt": "Although widely cited, the retracted 2020 study was excluded from our pooled meta-analysis.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_013",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_013",
+    "pub_year": 2020,
+    "input": {
+      "excerpt": "No retraction notice was found; citing background overview in introduction.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "background_citation"
+    }
+  },
+  {
+    "case_id": "edb5_11_dev_014",
+    "category": "adversarial_negative_control",
+    "split": "dev",
+    "family_id": "fam_11_D_014",
+    "pub_year": 2020,
+    "input": {
+      "excerpt": "Although widely cited, the retracted 2020 study was excluded from our pooled meta-analysis.",
+      "in_table": false,
+      "in_pooled_model": false,
+      "retracted_in_pool": false
+    },
+    "gold": {
+      "label": "retraction_aware_citation"
+    }
+  }
+]

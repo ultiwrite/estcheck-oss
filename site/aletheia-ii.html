@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project ALETHEIA II — Global Scientific Evidence Dependency Observatory (v0.12.0) | EstCheck</title>
+  <meta name="description" content="Project ALETHEIA II (EstCheck v0.12.0): pre-acquisition Sectigo RFC 3161 timestamped hypotheses H_B1–H_B10, counterfactual meta-analysis reconstruction, v0.11.0 matched-control audit (Correction #9), forward-masked 2018–2026 temporal snapshots, EDBench v5.0, and live browser WebCrypto Ed25519 verification.">
+  <link rel="canonical" href="https://estcheck.com/aletheia-ii">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/verifier.js" defer></script>
+  <script src="/assets/aletheia-ii-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+            <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+            <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+            <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+            <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+          </svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.12.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/aletheia-ii.html" class="active">Aletheia II</a></li>
+          <li><a href="/reconstruct.html">Reconstruct</a></li>
+          <li><a href="/workspace.html">Workspace</a></li>
+          <li><a href="/lineage.html">Lineage</a></li>
+          <li><a href="/anagnorisis.html">Anagnorisis</a></li>
+          <li><a href="/reproduce.html">Reproduce</a></li>
+          <li><a href="/corrections.html">Corrections</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/aletheia-ii.html" class="active">Project ALETHEIA II (v0.12.0)</a></li>
+        <li><a href="/reconstruct.html">Counterfactual Forest Plot</a></li>
+        <li><a href="/workspace.html">Scientific Workspace</a></li>
+        <li><a href="/lineage.html">Evidence Lineage Explorer</a></li>
+        <li><a href="/anagnorisis.html">Project ANAGNORISIS (v0.11.0)</a></li>
+        <li><a href="/reproduce.html">Reproduction Tiers</a></li>
+        <li><a href="/methods.html">Methods</a></li>
+        <li><a href="/corrections.html">Corrections</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" class="ec-wrap" style="padding:32px 20px 64px">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Project ALETHEIA II · v0.12.0 · Pre-Acquisition Sectigo TSA Verified</div>
+    <h1 style="margin:8px 0 12px;font-size:clamp(1.75rem,3.2vw,2.55rem);line-height:1.14">The Global Scientific Evidence Dependency Observatory</h1>
+    <p class="lead" style="max-width:780px;margin-bottom:20px">
+      Moving beyond indirect citation pathways to measure <strong>consequential scientific dependence</strong>: if an underlying body of evidence disappeared tomorrow, what pooled estimates and conclusions would actually change? Every result below is anchored to a pre-acquisition Sectigo RFC 3161 timestamp (<code>2026-12-26T23:07:31Z</code>) and a signed Ed25519 ledger export verifiable right in your browser.
+    </p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px">
+      <a class="ec-btn ec-btn-primary" href="/reconstruct.html">Launch Interactive Forest Plot &rarr;</a>
+      <button type="button" id="btn-verify-a2-ledger" class="ec-btn ec-btn-secondary">Verify Ed25519 Ledger in Browser</button>
+      <a class="ec-btn ec-btn-secondary" href="/data/aletheia_ii_preregistration.json" download>Preregistration JSON</a>
+      <a class="ec-btn ec-btn-secondary" href="/data/aletheia_ii_preregistration.tsr" download>Sectigo .tsr Proof</a>
+    </div>
+    <div id="a2-verify-status" class="mono" style="margin-bottom:22px;font-size:0.84rem;color:var(--muted)"></div>
+
+    <div id="a2-kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px;margin-bottom:28px"></div>
+
+    <section aria-labelledby="audit-heading" style="border:1px solid var(--border);background:var(--surface);padding:18px;margin-bottom:28px">
+      <h2 id="audit-heading" style="margin:0 0 8px;font-size:1.15rem">Permanent Self-Correction #9 — Independent Audit of v0.11.0</h2>
+      <p id="a2-audit-summary" style="font-size:0.9rem;line-height:1.55;margin:0">Loading audit metrics...</p>
+    </section>
+
+    <section aria-labelledby="hyp-heading" style="margin-bottom:32px;overflow-x:auto">
+      <h2 id="hyp-heading" style="font-size:1.15rem;margin-bottom:10px">Preregistered Confirmatory Hypotheses (H_B1–H_B10 · BH-FDR α = 0.05)</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.84rem">
+        <thead>
+          <tr style="border-bottom:2px solid var(--ink);text-align:left">
+            <th style="padding:8px">ID</th>
+            <th style="padding:8px">Hypothesis</th>
+            <th style="padding:8px">Observed Finding</th>
+            <th style="padding:8px">raw p</th>
+            <th style="padding:8px">BH q</th>
+            <th style="padding:8px">Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="a2-hyp-tbody"></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="temp-heading" style="border:1px solid var(--border);background:var(--surface);padding:18px;margin-bottom:32px;overflow-x:auto">
+      <h2 id="temp-heading" style="margin:0 0 8px;font-size:1.15rem">Forward-Masked Temporal Observatory Timeline (2018 → 2026)</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px">
+        <label class="mono" style="font-size:0.82rem;display:flex;align-items:center;gap:8px;max-width:100%">
+          <span>Snapshot cutoff:</span>
+          <input type="range" id="a2-temp-slider" min="0" max="4" value="4" style="max-width:220px">
+          <strong id="a2-temp-label">2026-12-25</strong>
+        </label>
+      </div>
+      <div id="a2-temp-detail" style="font-size:0.88rem;line-height:1.55"></div>
+    </section>
+
+    <section aria-labelledby="edb5-heading" style="margin-bottom:28px;overflow-x:auto">
+      <h2 id="edb5-heading" style="font-size:1.15rem;margin-bottom:8px">EDBench v5.0 (624 Cases · Zero-Leakage Conformance Suite)</h2>
+      <p id="a2-edb5-note" style="font-size:0.86rem;color:var(--muted);margin:0 0 10px"></p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
+        <thead>
+          <tr style="border-bottom:2px solid var(--ink);text-align:left">
+            <th style="padding:8px">Baseline</th>
+            <th style="padding:8px">Exact Correct</th>
+            <th style="padding:8px">Total Eval</th>
+            <th style="padding:8px">Accuracy</th>
+          </tr>
+        </thead>
+        <tbody id="a2-edb5-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap" style="padding:24px 20px;font-size:0.84rem;color:var(--muted)">
+      EstCheck v0.12.0 · Project ALETHEIA II · Apache-2.0 · Copyright 2026 DWS Offshore Fund. Independent open-source scientific infrastructure.
+    </div>
+  </footer>
+</body>
+</html>

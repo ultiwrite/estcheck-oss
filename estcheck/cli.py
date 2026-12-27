@@ -16,6 +16,11 @@ def main() -> None:
 
         raise SystemExit(cli_dispatch(sys.argv[1:]))
 
+    if len(sys.argv) >= 2 and sys.argv[1] in ("reconstruct", "check-doi", "temporal-diff"):
+        from estcheck.aletheia.aletheia_ii.workflows import cli_dispatch as a2_dispatch
+
+        raise SystemExit(a2_dispatch(sys.argv[1:]))
+
     import ledger
 
     ledger.main()

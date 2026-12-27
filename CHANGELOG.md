@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.12.0] — 2026-12-26 (Project ALETHEIA II)
+
+### Added
+- **Counterfactual Meta-Analysis Engine (`estcheck/aletheia/aletheia_ii/meta_engine.py`)**: supports binary 2×2 (`log_or`, `log_rr`, `rd`, exact Mantel-Haenszel), continuous (`md`, Hedges' `g`), and generic effect/CI rows across `FE`, `DL`, `REML` (exact analytic score gradient root-finding), `PM`, `HKSJ`, `GLS-RE`, and `NN-GLS-RE`, plus `LOO`/`LOCO`, Cook's distance, DFBETAS, and 95% Prediction Intervals.
+- **Mathematical Frontier (`math_frontier.py`)**: Minimum Evidence Removal Sets (`MERS`) & fragility number `F_alpha` (study & cluster levels with witness `F_cluster = 1 < F_study = 2`), dependence-aware influence function, covariance partial-ID bounds, and Monte Carlo 95% CI coverage calibration (`FE 74.67%`, `DL/REML 81.83%`, `HKSJ 86.67%`, `GLS-RE/NN-GLS-RE 95.00%`).
+- **Claim-Level Evidence Lineage (`claim_lineage.py`)**: 14 typed entities, 13 typed relations, deterministic 12-level dependence taxonomy fixing `<table-wrap>` misclassification and negated-retraction phrases, and backward-compatible EDX v0.3.0 `x_claim_lineage` bridge.
+- **Real-World Corpus & Counterfactual Reconstruction**: `68,490` deduplicated Crossref Retraction Watch notices (`63,426` retractions, `3,409` EoCs), `600` OpenAlex seeds, `1,160` `G1` reviews (`101/144` dated pre-notice, `1,016` undated excluded), `15,228` NCBI `G2` citation edges, `265,770` broader verified reference edges, `51` exact matched nonretracted control clusters, and **`85` clean verified PMC OA JATS XML meta-analyses** (`6` `EXACT_WITHIN_TOL`, `6` `CLOSE_APPROX`, `6` RW-citing; `0` retracted rows in structured `<table-wrap>` after strict adversarial parser audit eliminating `21` pre-audit artifacts).
+- **Pre-Acquisition Sectigo RFC 3161 Preregistration (`H_B1–H_B10`)**: locked at `2026-12-26T23:07:31Z`; post-audit results **`1 SUPPORTED` (`H_B9`: `99.55%` attenuation), `5 FALSIFIED` (`H_B1`, `H_B4`, `H_B6`, `H_B8`, `H_B10`), `4 INCONCLUSIVE` (`H_B2`, `H_B3`, `H_B5`, `H_B7`)**.
+- **Forward-Masked Temporal Observatory (`2018-12-31` → `2026-12-25`)** and **EDBench v5.0** (`624` cases, zero leakage, zero-import stdlib scorer).
+- **CLI, 26 MCP Tools & Integrations**: added `estcheck reconstruct|check-doi|temporal-diff`, 3 new MCP tools (verified live over `mcp.client.stdio`), Jupyter notebook, Zotero/BibTeX/RIS audit script, Conda recipe skeleton, `docs/INTEGRATIONS.md`, and 3-tier reproduction scripts (`tier3` pure stdlib `python3 -I`).
+- **New Public Surfaces**: interactive SVG Forest Plot & counterfactual reconstructor (`/reconstruct`) and Project ALETHEIA II Observatory (`/aletheia-ii`).
+- **Permanent Signed Correction #9**: independent 6-axis audit of `v0.11.0` showing matched nonretracted primary omission (`96.67%` vs `98.67%`, Fisher `p = 0.4476`), `6/10` pre-notice `G1` reviews, `DEFF = 2.0` (`N_eff = 75`), and `chain_01 (PMC8380115)` `<table-wrap>` mislabeling.
+
 ## [0.11.0] — 2026-12-26 (Project ANAGNORISIS)
 
 ### Added

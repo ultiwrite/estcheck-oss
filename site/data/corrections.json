@@ -1,8 +1,21 @@
 {
-  "generated_at": "2026-12-26T21:13:28Z",
-  "methodology_version": "0.11.0-anagnorisis",
-  "count": 8,
+  "generated_at": "2026-12-27T00:10:22Z",
+  "methodology_version": "0.12.0-aletheia-ii",
+  "count": 9,
   "corrections": [
+    {
+      "correction_id": "corr_v012_aletheia_ii_v011_audit",
+      "target_type": "methodology_and_control_baseline",
+      "target_id": "anagnorisis_v0.11.0_indirect_omission_chronology_and_classification",
+      "correction_type": "analytical_and_chronological_qualification",
+      "summary": "v0.12.0 (Project ALETHEIA II) 6-axis independent audit of v0.11.0 ANAGNORISIS: (1) Matched nonretracted primary controls in the exact same 10 G1 reviews showed G2 omission of 145/150 (96.67%) vs retracted 148/150 (98.67%), risk diff +2.00 pp (Fisher p=0.4476) \u2014 omitting G0 is ordinary citation behavior, not uniquely retraction-driven concealment. (2) Chronology: 6/10 G1 reviews were published BEFORE G0's retraction notice. (3) Clustering: H_A4 ICC=0.071429, DEFF=2.0, cluster-adjusted N_eff=75.0 (vs naive 150). (4) Classification: 70.0% of v0.11.0 XML contexts were passing_background (absence != endorsement), while chain_01 (PMC8380115, Surgisphere NEJM n=89,105) was a genuine quantitative <table-wrap> inclusion mislabeled as passing_background. Historical releases v0.4.0-v0.11.0 and Corrections #1-#8 preserved immutably.",
+      "evidence_url": "https://estcheck.com/aletheia-ii",
+      "status": "applied",
+      "submitted_at": "2026-12-27T00:10:22Z",
+      "resolved_at": "2026-12-27T00:10:22Z",
+      "ledger_export": "data/aletheia-ii-ledger-export.json",
+      "estcheck_record_hash": "d56d68b7afa81e40b52a4c94042b82279d5ce9ffcded500bc1ddb6153576d9a5"
+    },
     {
       "correction_id": "corr_v011_anagnorisis_praxis_adversarial_audit",
       "target_type": "methodology_and_benchmark_scope",

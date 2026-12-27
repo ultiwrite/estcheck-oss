@@ -454,6 +454,45 @@ def build_server():
         """Trace direct (G1) and indirect multi-hop (G2+) structural exposure to retracted primary sources (G0) across an EDX evidence-dependency bundle."""
         return json.dumps(trace_indirect_retraction_payload(edx_json), ensure_ascii=False)
 
+    @server.tool()
+    def estcheck_reconstruct_meta_analysis(studies_json: str) -> str:
+        """Reconstruct a meta-analysis across FE, DL, REML, HKSJ, and NN-GLS-RE, compute counterfactual removal shifts, and find Minimum Evidence Removal Sets (MERS) at study and cluster levels."""
+        from estcheck.aletheia.aletheia_ii.workflows import reconstruct_payload
+
+        return json.dumps(reconstruct_payload(studies_json), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_claim_lineage_classify(
+        excerpt: str,
+        section: str = "",
+        in_table: bool = False,
+        in_pooled_model: bool = False,
+        counterfactual_conclusion_changed: bool = False,
+    ) -> str:
+        """Classify a citation or evidence link into the 12-level ALETHEIA II dependence taxonomy (separating background mention from quantitative incorporation and conclusion-changing dependence)."""
+        from estcheck.aletheia.aletheia_ii.workflows import claim_lineage_payload
+
+        return json.dumps(
+            claim_lineage_payload(
+                excerpt,
+                section=section,
+                in_table=in_table,
+                in_pooled_model=in_pooled_model,
+                counterfactual_conclusion_changed=counterfactual_conclusion_changed,
+            ),
+            ensure_ascii=False,
+        )
+
+    @server.tool()
+    def estcheck_temporal_observatory_diff(
+        from_date: str = "2018-12-31",
+        to_date: str = "2026-12-25",
+    ) -> str:
+        """Compare forward-masked cumulative snapshots of the EstCheck Temporal Scientific Observatory between two cutoff dates (2018-12-31 through 2026-12-25)."""
+        from estcheck.aletheia.aletheia_ii.workflows import temporal_diff_payload
+
+        return json.dumps(temporal_diff_payload(from_date=from_date, to_date=to_date), ensure_ascii=False)
+
     return _register_receipt_tool(server)
 
 

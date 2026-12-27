@@ -1,23 +1,23 @@
 # EstCheck
 
-> **Latest Release: `v0.11.0` — Project ANAGNORISIS**  
-> Exact nonnegative `NN-GLS` · `10` XML-verified `G0 → G1 → G2` indirect retraction chains (`98.7%` invisible to direct checkers) · `EDBench v4.0` (`520` cases) · `23` MCP tools (live stdio verified) · Permanent Signed Correction #8  
-> Observatory: <https://estcheck.com/anagnorisis> · Lineage Explorer: <https://estcheck.com/lineage>
+> **Latest Release: `v0.12.0` — Project ALETHEIA II**  
+> Global Scientific Evidence Dependency Observatory · `85` clean verified PMC OA JATS XML meta-analyses reconstructed (`0` retracted rows in structured `<table-wrap>` after strict parser audit eliminating `21` pre-audit artifacts) · `99.55%` attenuation of naive `v0.11.0` indirect omission after matched controls (`1 SUPPORTED / 5 FALSIFIED / 4 INCONCLUSIVE`) · `EDBench v5.0` (`624` cases) · `26` MCP tools (live stdio verified) · Pre-acquisition Sectigo RFC 3161 TSA · Permanent Signed Correction #9  
+> Observatory: <https://estcheck.com/aletheia-ii> · Interactive Forest Plot: <https://estcheck.com/reconstruct> · Lineage Explorer: <https://estcheck.com/lineage>
 
 
 **Evidence should outlive the system that created it.**
 
-Open-source **scientific evidence-independence infrastructure (Project PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia)**, normative **`EDX v0.3.0` cross-language standard** (286/286 conformance + 0/14 adversarial 3-language disagreements), **monotone GLS effective evidence $N_{\text{opt}}$**, **EDBench v3.0** (220 cases, zero-import scorer), and **RFC 3161 TSA-stamped Ed25519 verification ledgers** — [estcheck.com](https://estcheck.com) · [Project PRAXIS (v0.10.0)](https://estcheck.com/praxis) · [Scientific Workspace](https://estcheck.com/workspace) · [5-Minute Reproduction](https://estcheck.com/reproduce) · [Verified Releases](https://estcheck.com/releases/simple/estcheck/) · Apache-2.0.
+Open-source **scientific evidence-independence infrastructure (Project ALETHEIA II, ANAGNORISIS, PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia)**, normative **`EDX v0.3.0` cross-language standard** (286/286 conformance + 0/14 adversarial 3-language disagreements), **counterfactual meta-analysis reconstruction (`FE/DL/REML/PM/HKSJ/GLS-RE/NN-GLS-RE/MH`) + `MERS` fragility**, and **RFC 3161 TSA-stamped Ed25519 verification ledgers** — [estcheck.com](https://estcheck.com) · [ALETHEIA II (v0.12.0)](https://estcheck.com/aletheia-ii) · [Interactive Forest Plot](https://estcheck.com/reconstruct) · [Scientific Workspace](https://estcheck.com/workspace) · [5-Minute Reproduction](https://estcheck.com/reproduce) · [Verified Releases](https://estcheck.com/releases/simple/estcheck/) · Apache-2.0.
 
-Install `v0.10.0` directly via EstCheck's hash-pinned requirements (immune to `--extra-index-url` dependency confusion while `estcheck` remains unclaimed on public PyPI; zero account required):
+Install `v0.12.0` directly via EstCheck's hash-pinned requirements (immune to `--extra-index-url` dependency confusion while `estcheck` remains unclaimed on public PyPI; zero account required):
 
 ```bash
 pip install --no-deps --require-hashes \
-  -r https://estcheck.com/releases/v0.10.0/requirements-estcheck-0.10.0.txt
+  -r https://estcheck.com/releases/v0.12.0/requirements-estcheck-0.12.0.txt
 pip install "cryptography>=42.0.0" "numpy>=1.26.0" "requests>=2.31.0"
 ```
 
-See [`docs/RELEASING.md`](docs/RELEASING.md) and [`https://estcheck.com/releases/v0.10.0/SHA256SUMS.txt`](https://estcheck.com/releases/v0.10.0/SHA256SUMS.txt) for direct hash-anchored wheel URLs, CycloneDX 1.5 SBOM, and optional `[aletheia]` / `[mcp]` extras. Verify the 5-minute offline reproduction challenge from a clean clone:
+See [`docs/RELEASING.md`](docs/RELEASING.md) and [`https://estcheck.com/releases/v0.12.0/SHA256SUMS.txt`](https://estcheck.com/releases/v0.12.0/SHA256SUMS.txt) for direct hash-anchored wheel URLs, CycloneDX 1.5 SBOM, and optional `[aletheia]` / `[mcp]` extras. Verify the 5-minute offline reproduction challenge from a clean clone:
 
 ```bash
 python3 reproduce/praxis_challenge/run_quick_reproduction.py
@@ -31,7 +31,7 @@ EstCheck combines seven tightly integrated open-source layers:
 - **Project AXIOMA (`estcheck.aletheia.axioma`)** — canonical 17-class typed evidence-independence graph with strict contextual non-conflation (funding/authorship/institution ties segregated from primary epistemic dependence), `PlausibleGraphEnsemble` uncertainty bounds, 7-question dependency-adjusted assessment, researcher CLI (`estcheck analyze doi|bib|compare|simulate`), and Maslov–Sneppen null & falsification suite. See [`docs/RESEARCHER_QUICKSTART.md`](docs/RESEARCHER_QUICKSTART.md) and [`docs/INSTITUTIONAL_EVALUATION_GUIDE.md`](docs/INSTITUTIONAL_EVALUATION_GUIDE.md).
 - **Project EPISTEME (`estcheck.aletheia.episteme`)** — quantitative evidence-dependency instruments (`Hill D2`, `I2`, Jackknife `CCA`, `SPOF` ablation, temporal elasticity) across biomedical cohorts, clinical meta-analyses, AI benchmarks, and retraction citing contexts. See [`docs/episteme/REPRODUCIBILITY.md`](docs/episteme/REPRODUCIBILITY.md) and [`CITATION.cff`](CITATION.cff).
 - **Project Aletheia (`estcheck[aletheia]`)** — longitudinal, multilayer structural auditing over open bibliographic registries (OpenAlex CC0 Parquet, ROR v2.17 CC0, Crossref / Retraction Watch, ORCID Public API v3.0, NCBI PMC Open Access, arXiv CC0) backed by signed ledger commitments. See [`docs/aletheia/README.md`](docs/aletheia/README.md).
-- **Core Evidence Ledger (`estcheck`)** — cryptographic primitives to record, sign, preserve, export, verify, and independently recover digital evidence without requiring relying parties to trust the evidence producer (SHA-256 hash chain, Ed25519 v2 signatures, RFC 6962 Merkle proofs, RFC 3161 / OpenTimestamps external anchoring, AES-256-GCM encrypted off-box custody, REST API, and 21 native MCP tools).
+- **Core Evidence Ledger (`estcheck`)** — cryptographic primitives to record, sign, preserve, export, verify, and independently recover digital evidence without requiring relying parties to trust the evidence producer (SHA-256 hash chain, Ed25519 v2 signatures, RFC 6962 Merkle proofs, RFC 3161 / OpenTimestamps external anchoring, AES-256-GCM encrypted off-box custody, REST API, and 26 native MCP tools).
 
 EstCheck records **what was observed, when it was observed, what was authenticated, what remained unknown, which versioned rules were applied, and what a relying party decided** — while explicitly printing what the record does **not** establish. No endpoint, receipt, lead packet, or tool ever adjudicates misconduct, equates dependency with invalidity, certifies safety, or authorizes a transaction (`is_universal_truth_score: false`, `is_misconduct_determination: false`, `action_authorised: false`). Note on adoption status: all software releases, benchmarks, conformance suites, and empirical corpora are `IMPLEMENTED`, `LOCALLY_VERIFIED`, `LIVE_VERIFIED`, and `INTERNALLY_REPRODUCED`; independent third-party human reproduction, external institutional adoption, journal publication, and external funding remain `0` (explicitly tracked without inflation).
 
@@ -72,7 +72,7 @@ flowchart LR
 | **Evidence interchange & receipts** | [`estcheck/receipt.py`](estcheck/receipt.py), [`estcheck/evidence.py`](estcheck/evidence.py), [`estcheck/deliverable.py`](estcheck/deliverable.py), [`ops/build_evidence_pack.py`](ops/build_evidence_pack.py) | Idempotent signed Evidence Receipts, signed JSONL dossiers, self-contained Evidence Packs, and signed case-control/replay archives. |
 | **Policy & verification primitives** | [`estcheck/policy.py`](estcheck/policy.py), [`estcheck/primitives.py`](estcheck/primitives.py), [`estcheck/profiles.py`](estcheck/profiles.py), [`estcheck/attestation.py`](estcheck/attestation.py), [`estcheck/delegation.py`](estcheck/delegation.py) | Versioned verification primitives, caller-supplied policy evaluation with explicit abstention, signed attestations with domain-control challenges, and scoped agent delegation. |
 | **Encrypted custody & recovery** | [`estcheck/custody.py`](estcheck/custody.py), [`estcheck/s3_custody.py`](estcheck/s3_custody.py), [`estcheck/corpus.py`](estcheck/corpus.py) | Consistent SQLite backups encrypted with AES-256-GCM to local disk, generic HTTPS, Cloudflare R2, or Backblaze B2 (zero-dep AWS SigV4). Restores always boot in verify-only mode. |
-| **APIs & AI-agent surfaces** | [`estcheck/api.py`](estcheck/api.py), [`estcheck/mcp_server.py`](estcheck/mcp_server.py), [`docs/openapi.json`](docs/openapi.json) | Self-hosted REST API with OpenAPI 3.1 spec, API-key rate limiting, health/readiness endpoints, and stdio MCP server with 21 tools (15 core + 6 EDX/ancestry/PRAXIS scientific tools). |
+| **APIs & AI-agent surfaces** | [`estcheck/api.py`](estcheck/api.py), [`estcheck/mcp_server.py`](estcheck/mcp_server.py), [`docs/openapi.json`](docs/openapi.json) | Self-hosted REST API with OpenAPI 3.1 spec, API-key rate limiting, health/readiness endpoints, and stdio MCP server with 26 tools (15 core + 11 scientific tools). |
 | **Read-only interop boundary** | [`estcheck/interop.py`](estcheck/interop.py) | Strict read-only consumer boundary with configurable anti-circular-trust disclosures for affiliated consumers. |
 | **Serverless edge collector & observatory** | [`deploy/cf-collector/`](deploy/cf-collector/), [`deploy/estcheck-web/`](deploy/estcheck-web/) | Zero-dependency Cloudflare Workers collector (WebCrypto Ed25519 + D1 + R2) and static Scientific Network Observatory powering `estcheck.com`. |
 

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counterfactual Meta-Analysis Reconstructor — Interactive SVG Forest Plot | EstCheck</title>
+  <meta name="description" content="Interactive browser-side counterfactual meta-analysis reconstruction powered by real PMC OA JATS XML tables cross-matched against Retraction Watch. Toggle retracted studies or shared-cohort clusters and watch FE, DL, REML, and HKSJ pooled estimates recalculate live.">
+  <link rel="canonical" href="https://estcheck.com/reconstruct">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/estcheck.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/reconstruct-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="ec-header">
+    <div class="ec-wrap">
+      <nav class="ec-nav-bar" aria-label="Primary navigation">
+        <a class="ec-brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="#115e49" stroke-width="1.6"/>
+            <path d="M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14" stroke="#141513" stroke-width="1.5" stroke-linecap="square"/>
+            <circle cx="10" cy="4.5" r="1.6" fill="#115e49"/>
+            <circle cx="6" cy="14" r="1.5" fill="#141513"/>
+            <circle cx="14" cy="14" r="1.5" fill="#141513"/>
+          </svg>
+          <span>EstCheck</span>
+          <span class="ec-brand-tag">v0.12.0</span>
+        </a>
+        <ul class="ec-nav-links">
+          <li><a href="/aletheia-ii.html">Aletheia II</a></li>
+          <li><a href="/reconstruct.html" class="active">Reconstruct</a></li>
+          <li><a href="/workspace.html">Workspace</a></li>
+          <li><a href="/lineage.html">Lineage</a></li>
+          <li><a href="/anagnorisis.html">Anagnorisis</a></li>
+          <li><a href="/reproduce.html">Reproduce</a></li>
+          <li><a href="/corrections.html">Corrections</a></li>
+        </ul>
+        <div class="ec-nav-actions">
+          <a class="ec-nav-github" href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub · Apache-2.0</a>
+          <button type="button" class="ec-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </nav>
+    </div>
+    <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a href="/aletheia-ii.html">Project ALETHEIA II (v0.12.0)</a></li>
+        <li><a href="/reconstruct.html" class="active">Counterfactual Forest Plot</a></li>
+        <li><a href="/workspace.html">Scientific Workspace</a></li>
+        <li><a href="/lineage.html">Evidence Lineage Explorer</a></li>
+        <li><a href="/anagnorisis.html">Project ANAGNORISIS (v0.11.0)</a></li>
+        <li><a href="/reproduce.html">Reproduction Tiers</a></li>
+        <li><a href="/methods.html">Methods</a></li>
+        <li><a href="/corrections.html">Corrections</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" class="ec-wrap" style="padding:32px 20px 64px">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Live Browser Counterfactual Engine · Real PMC JATS XML × Retraction Watch</div>
+    <h1 style="margin:8px 0 12px;font-size:clamp(1.7rem,3.1vw,2.45rem);line-height:1.15">Counterfactual Meta-Analysis Reconstructor</h1>
+    <p class="lead" style="max-width:760px;margin-bottom:20px">
+      If a retracted primary study or duplicated trial cohort disappeared tomorrow, would the pooled conclusion change? Select any real reconstructed meta-analysis below and toggle studies on/off to watch <strong>FE, DL, REML, and HKSJ</strong> pooled diamonds update instantaneously — 100% client-side with zero server compute.
+    </p>
+
+    <section aria-label="Case study controls" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;max-width:100%">
+      <label style="font-family:var(--font-mono);font-size:0.82rem;max-width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
+        <span>Case study:</span>
+        <select id="recon-case-select" style="max-width:100%;width:100%;min-width:0;padding:7px 10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:0.8rem"></select>
+      </label>
+      <label style="font-family:var(--font-mono);font-size:0.82rem;display:inline-flex;align-items:center;gap:6px">
+        <span>Estimator:</span>
+        <select id="recon-est-select" style="padding:7px 10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:0.8rem">
+          <option value="REML" selected>REML</option>
+          <option value="DL">DerSimonian-Laird (DL)</option>
+          <option value="FE">Fixed-Effect (FE)</option>
+          <option value="HKSJ">HKSJ (t-CI)</option>
+        </select>
+      </label>
+    </section>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+      <button type="button" id="btn-remove-retracted" class="ec-btn ec-btn-primary">Remove Retracted Rows</button>
+      <button type="button" id="btn-remove-eoc" class="ec-btn ec-btn-secondary">Remove Retracted + EoC</button>
+      <button type="button" id="btn-dedup-clusters" class="ec-btn ec-btn-secondary">Keep 1 Study per Cluster</button>
+      <button type="button" id="btn-reset-studies" class="ec-btn ec-btn-secondary">Reset All Studies</button>
+      <button type="button" id="btn-dl-svg" class="ec-btn ec-btn-secondary">Download SVG ↓</button>
+      <button type="button" id="btn-dl-csv" class="ec-btn ec-btn-secondary">Download CSV ↓</button>
+      <button type="button" id="btn-dl-json" class="ec-btn ec-btn-secondary">Download EDX JSON ↓</button>
+    </div>
+
+    <div id="recon-meta-banner" style="border:1px solid var(--border);background:var(--surface);padding:14px 16px;margin-bottom:18px;font-size:0.88rem;line-height:1.5;overflow-wrap:anywhere">
+      Loading real reconstructed meta-analyses from <code>/data/aletheia_ii_reconstructions.json</code>...
+    </div>
+
+    <div id="recon-kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:22px"></div>
+
+    <section aria-labelledby="forest-heading" style="border:1px solid var(--border);background:var(--surface);padding:18px;margin-bottom:24px;overflow-x:auto">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px">
+        <h2 id="forest-heading" style="margin:0;font-size:1.1rem">Interactive Forest Plot (Original vs Counterfactual)</h2>
+        <span id="recon-mers-badge" class="mono" style="font-size:0.78rem;padding:3px 8px;border:1px solid var(--border-strong);background:var(--bg)">MERS: —</span>
+      </div>
+      <div id="forest-svg-container" style="width:100%;overflow-x:auto"></div>
+      <p style="font-size:0.78rem;color:var(--muted);margin:10px 0 0">
+        Solid dark diamond = <strong>Original baseline</strong> pooled estimate (95% CI). Emerald diamond (or crimson if significance/direction flipped!) = <strong>Active counterfactual</strong> estimate. Dashed vertical line = null value (OR/RR/HR = 1.0 or MD/SMD = 0.0).
+      </p>
+    </section>
+
+    <section aria-labelledby="study-table-heading" style="overflow-x:auto">
+      <h2 id="study-table-heading" style="font-size:1.1rem;margin-bottom:10px">Extracted Study Rows (Toggle to Recompute Live)</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.84rem">
+        <thead>
+          <tr style="border-bottom:2px solid var(--ink);text-align:left">
+            <th style="padding:8px">Include</th>
+            <th style="padding:8px">Study</th>
+            <th style="padding:8px">Effect (95% CI)</th>
+            <th style="padding:8px">Weight %</th>
+            <th style="padding:8px">Cluster</th>
+            <th style="padding:8px">Status</th>
+            <th style="padding:8px">Lineage Level</th>
+          </tr>
+        </thead>
+        <tbody id="recon-study-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="ec-footer">
+    <div class="ec-wrap" style="padding:24px 20px;font-size:0.84rem;color:var(--muted)">
+      EstCheck v0.12.0 · Apache-2.0 · Copyright 2026 DWS Offshore Fund · Reconstructed strictly from public PMC OA JATS XML and Crossref Retraction Watch data. Counterfactual sensitivity does not establish scientific falsity or misconduct.
+    </div>
+  </footer>
+</body>
+</html>

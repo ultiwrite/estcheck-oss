@@ -25,6 +25,8 @@
   <url><loc>https://estcheck.com/security</loc></url>
   <url><loc>https://estcheck.com/docs</loc></url>
   <url><loc>https://estcheck.com/use-cases</loc></url>
-  <url><loc>https://estcheck.com/anagnorisis</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://estcheck.com/anagnorisis</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://estcheck.com/lineage</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://estcheck.com/aletheia-ii</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://estcheck.com/reconstruct</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
 </urlset>
