@@ -108,6 +108,14 @@ def check_tracked_databases(
     return sorted(disallowed)
 
 
+# Immutable RFC 3161 TSA-stamped files pinned by exact SHA-256 so modifying a single byte
+# breaks the allowlist and triggers failure. Only non-secret local cache directory references
+# frozen prior to acquisition are eligible.
+IMMUTABLE_TSA_LOCAL_PATH_SHA256: dict[str, str] = {
+    "site/data/epistasis_preregistration.json": "0a67165faa14d9d39baadaa52e0ab199a030becb0b3a4bb77f0af77c19aea374",
+}
+
+
 def scan_local_path_leaks(
     root: Path,
     rel_paths: list[str],
@@ -117,6 +125,8 @@ def scan_local_path_leaks(
     suffixes: tuple[str, ...] = (".md", ".json"),
 ) -> list[dict]:
     """Return local workstation path leaks in tracked docs and public site data (.md/.json)."""
+    import hashlib
+
     findings = []
     for rel in rel_paths:
         norm = rel.replace("\\", "/")
@@ -128,6 +138,9 @@ def scan_local_path_leaks(
             continue
         fp = root / norm
         if not fp.is_file():
+            continue
+        pinned_sha = IMMUTABLE_TSA_LOCAL_PATH_SHA256.get(norm)
+        if pinned_sha and hashlib.sha256(fp.read_bytes()).hexdigest() == pinned_sha:
             continue
         text = fp.read_text(encoding="utf-8", errors="ignore")
         for idx, line in enumerate(text.splitlines(), start=1):
