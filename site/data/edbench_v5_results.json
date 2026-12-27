@@ -1,0 +1,152 @@
+{
+  "schema_version": "estcheck.edbench.v5.0",
+  "generated_at_utc": "2026-12-27T00:04:11.355055+00:00",
+  "total_cases": 624,
+  "dev_cases": 180,
+  "eval_cases": 444,
+  "categories": [
+    "counterfactual_sig_flip",
+    "counterfactual_robust_retraction",
+    "mers_cluster_vs_study_fragility",
+    "shared_cohort_inflation",
+    "pre_vs_post_notice_chronology",
+    "notice_type_stratification",
+    "matched_control_omission",
+    "table_vs_passing_background",
+    "claim_level_12_class",
+    "temporal_snapshot_transition",
+    "covariance_uncertainty_bound",
+    "adversarial_negative_control"
+  ],
+  "leakage_audit": {
+    "id_overlap": 0,
+    "family_overlap": 0,
+    "temporal_separation_ok": true,
+    "dev_year_range": [
+      2012,
+      2020
+    ],
+    "eval_year_range": [
+      2021,
+      2026
+    ],
+    "zero_leakage_verified": true
+  },
+  "honest_note": "EDBench v5.0 evaluates algorithmic correctness across 12 synthetic/structured consequential-dependence categories using disjoint family/time splits (dev 2012-2020, eval 2021-2026). Because B6 encodes the same deterministic taxonomy and REML solver used to generate reference labels, its 100% score is a CONFORMANCE baseline, NOT an independent human-annotated generalization claim.",
+  "baselines": {
+    "B1_majority": {
+      "exact_correct": 75,
+      "total": 444,
+      "accuracy": 0.16892,
+      "per_category": {
+        "adversarial_negative_control": 0.5135,
+        "claim_level_12_class": 0.0,
+        "counterfactual_robust_retraction": 1.0,
+        "counterfactual_sig_flip": 0.0,
+        "covariance_uncertainty_bound": 0.0,
+        "matched_control_omission": 0.0,
+        "mers_cluster_vs_study_fragility": 0.0,
+        "notice_type_stratification": 0.0,
+        "pre_vs_post_notice_chronology": 0.0,
+        "shared_cohort_inflation": 0.0,
+        "table_vs_passing_background": 0.5135,
+        "temporal_snapshot_transition": 0.0
+      }
+    },
+    "B2_count_heuristic": {
+      "exact_correct": 128,
+      "total": 444,
+      "accuracy": 0.28829,
+      "per_category": {
+        "adversarial_negative_control": 0.0,
+        "claim_level_12_class": 0.0,
+        "counterfactual_robust_retraction": 0.8919,
+        "counterfactual_sig_flip": 0.5676,
+        "covariance_uncertainty_bound": 0.0,
+        "matched_control_omission": 0.0,
+        "mers_cluster_vs_study_fragility": 0.0,
+        "notice_type_stratification": 0.0,
+        "pre_vs_post_notice_chronology": 1.0,
+        "shared_cohort_inflation": 1.0,
+        "table_vs_passing_background": 0.0,
+        "temporal_snapshot_transition": 0.0
+      }
+    },
+    "B3_abstract_regex": {
+      "exact_correct": 148,
+      "total": 444,
+      "accuracy": 0.33333,
+      "per_category": {
+        "adversarial_negative_control": 0.4865,
+        "claim_level_12_class": 1.0,
+        "counterfactual_robust_retraction": 1.0,
+        "counterfactual_sig_flip": 0.0,
+        "covariance_uncertainty_bound": 0.0,
+        "matched_control_omission": 0.0,
+        "mers_cluster_vs_study_fragility": 0.0,
+        "notice_type_stratification": 1.0,
+        "pre_vs_post_notice_chronology": 0.0,
+        "shared_cohort_inflation": 0.0,
+        "table_vs_passing_background": 0.5135,
+        "temporal_snapshot_transition": 0.0
+      }
+    },
+    "B4_fe_only": {
+      "exact_correct": 148,
+      "total": 444,
+      "accuracy": 0.33333,
+      "per_category": {
+        "adversarial_negative_control": 0.0,
+        "claim_level_12_class": 0.0,
+        "counterfactual_robust_retraction": 1.0,
+        "counterfactual_sig_flip": 1.0,
+        "covariance_uncertainty_bound": 0.0,
+        "matched_control_omission": 0.0,
+        "mers_cluster_vs_study_fragility": 0.0,
+        "notice_type_stratification": 0.0,
+        "pre_vs_post_notice_chronology": 1.0,
+        "shared_cohort_inflation": 1.0,
+        "table_vs_passing_background": 0.0,
+        "temporal_snapshot_transition": 0.0
+      }
+    },
+    "B5_dl_plus_table": {
+      "exact_correct": 296,
+      "total": 444,
+      "accuracy": 0.66667,
+      "per_category": {
+        "adversarial_negative_control": 0.0,
+        "claim_level_12_class": 1.0,
+        "counterfactual_robust_retraction": 1.0,
+        "counterfactual_sig_flip": 1.0,
+        "covariance_uncertainty_bound": 0.0,
+        "matched_control_omission": 1.0,
+        "mers_cluster_vs_study_fragility": 0.0,
+        "notice_type_stratification": 1.0,
+        "pre_vs_post_notice_chronology": 1.0,
+        "shared_cohort_inflation": 1.0,
+        "table_vs_passing_background": 1.0,
+        "temporal_snapshot_transition": 0.0
+      }
+    },
+    "B6_estcheck_aletheia_ii": {
+      "exact_correct": 444,
+      "total": 444,
+      "accuracy": 1.0,
+      "per_category": {
+        "adversarial_negative_control": 1.0,
+        "claim_level_12_class": 1.0,
+        "counterfactual_robust_retraction": 1.0,
+        "counterfactual_sig_flip": 1.0,
+        "covariance_uncertainty_bound": 1.0,
+        "matched_control_omission": 1.0,
+        "mers_cluster_vs_study_fragility": 1.0,
+        "notice_type_stratification": 1.0,
+        "pre_vs_post_notice_chronology": 1.0,
+        "shared_cohort_inflation": 1.0,
+        "table_vs_passing_background": 1.0,
+        "temporal_snapshot_transition": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": "estcheck.aletheia_ii.preregistration.v1",
+  "project": "PROJECT ALETHEIA II (ESTCHECK-ALETHEIA-II)",
+  "target_release": "v0.12.0",
+  "authored_at_utc": "2026-12-26T23:06:00Z",
+  "protocol_status": "PRE_ACQUISITION_LOCKED",
+  "prior_release_reference": {
+    "version": "v0.11.0",
+    "main_commit": "a530544870bc1fe2fcae8193ea329ab9560c757f",
+    "note": "Authored strictly before downloading retraction_watch.csv, OpenAlex ALETHEIA II corpus slices, or PMC XML quantitative study tables for confirmatory testing."
+  },
+  "corpus_cutoff_date": "2026-12-25",
+  "alpha_fdr": 0.05,
+  "multiplicity_procedure": "Benjamini-Hochberg FDR across all 10 confirmatory hypotheses (H_B1-H_B10), q <= 0.05",
+  "permutation_replicates": 2000,
+  "bootstrap_replicates": 2000,
+  "random_seed": 20261226,
+  "sampling_frames": {
+    "retraction_notices": "Crossref Retraction Watch public CSV (https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv), deduplicated by DOI/PMID, filtered to notice_date <= 2026-12-25; RetractionNature stratified into Retraction vs Expression of Concern vs Correction/Other (never silently pooled).",
+    "indirect_propagation_graph": "OpenAlex REST API works citing >= 500 high-impact Retraction Watch DOIs (publication_year <= 2026) -> candidate G1 reviews/meta-analyses -> downstream G2 citing works and referenced_works graph stored in DuckDB, paired with matched nonretracted primary controls from the same G1 review (|year_diff| <= 2, closest cited_by_count).",
+    "quantitative_meta_analysis_pool_a": "OpenAlex G1 systematic reviews/meta-analyses with PMC OA full-text XML that cite at least one Retraction Watch retracted/EoC primary study, containing structured JATS <table-wrap> study-level effect rows (OR/RR/HR/MD/SMD with 95% CI, or 2x2 events/total).",
+    "quantitative_meta_analysis_pool_b": "Broad OpenAlex/NCBI PMC OA quantitative meta-analyses (including ClinicalTrials.gov NCT-linked clusters) meeting identical table-extraction criteria, providing broader discipline coverage and unaffected baseline stability.",
+    "temporal_snapshots": "Frozen cumulative citation/notice snapshots at 2018-12-31, 2020-12-31, 2022-12-31, 2024-12-31, and 2026-12-25 with strict forward masking of future notices and future citations."
+  },
+  "inclusion_exclusion_criteria": {
+    "inclusion": [
+      "Persistent identifier (DOI, PMID, PMCID, or NCT ID) resolvable in public metadata.",
+      "Publication date <= 2026-12-25.",
+      "For quantitative counterfactual reconstruction: >= 3 extractable primary study rows on a coherent scale (log-OR, log-RR, log-HR, MD, SMD, or generic yi/vi) with finite SE > 0."
+    ],
+    "exclusion": [
+      "Pre-retraction notice duplicates or non-article errata lacking primary identity.",
+      "Tables without explicit variance/CI/2x2 event counts (recorded honestly as excluded/unextractable, never imputed).",
+      "Proprietary or paywalled corpora without permitted public redistribution/query access."
+    ]
+  },
+  "missingness_treatment": {
+    "policy": "Complete-case for primary quantitative pooling; explicit missing/unresolved denominators reported for every rate; never silently treat unresolved links or absent retraction mentions as affirmative endorsement or zero dependence.",
+    "sensitivity": "Manski-style worst/best-case bounds reported whenever missingness > 10%."
+  },
+  "power_and_stopping_rules": {
+    "target_reconstructions": "At least 100 real quantitatively reconstructed meta-analyses (minimum >= 20 retraction-affected syntheses with valid numerical tables); if < 20 retraction-affected tables are parseable from PMC XML alone, expand search to open supplementary CSV/Zenodo/Cochrane-indexed OA repositories before finalizing Pool A.",
+    "alpha_for_power": 0.05,
+    "min_power_target": 0.80,
+    "stopping_rule": "Stop corpus ingestion once >= 500 Retraction Watch seeds, >= 1,000 candidate G1 reviews, >= 100,000 G2 citation edges, and >= 100 real reconstructed meta-analyses are persisted in DuckDB, or upon API exhaustion/rate cap. Never stop selectively on favorable p-values."
+  },
+  "confirmatory_hypotheses": [
+    {
+      "id": "H_B1",
+      "question": "Do intermediary systematic reviews containing subsequently retracted primary studies transmit identifiable claims into downstream literature beyond passing mention?",
+      "primary_endpoint": "Fraction of post-notice G1 reviews referencing a retracted G0 that exhibit substantive/claim/quantitative incorporation (levels >= 4 on the 12-level dependence taxonomy) and pass traceable terms/quantities to >= 1 G2 paper.",
+      "minimum_meaningful_effect": 0.10,
+      "statistical_method": "Exact binomial test against H0: p <= 0.10 with cluster-adjusted N_eff (by G0 seed) and Wilson 95% CI.",
+      "falsification_condition": "Observed fraction <= 0.10 or BH q > 0.05.",
+      "sensitivity_analyses": ["Restrict to strictly post-notice G1 (>= 12m after G0 retraction)", "Restrict to table-verified quantitative incorporation only"]
+    },
+    {
+      "id": "H_B2",
+      "question": "How frequently do retracted primary studies materially influence published pooled estimates (|relative change| >= 10% OR >= 0.10 SMD/log-ratio)?",
+      "primary_endpoint": "Proportion of retraction-affected reconstructed meta-analyses where removing retracted studies yields |delta_theta / theta_0| >= 0.10 or |delta_theta_log| >= 0.10 (REML estimator).",
+      "minimum_meaningful_effect": 0.15,
+      "statistical_method": "Cluster-adjusted binomial test vs H0: p <= 0.15 (clustered by primary retracted seed) + exact Clopper-Pearson 95% CI.",
+      "falsification_condition": "Proportion <= 0.15 or BH q > 0.05.",
+      "sensitivity_analyses": ["Repeat across FE, DL, REML, HKSJ", "Exclude Expressions of Concern vs include EoC"]
+    },
+    {
+      "id": "H_B3",
+      "question": "How frequently does removing affected evidence change statistical significance (95% CI null crossing), effect direction, or heterogeneity interpretation (|delta I^2| >= 15 pp)?",
+      "primary_endpoint": "Proportion of retraction-affected reconstructed meta-analyses exhibiting any of: 95% CI null-crossing flip, direction reversal, or |delta I^2| >= 15 pp under REML.",
+      "minimum_meaningful_effect": 0.10,
+      "statistical_method": "Exact binomial test vs H0: p <= 0.10 with Wilson 95% CI; separate sub-rates reported for significance flip, direction flip, and I^2 shift.",
+      "falsification_condition": "Combined proportion <= 0.10 or BH q > 0.05.",
+      "sensitivity_analyses": ["HKSJ small-sample t-CI flips vs Wald REML CI flips", "Strict significance-flip-only endpoint"]
+    },
+    {
+      "id": "H_B4",
+      "question": "Are indirect citation pathways involving retracted evidence distinguishable from matched pathways involving unaffected primary studies in the same G1 review?",
+      "primary_endpoint": "Risk difference in G2 omission rate (G2 omits G0 | G2 cites G1) between retracted primaries and matched nonretracted primaries in the same G1 review.",
+      "minimum_meaningful_effect": 0.05,
+      "statistical_method": "Paired cluster-level permutation test (B=2000, clustered by G1 review) comparing retracted vs matched nonretracted omission proportions.",
+      "falsification_condition": "|risk_diff| < 0.05 or BH q > 0.05 (null result indicates omission is ordinary citation behavior, not unique to retractions).",
+      "sensitivity_analyses": ["Stratify pre-notice vs post-notice G1", "Stratify high-citation vs moderate-citation primaries"]
+    },
+    {
+      "id": "H_B5",
+      "question": "Does explicit retraction awareness in G1/G2 attenuate downstream substantive reliance or quantitative inclusion?",
+      "primary_endpoint": "Difference in substantive/quantitative reliance rate between retraction-aware vs unaware citing papers/reviews.",
+      "minimum_meaningful_effect": 0.15,
+      "statistical_method": "Two-sided Fisher exact / Mantel-Haenszel stratified test (stratified by notice timing bucket) with cluster bootstrap 95% CI.",
+      "falsification_condition": "Reliance reduction < 0.15 or BH q > 0.05.",
+      "sensitivity_analyses": ["Exclude explicit critical/retraction-notice commentaries", "Restrict to post-notice (>= 12m)"]
+    },
+    {
+      "id": "H_B6",
+      "question": "Do overlapping datasets and shared trial populations materially inflate apparent independent evidence and tighten apparent pooled CIs?",
+      "primary_endpoint": "Median ratio N_studies / S_clusters >= 1.50 AND proportion of syntheses whose CI width expands by >= 10% after cluster deduplication or correlated GLS-RE.",
+      "minimum_meaningful_effect": 1.50,
+      "statistical_method": "One-sided Wilcoxon signed-rank / sign test on log(N/S) vs log(1.50) and paired test on log(CI_width_GLS / CI_width_naive).",
+      "falsification_condition": "Median N/S < 1.50 or BH q > 0.05.",
+      "sensitivity_analyses": ["rho in {0.3, 0.5, 0.7, 0.9} for shared-cohort correlation", "Leave-one-cluster-out (LOCO)"]
+    },
+    {
+      "id": "H_B7",
+      "question": "Can evidence-dependency measurements (MERS fragility number F_alpha, NN-GLS N_eff, top-1 share, I^2) predict conclusion fragility better than conventional citation counts and publication counts?",
+      "primary_endpoint": "Cross-validated delta AUROC (dependency features vs citation+study count baseline) predicting conclusion-changing removal (leave-one-out or retraction removal) across all reconstructed meta-analyses.",
+      "minimum_meaningful_effect": 0.10,
+      "statistical_method": "Stratified 5-fold CV logistic model; paired DeLong / bootstrap permutation test (B=2000) on out-of-fold AUROC difference.",
+      "falsification_condition": "delta_AUROC < 0.10 or BH q > 0.05.",
+      "sensitivity_analyses": ["Brier score comparison", "Drop study count k from dependency model to isolate pure structure"]
+    },
+    {
+      "id": "H_B8",
+      "question": "Which evidence-investigation strategies maximize fragility/dependency information gained per unit acquisition and computational cost?",
+      "primary_endpoint": "Mean area under the cost-weighted cumulative error/fragility curve comparing Influence/MERS-adaptive triage vs random inspection and citation-rank inspection.",
+      "minimum_meaningful_effect": 0.10,
+      "statistical_method": "Paired permutation test (B=2000) over variable-cost full-text/table inspection scenarios across the real reconstructed meta-analyses.",
+      "falsification_condition": "Relative cost-weighted gain < 0.10 vs best simple heuristic (cheapest-first or largest-weight-first) or BH q > 0.05.",
+      "sensitivity_analyses": ["Uniform unit cost vs variable XML/manual cost", "Strict top-20% budget cap"]
+    },
+    {
+      "id": "H_B9",
+      "question": "How much apparent retraction contamination disappears when temporal ordering, citation semantics, and matched controls are introduced?",
+      "primary_endpoint": "Attenuation ratio: (unadjusted naive flagged G1-G2 rate - adjusted post-notice substantive reliance excess over control) / unadjusted naive flagged rate.",
+      "minimum_meaningful_effect": 0.50,
+      "statistical_method": "Cluster bootstrap 95% CI (B=2000) and one-sided permutation test vs H0: attenuation <= 0.50.",
+      "falsification_condition": "Attenuation < 0.50 or BH q > 0.05.",
+      "sensitivity_analyses": ["0-month vs 12-month notice grace period", "Include vs exclude table-extracted passing_background corrections"]
+    },
+    {
+      "id": "H_B10",
+      "question": "Can EstCheck identify genuinely consequential dependencies (material estimate/significance shifts or high-weight retracted table rows) that ordinary direct-reference screening misses?",
+      "primary_endpoint": "Count and proportion of reconstructed syntheses containing consequential indirect/table-level/shared-cohort dependencies missed by naive title/direct-reference/abstract screening.",
+      "minimum_meaningful_effect": 0.10,
+      "statistical_method": "Exact McNemar paired test (EstCheck table+graph+cohort detector vs direct-reference/abstract-only screener) and exact binomial test vs H0: miss-recovery <= 0.10.",
+      "falsification_condition": "Recovery proportion <= 0.10 or McNemar BH q > 0.05.",
+      "sensitivity_analyses": ["Compare against Crossref is_retracted flag alone", "Exclude EoCs"]
+    }
+  ],
+  "exploratory_analyses": [
+    "Temporal hazard curves of retraction-induced ROBUST -> FRAGILE / SIGNIFICANCE_LOST transitions across 2018-2026 snapshots.",
+    "Discipline-stratified comparison of MERS fragility number F_alpha distributions.",
+    "Domain transfer of quantitative table extraction across clinical trials, epidemiology, psychology, and nutrition.",
+    "Comparison of FE vs DL vs REML vs PM vs HKSJ vs GLS-RE vs NN-GLS-RE confidence interval coverage under correlated study Monte Carlo simulation."
+  ]
+}

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "estcheck"
-version = "0.11.0"
-description = "Computable, exchangeable, independently verifiable scientific evidence dependency (Project ANAGNORISIS: NN-GLS, indirect retraction lineage, 9-language extraction, EDBench v4.0, Project PRAXIS, EDX v0.3.0, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia) and RFC 3161 TSA-stamped Ed25519 / RFC 6962 cryptographic ledger."
+version = "0.12.0"
+description = "The Global Scientific Evidence Dependency Observatory (Project ALETHEIA II: counterfactual meta-analysis reconstruction, MERS fragility, 12-level claim lineage, forward-masked temporal snapshots, EDBench v5.0, ANAGNORISIS, PRAXIS, EDX v0.3.0, ARCHĒ, THEOREMA, AXIOMA & EPISTEME) and RFC 3161 TSA-stamped Ed25519 / RFC 6962 cryptographic ledger."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
