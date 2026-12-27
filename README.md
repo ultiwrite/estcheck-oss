@@ -8,6 +8,15 @@
 
 EstCheck investigates whether apparently independent scientific evidence is actually independent, reconstructs reported meta-analyses under removal of retracted or overlapping studies, and publishes cryptographically signed, RFC 3161-timestamped records of its own findings and corrections.
 
+## Who can use EstCheck?
+
+| Team | Decision | What to inspect |
+| --- | --- | --- |
+| Systematic reviewers | Can these papers be counted separately? | Study identity matches and unresolved cohort overlaps |
+| Editors and publishers | Which findings need a second look after a retraction? | Pooled estimates before and after removal |
+| AI research developers | Does a generated answer rely on repeated evidence? | [MCP tools](estcheck/mcp_server.py) for study matching, lineage and sensitivity analysis |
+| Funders and research libraries | Can another reviewer check the record? | [Reproduction instructions](docs/REVIEWER_VERIFICATION_GUIDE.md), signed records and corrections |
+
 ## Two-minute quickstart (zero account, zero paid API)
 
 ```bash
