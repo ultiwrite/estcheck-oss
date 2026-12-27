@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EstCheck — Project Aletheia Scientific Network Integrity Observatory & Open Evidence Ledger</title>
-  <meta name="description" content="Open-source metascience and evidence integrity infrastructure for auditing multilayer scientific publishing networks and verifying tamper-evident digital records.">
+  <title>EstCheck — How independent is the evidence?</title>
+  <meta name="description" content="Explore how overlapping studies and retractions change a meta-analysis. Reconstruct results, inspect signed corrections and run EstCheck locally.">
   <link rel="canonical" href="https://estcheck.com/">
-  <meta property="og:title" content="EstCheck — Project Aletheia Scientific Network Integrity Observatory & Open Evidence Ledger">
-  <meta property="og:description" content="Open-source metascience and evidence integrity infrastructure for auditing multilayer scientific publishing networks and verifying tamper-evident digital records.">
+  <meta property="og:title" content="EstCheck — How independent is the evidence?">
+  <meta property="og:description" content="Explore how overlapping studies and retractions change a meta-analysis. Reconstruct results, inspect signed corrections and run EstCheck locally.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://estcheck.com/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
@@ -30,7 +30,7 @@
   <circle cx="14" cy="14" r="1.5" fill="#141513"/>
 </svg>
           <span>EstCheck</span>
-          <span class="ec-brand-tag">v0.12.0</span>
+          <span class="ec-brand-tag">v0.14.0</span>
         </a>
         <ul class="ec-nav-links">
           <li><a href="/aletheia-ii.html">Aletheia II</a></li>
@@ -52,6 +52,8 @@
     </div>
     <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
       <ul>
+        <li><a href="/ananke.html">Study identity · ANANKE (v0.14.0)</a></li>
+        <li><a href="/epistasis.html">Reconstruction · EPISTASIS (v0.13.0)</a></li>
         <li><a href="/aletheia-ii.html">Project ALETHEIA II (v0.12.0)</a></li>
         <li><a href="/reconstruct.html">Counterfactual Forest Plot</a></li>
         <li><a href="/workspace.html">Scientific Workspace</a></li>
@@ -92,15 +94,15 @@
           <span class="ec-crosshair br" aria-hidden="true">+</span>
           <div class="ec-hero-grid">
             <div class="ec-hero-copy">
-              <div class="eyebrow"><span class="eyebrow-dot"></span>Project ALETHEIA II · EstCheck v0.12.0 · Global Evidence Dependency Observatory · Apache-2.0</div>
-              <h1>If this underlying evidence disappeared tomorrow, what conclusions would actually change?</h1>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Open science · ANANKE v0.14.0 · Apache-2.0</div>
+              <h1>How many independent studies support a conclusion?</h1>
             </div>
             <div class="ec-hero-side">
-              <p class="lead">EstCheck v0.12.0 moves beyond indirect citation paths to quantify <strong>consequential scientific dependence</strong>: real PMC OA JATS XML meta-analysis reconstruction cross-matched against Retraction Watch, interactive browser FE/DL/REML/HKSJ counterfactual forest plots, Minimum Evidence Removal Sets (<code>MERS</code>), 12-level claim lineage, forward-masked 2018–2026 snapshots, and Sectigo RFC 3161 TSA-stamped Ed25519 ledgers.</p>
+              <p class="lead">Two papers can draw on the same participants. EstCheck traces those overlaps and shows how a pooled result changes when you remove a retracted study or account for shared evidence.</p>
               <div class="ec-hero-actions">
-                <a class="ec-btn ec-btn-primary" href="/reconstruct.html">Interactive Forest Plot →</a>
-                <a class="ec-btn ec-btn-secondary" href="/aletheia-ii.html">ALETHEIA II Observatory</a>
-                <a class="ec-btn ec-btn-ghost" href="/reproduce.html">5-Min Reproduction →</a>
+                <a class="ec-btn ec-btn-primary" href="/reconstruct.html">Try the forest plot →</a>
+                <a class="ec-btn ec-btn-secondary" href="/ananke.html">Inspect the latest audit</a>
+                <a class="ec-btn ec-btn-ghost" href="/open-source.html">Run locally →</a>
               </div>
             </div>
           </div>
@@ -134,11 +136,49 @@
       </div>
     </section>
 
+    <section class="ec-section" aria-labelledby="evidence-cases">
+      <div class="ec-wrap">
+        <div class="ec-section-header">
+          <div>
+            <div class="eyebrow">ANANKE · v0.14.0</div>
+            <h2 id="evidence-cases">What survives a retraction?</h2>
+            <p>These two examples come from a sample selected for retractions. They show how much a result can change, without estimating how often this happens.</p>
+          </div>
+        </div>
+        <div class="ec-rule-grid">
+          <div class="ec-rule-item">
+            <span class="ec-rule-num">PMC3354728 · Table 4</span>
+            <h3>No studies remained</h3>
+            <p>All four contributing studies were later retracted. Removing them leaves no data to estimate an effect. That is different from finding an effect of zero.</p>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3354728/">Read the paper →</a>
+          </div>
+          <div class="ec-rule-item">
+            <span class="ec-rule-num">PMC10754263 · Table 7</span>
+            <h3>The estimate barely moved</h3>
+            <p>Removing one retracted entry from 60 shifted the pooled estimate from −0.4417 to −0.4516. The direction stayed the same.</p>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10754263/">Read the paper →</a>
+          </div>
+          <div class="ec-rule-item">
+            <span class="ec-rule-num">Correction #10</span>
+            <h3>EstCheck caught its own counting error</h3>
+            <p>Grouping rows by the first word of an author label created false matches. After review, the count with repeated clusters fell from 83 to 3 across the same 131 candidates. Only 15 qualified as primary-study tables.</p>
+            <a href="/ananke.html">Inspect the correction →</a>
+          </div>
+          <div class="ec-rule-item">
+            <span class="ec-rule-num">Independent review</span>
+            <h3>Check the evidence yourself</h3>
+            <p>Review all 12 hypotheses. One had support, ten were inconclusive and one awaits future outcomes. Verify the signed records or run the checks locally.</p>
+            <a href="https://github.com/ultiwrite/estcheck-oss/blob/main/docs/REVIEWER_VERIFICATION_GUIDE.md">Open the reviewer guide →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="ec-section" style="padding:36px 0;background:var(--surface-alt);border-bottom:1px solid var(--border)" data-home-praxis-banner>
       <div class="ec-wrap">
         <div class="ec-section-header" style="margin-bottom:18px">
           <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span>New in v0.10.0 · Project PRAXIS (Monotone GLS, 16,178-Record Study, EDBench v3.0 &amp; VOI Triage)</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Earlier work · v0.10.0 · Project PRAXIS (Monotone GLS, 16,178-Record Study, EDBench v3.0 &amp; VOI Triage)</div>
             <h2 style="margin-top:6px">Computable, exchangeable, independently verifiable evidence dependency</h2>
             <p>Project PRAXIS pairs an adversarial 15-point audit of v0.9.0 with strictly monotone GLS effective evidence <code>N_opt = 1ᵀR⁻¹1</code>, a pre-acquisition Sectigo RFC 3161 timestamped (<code>2026-12-26T11:40:49Z</code>) 16,178-record empirical study, equal-label-space <code>EDBench v3.0</code>, and a 5-minute offline reproduction challenge.</p>
           </div>
@@ -333,12 +373,14 @@
 </svg>
             <span>EstCheck · Project Aletheia</span>
           </a>
-          <p style="margin:8px 0 0;max-width:340px">Open-source scientific network integrity observatory and tamper-evident evidence ledger. Structural measurements document observable relationships—never automated verdicts of misconduct.</p>
+          <p style="margin:8px 0 0;max-width:340px">Open-source tools for tracing shared evidence, reconstructing meta-analyses and verifying signed research records.</p>
         </div>
         <div>
           <h4>Scientific Observatory</h4>
           <ul>
             <li><a href="/">Observatory Home</a></li>
+        <li><a href="/ananke.html">Study identity · ANANKE (v0.14.0)</a></li>
+        <li><a href="/epistasis.html">Reconstruction · EPISTASIS (v0.13.0)</a></li>
             <li><a href="/praxis.html">Project PRAXIS (v0.10.0)</a></li>
             <li><a href="/workspace.html">Scientific Workspace</a></li>
             <li><a href="/reproduce.html">5-Min Reproduction Challenge</a></li>
