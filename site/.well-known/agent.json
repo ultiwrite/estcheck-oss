@@ -1,13 +1,13 @@
 {
   "schema": "estcheck.agent-card.v2",
-  "name": "EstCheck \u2014 Project ALETHEIA II, ANAGNORISIS, PRAXIS, ARCH\u0112, THEOREMA, AXIOMA, EPISTEME & Aletheia",
-  "version": "0.12.0",
+  "name": "EstCheck — Project EPISTASIS, ALETHEIA II, ANAGNORISIS, PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia",
+  "version": "0.13.0",
   "license": "Apache-2.0",
   "copyright": "DWS Offshore Fund",
   "description": "The Global Scientific Evidence Dependency Observatory: counterfactual meta-analysis reconstruction (FE, DL, REML, PM, HKSJ, GLS-RE, NN-GLS-RE, exact MH), Minimum Evidence Removal Sets (MERS), 12-level claim-lineage taxonomy, forward-masked 2018-2026 temporal snapshots, EDBench v5.0 (624 cases), normative EDX v0.3.0, and RFC 3161 TSA-stamped Ed25519 cryptographic ledgers.",
   "homepage": "https://estcheck.com",
   "repository": "https://github.com/ultiwrite/estcheck-oss",
-  "recommended_install": "pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.12.0/requirements-estcheck-0.12.0.txt",
+  "recommended_install": "pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.13.0/requirements-estcheck-0.13.0.txt",
   "pep503_simple_index": "https://estcheck.com/releases/simple/estcheck/",
   "epistemic_contract": {
     "is_universal_truth_score": false,
@@ -24,6 +24,7 @@
     "external_grants_awarded": 0
   },
   "surfaces": {
+    "epistasis": "https://estcheck.com/epistasis",
     "aletheia_ii": "https://estcheck.com/aletheia-ii",
     "reconstruct": "https://estcheck.com/reconstruct",
     "anagnorisis": "https://estcheck.com/anagnorisis",

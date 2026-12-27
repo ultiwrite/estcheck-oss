@@ -1,0 +1,52 @@
+{
+  "schema_version": "estcheck.epistasis.ledger_summary.v1",
+  "ledger_number": 10,
+  "release": "v0.13.0",
+  "generated_at_utc": "2026-12-27T01:33:54Z",
+  "key_id": "090af18cf29e606b",
+  "records_committed": 6,
+  "records": [
+    {
+      "id": "EPISTASIS-001",
+      "seq": 1,
+      "record_hash": "6c41e78ea21f0453284701d1712e58fe1d856cb46e42ad1448730ff30872e82b"
+    },
+    {
+      "id": "EPISTASIS-002",
+      "seq": 2,
+      "record_hash": "b288d0babacbe12019ef9a802503ee8937f17b78568621db0e0d01bef03726b3"
+    },
+    {
+      "id": "EPISTASIS-003",
+      "seq": 3,
+      "record_hash": "26efef670f1b98c1edb9cb162e8e6a8525fe63c2ab5167838ede6fdd53ae3cf3"
+    },
+    {
+      "id": "EPISTASIS-004",
+      "seq": 4,
+      "record_hash": "ac33def7c3b21990c90f09cf0a63f95d9cb972b5b406b994e16bf998ab223852"
+    },
+    {
+      "id": "EPISTASIS-005",
+      "seq": 5,
+      "record_hash": "6fefa1af819a6414052d40b58465b319db1051a18129e5c66985f27266d3e7c4"
+    },
+    {
+      "id": "EPISTASIS-006",
+      "seq": 6,
+      "record_hash": "79f55fcd95bfe9d2beb4c3f5a72aaad8bfb2f6f310c3b036273edc847ed20dee"
+    }
+  ],
+  "public_key_file": "site/data/epistasis_public_key.pem",
+  "export_file": "site/data/epistasis-ledger-export.json",
+  "export_sha256": "2a22aea703e295e43e5d705ee2ea80089bcb3bc32a37689bb5ee9cd05fece45e",
+  "sectigo_rfc3161_tsa": {
+    "tsa_url": "http://timestamp.sectigo.com",
+    "target_file": "site/data/epistasis-ledger-export.json",
+    "target_sha256": "2a22aea703e295e43e5d705ee2ea80089bcb3bc32a37689bb5ee9cd05fece45e",
+    "tsr_file": "site/data/epistasis-ledger-export.tsr",
+    "tsr_bytes": 6625,
+    "time_stamp_text": "Dec 27 01:33:55 2026 GMT",
+    "openssl_verify_stdout": "Verification: OK"
+  }
+}

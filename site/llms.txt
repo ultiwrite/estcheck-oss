@@ -1,4 +1,8 @@
-# EstCheck v0.12.0 — Project ALETHEIA II
+# EstCheck v0.13.0 — Project EPISTASIS
+
+> Open-source scientific evidence integrity, multi-scale meta-analysis reconstruction, supplementary evidence recovery, vector forest-plot extraction with automatic abstention, provenance-certified MERS, adversarial false-positive null harness, pure-stdlib reference implementation, and RFC 3161 TSA-stamped Ed25519 cryptographic ledgers.
+
+- Project EPISTASIS Observatory: https://estcheck.com/epistasis
 - Observatory (H_B1–H_B10, v0.11.0 Audit Correction #9, Temporal Timeline 2018–2026, EDBench v5.0): https://estcheck.com/aletheia-ii
 - Interactive Counterfactual Meta-Analysis Reconstructor & SVG Forest Plot: https://estcheck.com/reconstruct
 - Scientific Workspace: https://estcheck.com/workspace

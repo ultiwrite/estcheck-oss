@@ -1,8 +1,8 @@
 {
   "schema_version": "estcheck.public-data-manifest.v1",
-  "release": "v0.12.0",
-  "generated_at": "2026-12-27T00:10:22Z",
-  "file_count": 61,
+  "release": "v0.13.0",
+  "generated_at": "2026-12-27T01:33:54Z",
+  "file_count": 68,
   "files": [
     {
       "filename": "ablation_results.json",
@@ -255,6 +255,48 @@
       "path": "/data/edx_v03_conformance_report.json",
       "bytes": 2843,
       "sha256": "4bfecedec4a1ee8a246c192ccf702f58c64dbbb123a94c595aacc653b254f586"
+    },
+    {
+      "filename": "epistasis-ledger-export.json",
+      "path": "/data/epistasis-ledger-export.json",
+      "bytes": 17036,
+      "sha256": "2a22aea703e295e43e5d705ee2ea80089bcb3bc32a37689bb5ee9cd05fece45e"
+    },
+    {
+      "filename": "epistasis-ledger-export.tsr",
+      "path": "/data/epistasis-ledger-export.tsr",
+      "bytes": 6625,
+      "sha256": "c24ee548fefac5e3bdcb5bf7800f01509173557b7dde05ae80c91450a12953e4"
+    },
+    {
+      "filename": "epistasis_ledger_summary.json",
+      "path": "/data/epistasis_ledger_summary.json",
+      "bytes": 1722,
+      "sha256": "96b5e4fe1f68a78544580f9ce5121b28f88bbcd2a9bf72bf6547134f29e9fe80"
+    },
+    {
+      "filename": "epistasis_preregistration.json",
+      "path": "/data/epistasis_preregistration.json",
+      "bytes": 6736,
+      "sha256": "0a67165faa14d9d39baadaa52e0ab199a030becb0b3a4bb77f0af77c19aea374"
+    },
+    {
+      "filename": "epistasis_preregistration.tsr",
+      "path": "/data/epistasis_preregistration.tsr",
+      "bytes": 6625,
+      "sha256": "9567d6833e000e6d04a0f3a35316ff02e15baede4bdce42504be236c42632364"
+    },
+    {
+      "filename": "epistasis_public_key.pem",
+      "path": "/data/epistasis_public_key.pem",
+      "bytes": 113,
+      "sha256": "090af18cf29e606b35472070fdb56511887c01ab16e07014fc6da68ae3ba0a91"
+    },
+    {
+      "filename": "epistasis_research.json",
+      "path": "/data/epistasis_research.json",
+      "bytes": 141692,
+      "sha256": "cb808ad0260655426da2b04829a987326b0c48ede01fe072a1be94715677502b"
     },
     {
       "filename": "episteme-ledger-export.json",

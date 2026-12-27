@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "estcheck"
-version = "0.12.0"
+version = "0.13.0"
 description = "The Global Scientific Evidence Dependency Observatory (Project ALETHEIA II: counterfactual meta-analysis reconstruction, MERS fragility, 12-level claim lineage, forward-masked temporal snapshots, EDBench v5.0, ANAGNORISIS, PRAXIS, EDX v0.3.0, ARCHĒ, THEOREMA, AXIOMA & EPISTEME) and RFC 3161 TSA-stamped Ed25519 / RFC 6962 cryptographic ledger."
 readme = "README.md"
 license = "Apache-2.0"

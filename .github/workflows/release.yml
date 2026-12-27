@@ -7,20 +7,26 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to validate (e.g. v0.4.0)"
+        description: "Release tag to validate or backfill assets for (e.g. v0.13.0)"
         required: false
+      backfill_assets:
+        description: "Upload dist/* to an existing GitHub release matching tag (requires explicit dispatch)"
+        type: boolean
+        required: false
+        default: false
 
-permissions:
-  contents: write
-  packages: write
-  id-token: write
+permissions: {}
 
 jobs:
   validate-and-build:
     name: Validate & Build Release Artifacts
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -28,14 +34,14 @@ jobs:
         run: |
           pip install --upgrade pip build twine
           pip install ".[dev]"
-          python3 ops/check_asset_boundary.py
+          python3 ops/check_asset_boundary.py --check-history
           python3 -m unittest discover -s tests -q
           python3 examples/quickstart_walkthrough.py
-      - name: Build distributions and checksums
+      - name: Build distributions and verify checksums
         run: |
           python3 -m build
           twine check dist/*
-          (cd dist && sha256sum * > SHA256SUMS.txt)
+          (cd dist && sha256sum * > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
       - name: Upload release artifacts
         uses: actions/upload-artifact@v7
         with:
@@ -43,23 +49,33 @@ jobs:
           path: dist/
 
   github-release:
-    name: Publish GitHub Release
+    name: Publish or Backfill GitHub Release Assets
     needs: validate-and-build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.backfill_assets == true && inputs.tag != '')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: dist-artifacts
           path: dist/
-      - name: Create GitHub Release
+      - name: Verify artifact checksums before upload
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+      - name: Create or update GitHub Release idempotently
         env:
           GH_TOKEN: ${{ github.token }}
+          TARGET_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/* \
-            --title "EstCheck ${GITHUB_REF_NAME}" \
-            --generate-notes
+          if gh release view "${TARGET_TAG}" >/dev/null 2>&1; then
+            gh release upload "${TARGET_TAG}" dist/* --clobber
+          else
+            gh release create "${TARGET_TAG}" dist/* \
+              --title "EstCheck ${TARGET_TAG}" \
+              --generate-notes
+          fi
 
   publish-pypi:
     name: Publish to PyPI (OIDC Trusted Publishing)
@@ -67,6 +83,9 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_PYPI_PUBLISH == 'true'
     environment: pypi
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -81,6 +100,9 @@ jobs:
     needs: validate-and-build
     if: startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_GHCR_PUBLISH == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v7
       - uses: docker/login-action@v4

@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.13.0] — 2026-12-27 (Project EPISTASIS)
+
+### Added
+- **Multi-Scale JATS XML & Tabular Extractor (`estcheck/aletheia/epistasis/extractors.py`)**: strict scale-preserving support across `log_or`, `log_rr`, `log_hr`, `rd`, `md`, `smd`, `fisher_z`, `logit_prop`, `log_rate`, and `generic` (`est+CI`, `log(est)+SE`, 2×2, continuous `mean±SD`, correlation `r+n`, proportions, incidence rates), explicit body-text scale cross-resolution tagging, Table 1/RoB exclusion, DOI/author-year reference linking, and heterogeneous pooling refusal. Dev `1,169`-XML lift: **`85 → 244 articles / 629 syntheses` (`2.87×`)**.
+- **Supplementary Evidence Recovery (`supplements.py`)**: real CC-licensed `.csv`/`.tsv`/`.xlsx`/`.docx`/`.pdf` parsers wired directly to the official NCBI PMC Open Data AWS S3 bucket (`pmc-oa-opendata.s3.amazonaws.com`) and Zenodo public REST API (zero reCAPTCHA/bot-check bypasses). Downloaded `214` real supplements + `11` Zenodo files in the disjoint confirmatory cohort.
+- **Validated Vector Forest-Plot Reconstructor (`forest_plot.py`)**: pure-Python SVG & vector-PDF content-stream reconstruction with OLS linear/log axis calibration (`R² >= 0.995`), `printed` vs `geometric` provenance tags, propagated `extraction_uncertainty_se`, and automatic abstention on ambiguous/non-monotonic/raster-only plots (`max_err = 0.000028` on log SVG/PDF, `0.000000` on printed SVG & linear SVG).
+- **Provenance-Certified MERS (`certified_mers.py`)**: 6 explicit certification statuses (`PROVEN_EXACT`, `CERTIFIED_BOUND`, `EXHAUSTIVE_ENUM_NO_FLIP`, `HEURISTIC_CANDIDATE`, `INCOMPLETE_EXPLORATION`, `UNRESOLVED`), multi-subset witness enumeration + Jaccard redundancy, oracle-verified against brute force.
+- **New Quantitative Discovery Methods (`discovery_methods.py`)**: Extraction-Induced Fragility Gap (`ΔF_ext`), Evidence Depreciation Curve (`D(t)` with half-life and non-reversal counterexample), and Overlap-Adjusted Disagreement (`Z_overlap`).
+- **Temporal Propagation & False-Positive Adversarial Harness (`propagation.py`, `adversarial_harness.py`)**: lifecycle correction tracking separating bare citation from substantive reliance, plus 6-scenario × 1,000-rep null harness catching `6/6` naive/biased over-rejection traps (`15.7%–95.0%` FPR) and calibrating `6/6` corrected methods (`4.5%–7.1%` FPR).
+- **Fresh Held-Out Confirmatory Cohort (`H_E1–H_E10`, Sectigo TSA `2026-12-27T01:19:20Z`)**: `9,999` discovered → `240` disjoint S3 bundles (`224` parsed, `131` syntheses analyzed). Verdicts (BH-FDR `α=0.05`, Phipson-Smyth finite-sample bounds): **`4 SUPPORTED` (`H_E3`, `H_E6`, `H_E7`, `H_E9`), `1 FALSIFIED` (`H_E1`: `+4.91 pp` vs `+5.0 pp`), `5 INCONCLUSIVE` (`H_E2`: `2.84×`, `q=0.086`; `H_E4`, `H_E5`, `H_E8`, `H_E10`)**.
+- **Pure-Stdlib Independent Reference & Sub-5-Minute Reproduction**: `reproduce/epistasis_reference/independent_meta_ref.py` (zero `estcheck`/`numpy`/`scipy` imports; `54/54` assertions pass, `max_diff = 3.265e-09`) and `reproduce/epistasis_tiers/run_epistasis_reproduction.py` exporting self-hashed receipt JSONs.
+- **Unified Workflows, CLI, MCP & Observatory**: `estcheck epistasis <op>`, 2 consolidated MCP tools (`estcheck_epistasis_evaluate`, `estcheck_epistasis_forest_svg`), `/epistasis` observatory page, **Signed Ledger #10** with live Sectigo RFC 3161 TSA, and `10/10` new tests in `tests/test_epistasis_v013.py`.
+
 ## [0.12.0] — 2026-12-26 (Project ALETHEIA II)
 
 ### Added

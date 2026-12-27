@@ -1,7 +1,7 @@
 {
-  "title": "EstCheck v0.12.0 (Project ALETHEIA II): The Global Scientific Evidence Dependency Observatory & Counterfactual Meta-Analysis Reconstruction",
+  "title": "EstCheck v0.13.0 (Project EPISTASIS): Scientific Self-Correction, Evidence Reconstruction & Independent Reproducibility",
   "upload_type": "software",
-  "description": "Open-source scientific evidence-dependency infrastructure providing counterfactual meta-analysis reconstruction (FE, DL, REML, PM, HKSJ, GLS-RE, NN-GLS-RE, exact Mantel-Haenszel), Minimum Evidence Removal Sets (MERS), 12-level claim-lineage taxonomy, forward-masked 2018-2026 temporal snapshots, EDBench v5.0 (624 cases, zero-import scorer), normative EDX v0.3.0, and Ed25519 + RFC 6962 + Sectigo RFC 3161 TSA offline-verifiable ledgers.",
+  "description": "Open-source scientific evidence-dependency infrastructure providing multi-scale meta-analysis reconstruction, supplementary evidence recovery via PMC OA S3, vector SVG/PDF forest-plot extraction with automatic abstention, provenance-certified MERS, adversarial false-positive null harness, pure-stdlib reference implementation, and Ed25519 + RFC 6962 + Sectigo RFC 3161 TSA offline-verifiable ledgers.",
   "creators": [
     {
       "name": "DWS Offshore Fund",
@@ -9,7 +9,7 @@
     }
   ],
   "license": "Apache-2.0",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "access_right": "open",
   "keywords": [
     "metascience",
