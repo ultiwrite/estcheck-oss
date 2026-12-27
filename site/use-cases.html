@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Use Cases — EstCheck</title>
-  <meta name="description" content="Practical applications of EstCheck across security engineering, audit and compliance, financial infrastructure, autonomous agents, investigations, and data provenance.">
+  <title>Scientific evidence review and audit workflows | EstCheck</title>
+  <meta name="description" content="EstCheck helps researchers, publishers and AI teams find shared evidence, measure how much a conclusion depends on it and preserve a record others can verify.">
   <link rel="canonical" href="https://estcheck.com/use-cases">
-  <meta property="og:title" content="Use Cases — EstCheck">
-  <meta property="og:description" content="Practical applications of EstCheck across security engineering, audit and compliance, financial infrastructure, autonomous agents, investigations, and data provenance.">
+  <meta property="og:title" content="Scientific evidence review and audit workflows | EstCheck">
+  <meta property="og:description" content="EstCheck helps researchers, publishers and AI teams find shared evidence, measure how much a conclusion depends on it and preserve a record others can verify.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://estcheck.com/use-cases">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
@@ -28,7 +28,7 @@
   <circle cx="14" cy="14" r="1.5" fill="#141513"/>
 </svg>
           <span>EstCheck</span>
-          <span class="ec-brand-tag">v0.7.0</span>
+          <span class="ec-brand-tag">v0.14.0</span>
         </a>
         <ul class="ec-nav-links">
           <li><a href="/axioma.html">Axioma</a></li>
@@ -64,7 +64,7 @@
         <li><a href="/developers.html">Developers &amp; CLI</a></li>
         <li><a href="/protocol.html">Protocol</a></li>
         <li><a href="/docs.html">Documentation</a></li>
-        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.7.0) →</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository →</a></li>
       </ul>
     </div>
   </header>
@@ -74,8 +74,35 @@
     <section class="ec-page-head">
       <div class="ec-wrap">
         <div class="eyebrow"><span class="eyebrow-dot"></span>Use Cases</div>
-        <h1>Where producer-independent evidence matters</h1>
-        <p class="lead">EstCheck is domain-agnostic evidence integrity infrastructure. Whenever a system records external representations, automated decisions, or time-sensitive state that another party must later audit, portable cryptographic verification replaces brittle logs.</p>
+        <h1>When do ten papers represent fewer than ten studies?</h1>
+        <p class="lead">EstCheck helps researchers, publishers and AI teams find shared evidence, measure how much a conclusion depends on it and preserve a record others can verify.</p>
+        <div style="margin-top:32px"><div class="ec-grid-2">
+          <article class="ec-panel">
+            <span class="ec-tag">Systematic review teams</span>
+            <h3>Detect double counting</h3>
+            <p>Compare study identifiers, trial registrations and cohort details across papers. Review likely overlaps before pooling results, especially when several papers describe one trial.</p>
+            <a href="/ananke.html">Inspect study matching →</a>
+          </article>
+          <article class="ec-panel">
+            <span class="ec-tag">Publishers and research offices</span>
+            <h3>Prioritize corrections</h3>
+            <p>Remove a retracted study from a synthesis and compare the pooled estimates. Editors can distinguish a small shift from a conclusion that has lost all supporting studies.</p>
+            <a href="/reconstruct.html">Try a removal →</a>
+          </article>
+          <article class="ec-panel">
+            <span class="ec-tag">AI research platforms</span>
+            <h3>Check a generated synthesis</h3>
+            <p>Use MCP to inspect the studies behind an answer. Flag possible overlap for review and show how the estimate changes as assumptions about shared evidence vary.</p>
+            <a href="/agents.html">Explore the tools →</a>
+          </article>
+          <article class="ec-panel">
+            <span class="ec-tag">Funders and research libraries</span>
+            <h3>Make a review reproducible</h3>
+            <p>Give reviewers the inputs, signed findings and correction history. They can check the records offline and compare a rerun with the original analysis.</p>
+            <a href="/open-source.html">Run the checks →</a>
+          </article>
+        </div>
+        <h2 style="margin-top:36px">Other uses for signed evidence</h2></div>
       </div>
     </section>
 
