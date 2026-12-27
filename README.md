@@ -34,6 +34,32 @@ pip install "cryptography>=42.0.0" "numpy>=1.26.0" "requests>=2.31.0"
 
 See [`docs/RELEASING.md`](docs/RELEASING.md) and [`site/releases/v0.14.0/SHA256SUMS.txt`](site/releases/v0.14.0/SHA256SUMS.txt) for wheel/sdist checksums and CycloneDX SBOM.
 
+<!-- mcp-name: io.github.ultiwrite/estcheck-oss -->
+
+### Verified Real-World Findings (15-Second Overview)
+
+| Example | What EstCheck Measured | Result |
+|---|---|---|
+| **Complete collapse (`PMC3354728:tab4`)** | Removed 4 pre-notice subsequently retracted Yoshihiro Sato primary studies (`smd`) | **`orig_theta = -1.122478` → `0` studies left** (`complete_evidence_collapse: true`) |
+| **Robust conclusion (`PMC10754263:T7:hdr_fb`)** | Removed 1 pre-notice retracted row (`Metformin-TOGETHER35`, `k = 60`, `51` clusters) | **`-0.441665` → `-0.451574`** (`\|Δ\| = 0.009909`, survives intact) |
+| **Self-correction (`Correction #10`)** | Re-audited EstCheck's own `v0.13.0` (`131` syntheses, `54` PMCIDs) with strict table filtering | Only `15/131` genuine tables; repeated rate **`63.4% → 2.3%`** (`-61.1 pp`, `H_AK1` `SUPPORTED`) |
+
+*Full provenance, Sectigo RFC 3161 timestamps, and `Corrections #1–#10`: [`site/data/corrections.json`](site/data/corrections.json) · [`paper/ANANKE_FLAGSHIP_MANUSCRIPT.md`](paper/ANANKE_FLAGSHIP_MANUSCRIPT.md). Retraction-enriched cohorts are never used to infer population retraction prevalence.*
+
+### MCP Server (30 Tools) & Citation
+
+```json
+{
+  "mcpServers": {
+    "estcheck": {
+      "command": "estcheck-mcp"
+    }
+  }
+}
+```
+
+Cite EstCheck via [`CITATION.cff`](CITATION.cff) (GitHub **"Cite this repository"** button) or [`codemeta.json`](codemeta.json).
+
 EstCheck combines nine tightly integrated open-source layers:
 
 - **Project ANANKE (`estcheck.aletheia.ananke`, `benchmarks/edbench-v6`, `reproduce/ananke_tiers`, v0.14.0 on `main`)** — strict 6-class primary-study-table classifier; 6-class word-bounded study-identity resolver (`0/40` hard-negative FMR, `20/20` recall); 3-level REML, Pustejovsky–Tipton `CR2-RVE` (`11/11` parity vs `statsmodels 0.15.0`, published R `metafor::rma` `dat.bcg`, and analytical identities), and multi-granularity `MERS`; **Permanent Signed Correction #10** (auditing `v0.13.0`: `15/131` genuine primary-study tables, matched-denominator repeated-cluster drop `63.4% → 2.3%`, `-61.1 pp`, `H_AK1` **`SUPPORTED`**); pre-acquisition Sectigo RFC 3161 preregistration (`H_AK1–H_AK12`: `1 SUPPORTED / 0 FALSIFIED / 10 INCONCLUSIVE / 1 PROSPECTIVE_LOCKED` across `28` unique 2024–2026 syntheses); isolated adversarial self-audit remediating `20` findings (honestly flipping `H_AK10` `SUPPORTED → INCONCLUSIVE`); `30` MCP tools; R `metafor` interop (`examples/r_interop_metafor_bridge.R`); `paper/ANANKE_FLAGSHIP_MANUSCRIPT.md`; and **Signed Ledger #11**.
