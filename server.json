@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ultiwrite/estcheck-oss",
+  "title": "EstCheck Evidence Verification",
+  "description": "Verify evidence independence, meta-analysis retraction impact, and Ed25519/RFC 3161 ledgers.",
+  "repository": {
+    "url": "https://github.com/ultiwrite/estcheck-oss",
+    "source": "github"
+  },
+  "version": "0.14.0",
+  "websiteUrl": "https://estcheck.com",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "estcheck",
+      "version": "0.14.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
