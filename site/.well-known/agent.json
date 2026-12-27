@@ -4,7 +4,7 @@
   "version": "0.14.0",
   "license": "Apache-2.0",
   "copyright": "DWS Offshore Fund",
-  "description": "Open-source scientific evidence-dependency infrastructure: strict 6-class primary-study table classification, 6-class study-identity resolution, 3-level REML, Pustejovsky-Tipton CR2-RVE cluster-robust variance estimation, multi-granularity certified MERS, Retraction Watch table-level linkage, prospective RFC 3161 TSA fragility registration, EDBench v6.0, EDX v0.3.0, and Ed25519 cryptographic ledgers.",
+  "description": "EstCheck is open-source software for auditing scientific evidence. Review teams, publishers and AI research platforms can identify overlapping studies, measure how retractions change pooled estimates and verify signed records offline. Open-source scientific evidence-dependency infrastructure: strict 6-class primary-study table classification, 6-class study-identity resolution, 3-level REML, Pustejovsky-Tipton CR2-RVE cluster-robust variance estimation, multi-granularity certified MERS, Retraction Watch table-level linkage, prospective RFC 3161 TSA fragility registration, EDBench v6.0, EDX v0.3.0, and Ed25519 cryptographic ledgers.",
   "homepage": "https://estcheck.com",
   "repository": "https://github.com/ultiwrite/estcheck-oss",
   "recommended_install": "pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.14.0/requirements-estcheck-0.14.0.txt",
