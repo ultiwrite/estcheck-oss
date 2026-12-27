@@ -1,7 +1,7 @@
 {
-  "title": "EstCheck v0.13.0 (Project EPISTASIS): Scientific Self-Correction, Evidence Reconstruction & Independent Reproducibility",
+  "title": "EstCheck v0.14.0 (Project ANANKE): Empirical Scientific Reconstruction, Study-Identity Dependency Discovery & Consequential Correction",
   "upload_type": "software",
-  "description": "Open-source scientific evidence-dependency infrastructure providing multi-scale meta-analysis reconstruction, supplementary evidence recovery via PMC OA S3, vector SVG/PDF forest-plot extraction with automatic abstention, provenance-certified MERS, adversarial false-positive null harness, pure-stdlib reference implementation, and Ed25519 + RFC 6962 + Sectigo RFC 3161 TSA offline-verifiable ledgers.",
+  "description": "Open-source scientific evidence-dependency infrastructure providing strict 6-class primary-study table classification, 6-class study-identity resolution, 3-level REML, Pustejovsky-Tipton CR2-RVE cluster-robust variance estimation, multi-granularity certified MERS, Retraction Watch table-level linkage, prospective RFC 3161 TSA fragility registration, EDBench v6.0, and Ed25519 + RFC 6962 offline-verifiable ledgers.",
   "creators": [
     {
       "name": "DWS Offshore Fund",
@@ -9,7 +9,7 @@
     }
   ],
   "license": "Apache-2.0",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "access_right": "open",
   "keywords": [
     "metascience",

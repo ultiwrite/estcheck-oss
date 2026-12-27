@@ -1,0 +1,577 @@
+{
+  "schema_version": "estcheck.ananke.research.v1",
+  "assignment_id": "ESTCHECK-ANANKE-I",
+  "release_target": "v0.14.0",
+  "generated_at_utc": "2026-12-27T03:18:37Z",
+  "preregistration_sha256": "ea28cce1ecad41153f9b0b568804f9bbc1ffe96eae66ee5ed15e54d248f7019d",
+  "preregistration_tsa_utc": "Dec 27 02:31:09 2026 GMT",
+  "alpha_fdr": 0.05,
+  "permutation_replicates": 2000,
+  "random_seed": 20261228,
+  "spend_usd": 0.0,
+  "cohorts": {
+    "natural_fresh": {
+      "candidate_ids_indexed": 52013,
+      "candidate_ids_disjoint": 51388,
+      "xml_acquired": 420,
+      "supps_downloaded": 178,
+      "xml_parsed": 420,
+      "genuine_primary_study_syntheses": 14,
+      "unique_genuine_articles": 12,
+      "table_class_counts": {
+        "outcome_or_risk_factor_summary": 137,
+        "genuine_primary_study_table": 14,
+        "subgroup_summary": 6,
+        "alignment_or_numeric_artifact": 14,
+        "sensitivity_or_model_summary": 3
+      }
+    },
+    "retraction_enriched": {
+      "note": "Targeted G0->G1->G2 & retraction-discussing cohort; NEVER used to infer general-literature retraction prevalence.",
+      "xml_parsed": 1376,
+      "rw_xref_table_hits": 96,
+      "rw_xref_unique_articles": 49,
+      "genuine_syntheses": 69,
+      "syntheses_with_pooled_flagged_rows": 2,
+      "pooled_flagged_rows_total": 5,
+      "pooled_retracted_rows": 5,
+      "pooled_eoc_rows": 0,
+      "table_class_counts": {
+        "genuine_primary_study_table": 72,
+        "outcome_or_risk_factor_summary": 264,
+        "sensitivity_or_model_summary": 4,
+        "subgroup_summary": 19,
+        "alignment_or_numeric_artifact": 25
+      }
+    },
+    "natural_experiments": {
+      "xml_acquired": 90,
+      "xml_parsed": 90,
+      "genuine_standalone_syntheses": 1,
+      "paired_orig_updated_aligned": 0
+    },
+    "historical_reanalysis_aletheia_ii": {
+      "xml_parsed": 829,
+      "genuine_syntheses": 31,
+      "table_class_counts": {
+        "outcome_or_risk_factor_summary": 422,
+        "alignment_or_numeric_artifact": 45,
+        "subgroup_summary": 13,
+        "genuine_primary_study_table": 31,
+        "sensitivity_or_model_summary": 8
+      }
+    }
+  },
+  "epistasis_audit_summary": {
+    "schema_version": "estcheck.ananke.epistasis_audit.v2",
+    "total_syntheses": 131,
+    "unique_pmcids": 54,
+    "table_classification_counts": {
+      "outcome_or_risk_factor_summary": 90,
+      "sensitivity_or_model_summary": 9,
+      "genuine_primary_study_table": 15,
+      "subgroup_summary": 3,
+      "alignment_or_numeric_artifact": 14
+    },
+    "genuine_study_table_count": 15,
+    "genuine_unique_pmcids": 10,
+    "naive_repeated_rate": 0.6336,
+    "naive_mean_n_over_s": 2.789,
+    "genuine_strict_repeated_count": 3,
+    "genuine_strict_repeated_rate": 0.2,
+    "genuine_strict_mean_n_over_s": 1.0957,
+    "h_e3_recomputed": "1/3",
+    "h_e6_recomputed_spearman": {
+      "rho": 0.0908,
+      "p_value": 0.7476290100793694
+    },
+    "h_e9_recomputed_invariant": "14/15",
+    "top_colliding_prefixes": [
+      {
+        "cluster_id": "auth:aripirala",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:durmus",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:roy",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:saltzman",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:satyarth",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:yadav",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:alamoudi",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:ansari",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:ebrahimi",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:fadhil",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:fernandes",
+        "tables": 12
+      },
+      {
+        "cluster_id": "auth:niranjani",
+        "tables": 11
+      },
+      {
+        "cluster_id": "auth:lahoti",
+        "tables": 9
+      },
+      {
+        "cluster_id": "auth:evt",
+        "tables": 6
+      },
+      {
+        "cluster_id": "auth:c18",
+        "tables": 4
+      }
+    ]
+  },
+  "identity_benchmark": {
+    "n_hard_negatives": 40,
+    "false_merges": 0,
+    "false_merge_rate": 0.0,
+    "n_true_positives": 20,
+    "tp_detected": 20,
+    "false_splits": 0,
+    "false_split_rate": 0.0,
+    "tp_recall": 1.0,
+    "h_ak11_passed": true
+  },
+  "external_baselines": {
+    "schema_version": "estcheck.ananke.external_baselines.v1",
+    "statsmodels_available": true,
+    "statsmodels_version": "0.15.0",
+    "rscript_installed": false,
+    "note": "R binary is not installed in this container; R metafor comparisons use exact published Viechtbauer (2010) dat.bcg values, and examples/r_interop_metafor_bridge.R is provided for external R users.",
+    "bcg_cochrans_i2_pct": 92.1173,
+    "bcg_metafor_vtilde_i2_pct": 92.2214,
+    "checks_passed": 11,
+    "checks_total": 11,
+    "all_passed": true,
+    "checks": [
+      {
+        "baseline": "R_metafor_dat_bcg_REML_published",
+        "metric": "theta",
+        "estcheck": -0.714532,
+        "reference": -0.7145,
+        "abs_diff": 3.2e-05,
+        "ok": true
+      },
+      {
+        "baseline": "R_metafor_dat_bcg_REML_published",
+        "metric": "se",
+        "estcheck": 0.179782,
+        "reference": 0.1798,
+        "abs_diff": 1.8e-05,
+        "ok": true
+      },
+      {
+        "baseline": "R_metafor_dat_bcg_REML_published",
+        "metric": "tau2",
+        "estcheck": 0.313243,
+        "reference": 0.3132,
+        "abs_diff": 4.3e-05,
+        "ok": true
+      },
+      {
+        "baseline": "R_metafor_dat_bcg_REML_published",
+        "metric": "I2_vtilde_pct",
+        "estcheck": 92.2214,
+        "reference": 92.22,
+        "abs_diff": 0.0014,
+        "ok": true
+      },
+      {
+        "baseline": "statsmodels_0.15.0_live",
+        "metric": "FE_theta",
+        "estcheck": -0.43028516365409053,
+        "reference": -0.43028516365409053,
+        "abs_diff": 0.0,
+        "ok": true
+      },
+      {
+        "baseline": "statsmodels_0.15.0_live",
+        "metric": "DL_theta",
+        "estcheck": -0.7141172220732273,
+        "reference": -0.7141172220732269,
+        "abs_diff": 3.3306690738754696e-16,
+        "ok": true
+      },
+      {
+        "baseline": "statsmodels_0.15.0_live",
+        "metric": "DL_tau2",
+        "estcheck": 0.3087602628623764,
+        "reference": 0.30876026286237634,
+        "abs_diff": 5.551115123125783e-17,
+        "ok": true
+      },
+      {
+        "baseline": "statsmodels_0.15.0_live",
+        "metric": "PM_iterated_theta",
+        "estcheck": -0.714968153493445,
+        "reference": -0.714968153493337,
+        "abs_diff": 1.0802470029602773e-13,
+        "ok": true
+      },
+      {
+        "baseline": "statsmodels_0.15.0_live",
+        "metric": "PM_iterated_tau2",
+        "estcheck": 0.3180684522050354,
+        "reference": 0.3180684522038206,
+        "abs_diff": 1.2148060335448463e-12,
+        "ok": true
+      },
+      {
+        "baseline": "CR2_BellMcCaffrey_analytical_identity",
+        "metric": "equal_weight_SE",
+        "estcheck": 0.28333333,
+        "reference": 0.28333333,
+        "abs_diff": 3.333333331578814e-09,
+        "ok": true
+      },
+      {
+        "baseline": "CR2_BellMcCaffrey_analytical_identity",
+        "metric": "Satterthwaite_df",
+        "estcheck": 5.0,
+        "reference": 5.0,
+        "abs_diff": 0.0,
+        "ok": true
+      }
+    ]
+  },
+  "adversarial_v2_summary": {
+    "n_scenarios": 16,
+    "null_summary_alpha_05": {
+      "FE": {
+        "median_fpr": 0.43,
+        "worst_fpr": 0.715
+      },
+      "DL": {
+        "median_fpr": 0.18,
+        "worst_fpr": 0.38
+      },
+      "REML": {
+        "median_fpr": 0.175,
+        "worst_fpr": 0.375
+      },
+      "HKSJ": {
+        "median_fpr": 0.165,
+        "worst_fpr": 0.365
+      },
+      "CR2-RVE": {
+        "median_fpr": 0.055,
+        "worst_fpr": 0.235
+      }
+    },
+    "h_ak10_passed": true
+  },
+  "extraction_accuracy_audit": {
+    "schema_version": "estcheck.ananke.arithmetic_consistency.v2",
+    "syntheses_audited": 50,
+    "syntheses_fe_recomputed_match": 49,
+    "max_fe_theta_abs_diff": 0.001704,
+    "rows_audited": 830,
+    "rows_finite_valid_scale_locked": 830,
+    "fe_agreement_rate": 0.98,
+    "note": "Internal pure-Python arithmetic FE-recomputation & schema consistency check; NOT dual XML re-extraction or third-party human manual audit."
+  },
+  "prospective_registry_tsa": {
+    "tsa_url": "http://timestamp.sectigo.com",
+    "target_file": "site/data/ananke_prospective_predictions.json",
+    "target_sha256": "ba7a5855752453747c1fbe5cc683bb61ce6fbc506b61468a93c9bf95d45cf308",
+    "tsr_file": "site/data/ananke_prospective_predictions.tsr",
+    "tsr_bytes": 6624,
+    "time_stamp_text": "Dec 27 03:21:00 2026 GMT",
+    "openssl_verify_stdout": "Verification: OK"
+  },
+  "verdict_counts": {
+    "SUPPORTED": 1,
+    "FALSIFIED": 0,
+    "INCONCLUSIVE": 10,
+    "PROSPECTIVE_LOCKED_PENDING_FUTURE_OUTCOMES": 1
+  },
+  "hypotheses": [
+    {
+      "id": "H_AK1",
+      "cohort": "epistasis_audit",
+      "title": "Strict primary-study-table filtering reduces false repeated-cluster rate relative to naive label-prefix clustering by >= 40 pp",
+      "n_obs": 131,
+      "n_articles_clustered": 54,
+      "estimate": 0.6107,
+      "conditional_delta_genuine_only": 0.4336,
+      "ci_95": [
+        0.46616,
+        0.73377
+      ],
+      "threshold": 0.4,
+      "raw_p": 0.0029985007496251873,
+      "min_n_met": true,
+      "effect_threshold_met": true,
+      "observed_summary": "Matched-denominator (131 syntheses, 54 PMCIDs): naive=63.4% (83/131) vs strict genuine=2.3% (3/131); reduction=61.1 pp (cluster-bootstrap 95% CI [46.6, 73.4] pp). Descriptive conditional rate on genuine tables only: 20.0% (3/15, diff=43.4 pp).",
+      "bh_q": 0.010994502748625687,
+      "raw_p_display": "0.002999",
+      "bh_q_display": "0.010995",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H_AK2",
+      "cohort": "ananke_natural_fresh",
+      "title": "Among genuine multi-row primary-study tables, verified same-study/overlapping-cohort clusters exist in >= 10% of syntheses (article-clustered)",
+      "n_obs": 14,
+      "events": 3,
+      "estimate": 0.21429,
+      "ci_95": [
+        0.04658,
+        0.50798
+      ],
+      "threshold": 0.1,
+      "raw_p": 0.15835998128662,
+      "min_n_met": false,
+      "effect_threshold_met": true,
+      "observed_summary": "Natural fresh genuine tables: 3/14 (21.4%) have verified/probable repeated or shared-cohort clusters (confirmed-only=3/14).",
+      "bh_q": 0.29032663235880335,
+      "raw_p_display": "0.158360",
+      "bh_q_display": "0.290327",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK3",
+      "cohort": "ananke_natural_fresh",
+      "title": "Under cluster-robust CR2-RVE with Satterthwaite df, >= 10% of genuine multi-row syntheses with repeated clusters experience >= 10% CI expansion vs naive REML",
+      "n_obs": 3,
+      "events": 3,
+      "estimate": 1.0,
+      "ci_95": [
+        0.2924,
+        1.0
+      ],
+      "threshold": 0.1,
+      "raw_p": 0.0010000000000000002,
+      "min_n_met": false,
+      "effect_threshold_met": true,
+      "observed_summary": "CR2-RVE CI expansion >=10% vs naive REML on repeated-cluster natural syntheses: 3/3 (100.0%).",
+      "bh_q": 0.005500000000000001,
+      "raw_p_display": "0.001000",
+      "bh_q_display": "0.005500",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK4",
+      "cohort": "ananke_natural_fresh",
+      "title": "Empirical Olkin-Gleser / 3-level REML dependence estimates differ systematically from fixed rho=0.60 sensitivity assumption (median |rho_hat - 0.60| >= 0.15)",
+      "n_obs": 3,
+      "exploratory_hist_n": 7,
+      "estimate": 0.6,
+      "threshold": 0.15,
+      "raw_p": 1.0,
+      "min_n_met": false,
+      "effect_threshold_met": true,
+      "observed_summary": "Strictly natural_fresh identifiable 3L-REML n=3 (min_n=10 unmet; exploratory hist_n=7). Note: 3L-REML ICC measures random-effects variance share sigma_b^2/(sigma_b^2+sigma_w^2), NOT Olkin-Gleser sampling-error correlation rho; median |ICC_hat - 0.60| = 0.6000 (reported descriptively only).",
+      "bh_q": 1.0,
+      "raw_p_display": "1.000000",
+      "bh_q_display": "1.000000",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK5",
+      "cohort": "ananke_natural_fresh",
+      "title": "Threshold-distance fragility score (|Z_margin|) achieves higher AUROC than naive top-1 REML weight for predicting LOO conclusion flips on genuine study tables",
+      "n_obs": 14,
+      "n_articles_clustered": 12,
+      "bootstrap_valid_draws": 1999,
+      "events": 6,
+      "estimate": 0.52083,
+      "threshold": 0.0,
+      "raw_p": 0.001,
+      "min_n_met": false,
+      "effect_threshold_met": true,
+      "observed_summary": "AUROC(-|Z_margin|)=1.0000 vs AUROC(top1_weight)=0.4792; Delta=+0.5208 across 14 genuine natural syntheses (12 PMCIDs, 6 LOO-fragile, b_valid=1999). Note: |Z_margin| is mechanically coupled to LOO significance crossing at z=1.96.",
+      "bh_q": 0.005500000000000001,
+      "raw_p_display": "0.001000",
+      "bh_q_display": "0.005500",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK6",
+      "cohort": "ananke_natural_fresh",
+      "title": "Multi-estimator invariance holds across FE/DL/REML/HKSJ in <= 85% of genuine primary-study syntheses (at least 15% estimator-sensitive)",
+      "n_obs": 14,
+      "events": 9,
+      "estimate": 0.64286,
+      "ci_95": [
+        0.35138,
+        0.8724
+      ],
+      "threshold": 0.85,
+      "raw_p": 0.046740286507356565,
+      "min_n_met": false,
+      "effect_threshold_met": true,
+      "observed_summary": "4-estimator invariance (FE/DL/REML/HKSJ) = 9/14 (64.3%); estimator-sensitive = 5/14 (35.7%).",
+      "bh_q": 0.12853578789523057,
+      "raw_p_display": "0.046740",
+      "bh_q_display": "0.128536",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK7",
+      "cohort": "ananke_retraction_enriched",
+      "title": "In the retraction-enriched cohort, removing verified retracted primary studies shifts pooled estimates materially (|Delta|>=0.10 or >=10%) more often than precision-matched nonretracted controls",
+      "n_obs": 2,
+      "events": 1,
+      "estimate": 0.5,
+      "threshold": 0.0,
+      "raw_p": 1.0,
+      "min_n_met": false,
+      "effect_threshold_met": true,
+      "observed_summary": "Retraction/EoC removal material shift=1/2 vs matched nonretracted control=0/2 (Delta=+50.0 pp; stat flips=1/2). ENRICHED COHORT \u2014 NOT population prevalence.",
+      "bh_q": 1.0,
+      "raw_p_display": "1.000000",
+      "bh_q_display": "1.000000",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK8",
+      "cohort": "ananke_retraction_enriched",
+      "title": "A majority (>= 50%) of retracted primary studies quantitatively pooled inside post-notice meta-analyses lack explicit retraction acknowledgment near the table or pooled discussion",
+      "n_obs": 0,
+      "events": 0,
+      "estimate": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "threshold": 0.5,
+      "raw_p": 1.0,
+      "min_n_met": false,
+      "effect_threshold_met": false,
+      "observed_summary": "Post-notice pooled flagged rows lacking explicit ack=0/0 (0.0%); total pooled flagged rows across all timings=5 (5 Retraction, 0 EoC).",
+      "bh_q": 1.0,
+      "raw_p_display": "1.000000",
+      "bh_q_display": "1.000000",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK9",
+      "cohort": "ananke_natural_experiments",
+      "title": "Among Crossref update-to / PMC corrigendum-update pairs with extractable study changes, EstCheck counterfactual perturbation predicts the direction of the published updated shift in >= 75% of pairs",
+      "n_obs": 0,
+      "events": 0,
+      "estimate": 0.0,
+      "threshold": 0.75,
+      "raw_p": 1.0,
+      "min_n_met": false,
+      "effect_threshold_met": false,
+      "observed_summary": "Acquired 90 updated/corrigendum/reanalysis XMLs yielding 1 standalone genuine syntheses, but 0 paired original-vs-updated study-row tables met automated identical-estimand alignment (minimum preregistered n=8 -> honest INCONCLUSIVE).",
+      "bh_q": 1.0,
+      "raw_p_display": "1.000000",
+      "bh_q_display": "1.000000",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK10",
+      "cohort": "ananke_simulation_adversarial_v2",
+      "title": "Across 16 adversarial meta-analysis DGP scenarios, cluster-robust CR2-RVE reduces worst-case null Type I error relative to naive FE/DL/REML while keeping median null FPR <= 0.08 at alpha=0.05",
+      "n_obs": 16,
+      "n_null_scenarios": 13,
+      "estimate": 0.055,
+      "threshold": 0.08,
+      "raw_p": 0.276123046875,
+      "p_components": {
+        "vs_0.08": 0.276123046875,
+        "vs_dl": 0.000244140625,
+        "vs_reml": 0.000244140625,
+        "vs_fe": 0.0001220703125
+      },
+      "exploratory_well_specified_null_10": {
+        "FE": {
+          "median_fpr": 0.42,
+          "worst_fpr": 0.715
+        },
+        "DL": {
+          "median_fpr": 0.1625,
+          "worst_fpr": 0.38
+        },
+        "REML": {
+          "median_fpr": 0.16,
+          "worst_fpr": 0.375
+        },
+        "HKSJ": {
+          "median_fpr": 0.13,
+          "worst_fpr": 0.365
+        },
+        "CR2-RVE": {
+          "median_fpr": 0.0475,
+          "worst_fpr": 0.08
+        }
+      },
+      "min_n_met": true,
+      "effect_threshold_met": true,
+      "observed_summary": "All 13 preregistered null scenarios (no exclusions; incl. REML): CR2-RVE median FPR=0.0550, worst=0.2350 vs REML worst=0.3750, DL worst=0.3800, FE worst=0.7150 (Pratt-Wilcoxon IUT p_vs_0.08=0.276123, p_vs_REML=2.441e-04, p_vs_DL=2.441e-04, p_vs_FE=1.221e-04). Exploratory 10 well-specified null subset (excl. S10-S12): CR2 median=0.0475, worst=0.0800.",
+      "bh_q": 0.4339076450892857,
+      "raw_p_display": "0.276123",
+      "bh_q_display": "0.433908",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK11",
+      "cohort": "ananke_identity_resolution_benchmark",
+      "title": "Structured study-identity resolution achieves false-merge rate <= 5% on hard negative controls (same author+year distinct trials/cohorts)",
+      "n_obs": 40,
+      "events": 0,
+      "estimate": 0.0,
+      "ci_95": [
+        0.0,
+        0.0881
+      ],
+      "threshold": 0.05,
+      "raw_p": 0.12851215656510334,
+      "min_n_met": true,
+      "effect_threshold_met": true,
+      "observed_summary": "Hard-negative false merges=0/40 (FMR=0.0%), true-positive recall=100.0% (20/20).",
+      "bh_q": 0.2827267444432274,
+      "raw_p_display": "0.128512",
+      "bh_q_display": "0.282727",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H_AK12",
+      "cohort": "ananke_prospective_registry",
+      "title": "PROSPECTIVE LOCKED: Top fragile 2024-2026 syntheses flagged under Sectigo TSA will exhibit higher subsequent retraction/correction/update-induced conclusion flips than matched robust controls over 2027-2029",
+      "n_obs": 28,
+      "events": null,
+      "estimate": null,
+      "threshold": null,
+      "raw_p": null,
+      "bh_q": null,
+      "raw_p_display": "PROSPECTIVE",
+      "bh_q_display": "PROSPECTIVE",
+      "min_n_met": true,
+      "effect_threshold_met": null,
+      "verdict": "PROSPECTIVE_LOCKED_PENDING_FUTURE_OUTCOMES",
+      "observed_summary": "Locked 28 fragile 2024-2026 genuine syntheses under live Sectigo RFC 3161 TSA (Dec 27 03:21:00 2026 GMT, SHA-256 ba7a585575245374...) pending 2027-2029 outcomes."
+    }
+  ]
+}

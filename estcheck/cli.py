@@ -26,6 +26,11 @@ def main() -> None:
 
         raise SystemExit(ep_dispatch(sys.argv[1:]))
 
+    if len(sys.argv) >= 2 and sys.argv[1] in ("demo", "ananke"):
+        from estcheck.aletheia.ananke.workflows import cli_dispatch as ak_dispatch
+
+        raise SystemExit(ak_dispatch(sys.argv[1:]))
+
     import ledger
 
     ledger.main()

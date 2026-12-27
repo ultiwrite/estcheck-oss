@@ -507,6 +507,24 @@ def build_server():
 
         return json.dumps(reconstruct_forest_svg(svg_text, estimand_scale=estimand_scale).to_dict(), ensure_ascii=False)
 
+    @server.tool()
+    def estcheck_ananke_assess(studies_json: str, rho: float = 0.5) -> str:
+        """Project ANANKE v0.14.0: strict 6-class primary-study table classification, study-identity resolution, 3-level REML, Pustejovsky-Tipton CR2-RVE with Satterthwaite df, sensitivity curve across rho, Z_margin fragility, and multi-granularity certified MERS."""
+        from estcheck.aletheia.ananke.workflows import ananke_assess_payload
+
+        raw = json.loads(studies_json)
+        studies = raw.get("studies", raw) if isinstance(raw, dict) else raw
+        return json.dumps(ananke_assess_payload(studies, rho=rho), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_ananke_resolve_identities(studies_json: str) -> str:
+        """Project ANANKE v0.14.0: resolve pairwise study-identity and overlap edges across 6 classes (CONFIRMED_SAME_STUDY, CONFIRMED_OVERLAPPING, PROBABLE_OVERLAP, POSSIBLE_OVERLAP, DISTINCT_STUDIES, INSUFFICIENT_EVIDENCE) using DOI/PMID/NCT/cohort/author-year+N signals."""
+        from estcheck.aletheia.ananke.workflows import ananke_resolve_identities_payload
+
+        raw = json.loads(studies_json)
+        studies = raw.get("studies", raw) if isinstance(raw, dict) else raw
+        return json.dumps(ananke_resolve_identities_payload(studies), ensure_ascii=False)
+
     return _register_receipt_tool(server)
 
 

@@ -1,13 +1,13 @@
 {
   "schema": "estcheck.agent-card.v2",
-  "name": "EstCheck — Project EPISTASIS, ALETHEIA II, ANAGNORISIS, PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia",
-  "version": "0.13.0",
+  "name": "EstCheck — Project ANANKE, EPISTASIS, ALETHEIA II, ANAGNORISIS, PRAXIS, ARCHĒ, THEOREMA, AXIOMA, EPISTEME & Aletheia",
+  "version": "0.14.0",
   "license": "Apache-2.0",
   "copyright": "DWS Offshore Fund",
-  "description": "The Global Scientific Evidence Dependency Observatory: counterfactual meta-analysis reconstruction (FE, DL, REML, PM, HKSJ, GLS-RE, NN-GLS-RE, exact MH), Minimum Evidence Removal Sets (MERS), 12-level claim-lineage taxonomy, forward-masked 2018-2026 temporal snapshots, EDBench v5.0 (624 cases), normative EDX v0.3.0, and RFC 3161 TSA-stamped Ed25519 cryptographic ledgers.",
+  "description": "Open-source scientific evidence-dependency infrastructure: strict 6-class primary-study table classification, 6-class study-identity resolution, 3-level REML, Pustejovsky-Tipton CR2-RVE cluster-robust variance estimation, multi-granularity certified MERS, Retraction Watch table-level linkage, prospective RFC 3161 TSA fragility registration, EDBench v6.0, EDX v0.3.0, and Ed25519 cryptographic ledgers.",
   "homepage": "https://estcheck.com",
   "repository": "https://github.com/ultiwrite/estcheck-oss",
-  "recommended_install": "pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.13.0/requirements-estcheck-0.13.0.txt",
+  "recommended_install": "pip install --no-deps --require-hashes -r https://estcheck.com/releases/v0.14.0/requirements-estcheck-0.14.0.txt",
   "pep503_simple_index": "https://estcheck.com/releases/simple/estcheck/",
   "epistemic_contract": {
     "is_universal_truth_score": false,
@@ -24,6 +24,7 @@
     "external_grants_awarded": 0
   },
   "surfaces": {
+    "ananke": "https://estcheck.com/ananke",
     "epistasis": "https://estcheck.com/epistasis",
     "aletheia_ii": "https://estcheck.com/aletheia-ii",
     "reconstruct": "https://estcheck.com/reconstruct",
@@ -39,6 +40,15 @@
     "explorer": "https://estcheck.com/explorer",
     "methods": "https://estcheck.com/methods",
     "research": "https://estcheck.com/research",
+    "ananke_preregistration": "https://estcheck.com/data/ananke_preregistration.json",
+    "ananke_preregistration_tsa": "https://estcheck.com/data/ananke_preregistration.tsr",
+    "ananke_research_json": "https://estcheck.com/data/ananke_research.json",
+    "ananke_case_studies_json": "https://estcheck.com/data/ananke_case_studies.json",
+    "ananke_prospective_predictions": "https://estcheck.com/data/ananke_prospective_predictions.json",
+    "ananke_prospective_predictions_tsa": "https://estcheck.com/data/ananke_prospective_predictions.tsr",
+    "ananke_ledger_export": "https://estcheck.com/data/ananke-ledger-export.json",
+    "ananke_ledger_tsa": "https://estcheck.com/data/ananke-ledger-export.tsr",
+    "ananke_ledger_summary": "https://estcheck.com/data/ananke_ledger_summary.json",
     "aletheia_ii_preregistration": "https://estcheck.com/data/aletheia_ii_preregistration.json",
     "aletheia_ii_preregistration_tsa": "https://estcheck.com/data/aletheia_ii_preregistration.tsr",
     "aletheia_ii_research_json": "https://estcheck.com/data/aletheia_ii_research.json",
@@ -74,9 +84,13 @@
     "estcheck_trace_indirect_retraction",
     "estcheck_reconstruct_meta_analysis",
     "estcheck_claim_lineage_classify",
-    "estcheck_temporal_observatory_diff"
+    "estcheck_temporal_observatory_diff",
+    "estcheck_epistasis_evaluate",
+    "estcheck_epistasis_forest_svg",
+    "estcheck_ananke_assess",
+    "estcheck_ananke_resolve_identities"
   ],
-  "total_mcp_tools": 26,
+  "total_mcp_tools": 30,
   "anagnorisis_observatory": "https://estcheck.com/anagnorisis",
   "lineage_explorer": "https://estcheck.com/lineage"
 }

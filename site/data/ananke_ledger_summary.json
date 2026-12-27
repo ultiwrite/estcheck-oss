@@ -1,0 +1,53 @@
+{
+  "schema_version": "estcheck.ananke.ledger_summary.v1",
+  "ledger_number": 11,
+  "correction_number": 10,
+  "release": "v0.14.0",
+  "generated_at_utc": "2026-12-27T03:21:02Z",
+  "key_id": "d28b1479cadb25a0",
+  "records_committed": 6,
+  "records": [
+    {
+      "id": "ANANKE-001",
+      "seq": 1,
+      "record_hash": "592743771ad6549ea1b8173b373769f1ba33443fe9f38837cc53f685b6e8e56f"
+    },
+    {
+      "id": "ANANKE-002",
+      "seq": 2,
+      "record_hash": "9b240e7dc62849ded7e497ac5035f71b46a7e801d4ffc2c4889e2ad6ecf46ae8"
+    },
+    {
+      "id": "ANANKE-003",
+      "seq": 3,
+      "record_hash": "76e44d5ea8f56a05bc30cc0362f3e1d8a2b0b0c324371d7e23fdeaff8d7aca82"
+    },
+    {
+      "id": "ANANKE-004",
+      "seq": 4,
+      "record_hash": "b603ac96fc950a755e1f80873b55d7a5b724d4ebfecd6645c3c570cd6ca15a4e"
+    },
+    {
+      "id": "ANANKE-005",
+      "seq": 5,
+      "record_hash": "96dc1bc1e546e5e937f505957beac219653fd9fa1295514063a8a740635541c6"
+    },
+    {
+      "id": "ANANKE-006",
+      "seq": 6,
+      "record_hash": "2217f3595aa01a0464e4d9d270cbb0bcca45639a33fe28cd30854579f7f1ea36"
+    }
+  ],
+  "public_key_file": "site/data/ananke_public_key.pem",
+  "export_file": "site/data/ananke-ledger-export.json",
+  "export_sha256": "62d50bc2993cf34e5eb25323b4fc9f94c395b7963f1f754a8355b21d1887016a",
+  "sectigo_rfc3161_tsa": {
+    "tsa_url": "http://timestamp.sectigo.com",
+    "target_file": "site/data/ananke-ledger-export.json",
+    "target_sha256": "62d50bc2993cf34e5eb25323b4fc9f94c395b7963f1f754a8355b21d1887016a",
+    "tsr_file": "site/data/ananke-ledger-export.tsr",
+    "tsr_bytes": 6625,
+    "time_stamp_text": "Dec 27 03:21:03 2026 GMT",
+    "openssl_verify_stdout": "Verification: OK"
+  }
+}

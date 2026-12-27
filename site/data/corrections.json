@@ -1,8 +1,21 @@
 {
-  "generated_at": "2026-12-27T00:10:22Z",
-  "methodology_version": "0.12.0-aletheia-ii",
-  "count": 9,
+  "generated_at": "2026-12-27T03:21:02Z",
+  "methodology_version": "0.14.0-ananke",
+  "count": 10,
   "corrections": [
+    {
+      "correction_id": "corr_v014_ananke_epistasis_table_clustering_audit",
+      "target_type": "methodology_and_extraction_classification",
+      "target_id": "epistasis_v0.13.0_h_e3_h_e6_h_e7_h_e9_h_e1",
+      "correction_type": "analytical_and_extraction_artifact_correction",
+      "summary": "v0.14.0 (Project ANANKE) independent audit of v0.13.0 EPISTASIS: (1) Strict 6-class primary-study-table filtering over all 131 fresh syntheses (54 PMCIDs) found only 15 genuine primary-study tables (10 unique PMCIDs); the remainder were outcome/risk-factor summaries, sensitivity/model summaries, or numeric/column-alignment artifacts. (2) Naive first-word prefix clustering (top colliding prefixes: auth:aripirala, auth:durmus, auth:roy, auth:saltzman, auth:satyarth, auth:yadav) artificially inflated H_E7 mean N/S from 2.7890 (63.4% repeated) to 1.0957 (3/15 strict repeated, below 1.15 threshold) and drove H_E3's reported 54/83 (65.06%) CI expansion (which also relied on fixed rho=0.60 sensitivity rather than empirical dependence). (3) H_E6 (reported rho=0.2227, q=0.0137) is underpowered on genuine tables alone; H_E9 treated multi-table syntheses from single articles as independent units. (4) H_E1 historical verdict FALSIFIED (+4.91 pp vs +5.00 pp threshold) is preserved with qualification that 95% CI [2.23%, 8.04%] spans +5.0 pp and does not prove zero benefit. All historical releases v0.4.0-v0.13.0 and Corrections #1-#9 preserved immutably.",
+      "evidence_url": "https://estcheck.com/ananke",
+      "status": "applied",
+      "submitted_at": "2026-12-27T03:21:02Z",
+      "resolved_at": "2026-12-27T03:21:02Z",
+      "ledger_export": "data/ananke-ledger-export.json",
+      "estcheck_record_hash": "592743771ad6549ea1b8173b373769f1ba33443fe9f38837cc53f685b6e8e56f"
+    },
     {
       "correction_id": "corr_v012_aletheia_ii_v011_audit",
       "target_type": "methodology_and_control_baseline",

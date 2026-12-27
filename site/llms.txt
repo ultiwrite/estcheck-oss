@@ -1,3 +1,12 @@
+# EstCheck v0.14.0 — Project ANANKE
+
+> Open-source scientific evidence-dependency infrastructure: strict 6-class primary-study table classification, 6-class study-identity resolution, 3-level REML, Pustejovsky-Tipton CR2-RVE cluster-robust variance estimation, multi-granularity certified MERS, Retraction Watch table-level `<xref>` linkage, Sectigo RFC 3161 TSA prospective fragility registry (`H_AK12`), Permanent Signed Correction #10, Signed Ledger #11, and `estcheck demo`.
+
+- Project ANANKE Observatory (H_AK1–H_AK12, Correction #10, WebCrypto Ledger #11): https://estcheck.com/ananke
+- Upgraded Interactive Reconstructor (CR2-RVE, NN-GLS-RE, live ρ slider, DOI/PMID/PMCID search): https://estcheck.com/reconstruct
+- Independent Reviewer Verification Guide: https://github.com/ultiwrite/estcheck-oss/blob/main/docs/REVIEWER_VERIFICATION_GUIDE.md
+- Prospective Fragility Predictions (TSA-frozen): https://estcheck.com/data/ananke_prospective_predictions.json
+
 # EstCheck v0.13.0 — Project EPISTASIS
 
 > Open-source scientific evidence integrity, multi-scale meta-analysis reconstruction, supplementary evidence recovery, vector forest-plot extraction with automatic abstention, provenance-certified MERS, adversarial false-positive null harness, pure-stdlib reference implementation, and RFC 3161 TSA-stamped Ed25519 cryptographic ledgers.

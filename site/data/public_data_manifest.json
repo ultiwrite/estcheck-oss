@@ -1,8 +1,8 @@
 {
   "schema_version": "estcheck.public-data-manifest.v1",
-  "release": "v0.13.0",
-  "generated_at": "2026-12-27T01:33:54Z",
-  "file_count": 68,
+  "release": "v0.14.0",
+  "generated_at": "2026-12-27T03:21:02Z",
+  "file_count": 78,
   "files": [
     {
       "filename": "ablation_results.json",
@@ -131,6 +131,66 @@
       "sha256": "5c19c9495e644ec172d95f6c0f7e2d7b5e80fdd3254c2efb77a7ee6a16eac193"
     },
     {
+      "filename": "ananke-ledger-export.json",
+      "path": "/data/ananke-ledger-export.json",
+      "bytes": 19028,
+      "sha256": "62d50bc2993cf34e5eb25323b4fc9f94c395b7963f1f754a8355b21d1887016a"
+    },
+    {
+      "filename": "ananke-ledger-export.tsr",
+      "path": "/data/ananke-ledger-export.tsr",
+      "bytes": 6625,
+      "sha256": "97bc8dfd44d774be1250adedb0729251f0de964275e99ed49eb83be48ae4b6b9"
+    },
+    {
+      "filename": "ananke_case_studies.json",
+      "path": "/data/ananke_case_studies.json",
+      "bytes": 296981,
+      "sha256": "1696f73bb24a812e3f4744ffb81e03c2771e639938c898ff37c99da0eb68c996"
+    },
+    {
+      "filename": "ananke_ledger_summary.json",
+      "path": "/data/ananke_ledger_summary.json",
+      "bytes": 1716,
+      "sha256": "46bbe9c2de4f578ca54c6ff08dbcc156bd7793ea554e923ab41ea7218a9aef1c"
+    },
+    {
+      "filename": "ananke_preregistration.json",
+      "path": "/data/ananke_preregistration.json",
+      "bytes": 8152,
+      "sha256": "ea28cce1ecad41153f9b0b568804f9bbc1ffe96eae66ee5ed15e54d248f7019d"
+    },
+    {
+      "filename": "ananke_preregistration.tsr",
+      "path": "/data/ananke_preregistration.tsr",
+      "bytes": 6624,
+      "sha256": "f759ff2c89391ef6e9aeafd249c951ae97dcddc67dd81a75e37d818b1d87447c"
+    },
+    {
+      "filename": "ananke_prospective_predictions.json",
+      "path": "/data/ananke_prospective_predictions.json",
+      "bytes": 19261,
+      "sha256": "ba7a5855752453747c1fbe5cc683bb61ce6fbc506b61468a93c9bf95d45cf308"
+    },
+    {
+      "filename": "ananke_prospective_predictions.tsr",
+      "path": "/data/ananke_prospective_predictions.tsr",
+      "bytes": 6624,
+      "sha256": "3061f70b426de229ae719c5f2281816c82369ccf162201d35b822a96df34d88a"
+    },
+    {
+      "filename": "ananke_public_key.pem",
+      "path": "/data/ananke_public_key.pem",
+      "bytes": 113,
+      "sha256": "d28b1479cadb25a06d3b9eb83391c830014e00a8e8513dcb1d1fdead86f54b03"
+    },
+    {
+      "filename": "ananke_research.json",
+      "path": "/data/ananke_research.json",
+      "bytes": 19618,
+      "sha256": "7f14c038df03c5e300d0cbb9e3b4d93ab3b8d17559c6edc9492bda95cc9122af"
+    },
+    {
       "filename": "arche-ledger-export.json",
       "path": "/data/arche-ledger-export.json",
       "bytes": 16384,
@@ -211,8 +271,8 @@
     {
       "filename": "corrections.json",
       "path": "/data/corrections.json",
-      "bytes": 13136,
-      "sha256": "ff0dee65cb5b9402a0b70334cf8d141d7f3e3aac351406c57a3c328611693cb1"
+      "bytes": 14929,
+      "sha256": "f318ff778bbc78e3e4d813fdf1bb6935d4fd8c353330250175912af7db644936"
     },
     {
       "filename": "edbench_results.json",
