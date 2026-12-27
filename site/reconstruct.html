@@ -25,14 +25,13 @@
             <circle cx="14" cy="14" r="1.5" fill="#141513"/>
           </svg>
           <span>EstCheck</span>
-          <span class="ec-brand-tag">v0.12.0</span>
+          <span class="ec-brand-tag">v0.14.0</span>
         </a>
         <ul class="ec-nav-links">
-          <li><a href="/aletheia-ii.html">Aletheia II</a></li>
+          <li><a href="/ananke.html">Ananke</a></li>
           <li><a href="/reconstruct.html" class="active">Reconstruct</a></li>
-          <li><a href="/workspace.html">Workspace</a></li>
-          <li><a href="/lineage.html">Lineage</a></li>
-          <li><a href="/anagnorisis.html">Anagnorisis</a></li>
+          <li><a href="/epistasis.html">Epistasis</a></li>
+          <li><a href="/aletheia-ii.html">Aletheia II</a></li>
           <li><a href="/reproduce.html">Reproduce</a></li>
           <li><a href="/corrections.html">Corrections</a></li>
         </ul>
@@ -44,26 +43,29 @@
     </div>
     <div id="mobile-nav" class="ec-mobile-drawer" data-mobile-drawer>
       <ul>
-        <li><a href="/aletheia-ii.html">Project ALETHEIA II (v0.12.0)</a></li>
+        <li><a href="/ananke.html">Project ANANKE (v0.14.0)</a></li>
         <li><a href="/reconstruct.html" class="active">Counterfactual Forest Plot</a></li>
-        <li><a href="/workspace.html">Scientific Workspace</a></li>
-        <li><a href="/lineage.html">Evidence Lineage Explorer</a></li>
-        <li><a href="/anagnorisis.html">Project ANAGNORISIS (v0.11.0)</a></li>
+        <li><a href="/epistasis.html">Project EPISTASIS (v0.13.0)</a></li>
+        <li><a href="/aletheia-ii.html">Project ALETHEIA II (v0.12.0)</a></li>
         <li><a href="/reproduce.html">Reproduction Tiers</a></li>
-        <li><a href="/methods.html">Methods</a></li>
-        <li><a href="/corrections.html">Corrections</a></li>
+        <li><a href="/corrections.html">Corrections (#1–#10)</a></li>
       </ul>
     </div>
   </header>
 
   <main id="main" class="ec-wrap" style="padding:32px 20px 64px">
-    <div class="eyebrow"><span class="eyebrow-dot"></span>Live Browser Counterfactual Engine · Real PMC JATS XML × Retraction Watch</div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Live Browser Counterfactual Engine · ANANKE v0.14.0 + ALETHEIA II · CR2-RVE &amp; NN-GLS-RE</div>
     <h1 style="margin:8px 0 12px;font-size:clamp(1.7rem,3.1vw,2.45rem);line-height:1.15">Counterfactual Meta-Analysis Reconstructor</h1>
-    <p class="lead" style="max-width:760px;margin-bottom:20px">
-      If a retracted primary study or duplicated trial cohort disappeared tomorrow, would the pooled conclusion change? Select any real reconstructed meta-analysis below and toggle studies on/off to watch <strong>FE, DL, REML, and HKSJ</strong> pooled diamonds update instantaneously — 100% client-side with zero server compute.
+    <p class="lead" style="max-width:760px;margin-bottom:18px">
+      Toggle studies, filter by DOI/PMID/PMCID, or drag the <strong>within-cluster correlation (ρ)</strong> slider to watch <strong>FE, DL, REML, HKSJ, CR2-RVE (Satterthwaite df), and NN-GLS-RE</strong> pooled estimates recalculate live in pure browser JS — zero backend calls.
     </p>
 
-    <section aria-label="Case study controls" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;max-width:100%">
+    <section aria-label="Search local reconstructed corpus" style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <input id="recon-search-input" type="search" placeholder="Search DOI, PMID, PMCID, or study title (e.g. PMC10754263)" style="flex:1;min-width:220px;padding:7px 10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:0.8rem">
+      <span id="recon-search-status" class="mono" style="font-size:0.76rem;color:var(--muted)">Scope: local verified ANANKE + ALETHEIA II JSON corpus (no live backend lookup)</span>
+    </section>
+
+    <section aria-label="Case study controls" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;max-width:100%">
       <label style="font-family:var(--font-mono);font-size:0.82rem;max-width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
         <span>Case study:</span>
         <select id="recon-case-select" style="max-width:100%;width:100%;min-width:0;padding:7px 10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:0.8rem"></select>
@@ -72,10 +74,17 @@
         <span>Estimator:</span>
         <select id="recon-est-select" style="padding:7px 10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:0.8rem">
           <option value="REML" selected>REML</option>
+          <option value="CR2-RVE">CR2-RVE (cluster-robust)</option>
+          <option value="NN-GLS-RE">NN-GLS-RE (dependence-weighted)</option>
           <option value="DL">DerSimonian-Laird (DL)</option>
           <option value="FE">Fixed-Effect (FE)</option>
           <option value="HKSJ">HKSJ (t-CI)</option>
         </select>
+      </label>
+      <label style="font-family:var(--font-mono);font-size:0.82rem;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);padding:5px 10px">
+        <span>ρ:</span>
+        <input id="recon-rho-slider" type="range" min="0" max="0.9" step="0.05" value="0.5" style="width:110px">
+        <strong id="recon-rho-value">0.50</strong>
       </label>
     </section>
 
@@ -86,11 +95,11 @@
       <button type="button" id="btn-reset-studies" class="ec-btn ec-btn-secondary">Reset All Studies</button>
       <button type="button" id="btn-dl-svg" class="ec-btn ec-btn-secondary">Download SVG ↓</button>
       <button type="button" id="btn-dl-csv" class="ec-btn ec-btn-secondary">Download CSV ↓</button>
-      <button type="button" id="btn-dl-json" class="ec-btn ec-btn-secondary">Download EDX JSON ↓</button>
+      <button type="button" id="btn-dl-json" class="ec-btn ec-btn-secondary">Download Self-Hashed JSON ↓</button>
     </div>
 
     <div id="recon-meta-banner" style="border:1px solid var(--border);background:var(--surface);padding:14px 16px;margin-bottom:18px;font-size:0.88rem;line-height:1.5;overflow-wrap:anywhere">
-      Loading real reconstructed meta-analyses from <code>/data/aletheia_ii_reconstructions.json</code>...
+      Loading verified meta-analyses from <code>/data/ananke_case_studies.json</code> + <code>/data/aletheia_ii_reconstructions.json</code>...
     </div>
 
     <div id="recon-kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:22px"></div>

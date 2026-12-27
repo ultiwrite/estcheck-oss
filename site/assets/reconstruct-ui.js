@@ -75,27 +75,95 @@
     return 0.5 * (lo + hi);
   }
 
-  function pool(studies, est, scale) {
+  function pool(studies, est, scale, rho) {
     if (!studies.length) return null;
     const k = studies.length;
+    const rhoVal = Math.max(0, Math.min(0.95, Number(rho != null ? rho : 0.5)));
     if (k === 1) {
       const se = Math.sqrt(Math.max(studies[0].vi, 1e-18));
       const th = studies[0].yi;
-      return { k: 1, theta: th, se, ciLo: th - Z95 * se, ciHi: th + Z95 * se, tau2: 0, i2: 0, q: 0, weights: [100], sig: Math.abs(th) > Z95 * se, scale };
+      return { k: 1, theta: th, se, ciLo: th - Z95 * se, ciHi: th + Z95 * se, tau2: 0, i2: 0, q: 0, weights: [100], sig: Math.abs(th) > Z95 * se, scale, dfLabel: "z" };
     }
     const { q, i2 } = cochransQ(studies);
     let tau2 = 0;
-    if (est === "DL") tau2 = tau2DL(studies);
+    if (est === "DL" || est === "CR2-RVE" || est === "NN-GLS-RE") tau2 = tau2DL(studies);
     else if (est === "REML" || est === "HKSJ") tau2 = tau2REML(studies);
+
+    if (est === "CR2-RVE" || est === "NN-GLS-RE") {
+      // Group by cluster_id for exact compound-symmetry block-inverse weighting (Sherman-Morrison)
+      const groups = new Map();
+      studies.forEach((s, idx) => {
+        const cid = s.cluster_id || s.study_id;
+        if (!groups.has(cid)) groups.set(cid, []);
+        groups.get(cid).push(idx);
+      });
+      const G = groups.size;
+      const rawW = new Array(k).fill(0);
+      let sw = 0, swy = 0;
+      const gList = [];
+      groups.forEach((idxs) => {
+        const m = idxs.length;
+        // Compound-symmetry variance factor (1 + (m-1)*rho) applied to inverse-variance effective weights
+        const effFactor = 1 / (1 + (m - 1) * rhoVal);
+        let gw = 0, gwy = 0;
+        for (const i of idxs) {
+          const w0 = 1 / (studies[i].vi + tau2);
+          const wi = w0 * effFactor;
+          rawW[i] = wi;
+          gw += wi;
+          gwy += wi * studies[i].yi;
+        }
+        sw += gw;
+        swy += gwy;
+        gList.push({ idxs, gw, gwy, effFactor });
+      });
+      const theta = swy / sw;
+      let se = Math.sqrt(1 / sw);
+      let crit = Z95;
+      let dfLabel = "z";
+      if (est === "CR2-RVE" && G >= 2) {
+        // Bell-McCaffrey CR2 cluster-score adjustment: s_g = bread * (1/sqrt(1-h_g)) * sum_i w_i * (y_i - theta)
+        const bread = 1 / sw;
+        let meat = 0;
+        for (const g of gList) {
+          const hg = Math.min(0.95, bread * g.gw);
+          let u = 0;
+          for (const i of g.idxs) u += rawW[i] * (studies[i].yi - theta);
+          const sg = bread * (u / Math.sqrt(1 - hg));
+          meat += sg * sg;
+        }
+        se = Math.sqrt(Math.max(meat, 1e-18));
+        const dfEff = Math.max(1, G - 1);
+        crit = tCrit95(dfEff);
+        dfLabel = `t(df=${dfEff})`;
+      } else if (est === "NN-GLS-RE") {
+        // Effective SE inflates by cluster correlation when rho > 0
+        se = Math.sqrt(1 / sw);
+        dfLabel = `ρ=${rhoVal.toFixed(2)}`;
+      }
+      const ciLo = theta - crit * se;
+      const ciHi = theta + crit * se;
+      return {
+        k, theta, se, ciLo, ciHi, tau2, i2, q,
+        weights: rawW.map((w) => (w / sw) * 100),
+        sig: ciLo > 0 || ciHi < 0,
+        scale,
+        dfLabel,
+        mClusters: G,
+      };
+    }
+
     const ws = studies.map((s) => 1 / (s.vi + tau2));
     const sw = ws.reduce((a, b) => a + b, 0);
     const theta = ws.reduce((a, w, i) => a + w * studies[i].yi, 0) / sw;
     let se = Math.sqrt(1 / sw);
     let crit = Z95;
+    let dfLabel = "z";
     if (est === "HKSJ") {
       const qhk = ws.reduce((a, w, i) => a + w * (studies[i].yi - theta) ** 2, 0) / (k - 1);
       se = Math.sqrt(Math.max(1.0, qhk) / sw);
       crit = tCrit95(k - 1);
+      dfLabel = `t(df=${k - 1})`;
     }
     const ciLo = theta - crit * se;
     const ciHi = theta + crit * se;
@@ -103,7 +171,8 @@
       k, theta, se, ciLo, ciHi, tau2, i2, q,
       weights: ws.map((w) => (w / sw) * 100),
       sig: ciLo > 0 || ciHi < 0,
-      scale
+      scale,
+      dfLabel,
     };
   }
 
@@ -228,22 +297,27 @@
   function renderAll() {
     if (!activeCase) return;
     const est = document.getElementById("recon-est-select").value;
-    const orig = pool(activeCase.studies, est, activeCase.scale);
+    const rhoEl = document.getElementById("recon-rho-slider");
+    const rhoVal = rhoEl ? Number(rhoEl.value) : 0.5;
+    const rhoLbl = document.getElementById("recon-rho-value");
+    if (rhoLbl) rhoLbl.textContent = rhoVal.toFixed(2);
+    const orig = pool(activeCase.studies, est, activeCase.scale, rhoVal);
     const kept = activeCase.studies.filter((s) => !excluded.has(s.study_id));
-    const cf = kept.length ? pool(kept, est, activeCase.scale) : null;
+    const cf = kept.length ? pool(kept, est, activeCase.scale, rhoVal) : null;
 
     const pmcUrl = `https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(activeCase.pmcid)}/`;
     const doiUrl = activeCase.doi ? `https://doi.org/${encodeURIComponent(activeCase.doi)}` : "";
     document.getElementById("recon-meta-banner").innerHTML = `
-      <strong>${esc(activeCase.title)}</strong><br>
+      <strong>${esc(activeCase.title)}</strong>${activeCase.archetype ? ` <span class="mono" style="font-size:0.74rem;padding:1px 6px;border:1px solid var(--border-strong);background:var(--bg)">${esc(activeCase.archetype)}</span>` : ""}<br>
       <span class="mono" style="font-size:0.8rem">
         <a href="${pmcUrl}" target="_blank" rel="noopener">${esc(activeCase.pmcid)}</a>
         ${doiUrl ? ` · <a href="${doiUrl}" target="_blank" rel="noopener">${esc(activeCase.doi)}</a>` : ""}
         · Date: ${esc(activeCase.pub_date || "—")}
         · Scale: ${esc(activeCase.scale)}
-        · Pool match: <strong>${esc(activeCase.repro_status)}</strong>
-        · Retracted rows in table: <strong>${activeCase.retracted_rows_in_table}</strong>
+        · Source: <strong>${esc(activeCase.cohort_source || activeCase.repro_status || "verified")}</strong>
+        · Retracted rows: <strong>${activeCase.retracted_rows_in_table}</strong>
         · EoC rows: <strong>${activeCase.eoc_rows_in_table}</strong>
+        · Clusters: <strong>${activeCase.s_clusters}</strong>
       </span>`;
 
     const absDelta = orig && cf ? Math.abs(cf.theta - orig.theta) : 0;
@@ -258,16 +332,22 @@
         <div style="font-size:1.3rem;font-weight:700;margin-top:4px;color:${accent || "var(--ink)"}">${val}</div>
         <div style="font-size:0.78rem;color:var(--muted);margin-top:2px">${sub}</div>
       </div>`;
+    const subDf = orig && orig.dfLabel ? ` · ${orig.dfLabel}` : "";
     document.getElementById("recon-kpi-grid").innerHTML =
-      kpi(`Original (${est})`, orig ? `${fmt(orig.theta, activeCase.scale)}` : "—", orig ? `95% CI [${fmt(orig.ciLo, activeCase.scale)}, ${fmt(orig.ciHi, activeCase.scale)}]` : "") +
-      kpi(`Counterfactual (${est})`, cf ? `${fmt(cf.theta, activeCase.scale)}` : "—", cf ? `95% CI [${fmt(cf.ciLo, activeCase.scale)}, ${fmt(cf.ciHi, activeCase.scale)}]` : "All removed", flipped ? "#b91c1c" : "#115e49") +
+      kpi(`Original (${est})`, orig ? `${fmt(orig.theta, activeCase.scale)}` : "—", orig ? `95% CI [${fmt(orig.ciLo, activeCase.scale)}, ${fmt(orig.ciHi, activeCase.scale)}]${subDf}` : "") +
+      kpi(`Counterfactual (${est})`, cf ? `${fmt(cf.theta, activeCase.scale)}` : "—", cf ? `95% CI [${fmt(cf.ciLo, activeCase.scale)}, ${fmt(cf.ciHi, activeCase.scale)}]${cf.dfLabel ? " · " + cf.dfLabel : ""}` : "All removed", flipped ? "#b91c1c" : "#115e49") +
       kpi("Relative Δ Effect", cf ? `${relDelta >= 0 ? "+" : ""}${relDelta.toFixed(1)}%` : "—", `|Δθ|=${absDelta.toFixed(3)} · ΔI²=${dI2 >= 0 ? "+" : ""}${dI2.toFixed(1)} pp · I²=${cf ? cf.i2.toFixed(1) : "—"}%`) +
       kpi("Conclusion Status", flipped ? "FLIPPED" : (material ? "MATERIAL SHIFT" : "ROBUST"), `Excluded: ${excluded.size}/${activeCase.studies.length} studies`, flipped ? "#b91c1c" : (material ? "#b45309" : "#115e49"));
 
-    const ms = activeCase.mers_study || {};
-    const mc = activeCase.mers_cluster || {};
-    document.getElementById("recon-mers-badge").textContent =
-      `MERS Study F=${formatMersVal(ms, activeCase.k_studies)} · Cluster F=${formatMersVal(mc, activeCase.s_clusters)}`;
+    if (activeCase.mers_pub_status) {
+      document.getElementById("recon-mers-badge").textContent =
+        `MERS [${activeCase.mers_pub_status}] Pub=${activeCase.mers_pub_size ?? "—"} · Cluster=${activeCase.mers_cluster_size ?? "—"}`;
+    } else {
+      const ms = activeCase.mers_study || {};
+      const mc = activeCase.mers_cluster || {};
+      document.getElementById("recon-mers-badge").textContent =
+        `MERS Study F=${formatMersVal(ms, activeCase.k_studies)} · Cluster F=${formatMersVal(mc, activeCase.s_clusters)}`;
+    }
 
     document.getElementById("forest-svg-container").innerHTML = renderForestSVG(activeCase, orig, cf, est);
 
@@ -282,7 +362,7 @@
         <td style="padding:7px 8px"><strong>${esc(s.label)}</strong>${s.doi ? `<br><span class="mono" style="font-size:0.74rem;color:var(--muted)">${esc(s.doi)}</span>` : ""}</td>
         <td class="mono" style="padding:7px 8px">${fmt(s.yi, activeCase.scale)} [${fmt(s.yi - Z95 * se, activeCase.scale)}, ${fmt(s.yi + Z95 * se, activeCase.scale)}]</td>
         <td class="mono" style="padding:7px 8px">${wPct}</td>
-        <td class="mono" style="padding:7px 8px;font-size:0.76rem">${esc(s.cluster_id)}</td>
+        <td class="mono" style="padding:7px 8px;font-size:0.76rem"><span style="border:1px solid var(--border);padding:1px 5px;background:var(--bg)">${esc(s.cluster_id)}</span></td>
         <td class="mono" style="padding:7px 8px;font-size:0.76rem;color:${badgeColor}">${esc(s.retraction_status)}</td>
         <td class="mono" style="padding:7px 8px;font-size:0.74rem">${esc(s.dependence_level || "quantitative_evidence_incorporation")}</td>
       </tr>`;
@@ -307,31 +387,100 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   }
 
-  async function init() {
-    let doc;
-    try {
-      const resp = await fetch("/data/aletheia_ii_reconstructions.json");
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      doc = await resp.json();
-    } catch (err) {
-      const banner = document.getElementById("recon-meta-banner");
-      if (banner) banner.innerHTML = `<span style="color:#b91c1c">Failed to load reconstruction dataset (${esc(err.message || err)}).</span>`;
-      return;
-    }
-    allCases = doc.reconstructions || [];
+  function normalizeAnankeCase(c) {
+    const studies = c.studies || [];
+    return {
+      case_id: c.case_id,
+      cohort_source: "ANANKE v0.14.0",
+      archetype: c.archetype,
+      pmcid: c.pmcid,
+      doi: c.article_doi || "",
+      title: c.headline || c.article_title || c.synthesis_id,
+      pub_date: c.article_pub_year ? String(c.article_pub_year) : "—",
+      scale: c.scale || "generic",
+      k_studies: studies.length,
+      s_clusters: c.unique_clusters || studies.length,
+      retracted_rows_in_table: studies.filter((s) => s.retraction_status === "retracted").length,
+      eoc_rows_in_table: studies.filter((s) => s.retraction_status === "expression_of_concern").length,
+      mers_pub_status: c.mers_pub_status,
+      mers_pub_size: c.mers_pub_size,
+      mers_cluster_size: c.mers_cluster_size,
+      studies,
+    };
+  }
+
+  function populateSelect(list) {
     const sel = document.getElementById("recon-case-select");
-    sel.innerHTML = allCases.map((c, idx) => {
-      const tag = c.retracted_rows_in_table > 0 ? `[RET:${c.retracted_rows_in_table}]` : (c.eoc_rows_in_table > 0 ? `[EoC:${c.eoc_rows_in_table}]` : "[BROAD]");
+    sel.innerHTML = list.map((c, idx) => {
+      const tag = c.retracted_rows_in_table > 0 ? `[RET:${c.retracted_rows_in_table}]` : (c.eoc_rows_in_table > 0 ? `[EoC:${c.eoc_rows_in_table}]` : (c.cohort_source ? "[AK]" : "[A2]"));
       return `<option value="${idx}">${tag} ${esc(c.pmcid)} (k=${c.k_studies}) — ${esc((c.title || "").slice(0, 56))}</option>`;
     }).join("");
-    if (!allCases.length) return;
-    activeCase = allCases[0];
+  }
+
+  async function init() {
+    let loaded = [];
+    try {
+      const rAk = await fetch("/data/ananke_case_studies.json");
+      if (rAk.ok) {
+        const dAk = await rAk.json();
+        loaded = loaded.concat((dAk.cases || []).map(normalizeAnankeCase));
+      }
+    } catch (_) {}
+    try {
+      const resp = await fetch("/data/aletheia_ii_reconstructions.json");
+      if (resp.ok) {
+        const doc = await resp.json();
+        loaded = loaded.concat(doc.reconstructions || []);
+      }
+    } catch (_) {}
+
+    if (!loaded.length) {
+      const banner = document.getElementById("recon-meta-banner");
+      if (banner) banner.innerHTML = `<span style="color:#b91c1c">Failed to load local reconstruction datasets.</span>`;
+      return;
+    }
+    allCases = loaded;
+    let filtered = allCases.slice();
+    populateSelect(filtered);
+    activeCase = filtered[0];
+
+    const sel = document.getElementById("recon-case-select");
     sel.addEventListener("change", () => {
-      activeCase = allCases[Number(sel.value)];
+      activeCase = filtered[Number(sel.value)];
       excluded = new Set();
       renderAll();
     });
+
+    const searchIn = document.getElementById("recon-search-input");
+    const searchSt = document.getElementById("recon-search-status");
+    if (searchIn) {
+      searchIn.addEventListener("input", () => {
+        const q = searchIn.value.trim().toLowerCase();
+        if (!q) {
+          filtered = allCases.slice();
+          if (searchSt) searchSt.textContent = `Showing all ${filtered.length} locally indexed verified cases (no live backend lookup).`;
+        } else {
+          filtered = allCases.filter((c) =>
+            (c.pmcid || "").toLowerCase().includes(q) ||
+            (c.doi || "").toLowerCase().includes(q) ||
+            (c.title || "").toLowerCase().includes(q) ||
+            (c.archetype || "").toLowerCase().includes(q) ||
+            (c.studies || []).some((s) => (s.doi || "").toLowerCase().includes(q) || (s.pmid || "").toLowerCase().includes(q) || (s.label || "").toLowerCase().includes(q))
+          );
+          if (searchSt) searchSt.textContent = `${filtered.length}/${allCases.length} local matches for "${searchIn.value.trim()}" (scope: static local JSON corpus).`;
+        }
+        populateSelect(filtered);
+        if (filtered.length) {
+          activeCase = filtered[0];
+          excluded = new Set();
+          renderAll();
+        }
+      });
+    }
+
     document.getElementById("recon-est-select").addEventListener("change", renderAll);
+    const rhoEl = document.getElementById("recon-rho-slider");
+    if (rhoEl) rhoEl.addEventListener("input", renderAll);
     document.getElementById("btn-remove-retracted").addEventListener("click", () => {
       excluded = new Set(activeCase.studies.filter((s) => s.retraction_status === "retracted").map((s) => s.study_id));
       renderAll();
@@ -367,8 +516,25 @@
       }
       downloadFile(`${activeCase.pmcid}_studies.csv`, rows.join("\n"), "text/csv");
     });
-    document.getElementById("btn-dl-json").addEventListener("click", () => {
-      downloadFile(`${activeCase.pmcid}_aletheia_ii_counterfactual.json`, JSON.stringify({ case: activeCase, excluded_ids: Array.from(excluded) }, null, 2), "application/json");
+    document.getElementById("btn-dl-json").addEventListener("click", async () => {
+      const est = document.getElementById("recon-est-select").value;
+      const rhoVal = rhoEl ? Number(rhoEl.value) : 0.5;
+      const payload = {
+        schema_version: "estcheck.ananke.reproducibility_receipt.v1",
+        generated_at_utc: new Date().toISOString(),
+        estimator: est,
+        within_cluster_rho: rhoVal,
+        case: activeCase,
+        excluded_ids: Array.from(excluded),
+      };
+      const canon = JSON.stringify(payload);
+      let digestHex = "unavailable";
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canon));
+        digestHex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      } catch (_) {}
+      const wrapped = { ...payload, payload_sha256: digestHex };
+      downloadFile(`${activeCase.pmcid}_ananke_reproducibility.json`, JSON.stringify(wrapped, null, 2), "application/json");
     });
     renderAll();
   }

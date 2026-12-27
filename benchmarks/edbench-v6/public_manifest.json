@@ -1,0 +1,18 @@
+{
+  "schema_version": "estcheck.edbench-v6.manifest.v2",
+  "benchmark": "edbench-v6.0-fixtures",
+  "release": "v0.14.0",
+  "license": "Apache-2.0",
+  "copyright": "2026 DWS Offshore Fund",
+  "fixture_status": "Internally curated synthetic schema & regression fixture suite — NOT a blinded external benchmark.",
+  "scorer": "score_submission.py",
+  "scorer_dependencies": "Python 3.10+ stdlib only (zero imports from estcheck, numpy, or scipy)",
+  "tasks": [
+    {"id": "table_classification", "cases": 8, "metric": "exact_match_accuracy"},
+    {"id": "study_identity_resolution", "cases": 10, "hard_negatives": 6, "metric": "exact_match_accuracy_and_hard_negative_fmr"},
+    {"id": "dependence_calibration", "cases": 6, "metric": "exact_match_accuracy"},
+    {"id": "counterfactual_consequence", "cases": 6, "metric": "exact_match_accuracy"}
+  ],
+  "total_cases": 30,
+  "caveat": "All gold labels are in-repo for smoke-testing the zero-import scorer schema; sample_submission.json is a schema smoke test only. External third-party evaluation submissions = 0."
+}

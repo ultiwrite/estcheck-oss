@@ -6,4 +6,4 @@
 - **Manuscript B (Project EPISTASIS):** Provenance-certified Minimum Evidence Removal Sets (`MERS`), Extraction-Induced Fragility Gap (`ΔF_ext`), Evidence Depreciation Curve (`D(t)`), and Overlap-Adjusted Disagreement (`Z_overlap`), validated against a zero-dependency pure-stdlib reference.
 - **Manuscript C (EstCheck Infrastructure):** Self-correcting Ed25519 + RFC 6962 + Sectigo RFC 3161 TSA cryptographic ledgers for autonomous scientific infrastructure (Ledgers `#1–#10`, permanent Corrections `#1–#9`).
 
-See `/home/antigravity/estcheck-epistasis-receipts/19_MANUSCRIPT_READINESS.md` for full target venues, verified citations, and disclosure notes.
+See `CHANGELOG.md` (`[0.13.0] — Project EPISTASIS`) and `site/epistasis.html` for full target venues, verified citations, and disclosure notes.

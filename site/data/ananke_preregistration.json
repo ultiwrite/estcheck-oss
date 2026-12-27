@@ -1,0 +1,158 @@
+{
+  "schema_version": "estcheck.ananke.preregistration.v1",
+  "assignment_id": "ESTCHECK-ANANKE-I",
+  "release_target": "v0.14.0",
+  "created_at_utc": "2026-12-27T02:31:09Z",
+  "copyright": "2026 DWS Offshore Fund",
+  "license": "Apache-2.0",
+  "separation_from_development_data": {
+    "historical_dev_corpora": [
+      "ALETHEIA II 1,169 cached PMC OA XML articles (reported separately as historical_reanalysis)",
+      "EPISTASIS 240 fresh PMC OA XML articles (audited in Phase 2; excluded from new natural confirmatory cohort)"
+    ],
+    "confirmatory_natural_cohort": "Disjoint PMC OA S3 meta-analysis bundles discovered via paginated NCBI E-utilities (2016-2026), strictly excluding all ALETHEIA II and EPISTASIS PMCIDs.",
+    "retraction_enriched_cohort": "Targeted G0->G1->G2 cohort drawn from Retraction Watch public notices linked to PMC OA meta-analyses (aletheia_ii g1_reviews + NCBI elink forward citation trace). Explicitly NEVER used to infer general-literature retraction prevalence.",
+    "natural_experiments_cohort": "PMC corrigendum/erratum/reanalysis/updated meta-analysis pairs and Crossref update-to pairs.",
+    "prospective_registry": "Top fragile 2024-2026 genuine syntheses frozen under independent Sectigo RFC 3161 TSA prior to observing future retractions, corrections, or updates.",
+    "note": "No local workstation paths are embedded in this preregistration."
+  },
+  "multiplicity_adjustment": {
+    "method": "Benjamini-Hochberg FDR across confirmatory retrospective hypotheses (H_AK1-H_AK11); H_AK12 is prospectively locked",
+    "alpha_fdr": 0.05,
+    "permutation_replicates": 2000,
+    "random_seed": 20261228,
+    "p_value_floor_policy": "Exact Phipson-Smyth (k+1)/(B+1); never print p=0.0 or q=0.0",
+    "clustering_unit": "article_pmcid (plus synthesis-level sensitivity reported alongside)"
+  },
+  "stopping_rules": {
+    "channel_a_target_candidates": 50000,
+    "channel_a_target_fresh_bundles": 450,
+    "channel_b_target_retraction_citing_xmls": 300,
+    "channel_b_target_pooled_retracted_studies": 25,
+    "hard_wall_time_budget_minutes": 18,
+    "rate_limits": "NCBI E-utilities <= 3 req/s; Crossref/Zenodo/OSF/PMC S3 polite requests; $0.00 spend",
+    "no_peeking": "No hypothesis definitions, thresholds, or exclusion rules may be modified after TSA minting."
+  },
+  "hypotheses": [
+    {
+      "id": "H_AK1",
+      "cohort": "epistasis_audit_vs_ananke_natural",
+      "title": "Strict primary-study-table filtering reduces false repeated-cluster rate relative to naive label-prefix clustering by >= 40 pp",
+      "estimand": "rate(naive_repeated_clusters) - rate(strict_study_table_verified_repeated_clusters)",
+      "null": "Delta < 0.40",
+      "threshold": 0.4,
+      "direction": "greater_or_equal",
+      "min_n": 30
+    },
+    {
+      "id": "H_AK2",
+      "cohort": "ananke_natural_fresh",
+      "title": "Among genuine multi-row primary-study tables, verified same-study/overlapping-cohort clusters exist in >= 10% of syntheses (article-clustered)",
+      "estimand": "Proportion of genuine primary-study syntheses with >= 1 verified overlapping or repeated study cluster",
+      "null": "p < 0.10",
+      "threshold": 0.1,
+      "direction": "greater_or_equal",
+      "min_n": 25
+    },
+    {
+      "id": "H_AK3",
+      "cohort": "ananke_natural_fresh",
+      "title": "Under cluster-robust CR2-RVE with Satterthwaite df, >= 10% of genuine multi-row syntheses with repeated clusters experience >= 10% CI expansion vs naive REML",
+      "estimand": "Proportion of repeated-cluster genuine syntheses with CI_width(CR2)/CI_width(REML) - 1 >= 0.10",
+      "null": "p < 0.10",
+      "threshold": 0.1,
+      "direction": "greater_or_equal",
+      "min_n": 10
+    },
+    {
+      "id": "H_AK4",
+      "cohort": "ananke_natural_fresh",
+      "title": "Empirical Olkin-Gleser / 3-level REML dependence estimates differ systematically from fixed rho=0.60 sensitivity assumption (median |rho_hat - 0.60| >= 0.15)",
+      "estimand": "Median absolute discrepancy between empirically estimated within-cluster correlation and fixed 0.60",
+      "null": "median_abs_diff < 0.15",
+      "threshold": 0.15,
+      "direction": "greater_or_equal",
+      "min_n": 10
+    },
+    {
+      "id": "H_AK5",
+      "cohort": "ananke_natural_fresh",
+      "title": "Threshold-distance fragility score (|Z_margin|) achieves higher AUROC than naive top-1 REML weight for predicting LOO conclusion flips on genuine study tables",
+      "estimand": "Delta AUROC = AUROC(-|Z_margin|) - AUROC(top1_weight_pct)",
+      "null": "Delta AUROC <= 0.0",
+      "threshold": 0.0,
+      "direction": "greater",
+      "min_n": 30
+    },
+    {
+      "id": "H_AK6",
+      "cohort": "ananke_natural_fresh",
+      "title": "Multi-estimator invariance holds across FE/DL/REML/HKSJ in <= 85% of genuine primary-study syntheses (at least 15% estimator-sensitive)",
+      "estimand": "Proportion of genuine syntheses agreeing across FE, DL, REML, HKSJ conclusions",
+      "null": "p > 0.85",
+      "threshold": 0.85,
+      "direction": "less_or_equal",
+      "min_n": 30
+    },
+    {
+      "id": "H_AK7",
+      "cohort": "ananke_retraction_enriched",
+      "title": "In the retraction-enriched cohort, removing verified retracted primary studies shifts pooled estimates materially (|Delta|>=0.10 or >=10%) more often than precision-matched nonretracted controls",
+      "estimand": "Delta material-shift rate = rate(remove_retracted) - rate(remove_matched_control)",
+      "null": "Delta <= 0.0",
+      "threshold": 0.0,
+      "direction": "greater",
+      "min_n": 10
+    },
+    {
+      "id": "H_AK8",
+      "cohort": "ananke_retraction_enriched",
+      "title": "A majority (>= 50%) of retracted primary studies quantitatively pooled inside post-notice meta-analyses lack explicit retraction acknowledgment near the table or pooled discussion",
+      "estimand": "Proportion of post-notice quantitatively pooled retracted studies without explicit retraction acknowledgment",
+      "null": "p < 0.50",
+      "threshold": 0.5,
+      "direction": "greater_or_equal",
+      "min_n": 10
+    },
+    {
+      "id": "H_AK9",
+      "cohort": "ananke_natural_experiments",
+      "title": "Among Crossref update-to / PMC corrigendum-update pairs with extractable study changes, EstCheck counterfactual perturbation predicts the direction of the published updated shift in >= 75% of pairs",
+      "estimand": "Directional concordance rate between predicted counterfactual shift and published update shift",
+      "null": "p < 0.75",
+      "threshold": 0.75,
+      "direction": "greater_or_equal",
+      "min_n": 8
+    },
+    {
+      "id": "H_AK10",
+      "cohort": "ananke_simulation_adversarial_v2",
+      "title": "Across 16 adversarial meta-analysis DGP scenarios, cluster-robust CR2-RVE reduces worst-case null Type I error relative to naive FE/DL/REML while keeping median null FPR <= 0.08 at alpha=0.05",
+      "estimand": "Worst-case null FPR reduction and median null FPR across 16 scenarios",
+      "null": "median_fpr > 0.08 or worst_case_reduction <= 0",
+      "threshold": 0.08,
+      "direction": "less_or_equal",
+      "min_n": 16
+    },
+    {
+      "id": "H_AK11",
+      "cohort": "ananke_identity_resolution_benchmark",
+      "title": "Structured study-identity resolution achieves false-merge rate <= 5% on hard negative controls (same author+year distinct trials/cohorts)",
+      "estimand": "False-merge rate on hard negative control pairs",
+      "null": "FMR > 0.05",
+      "threshold": 0.05,
+      "direction": "less_or_equal",
+      "min_n": 30
+    },
+    {
+      "id": "H_AK12",
+      "cohort": "ananke_prospective_registry",
+      "title": "PROSPECTIVE LOCKED: Top fragile 2024-2026 syntheses flagged under Sectigo TSA will exhibit higher subsequent retraction/correction/update-induced conclusion flips than matched robust controls over 2027-2029",
+      "estimand": "Prospective incidence difference (future outcomes unobserved at freeze time)",
+      "null": "Prospective \u2014 evaluated strictly after observation window closes",
+      "threshold": null,
+      "direction": "prospective_locked",
+      "min_n": 20
+    }
+  ]
+}

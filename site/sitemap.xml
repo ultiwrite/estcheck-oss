@@ -30,4 +30,5 @@
   <url><loc>https://estcheck.com/epistasis</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://estcheck.com/aletheia-ii</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://estcheck.com/reconstruct</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://estcheck.com/ananke</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
 </urlset>
