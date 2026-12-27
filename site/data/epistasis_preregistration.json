@@ -1,0 +1,126 @@
+{
+  "schema_version": "estcheck.epistasis.preregistration.v1",
+  "assignment_id": "ESTCHECK-EPISTASIS-I",
+  "release_target": "v0.13.0",
+  "created_at_utc": "2026-12-27T01:19:00Z",
+  "copyright": "2026 DWS Offshore Fund",
+  "license": "Apache-2.0",
+  "separation_from_development_data": {
+    "method_dev_corpus": "ALETHEIA II 1,169 cached PMC XML articles (/home/antigravity/aletheia-data/aletheia_ii/pmc_xml_cache)",
+    "confirmatory_corpus": "Freshly acquired PMC OA S3 Open Data bundles, fresh PubMed/PMC meta-analysis cohort (disjoint PMCIDs from ALETHEIA II cache), and public Zenodo CC-licensed meta-analysis CSV/XLSX datasets",
+    "note": "Channel-recovery comparisons (H_E1, H_E2) evaluate held-out fresh articles disjoint from the 1,169 ALETHEIA II XMLs used to diagnose the attrition funnel."
+  },
+  "multiplicity_adjustment": {
+    "method": "Benjamini-Hochberg FDR across all confirmatory hypotheses",
+    "alpha_fdr": 0.05,
+    "permutation_replicates": 2000,
+    "random_seed": 20261227
+  },
+  "stopping_rules": {
+    "target_candidate_reviews": 10000,
+    "hard_wall_time_budget_minutes": 12,
+    "rate_limits": "NCBI E-utilities <= 3 req/s; Crossref/Zenodo/PMC S3 polite sequential/batched requests; $0.00 spend",
+    "no_peeking": "No hypothesis definitions, thresholds, or exclusion rules may be modified after TSA minting."
+  },
+  "hypotheses": [
+    {
+      "id": "H_E1",
+      "title": "Supplementary file recovery (.csv/.xlsx/.docx/.pdf via PMC OA S3) increases reliable quantitative reconstruction coverage over XML-only by >= +5.0 pp",
+      "estimand": "Delta reconstruction yield = rate(XML+supp) - rate(XML-only) on fresh held-out PMC OA meta-analyses",
+      "null": "Delta <= 0.05",
+      "test": "One-sided McNemar / paired exact test or paired cluster bootstrap (B=2000) vs 0.05 minimum meaningful effect",
+      "min_effect": 0.05,
+      "min_n": 30
+    },
+    {
+      "id": "H_E2",
+      "title": "Multi-scale XML + body-context scale recovery + vector/SVG forest-plot reconstruction increases total reconstructible yield over v0.12.0 strict parser by >= 2.0x",
+      "estimand": "Ratio = reconstructible(v0.13.0 multi-scale+supp+fig) / reconstructible(v0.12.0 strict XML)",
+      "null": "Ratio <= 2.0",
+      "test": "Paired bootstrap (B=2000) on yield ratio across evaluated articles",
+      "min_effect": 2.0,
+      "min_n": 50
+    },
+    {
+      "id": "H_E3",
+      "title": "Explicit dependency modeling (NN-GLS-RE rho=0.60) expands 95% CI width by >= 10% in >= 15% of multi-study syntheses containing repeated/shared clusters",
+      "estimand": "Proportion of repeated-cluster syntheses with (CI_w_NNGLS / CI_w_REML - 1) >= 0.10",
+      "null": "Proportion <= 0.15",
+      "test": "Exact one-sided binomial test (Clopper-Pearson 95% CI) + paired Wilcoxon signed-rank test on CI width",
+      "min_effect": 0.15,
+      "min_n": 10
+    },
+    {
+      "id": "H_E4",
+      "title": "Removing retracted primary studies alters pooled estimates (>=10% rel or >=0.10 abs) more frequently than removing size/precision-matched nonretracted controls",
+      "estimand": "Risk difference = P(material shift | remove retracted) - P(material shift | remove matched nonretracted control)",
+      "null": "RD <= 0.0",
+      "test": "Two-sided paired McNemar / permutation test (B=2000); reports INCONCLUSIVE if < 5 retraction-affected syntheses recovered",
+      "min_effect": 0.10,
+      "min_n": 5
+    },
+    {
+      "id": "H_E5",
+      "title": "Published correction/retraction notices propagate to explicit updates/corrections in < 25% of downstream citing meta-analyses published >= 12 months post-notice",
+      "estimand": "Propagation/update rate among eligible post-12m citing meta-analyses",
+      "null": "Rate >= 0.25",
+      "test": "Exact binomial test (Clopper-Pearson 95% CI) vs H0: p >= 0.25",
+      "min_effect": 0.25,
+      "min_n": 15
+    },
+    {
+      "id": "H_E6",
+      "title": "Top-1 REML weight concentration positively predicts LOO conclusion-flip fragility (Spearman rho >= 0.20)",
+      "estimand": "Spearman correlation between top-1 study weight pct and binary LOO significance/direction flip across reconstructed syntheses",
+      "null": "rho <= 0.20",
+      "test": "One-sided permutation test (B=2000) on Spearman rho",
+      "min_effect": 0.20,
+      "min_n": 30
+    },
+    {
+      "id": "H_E7",
+      "title": "Published Zenodo/PMC nominal publication counts overstate distinct underlying evidence clusters (mean N/S >= 1.15) when DOI/NCT/cohort/author-year deduplication is applied",
+      "estimand": "Mean N/S ratio across reconstructed syntheses",
+      "null": "Mean N/S <= 1.15",
+      "test": "One-sided bootstrap test (B=2000) on mean N/S ratio vs 1.15",
+      "min_effect": 1.15,
+      "min_n": 30
+    },
+    {
+      "id": "H_E8",
+      "title": "Reconstructed quantitative syntheses carrying a reported pooled summary row reproduce within |delta| <= 0.05 (log/SMD) in >= 50% of tables",
+      "estimand": "Proportion of reported-pool syntheses with min(|REML-rep|,|DL-rep|,|FE-rep|) <= 0.05",
+      "null": "Proportion <= 0.50",
+      "test": "Exact binomial test (Clopper-Pearson 95% CI) vs H0: p <= 0.50",
+      "min_effect": 0.50,
+      "min_n": 15
+    },
+    {
+      "id": "H_E9",
+      "title": "Conclusion significance/direction remains invariant across FE, DL, REML, and HKSJ in >= 60% of reconstructed syntheses",
+      "estimand": "Proportion of syntheses with identical significant_at_alpha AND sign across all 4 estimators",
+      "null": "Proportion <= 0.60",
+      "test": "Exact binomial test (Clopper-Pearson 95% CI) vs H0: p <= 0.60",
+      "min_effect": 0.60,
+      "min_n": 30
+    },
+    {
+      "id": "H_E10",
+      "title": "Observable structural metadata (has_supp, table_count, fig_count, journal_group, pub_year) predict XML reconstruction failure above chance (5-fold CV AUROC >= 0.65)",
+      "estimand": "Out-of-fold 5-fold CV AUROC of L2 logistic regression predicting non-reconstructibility",
+      "null": "AUROC <= 0.65",
+      "test": "One-sided bootstrap test (B=2000) on OOF AUROC vs 0.65",
+      "min_effect": 0.65,
+      "min_n": 100
+    }
+  ],
+  "adversarial_null_falsification_plan": {
+    "controls": [
+      "Synthetic null permutation (true effect = 0, true difference = 0 across 1,000 replicates)",
+      "Matched publication-age & review-length negative controls",
+      "Clustered-data false-positive rate audit (naive vs cluster-aware inference)",
+      "Outcome-dependent selection bias & differential XML coverage simulation"
+    ],
+    "criterion": "Empirical false-positive rate at alpha=0.05 must stay <= 0.075 (binomial tolerance) for calibrated tests; over-rejecting methods are flagged and corrected."
+  }
+}

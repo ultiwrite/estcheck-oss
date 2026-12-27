@@ -1,0 +1,30 @@
+{
+  "schema_version": "estcheck.release-manifest.v1",
+  "version": "0.13.0",
+  "tag": "v0.13.0",
+  "license": "Apache-2.0",
+  "copyright": "2026 DWS Offshore Fund",
+  "source_date_epoch": 1766620800,
+  "generated_at": "2026-12-27T01:34:30Z",
+  "artifacts": {
+    "wheel": {
+      "filename": "estcheck-0.13.0-py3-none-any.whl",
+      "sha256": "2a822d86abaa4416a3520400f164f8eccb03ffcf5a7bbf90c9a5706ea0b4d01a",
+      "url": "https://estcheck.com/releases/v0.13.0/estcheck-0.13.0-py3-none-any.whl"
+    },
+    "sdist": {
+      "filename": "estcheck-0.13.0.tar.gz",
+      "sha256": "ebe742090a42aece587e1bbd4e0bbbd834d89d227c65425bac6dec4235a7b2c8",
+      "url": "https://estcheck.com/releases/v0.13.0/estcheck-0.13.0.tar.gz"
+    },
+    "sbom": {
+      "filename": "sbom.cdx.json",
+      "sha256": "2d31cfa8bd3a94c76298339dedf202d9fca3555648b6570e0ae4fc3631dbc7f6"
+    },
+    "requirements_hash_pinned": {
+      "filename": "requirements-estcheck-0.13.0.txt",
+      "sha256": "b50e77140614c8b4447dcc218f1a96660059e9e3e3b877af8ddda0fbc1bb20f7"
+    }
+  },
+  "direct_verified_install": "pip install \"https://estcheck.com/releases/v0.13.0/estcheck-0.13.0-py3-none-any.whl#sha256=2a822d86abaa4416a3520400f164f8eccb03ffcf5a7bbf90c9a5706ea0b4d01a\""
+}

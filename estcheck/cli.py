@@ -21,6 +21,11 @@ def main() -> None:
 
         raise SystemExit(a2_dispatch(sys.argv[1:]))
 
+    if len(sys.argv) >= 2 and sys.argv[1] == "epistasis":
+        from estcheck.aletheia.epistasis.workflows import cli_dispatch as ep_dispatch
+
+        raise SystemExit(ep_dispatch(sys.argv[1:]))
+
     import ledger
 
     ledger.main()

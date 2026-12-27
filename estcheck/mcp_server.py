@@ -493,6 +493,20 @@ def build_server():
 
         return json.dumps(temporal_diff_payload(from_date=from_date, to_date=to_date), ensure_ascii=False)
 
+    @server.tool()
+    def estcheck_epistasis_evaluate(operation: str, payload_json: str) -> str:
+        """Run unified Project EPISTASIS v0.13.0 workflow contracts: reconstruct_evidence, compare_reconstructions (Z_overlap), evaluate_study_influence (certified MERS), evaluate_dependency_sensitivity, apply_published_correction, trace_correction_propagation, or verify_reproduction_receipt."""
+        from estcheck.aletheia.epistasis.workflows import dispatch_operation
+
+        return json.dumps(dispatch_operation(operation, json.loads(payload_json)), ensure_ascii=False)
+
+    @server.tool()
+    def estcheck_epistasis_forest_svg(svg_text: str, estimand_scale: str = "log_or") -> str:
+        """Reconstruct study effects from a vector SVG forest plot with strict OLS axis calibration (R^2 >= 0.995), explicit printed-vs-geometric provenance, propagated extraction_uncertainty_se, and automatic abstention on ambiguous axes."""
+        from estcheck.aletheia.epistasis.forest_plot import reconstruct_forest_svg
+
+        return json.dumps(reconstruct_forest_svg(svg_text, estimand_scale=estimand_scale).to_dict(), ensure_ascii=False)
+
     return _register_receipt_tool(server)
 
 
