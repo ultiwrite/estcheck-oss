@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Agents & MCP Integration — EstCheck</title>
-  <meta name="description" content="Portable, independently verifiable evidence infrastructure and 16 native MCP tools for autonomous AI agents and agentic workflows.">
+  <title>30 MCP tools for research and evidence verification | EstCheck</title>
+  <meta name="description" content="An agent can cite ten papers and still rely on one cohort. EstCheck exposes 30 local MCP tools for tracing shared evidence, recalculating estimates and preserving the records behind an answer.">
   <link rel="canonical" href="https://estcheck.com/agents">
-  <meta property="og:title" content="AI Agents & MCP Integration — EstCheck">
-  <meta property="og:description" content="Portable, independently verifiable evidence infrastructure and 16 native MCP tools for autonomous AI agents and agentic workflows.">
+  <meta property="og:title" content="30 MCP tools for research and evidence verification | EstCheck">
+  <meta property="og:description" content="An agent can cite ten papers and still rely on one cohort. EstCheck exposes 30 local MCP tools for tracing shared evidence, recalculating estimates and preserving the records behind an answer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://estcheck.com/agents">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='1.5' width='17' height='17' rx='2' fill='%23f6f5f0' stroke='%23115e49' stroke-width='1.8'/%3E%3Cpath d='M10 4.5V9.5M10 9.5L6 14M10 9.5L14 14' stroke='%23141513' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='4.5' r='1.8' fill='%23115e49'/%3E%3C/svg%3E">
@@ -28,7 +28,7 @@
   <circle cx="14" cy="14" r="1.5" fill="#141513"/>
 </svg>
           <span>EstCheck</span>
-          <span class="ec-brand-tag">v0.7.0</span>
+          <span class="ec-brand-tag">v0.14.0</span>
         </a>
         <ul class="ec-nav-links">
           <li><a href="/axioma.html">Axioma</a></li>
@@ -64,7 +64,7 @@
         <li><a href="/developers.html">Developers &amp; CLI</a></li>
         <li><a href="/protocol.html">Protocol</a></li>
         <li><a href="/docs.html">Documentation</a></li>
-        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository (v0.7.0) →</a></li>
+        <li><a href="https://github.com/ultiwrite/estcheck-oss" target="_blank" rel="noopener">GitHub Repository →</a></li>
       </ul>
     </div>
   </header>
@@ -74,8 +74,12 @@
     <section class="ec-page-head">
       <div class="ec-wrap">
         <div class="eyebrow"><span class="eyebrow-dot"></span>AI Agents &amp; Autonomous Systems</div>
-        <h1>Machine-verifiable evidence for autonomous workflows</h1>
-        <p class="lead">Autonomous agents make decisions against volatile external surfaces. EstCheck equips agents with signed point-in-time observations, explicit abstention signals, portable receipts, and native MCP tools — without requiring agents to trust a shared central database.</p>
+        <h1>Give AI research agents a way to check their sources</h1>
+        <p class="lead">An agent can cite ten papers and still rely on one cohort. EstCheck exposes 30 local MCP tools for tracing shared evidence, recalculating estimates and preserving the records behind an answer.</p>
+        <div style="margin-top:32px"><h2>Check a synthesis before an agent cites it</h2>
+        <p>Pass structured study rows as a JSON string in <code>studies_json</code>. Start with <code style="overflow-wrap:anywhere">estcheck_ananke_resolve_identities</code> to distinguish confirmed matches from possible overlaps and unresolved pairs.</p>
+        <p>Run <code>estcheck_ananke_assess</code> with effect estimates and variances. Vary <code>rho</code>, the assumed correlation, and report whether the conclusion depends on that assumption. Keep uncertain matches visible for human review.</p>
+        <a href="https://github.com/ultiwrite/estcheck-oss/blob/main/estcheck/mcp_server.py">Read all tool definitions →</a></div>
       </div>
     </section>
 
@@ -132,8 +136,8 @@
         <div class="ec-split">
           <div>
             <div class="eyebrow"><span class="eyebrow-dot"></span>Model Context Protocol (MCP)</div>
-            <h2 style="margin-top:8px">Connect any MCP-compatible host in 30 seconds</h2>
-            <p style="margin-top:12px">Install with <code>pip install ".[mcp]"</code> and point your MCP host at the <code>estcheck-mcp</code> stdio entry point. Every tool operates locally against your self-hosted <code>ESTCHECK_HOME</code> ledger.</p>
+            <h2 style="margin-top:8px">Connect a local MCP host</h2>
+            <p style="margin-top:12px">From the <a href="https://github.com/ultiwrite/estcheck-oss">source checkout</a>, install with <code>pip install ".[aletheia,mcp]"</code> and point your MCP host at the <code>estcheck-mcp</code> stdio entry point. Every tool operates locally against your self-hosted <code>ESTCHECK_HOME</code> ledger.</p>
             <div class="ec-callout caution" style="margin-top:18px">
               <strong>Machine-Readable Discovery Surfaces</strong>
               <p style="margin-top:6px;font-size:13.75px">External agents can inspect capabilities automatically via <a href="/llms.txt"><code>/llms.txt</code></a>, <a href="/openapi.json"><code>/openapi.json</code></a>, and <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code></a>.</p>
@@ -158,13 +162,13 @@
     }
   }
 }</code></pre></div>
-            <div class="ec-code-pane" data-pane="mcp-cmd"><pre><code>pip install ".[mcp]"
+            <div class="ec-code-pane" data-pane="mcp-cmd"><pre><code>pip install ".[aletheia,mcp]"
 export ESTCHECK_HOME="$PWD/my-estcheck-home"
 estcheck-mcp   # starts stdio MCP server exposing EstCheck tools</code></pre></div>
           </div>
         </div>
 
-        <h3 style="margin-top:36px;margin-bottom:14px">Registered MCP Tools (<code>estcheck/mcp_server.py</code>)</h3>
+        <h3 style="margin-top:36px;margin-bottom:14px">Selected MCP tools (<code>estcheck/mcp_server.py</code>)</h3>
         <div class="ec-table-wrap">
           <table class="ec-table">
             <thead>

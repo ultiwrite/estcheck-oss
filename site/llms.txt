@@ -1,5 +1,15 @@
 # EstCheck v0.14.0 — Project ANANKE
 
+EstCheck is open-source software for auditing scientific evidence. Review teams, publishers and AI research platforms can identify overlapping studies, measure how retractions change pooled estimates and verify signed records offline.
+
+- Research workflows and intended users https://estcheck.com/use-cases
+- Institutional evaluation and fixed-scope vendor reports https://estcheck.com/commercial
+- Integration via Python, CLI and 30 local MCP tools https://estcheck.com/agents
+- Tool signatures https://github.com/ultiwrite/estcheck-oss/blob/main/estcheck/mcp_server.py
+- Machine-readable capability and verification status https://estcheck.com/.well-known/agent.json
+- Demonstrated sensitivity analysis in a retraction-enriched sample. Removing four retracted studies left no estimate in PMC3354728 Table 4. Removing one entry in PMC10754263 Table 7 shifted the estimate by 0.009909. These examples do not measure prevalence.
+- Reproduction from a source checkout with Python 3: python3 -I reproduce/ananke_tiers/run_ananke_reproduction.py
+
 > Open-source scientific evidence-dependency infrastructure: strict 6-class primary-study table classification, 6-class study-identity resolution, 3-level REML, Pustejovsky-Tipton CR2-RVE cluster-robust variance estimation, multi-granularity certified MERS, Retraction Watch table-level `<xref>` linkage, Sectigo RFC 3161 TSA prospective fragility registry (`H_AK12`), Permanent Signed Correction #10, Signed Ledger #11, and `estcheck demo`.
 
 - Project ANANKE Observatory (H_AK1–H_AK12, Correction #10, WebCrypto Ledger #11): https://estcheck.com/ananke

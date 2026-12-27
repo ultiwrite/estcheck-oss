@@ -15,6 +15,26 @@
   <script src="/assets/site.js" defer></script>
   <script src="/assets/verifier.js" defer></script>
   <script src="/assets/aletheia-ui.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "EstCheck",
+  "codeRepository": "https://github.com/ultiwrite/estcheck-oss",
+  "url": "https://estcheck.com/",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "programmingLanguage": "Python",
+  "description": "EstCheck is open-source software for auditing scientific evidence. Review teams, publishers and AI research platforms can identify overlapping studies, measure how retractions change pooled estimates and verify signed records offline.",
+  "version": "0.14.0",
+  "keywords": [
+    "meta-analysis",
+    "study identity",
+    "retraction impact",
+    "evidence synthesis",
+    "Model Context Protocol"
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -98,7 +118,7 @@
               <h1>How many independent studies support a conclusion?</h1>
             </div>
             <div class="ec-hero-side">
-              <p class="lead">Two papers can draw on the same participants. EstCheck traces those overlaps and shows how a pooled result changes when you remove a retracted study or account for shared evidence.</p>
+              <p class="lead">EstCheck helps review teams, editors and AI research agents spot papers that reuse the same participants. Test how much a result changes when you account for overlap or remove a retracted study.</p>
               <div class="ec-hero-actions">
                 <a class="ec-btn ec-btn-primary" href="/reconstruct.html">Try the forest plot →</a>
                 <a class="ec-btn ec-btn-secondary" href="/ananke.html">Inspect the latest audit</a>
@@ -405,6 +425,8 @@
             <li><a href="/open-source.html">Open Source &amp; Governance</a></li>
             <li><a href="/developers.html">Developers, Python &amp; CLI</a></li>
             <li><a href="/protocol.html">Ledger Protocol (RFC 6962)</a></li>
+            <li><a href="/use-cases.html">Research workflows</a></li>
+            <li><a href="/commercial.html">Institutional inquiries</a></li>
             <li><a href="/agents.html">AI Agents &amp; MCP</a></li>
             <li><a href="/security.html">Security &amp; Trust Model</a></li>
             <li><a href="/docs.html">Documentation</a></li>
