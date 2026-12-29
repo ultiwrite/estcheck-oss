@@ -7,7 +7,7 @@ Operates with bounded compute, bounded network calls, deterministic replay, idem
 and fail-closed staging (`auto_publish_scientific_claims: false`):
 1. Checks public data-source reachability & freshness (OpenAlex, Crossref, Europe PMC, arXiv).
 2. Verifies SHA-256 integrity of every public dataset in `site/data/public_data_manifest.json`.
-3. Offline-verifies all 6 published Ed25519 + RFC 6962 cryptographic ledger exports
+3. Offline-verifies all published Ed25519 + RFC 6962 cryptographic ledger exports
    (aletheia, episteme, axioma, theorema, arche, praxis).
 4. Offline-verifies all 4 external Sectigo RFC 3161 TSA timestamp tokens
    (`theorema-ledger-export.tsr`, `arche-ledger-export.tsr`, `praxis_preregistration.tsr`, `praxis-ledger-export.tsr`) via OpenSSL.
@@ -49,6 +49,8 @@ LEDGER_PAIRS = (
     ("praxis", "site/data/praxis-ledger-export.json", "site/data/praxis_public_key.pem"),
     ("anagnorisis", "site/data/anagnorisis-ledger-export.json", "site/data/anagnorisis_public_key.pem"),
     ("aletheia_ii", "site/data/aletheia-ii-ledger-export.json", "site/data/aletheia_ii_public_key.pem"),
+    ("epistasis", "site/data/epistasis-ledger-export.json", "site/data/epistasis_public_key.pem"),
+    ("ananke", "site/data/ananke-ledger-export.json", "site/data/ananke_public_key.pem"),
 )
 
 TSA_PAIRS = (
@@ -60,6 +62,11 @@ TSA_PAIRS = (
     ("anagnorisis_ledger_tsa", "site/data/anagnorisis-ledger-export.json", "site/data/anagnorisis-ledger-export.tsr"),
     ("aletheia_ii_prereg_tsa", "site/data/aletheia_ii_preregistration.json", "site/data/aletheia_ii_preregistration.tsr"),
     ("aletheia_ii_ledger_tsa", "site/data/aletheia-ii-ledger-export.json", "site/data/aletheia-ii-ledger-export.tsr"),
+    ("epistasis_prereg_tsa", "site/data/epistasis_preregistration.json", "site/data/epistasis_preregistration.tsr"),
+    ("epistasis_ledger_tsa", "site/data/epistasis-ledger-export.json", "site/data/epistasis-ledger-export.tsr"),
+    ("ananke_prereg_tsa", "site/data/ananke_preregistration.json", "site/data/ananke_preregistration.tsr"),
+    ("ananke_prospective_tsa", "site/data/ananke_prospective_predictions.json", "site/data/ananke_prospective_predictions.tsr"),
+    ("ananke_ledger_tsa", "site/data/ananke-ledger-export.json", "site/data/ananke-ledger-export.tsr"),
 )
 
 HREF_RE = re.compile(r'href="(/[^"#?]*)"')

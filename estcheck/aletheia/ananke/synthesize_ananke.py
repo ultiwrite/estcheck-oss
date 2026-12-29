@@ -820,7 +820,7 @@ def _analyze_synthesis(syn: dict[str, Any]) -> dict[str, Any] | None:
     if syn.get("estimand_scale") in ("md", "smd") and (float(np.max(vi)) > 100.0 or float(np.max(np.abs(yi))) > 25.0):
         return None
     ig = build_identity_graph(studies)
-    cids = [ig["cluster_assignments"][str(s.get("study_id") or s.get("label"))] for s in studies]
+    cids = ig["cluster_ids"]
     recs = [
         StudyRecord(
             study_id=str(s.get("study_id") or f"s_{i}"),

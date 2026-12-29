@@ -47,7 +47,7 @@ def ananke_assess_payload(studies: list[dict[str, Any]], *, rho: float = 0.50) -
     yi = np.array([float(s["yi"]) for s in studies], dtype=float)
     vi = np.maximum(np.array([float(s["vi"]) for s in studies], dtype=float), 1e-12)
     ig = build_identity_graph(studies)
-    cids = [ig["cluster_assignments"][str(s.get("study_id") or s.get("label"))] for s in studies]
+    cids = ig["cluster_ids"]
     cr2 = fit_cr2_rve(yi, vi, cids, working_rho=rho)
     recs = [
         StudyRecord(
@@ -113,10 +113,11 @@ def run_demo_payload() -> dict[str, Any]:
     idb = run_identity_benchmark()
     assess = ananke_assess_payload(studies_dep, rho=0.60)
     return {
-        "ok": True,
+        "ok": bool(ext["all_passed"]),
         "demo": "estcheck-ananke-v0.14.0-offline-demo",
         "disclaimer": "DemoTrial 2024 rows are synthetic illustrations; BCG 13 trials are Colditz et al. (1994) / metadat::dat.bcg.",
         "external_baselines_passed": f"{ext['checks_passed']}/{ext['checks_total']}",
+        "external_baselines_failed": [c for c in ext["checks"] if not c.get("ok")],
         "identity_benchmark_fmr": idb["false_merge_rate"],
         "bcg_reml": {k: assess["reml_naive"][k] for k in ("theta", "se", "ci_lo", "ci_hi", "tau2")},
         "cr2_with_synthetic_overlap": {k: assess["cr2_rve"][k] for k in ("theta", "se", "df_satterthwaite", "ci_lo", "ci_hi")},
@@ -137,7 +138,7 @@ def cli_dispatch(argv: list[str]) -> int:
     if cmd == "demo":
         res = run_demo_payload()
         print(json.dumps(res, indent=2))
-        return 0
+        return 0 if res["ok"] else 1
     if cmd == "ananke":
         parser = argparse.ArgumentParser(prog="estcheck ananke")
         sub = parser.add_subparsers(dest="op", required=True)
@@ -150,8 +151,9 @@ def cli_dispatch(argv: list[str]) -> int:
         sub.add_parser("identity-benchmark", help="Run 60-pair hard-negative study-identity resolution benchmark")
         args = parser.parse_args(argv[1:])
         if args.op == "verify-baselines":
-            print(json.dumps(run_external_baseline_validation(), indent=2))
-            return 0
+            res = run_external_baseline_validation()
+            print(json.dumps(res, indent=2))
+            return 0 if res["all_passed"] else 1
         if args.op == "identity-benchmark":
             print(json.dumps(run_identity_benchmark(), indent=2))
             return 0

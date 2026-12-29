@@ -18,6 +18,7 @@ used to test H_AK11 (false-merge rate <= 5%).
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -47,6 +48,18 @@ COHORT_TOKENS = (
 MULTI_OUTCOME_MARKERS = re.compile(r"\b(pfs|os|orr|dcr|cr|dfs|efs|rfs|mortality|incidence|secondary|primary|arm\s*[a-c1-3]|dose|high[- ]dose|low[- ]dose|phase\s+[iv1-3]+)\b", re.I)
 COHORT_SUFFIX_RE = re.compile(r"\(\s*([A-Za-z][A-Za-z0-9\-\s]{2,40})\s*\)")
 AUTH_LEAD_RE = re.compile(r"^([A-Z\u00C0-\u024F][a-zA-Z\u00C0-\u024F\-']{1,})")
+# Surname particles ("van der Berg", "De Vries"). The surname must continue in lower case so
+# that a particle-like surname followed by initials or an outcome ("Du XY", "Le OS") is not swallowed.
+AUTH_PARTICLE_RE = re.compile(
+    r"^((?:(?:van|von|vander|vanden|den|der|ter|ten|de|del|della|dela|di|da|dos|das|do|du|la|le|el|al|bin|ibn)\s+)+)"
+    r"((?-i:[A-Z\u00C0-\u024F]['\u2019]?[A-Z]?[a-z\u00DF-\u024F][a-zA-Z\u00C0-\u024F\-']*))",
+    re.IGNORECASE,
+)
+DOI_PREFIX_RE = re.compile(r"^(?:https?://)?(?:dx\.|www\.)?(?:doi\.org/|doi\s*:?\s*)", re.IGNORECASE)
+PMID_PREFIX_RE = re.compile(
+    r"^(?:pmid\s*:?\s*|(?:https?://)?(?:www\.)?(?:pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov/pubmed)/)",
+    re.IGNORECASE,
+)
 LETTER_SUFFIX_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\s*([a-d])\b", re.I)
 ROMAN_PART_RE = re.compile(r"\b(study|trial|cohort|experiment|exp\.?|part)\s*([1-9]|[iv]+|[a-c])\b", re.I)
 
@@ -66,15 +79,47 @@ class StudyIdentitySignals:
     distinct_sub_id: str = ""  # e.g., '2020a' vs '2020b', 'Trial 1' vs 'Trial 2'
 
 
+def normalize_doi(raw: Any) -> str | None:
+    """Return a bare lower-case DOI, accepting `https://doi.org/...` and `doi:...` spellings."""
+    doi = DOI_PREFIX_RE.sub("", str(raw or "").strip()).strip().lower().rstrip(".,;")
+    return doi if doi.startswith("10.") else None
+
+
+def normalize_pmid(raw: Any) -> str | None:
+    """Return a bare numeric PMID, accepting `PMID: 123` and PubMed URL spellings."""
+    pmid = PMID_PREFIX_RE.sub("", str(raw or "").strip()).strip().rstrip("/")
+    return pmid if pmid.isdigit() else None
+
+
+def _first_author(label: str) -> str:
+    """Lead surname including particles, lower-cased with diacritics folded."""
+    m = AUTH_PARTICLE_RE.match(label)
+    if m:
+        name = re.sub(r"\s+", " ", m.group(1)) + m.group(2)
+    else:
+        ma = AUTH_LEAD_RE.match(label)
+        name = ma.group(1) if ma else ""
+    folded = unicodedata.normalize("NFKD", name.lower())
+    return "".join(c for c in folded if not unicodedata.combining(c))
+
+
+def _canonical_cohort(name: str) -> str:
+    """Collapse whitespace and spelling variants (`NHSII` == `NHS II`)."""
+    c = re.sub(r"\s+", " ", name.strip().lower())
+    return "nhs ii" if c == "nhsii" else c
+
+
+def _registry(trial_id: str) -> str:
+    """Registry a trial identifier belongs to (`NCT`, `ISRCTN`, `CHICTR`, ...)."""
+    m = re.match(r"[A-Z]+", trial_id)
+    return m.group(0) if m else ""
+
+
 def extract_identity_signals(row: dict[str, Any]) -> StudyIdentitySignals:
     """Extract normalized identity signals from a study dict."""
     label = str(row.get("label") or "").strip()
-    doi = str(row.get("doi") or "").strip().lower() or None
-    if doi and not doi.startswith("10."):
-        doi = None
-    pmid = str(row.get("pmid") or "").strip() or None
-    if pmid and not pmid.isdigit():
-        pmid = None
+    doi = normalize_doi(row.get("doi"))
+    pmid = normalize_pmid(row.get("pmid"))
 
     m_nct = NCT_RE.search(label + " " + str(row.get("cell_text") or ""))
     nct = str(row.get("nct") or (m_nct.group(1) if m_nct else "")).upper() or None
@@ -89,17 +134,16 @@ def extract_identity_signals(row: dict[str, Any]) -> StudyIdentitySignals:
         except Exception:
             yr = None
 
-    ma = AUTH_LEAD_RE.match(label)
-    first_auth = ma.group(1).lower() if ma else ""
+    first_auth = _first_author(label)
 
-    cohort = str(row.get("cohort") or "").strip().lower()
+    cohort = _canonical_cohort(str(row.get("cohort") or ""))
     if not cohort:
         mp = COHORT_PHRASE_RE.search(label)
         ma_c = COHORT_ACRONYM_RE.search(label)
         if mp:
-            cohort = re.sub(r"\s+", " ", mp.group(0).strip().lower())
+            cohort = _canonical_cohort(mp.group(0))
         elif ma_c:
-            cohort = re.sub(r"\s+", " ", ma_c.group(0).strip().lower())
+            cohort = _canonical_cohort(ma_c.group(0))
     if not cohort:
         for ms in COHORT_SUFFIX_RE.findall(label):
             ml = ms.strip().lower()
@@ -171,8 +215,10 @@ def resolve_pair(a: StudyIdentitySignals, b: StudyIdentitySignals) -> PairwiseId
     if a.nct and b.nct:
         if a.nct == b.nct:
             return PairwiseIdentityEdge(a.study_id, b.study_id, "CONFIRMED_OVERLAPPING", ("exact_nct",), (0.40, 0.85), f"Shared trial registration {a.nct}")
-        # Distinct NCTs strictly override same author+year!
-        return PairwiseIdentityEdge(a.study_id, b.study_id, "DISTINCT_STUDIES", ("distinct_nct",), (0.0, 0.0), f"Distinct trial registrations ({a.nct} vs {b.nct})")
+        # Distinct IDs *within one registry* strictly override same author+year. IDs from different
+        # registries prove nothing: one trial is often registered in several (e.g. NCT + ISRCTN).
+        if _registry(a.nct) == _registry(b.nct):
+            return PairwiseIdentityEdge(a.study_id, b.study_id, "DISTINCT_STUDIES", ("distinct_nct",), (0.0, 0.0), f"Distinct trial registrations ({a.nct} vs {b.nct})")
 
     # 2. Explicit distinct sub-study markers (e.g., Smith 2020a vs 2020b, Trial 1 vs Trial 2)
     if a.distinct_sub_id and b.distinct_sub_id and a.distinct_sub_id != b.distinct_sub_id:
@@ -232,13 +278,14 @@ def build_identity_graph(studies: list[dict[str, Any]]) -> dict[str, Any]:
         if rx != ry:
             parent[ry] = rx
 
-    edges: list[PairwiseIdentityEdge] = []
+    # `study_id` defaults to the label and need not be unique, so clusters are tracked by row index.
+    edges: list[tuple[int, int, PairwiseIdentityEdge]] = []
     class_counts: dict[str, int] = {c: 0 for c in IDENTITY_CLASSES}
     merge_classes = frozenset({"CONFIRMED_SAME_STUDY", "CONFIRMED_OVERLAPPING", "PROBABLE_OVERLAP"})
     for i in range(n):
         for j in range(i + 1, n):
             e = resolve_pair(sigs[i], sigs[j])
-            edges.append(e)
+            edges.append((i, j, e))
             class_counts[e.identity_class] += 1
             if e.identity_class in merge_classes:
                 union(i, j)
@@ -252,13 +299,17 @@ def build_identity_graph(studies: list[dict[str, Any]]) -> dict[str, Any]:
             conf_parent[x] = conf_parent[conf_parent[x]]
             x = conf_parent[x]
         return x
-    for e in edges:
+    for ia, ib, e in edges:
         if e.identity_class in ("CONFIRMED_SAME_STUDY", "CONFIRMED_OVERLAPPING"):
-            ia = next(idx for idx, s in enumerate(sigs) if s.study_id == e.study_a)
-            ib = next(idx for idx, s in enumerate(sigs) if s.study_id == e.study_b)
             ra, rb = cfind(ia), cfind(ib)
             if ra != rb:
                 conf_parent[rb] = ra
+
+    # Pairs with positive evidence of being distinct that were still joined through a third row.
+    conflicts = [
+        e.to_dict() for i, j, e in edges
+        if e.identity_class == "DISTINCT_STUDIES" and cluster_ids[i] == cluster_ids[j]
+    ]
 
     return {
         "n_studies": n,
@@ -266,11 +317,13 @@ def build_identity_graph(studies: list[dict[str, Any]]) -> dict[str, Any]:
         "unique_confirmed_clusters": len({cfind(i) for i in range(n)}),
         "n_over_s": round(n / max(unique_clusters, 1), 4),
         "n_over_s_confirmed_only": round(n / max(len({cfind(i) for i in range(n)}), 1), 4),
-        "has_verified_overlap": any(e.identity_class in ("CONFIRMED_SAME_STUDY", "CONFIRMED_OVERLAPPING") for e in edges),
-        "has_probable_or_confirmed_overlap": any(e.identity_class in merge_classes for e in edges),
+        "has_verified_overlap": any(e.identity_class in ("CONFIRMED_SAME_STUDY", "CONFIRMED_OVERLAPPING") for _, _, e in edges),
+        "has_probable_or_confirmed_overlap": any(e.identity_class in merge_classes for _, _, e in edges),
+        "cluster_ids": cluster_ids,  # aligned with input rows; prefer this over cluster_assignments
         "cluster_assignments": {sigs[i].study_id: cluster_ids[i] for i in range(n)},
         "edge_class_counts": class_counts,
-        "non_distinct_edges": [e.to_dict() for e in edges if e.identity_class not in ("DISTINCT_STUDIES",)],
+        "transitive_conflicts": conflicts,
+        "non_distinct_edges": [e.to_dict() for _, _, e in edges if e.identity_class not in ("DISTINCT_STUDIES",)],
     }
 
 

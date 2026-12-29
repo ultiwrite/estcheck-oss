@@ -69,6 +69,8 @@ def compute_multi_granularity_mers(
     yi = np.array([float(s["yi"]) for s in studies], dtype=float)
     vi = np.maximum(np.array([float(s["vi"]) for s in studies], dtype=float), 1e-12)
     pub_ids = [str(s.get("study_id") or f"s_{i}") for i, s in enumerate(studies)]
+    # Removal sets are keyed by id, so rows that share a study_id must stay individually addressable.
+    pub_ids = [f"{p}#row{i}" if pub_ids.count(p) > 1 else p for i, p in enumerate(pub_ids)]
 
     # 1. Publication granularity (exact FE certified BFS)
     mers_pub = compute_certified_mers(
@@ -79,7 +81,7 @@ def compute_multi_granularity_mers(
 
     # 2. Study-cluster granularity (aggregate each cluster via IVW before certified BFS)
     ig = build_identity_graph(studies)
-    cids = [ig["cluster_assignments"][pub_ids[i]] for i in range(n)]
+    cids = ig["cluster_ids"]
     clusters_map: dict[str, list[int]] = {}
     for i, cid in enumerate(cids):
         clusters_map.setdefault(cid, []).append(i)
