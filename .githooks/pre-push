@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Local replacement for hosted CI. Enable once per clone: git config core.hooksPath .githooks
+# Uses $ESTCHECK_CI_PYTHON, else ./.venv, else python3. Checks the working tree, not the pushed ref.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+# Git exports GIT_DIR etc. to hooks; tests that create their own repositories must not inherit them.
+unset $(git rev-parse --local-env-vars)
+py=${ESTCHECK_CI_PYTHON:-}
+[ -n "$py" ] || { [ -x .venv/bin/python ] && py=.venv/bin/python || py=python3; }
+exec "$py" ops/run_ci_local.py --skip-build --summary

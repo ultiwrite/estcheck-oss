@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **Study-identity resolution (`study_identity.py`)**: DOIs and PMIDs written as URLs or with a `doi:`/`PMID:` prefix are no longer discarded; trial IDs from *different* registries (e.g. NCT and ISRCTN) are no longer treated as proof of distinct studies; surname particles no longer merge different authors (`Van Dijk`/`Van Gogh`, `De Vries`/`De Boer`); names differing only in diacritics match; `NHSII` equals `NHS II`; rows sharing a `study_id` keep their own clusters. All 27 published ANANKE case studies cluster identically before and after, and the 60-pair benchmark is unchanged (`0/40` false merges, `20/20` recall). The wider corpus was not re-run because its raw inputs are not in the repository.
+- `estcheck ananke verify-baselines` crashed serializing a NumPy boolean. It now prints its report and exits non-zero when a baseline fails.
+- `estcheck demo` reported `ok: true` when baselines failed. It now reports the failures and exits non-zero.
+- `ananke assess` no longer raises `KeyError` on rows without a `study_id`.
+- `statsmodels`, `pypdf` and `openpyxl` were used but undeclared; they are now in the `aletheia` extra, and `dev` installs everything the test suite needs.
+
+### Added
+- `cluster_ids` (aligned with input rows) and `transitive_conflicts` (pairs known to be distinct but joined through a third row) in identity-graph output.
+- `ops/run_ci_local.py`: dependency preflight, every published ledger found automatically (EPISTASIS and ANANKE were previously not checked), EDBench v6, ANANKE and EPISTASIS reproduction gates, `twine check`, optional Python matrix, `pip-audit` and Docker, plus a `git_dirty` flag. `.githooks/pre-push` runs it before each push.
+- `ops/maintain_observatory.py` verifies the EPISTASIS and ANANKE ledgers and timestamps.
+
 ## [0.14.0] — 2026-12-27 (Project ANANKE)
 
 ### Added

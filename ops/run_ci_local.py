@@ -1,18 +1,30 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 DWS Offshore Fund
-"""Deterministic local reproducible CI runner mirroring `.github/workflows/ci.yml`.
+"""Local CI runner: the authoritative gate while hosted GitHub Actions is unavailable.
 
-Provides a zero-cost, self-contained verification receipt whenever hosted GitHub
-Actions runners are unavailable or before cutting any release.
+Covers the checks in `.github/workflows/ci.yml` (except the Docker build, see `--docker`)
+plus the signed-ledger, benchmark and reproduction gates. Prints a JSON receipt and exits
+non-zero if any step fails.
+
+    pip install -e ".[dev]"
+    python3 ops/run_ci_local.py                          # everything, current interpreter
+    python3 ops/run_ci_local.py --matrix 3.11,3.12       # plus the suite on other Pythons (needs uv)
+    python3 ops/run_ci_local.py --audit --docker         # plus network/daemon-dependent gates
+    git config core.hooksPath .githooks                  # run automatically before each push
+
+A receipt is the operator's own statement about their own machine; it is not independent
+verification. `git_dirty: true` means the result does not describe `git_commit` alone.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -21,478 +33,273 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-import re
+
+REQUIRED_MODULES = (
+    "cryptography", "numpy", "requests", "scipy", "statsmodels", "networkx", "igraph",
+    "duckdb", "pyarrow", "pypdf", "openpyxl", "mcp", "build", "twine",
+)
+PY = sys.executable
+CLI = [PY, "-m", "estcheck.cli"]
+
+# (step name, command) — independent, offline, read-only with respect to the checkout.
+SOURCE_STEPS: tuple[tuple[str, list[str]], ...] = (
+    ("asset_boundary_and_full_history", [PY, "ops/check_asset_boundary.py", "--check-history", "--json"]),
+    ("seeded_fuzz_suite", [PY, "-m", "unittest", "tests.test_fuzz"]),
+    ("quickstart_10step_walkthrough", [PY, "examples/quickstart_walkthrough.py", "--json"]),
+    ("api_client_walkthrough", [PY, "examples/api_client.py"]),
+    ("episteme_validation_benchmark", [PY, "-m", "estcheck.aletheia.cli", "episteme-validate"]),
+    ("edx_v02_3lang_conformance", [PY, "conformance/run_conformance.py"]),
+    ("edbench_v1_eval_suite", [*CLI, "benchmark", "run", "--split", "eval"]),
+    ("edbench_v2_eval_suite", [*CLI, "benchmark", "run", "--bench-dir", "benchmarks/edbench-v2", "--split", "eval"]),
+    ("edbench_v3_zero_import_scorer", [
+        PY, "-I", "benchmarks/edbench-v3/score_submission.py",
+        "--ground-truth", "benchmarks/edbench-v3/eval.jsonl",
+        "--predictions", "benchmarks/edbench-v3/reference_praxis_eval_predictions.jsonl",
+    ]),
+    ("edbench_v6_zero_import_scorer", [
+        PY, "-I", "benchmarks/edbench-v6/score_submission.py",
+        "benchmarks/edbench-v6/gold.json", "benchmarks/edbench-v6/sample_submission.json",
+    ]),
+    ("praxis_5min_quick_reproduction", [PY, "reproduce/praxis_challenge/run_quick_reproduction.py"]),
+    ("anagnorisis_tier1_quick_verify", [PY, "reproduce/anagnorisis_tiers/tier1_quick_verify.py"]),
+    ("anagnorisis_tier3_zero_import", [PY, "-I", "reproduce/anagnorisis_tiers/tier3_independent_reference.py"]),
+    ("aletheia_ii_tier1_quick_verify", [PY, "reproduce/aletheia_ii_tiers/tier1_quick_verify.py"]),
+    ("aletheia_ii_tier2_reconstruction_verify", [PY, "reproduce/aletheia_ii_tiers/tier2_reconstruction_verify.py"]),
+    ("aletheia_ii_tier3_zero_import", [PY, "-I", "reproduce/aletheia_ii_tiers/tier3_zero_import_meta_reference.py"]),
+    ("epistasis_independent_reference", [PY, "-I", "reproduce/epistasis_reference/independent_meta_ref.py"]),
+    ("ananke_reproduction", [PY, "-I", "reproduce/ananke_tiers/run_ananke_reproduction.py"]),
+    ("ananke_external_baselines", [*CLI, "ananke", "verify-baselines"]),
+    ("ai_rag_and_quickstart_examples", [PY, "examples/ai_rag_corroboration/rag_dependency_check.py"]),
+    ("axioma_research_walkthrough", [PY, "examples/axioma_research_walkthrough.py"]),
+    ("observatory_offline_integrity_monitor", [PY, "ops/maintain_observatory.py", "--offline"]),
+)
 
 
-def _run_step(name: str, cmd: list[str], cwd: Path, env: dict[str, str] | None = None, timeout: int = 300) -> dict:
+def _run_step(name: str, cmd: list[str], cwd: Path, env: dict[str, str] | None = None, timeout: int = 300,
+              expect_failure: bool = False) -> dict:
     t0 = time.monotonic()
-    proc = subprocess.run(
-        cmd,
-        cwd=str(cwd),
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-    )
-    dt = round(time.monotonic() - t0, 2)
-    tail = (proc.stdout + "\n" + proc.stderr).strip().splitlines()[-12:]
-    return {
+    try:
+        proc = subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True, text=True, timeout=timeout)
+        rc, output = proc.returncode, proc.stdout + "\n" + proc.stderr
+    except subprocess.TimeoutExpired:
+        rc, output = None, f"TIMEOUT after {timeout}s"
+    except OSError as exc:
+        rc, output = None, f"{type(exc).__name__}: {exc}"
+    step = {
         "step": name,
-        "ok": proc.returncode == 0,
-        "returncode": proc.returncode,
-        "duration_seconds": dt,
-        "output_tail": tail,
+        # A step that never ran must not count as an "expected failure".
+        "ok": rc is not None and (rc != 0) == expect_failure,
+        "returncode": rc,
+        "duration_seconds": round(time.monotonic() - t0, 2),
+        "output_tail": output.strip().splitlines()[-12:],
     }
+    if expect_failure:
+        step["expected_nonzero_returncode"] = True
+    return step
 
 
-def _run_unittest_suite_parallel(repo_root: Path, env: dict[str, str], max_workers: int = 4) -> dict:
-    """Run every tests/test_*.py module in isolated subprocesses across CPU cores."""
+def _run_unittest_suite_parallel(repo_root: Path, env: dict[str, str], workers: int, *, python: str = PY,
+                                 name: str = "full_unittest_suite") -> dict:
+    """Run every tests/test_*.py module in its own subprocess across CPU cores."""
     t0 = time.monotonic()
-    modules = sorted(p.stem for p in (repo_root / "tests").glob("test_*.py"))
+    # Largest files first, so a long module does not start last and leave the other workers idle.
+    files = sorted((repo_root / "tests").glob("test_*.py"), key=lambda p: (-p.stat().st_size, p.stem))
 
-    def _run_one(mod: str) -> dict:
-        proc = subprocess.run(
-            [sys.executable, "-m", "unittest", f"tests.{mod}"],
-            cwd=str(repo_root),
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=300,
-        )
-        combined = proc.stdout + "\n" + proc.stderr
-        m = re.search(r"Ran (\d+) tests?", combined)
-        n_tests = int(m.group(1)) if m else 0
-        return {
-            "module": mod,
-            "ok": proc.returncode == 0,
-            "returncode": proc.returncode,
-            "tests": n_tests,
-            "tail": combined.strip().splitlines()[-8:] if proc.returncode != 0 else [],
-        }
+    def _run_one(path: Path) -> dict:
+        res = _run_step(path.stem, [python, "-m", "unittest", f"tests.{path.stem}"], repo_root, env)
+        text = "\n".join(res["output_tail"])
+        ran = re.search(r"Ran (\d+) tests?", text)
+        skipped = re.search(r"skipped=(\d+)", text)
+        return {**res, "tests": int(ran.group(1)) if ran else 0, "skipped": int(skipped.group(1)) if skipped else 0}
 
-    workers = max(1, min(max_workers, os.cpu_count() or 2))
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        results = list(pool.map(_run_one, modules))
+        results = list(pool.map(_run_one, files))
 
-    total_tests = sum(r["tests"] for r in results)
+    total = sum(r["tests"] for r in results)
     failed = [r for r in results if not r["ok"]]
     dt = round(time.monotonic() - t0, 2)
     tail = [
-        f"Ran {total_tests} tests across {len(modules)} modules in {dt}s (workers={workers})",
-        "OK" if not failed else f"FAILED modules: {[f['module'] for f in failed]}",
+        f"Ran {total} tests across {len(files)} modules in {dt}s (workers={workers})",
+        "OK" if not failed else f"FAILED modules: {[f['step'] for f in failed]}",
     ]
-    for f in failed[:3]:
-        tail.extend([f"--- {f['module']} ---", *f["tail"]])
+    for f in failed:
+        tail.extend([f"--- {f['step']} ---", *f["output_tail"]])
     return {
-        "step": "full_unittest_suite",
-        "ok": len(failed) == 0 and total_tests > 0,
-        "returncode": 0 if not failed else 1,
-        "modules_executed": len(modules),
-        "tests_executed": total_tests,
-        "failed_modules": [f["module"] for f in failed],
+        "step": name,
+        "ok": not failed and total > 0,
+        "returncode": 1 if failed else 0,
+        "modules_executed": len(files),
+        "tests_executed": total,
+        "tests_skipped": sum(r["skipped"] for r in results),
+        "failed_modules": [f["step"] for f in failed],
         "duration_seconds": dt,
         "output_tail": tail,
     }
 
 
-def run_ci_local(repo_root: Path, *, skip_build: bool = False) -> dict:
-    env = dict(os.environ)
-    py_dir = str(Path(sys.executable).parent)
-    env["PATH"] = f"{py_dir}:{env.get('PATH', '')}"
+def discover_ledgers(repo_root: Path) -> list[tuple[str, str, str]]:
+    """(name, export, public key) for every published ledger, so a new release cannot be missed."""
+    out = []
+    for export in sorted((repo_root / "site/data").glob("*-ledger-export.json")):
+        name = export.name.removesuffix("-ledger-export.json").replace("-", "_")
+        out.append((name, f"site/data/{export.name}", f"site/data/{name}_public_key.pem"))
+    return out
 
-    rev = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=str(repo_root), capture_output=True, text=True
-    ).stdout.strip()
-    branch = subprocess.run(
-        ["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=str(repo_root), capture_output=True, text=True
-    ).stdout.strip()
 
-    steps = []
-    steps.append(
-        _run_step(
-            "asset_boundary_and_full_history",
-            [sys.executable, "ops/check_asset_boundary.py", "--check-history", "--json"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(_run_unittest_suite_parallel(repo_root, env=env, max_workers=4))
-    steps.append(
-        _run_step(
-            "seeded_fuzz_suite",
-            [sys.executable, "-m", "unittest", "tests.test_fuzz"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "quickstart_10step_walkthrough",
-            [sys.executable, "examples/quickstart_walkthrough.py", "--json"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "api_client_walkthrough",
-            [sys.executable, "examples/api_client.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "episteme_validation_benchmark",
-            [sys.executable, "-m", "estcheck.aletheia.cli", "episteme-validate"],
-            repo_root,
-            env=env,
-        )
-    )
-
+def _build_and_clean_install(repo_root: Path, env: dict[str, str], workers: int) -> tuple[list[dict], list[dict]]:
+    """Build the distributions, install the wheel in a fresh venv, and verify every ledger with it."""
+    steps: list[dict] = []
     artifacts: list[dict] = []
-    if not skip_build:
-        with tempfile.TemporaryDirectory(prefix="estcheck_ci_build_") as tmp:
-            tmp_path = Path(tmp)
-            dist_dir = tmp_path / "dist"
-            build_step = _run_step(
-                "build_wheel_and_sdist",
-                [sys.executable, "-m", "build", "--outdir", str(dist_dir)],
-                repo_root,
-                env=env,
-            )
-            steps.append(build_step)
-            if build_step["ok"]:
-                wheels = sorted(dist_dir.glob("*.whl"))
-                for fp in sorted(dist_dir.iterdir()):
-                    if fp.is_file():
-                        artifacts.append(
-                            {
-                                "filename": fp.name,
-                                "bytes": fp.stat().st_size,
-                                "sha256": hashlib.sha256(fp.read_bytes()).hexdigest(),
-                            }
-                        )
-                if wheels:
-                    venv_dir = tmp_path / "clean_venv"
-                    subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
-                    vpip = str(venv_dir / "bin" / "pip")
-                    vverify = str(venv_dir / "bin" / "estcheck-verify")
-                    valetheia = str(venv_dir / "bin" / "estcheck-aletheia")
-                    install_step = _run_step(
-                        "clean_venv_wheel_install",
-                        [vpip, "install", "--quiet", str(wheels[0])],
-                        repo_root,
-                        env=env,
-                    )
-                    steps.append(install_step)
-                    if install_step["ok"]:
-                        steps.append(
-                            _run_step(
-                                "clean_venv_verify_sample_export",
-                                [
-                                    vverify,
-                                    "examples/sample-ledger/evidence-export.json",
-                                    "--public-key",
-                                    "examples/sample-ledger/collector_public_key.pem",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_verify_episteme_ledger",
-                                [
-                                    vverify,
-                                    "site/data/episteme-ledger-export.json",
-                                    "--public-key",
-                                    "site/data/episteme_public_key.pem",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        # Deliberate tamper-detection check on a temp copy of EPISTEME ledger
-                        tampered_path = tmp_path / "tampered-episteme-ledger.json"
-                        orig_text = (repo_root / "site/data/episteme-ledger-export.json").read_text(encoding="utf-8")
-                        tampered_text = orig_text.replace("episteme_campaign", "episteme_TAMPERED", 1)
-                        tampered_path.write_text(tampered_text, encoding="utf-8")
-                        t0_t = time.monotonic()
-                        tproc = subprocess.run(
-                            [
-                                vverify,
-                                str(tampered_path),
-                                "--public-key",
-                                "site/data/episteme_public_key.pem",
-                            ],
-                            cwd=str(repo_root),
-                            env=env,
-                            capture_output=True,
-                            text=True,
-                            timeout=60,
-                        )
-                        steps.append(
-                            {
-                                "step": "clean_venv_tamper_detection_rejection",
-                                "ok": tproc.returncode != 0,
-                                "expected_nonzero_returncode": tproc.returncode,
-                                "duration_seconds": round(time.monotonic() - t0_t, 2),
-                                "output_tail": (tproc.stdout + "\n" + tproc.stderr).strip().splitlines()[-8:],
-                            }
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_verify_axioma_ledger",
-                                [
-                                    vverify,
-                                    "site/data/axioma-ledger-export.json",
-                                    "--public-key",
-                                    "site/data/axioma_public_key.pem",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_verify_aletheia_ii_ledger",
-                                [
-                                    vverify,
-                                    "site/data/aletheia-ii-ledger-export.json",
-                                    "--public-key",
-                                    "site/data/aletheia_ii_public_key.pem",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_edx_validate_campaign_o",
-                                [
-                                    str(venv_dir / "bin" / "estcheck"),
-                                    "edx",
-                                    "validate",
-                                    "site/data/campaign_o_ai_eval.edx.json",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_verify_theorema_ledger",
-                                [
-                                    vverify,
-                                    "site/data/theorema-ledger-export.json",
-                                    "--public-key",
-                                    "site/data/theorema_public_key.pem",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_edx_validate_campaign_v_v02",
-                                [
-                                    str(venv_dir / "bin" / "estcheck"),
-                                    "edx",
-                                    "validate",
-                                    "site/data/campaign_v_ancestry.edx.json",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_verify_arche_ledger",
-                                [
-                                    vverify,
-                                    "site/data/arche-ledger-export.json",
-                                    "--public-key",
-                                    "site/data/arche_public_key.pem",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_verify_praxis_ledger",
-                                [
-                                    vverify,
-                                    "site/data/praxis-ledger-export.json",
-                                    "--public-key",
-                                    "site/data/praxis_public_key.pem",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_verify_anagnorisis_ledger",
-                                [
-                                    vverify,
-                                    "site/data/anagnorisis-ledger-export.json",
-                                    "--public-key",
-                                    "site/data/anagnorisis_public_key.pem",
-                                ],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-                        steps.append(
-                            _run_step(
-                                "clean_venv_episteme_schema_cli",
-                                [valetheia, "episteme-schema"],
-                                repo_root,
-                                env=env,
-                            )
-                        )
-    steps.append(
-        _run_step(
-            "edx_v02_3lang_conformance",
-            [sys.executable, "conformance/run_conformance.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "edbench_v1_eval_suite",
-            [sys.executable, "-m", "estcheck.cli", "benchmark", "run", "--split", "eval"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "edbench_v2_eval_suite",
-            [sys.executable, "-m", "estcheck.cli", "benchmark", "run", "--bench-dir", "benchmarks/edbench-v2", "--split", "eval"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "edbench_v3_zero_import_scorer",
-            [
-                sys.executable,
-                "-I",
-                "benchmarks/edbench-v3/score_submission.py",
-                "--ground-truth",
-                "benchmarks/edbench-v3/eval.jsonl",
-                "--predictions",
-                "benchmarks/edbench-v3/reference_praxis_eval_predictions.jsonl",
-            ],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "praxis_5min_quick_reproduction",
-            [sys.executable, "reproduce/praxis_challenge/run_quick_reproduction.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "anagnorisis_tier1_quick_verify",
-            [sys.executable, "reproduce/anagnorisis_tiers/tier1_quick_verify.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "anagnorisis_tier3_zero_import",
-            [sys.executable, "-I", "reproduce/anagnorisis_tiers/tier3_independent_reference.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "aletheia_ii_tier1_quick_verify",
-            [sys.executable, "reproduce/aletheia_ii_tiers/tier1_quick_verify.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "aletheia_ii_tier2_reconstruction_verify",
-            [sys.executable, "reproduce/aletheia_ii_tiers/tier2_reconstruction_verify.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "aletheia_ii_tier3_zero_import",
-            [sys.executable, "-I", "reproduce/aletheia_ii_tiers/tier3_zero_import_meta_reference.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "ai_rag_and_quickstart_examples",
-            [sys.executable, "examples/ai_rag_corroboration/rag_dependency_check.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "axioma_research_walkthrough",
-            [sys.executable, "examples/axioma_research_walkthrough.py"],
-            repo_root,
-            env=env,
-        )
-    )
-    steps.append(
-        _run_step(
-            "observatory_offline_integrity_monitor",
-            [sys.executable, "ops/maintain_observatory.py", "--offline"],
-            repo_root,
-            env=env,
-        )
-    )
+    with tempfile.TemporaryDirectory(prefix="estcheck_ci_build_") as tmp:
+        dist = Path(tmp) / "dist"
+        steps.append(_run_step("build_wheel_and_sdist", [PY, "-m", "build", "--outdir", str(dist)], repo_root, env))
+        if not steps[-1]["ok"]:
+            return steps, artifacts
+        files = sorted(dist.iterdir())
+        artifacts = [
+            {"filename": f.name, "bytes": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+            for f in files
+        ]
+        steps.append(_run_step("twine_check", [PY, "-m", "twine", "check", *map(str, files)], repo_root, env))
 
-    overall_ok = all(s["ok"] for s in steps)
+        venv = Path(tmp) / "clean_venv"
+        bin_dir = venv / "bin"
+        wheel = next(str(f) for f in files if f.suffix == ".whl")
+        steps.append(_run_step("clean_venv_create", [PY, "-m", "venv", str(venv)], repo_root, env))
+        steps.append(_run_step("clean_venv_wheel_install", [str(bin_dir / "pip"), "install", "--quiet", wheel], repo_root, env))
+        if not steps[-1]["ok"]:
+            return steps, artifacts
+
+        verify = str(bin_dir / "estcheck-verify")
+        jobs: list[tuple[str, list[str], bool]] = [
+            ("clean_venv_verify_sample_export", [
+                verify, "examples/sample-ledger/evidence-export.json",
+                "--public-key", "examples/sample-ledger/collector_public_key.pem"], False),
+            ("clean_venv_estcheck_help", [str(bin_dir / "estcheck"), "--help"], False),
+            ("clean_venv_episteme_schema_cli", [str(bin_dir / "estcheck-aletheia"), "episteme-schema"], False),
+        ]
+        for name, export, key in discover_ledgers(repo_root):
+            jobs.append((f"clean_venv_verify_{name}_ledger", [verify, export, "--public-key", key], False))
+        for edx in ("campaign_o_ai_eval", "campaign_v_ancestry"):
+            jobs.append((f"clean_venv_edx_validate_{edx}", [
+                str(bin_dir / "estcheck"), "edx", "validate", f"site/data/{edx}.edx.json"], False))
+
+        # Negative control: a one-word change to a signed ledger must be rejected.
+        original = (repo_root / "site/data/episteme-ledger-export.json").read_text(encoding="utf-8")
+        tampered = original.replace("episteme_campaign", "episteme_TAMPERED", 1)
+        if tampered == original:
+            raise RuntimeError("tamper-detection control did not modify the ledger; update its marker string")
+        tampered_path = Path(tmp) / "tampered-episteme-ledger.json"
+        tampered_path.write_text(tampered, encoding="utf-8")
+        jobs.append(("clean_venv_tamper_detection_rejection", [
+            verify, str(tampered_path), "--public-key", "site/data/episteme_public_key.pem"], True))
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            steps.extend(pool.map(lambda j: _run_step(j[0], j[1], repo_root, env, expect_failure=j[2]), jobs))
+    return steps, artifacts
+
+
+def _matrix_step(repo_root: Path, version: str, env: dict[str, str], workers: int) -> dict:
+    """Run the unittest suite on another Python version in a throwaway uv environment."""
+    name = f"full_unittest_suite_py{version}"
+    uv = shutil.which("uv")
+    if not uv:
+        return {"step": name, "ok": False, "returncode": None, "duration_seconds": 0.0,
+                "output_tail": ["--matrix needs `uv` on PATH (https://docs.astral.sh/uv/)"]}
+    with tempfile.TemporaryDirectory(prefix="estcheck_ci_py_") as tmp:
+        python = str(Path(tmp) / "venv" / "bin" / "python")
+        for label, cmd in (
+            ("create venv", [uv, "venv", "--quiet", "--python", version, str(Path(tmp) / "venv")]),
+            ("install", [uv, "pip", "install", "--quiet", "--python", python, f"{repo_root}[dev]"]),
+        ):
+            res = _run_step(name, cmd, repo_root, env, timeout=600)
+            if not res["ok"]:
+                res["output_tail"].insert(0, f"{label} failed")
+                return res
+        menv = {**env, "PATH": f"{Path(python).parent}:{env['PATH']}"}
+        return _run_unittest_suite_parallel(repo_root, menv, workers, python=python, name=name)
+
+
+def _git(repo_root: Path, *args: str) -> str:
+    return subprocess.run(["git", *args], cwd=str(repo_root), capture_output=True, text=True).stdout.strip()
+
+
+def run_ci_local(repo_root: Path, *, skip_build: bool = False, matrix: tuple[str, ...] = (), audit: bool = False,
+                 docker: bool = False, workers: int | None = None) -> dict:
+    t0 = time.monotonic()
+    workers = workers or max(1, min(4, os.cpu_count() or 2))
+    env = {**os.environ, "PATH": f"{Path(PY).parent}:{os.environ.get('PATH', '')}"}
+    commit, branch = _git(repo_root, "rev-parse", "HEAD"), _git(repo_root, "rev-parse", "--abbrev-ref", "HEAD")
+    dirty = bool(_git(repo_root, "status", "--porcelain"))
+
+    missing = [m for m in REQUIRED_MODULES if importlib.util.find_spec(m) is None]
+    preflight = {
+        "step": "preflight_dependencies", "ok": not missing, "returncode": 1 if missing else 0, "duration_seconds": 0.0,
+        "output_tail": [f"missing: {', '.join(missing)}", 'run: pip install -e ".[dev]"'] if missing else [],
+    }
+    steps, artifacts = [preflight], []
+    if not missing:
+        steps.append(_run_unittest_suite_parallel(repo_root, env, workers))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            steps.extend(pool.map(lambda s: _run_step(s[0], s[1], repo_root, env), SOURCE_STEPS))
+        if not skip_build:
+            built, artifacts = _build_and_clean_install(repo_root, env, workers)
+            steps.extend(built)
+        steps.extend(_matrix_step(repo_root, v, env, workers) for v in matrix)
+        if audit:
+            steps.append(_run_step("pip_audit", [PY, "-m", "pip_audit", "--desc", "on", "--skip-editable"], repo_root, env))
+        if docker:
+            steps.append(_run_step("docker_build", ["docker", "build", "-t", "estcheck:ci", "."], repo_root, env, timeout=900))
+            if steps[-1]["ok"]:
+                steps.append(_run_step("docker_smoke", ["docker", "run", "--rm", "estcheck:ci", "--help"], repo_root, env))
+
     return {
         "format": "estcheck.local-ci-receipt.v1",
         "executed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "python_version": sys.version.split()[0],
         "git_branch": branch,
-        "git_commit": rev,
-        "ok": overall_ok,
+        "git_commit": commit,
+        "git_dirty": dirty,
+        "ok": all(s["ok"] for s in steps),
         "steps_passed": sum(1 for s in steps if s["ok"]),
         "steps_total": len(steps),
+        "not_run": [n for n, ran in (("build", not skip_build), ("python_matrix", bool(matrix)),
+                                     ("pip_audit", audit), ("docker", docker)) if not ran],
+        "duration_seconds": round(time.monotonic() - t0, 2),
         "built_artifacts": artifacts,
         "steps": steps,
     }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent))
-    parser.add_argument("--skip-build", action="store_true")
+    parser.add_argument("--skip-build", action="store_true", help="skip packaging and clean-venv checks")
+    parser.add_argument("--matrix", default="", help="comma-separated extra Python versions, e.g. 3.11,3.12 (needs uv)")
+    parser.add_argument("--audit", action="store_true", help="also run pip-audit (network)")
+    parser.add_argument("--docker", action="store_true", help="also build and smoke-test the image")
+    parser.add_argument("--workers", type=int, help="parallel processes (default: up to 4)")
     parser.add_argument("--out", help="Write JSON CI receipt to path")
+    parser.add_argument("--summary", action="store_true", help="print one line per step instead of JSON")
     args = parser.parse_args()
 
-    res = run_ci_local(Path(args.repo).resolve(), skip_build=args.skip_build)
+    res = run_ci_local(
+        Path(args.repo).resolve(), skip_build=args.skip_build, audit=args.audit, docker=args.docker,
+        matrix=tuple(v.strip() for v in args.matrix.split(",") if v.strip()), workers=args.workers,
+    )
     txt = json.dumps(res, indent=2)
     if args.out:
         Path(args.out).write_text(txt + "\n", encoding="utf-8")
-    print(txt)
+    if args.summary:
+        for s in res["steps"]:
+            print(f"[{'PASS' if s['ok'] else 'FAIL'}] {s['step']} ({s['duration_seconds']}s)")
+            if not s["ok"]:
+                print("\n".join(f"       {line}" for line in s["output_tail"]))
+        print(f"{res['steps_passed']}/{res['steps_total']} passed in {res['duration_seconds']}s; "
+              f"commit {res['git_commit'][:12]}{' + uncommitted changes' if res['git_dirty'] else ''}; "
+              f"not run: {', '.join(res['not_run']) or 'none'}")
+    else:
+        print(txt)
     return 0 if res["ok"] else 1
 
 

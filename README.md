@@ -1,7 +1,7 @@
 # EstCheck
 
 > **Current `main`: `v0.14.0` — Project ANANKE (`fd534cd`, Apache-2.0)** · **Latest tagged release / live `estcheck.com`: `v0.12.0`**  
-> Open-source **scientific evidence-dependency & independent verification infrastructure** · `1,159` passing tests (`81` modules, `33/33` local CI gates) · `30` MCP tools · `EDX v0.3.0` (`286/286` 3-language conformance) · `10` permanently signed self-corrections (`Ledger #11`, Sectigo RFC 3161 TSA) · R `metafor` interop bridge · Zero proprietary dependencies  
+> Open-source **scientific evidence-dependency & independent verification infrastructure** · `1,171` passing tests (`82` modules, run through [local CI](CONTRIBUTING.md#local-ci)) · `30` MCP tools · `EDX v0.3.0` (`286/286` 3-language conformance) · `10` permanently signed self-corrections (`Ledger #11`, Sectigo RFC 3161 TSA) · R `metafor` interop bridge · Zero proprietary dependencies  
 > Observatory: <https://estcheck.com> · Interactive Forest Plot: <https://estcheck.com/reconstruct> · Lineage Explorer: <https://estcheck.com/lineage> · Reviewer Guide: [`docs/REVIEWER_VERIFICATION_GUIDE.md`](docs/REVIEWER_VERIFICATION_GUIDE.md)
 
 **Evidence should outlive the system that created it.**
@@ -234,6 +234,10 @@ EstCheck enforces strict separation between what cryptography establishes and wh
 ## Development & testing
 
 ```bash
+# Everything hosted CI would run, plus ledger, benchmark and reproduction gates (about 2 minutes)
+pip install -e ".[dev]"
+python3 ops/run_ci_local.py --summary
+
 # Run the complete regression test suite
 python3 -m unittest discover -s tests -v
 
