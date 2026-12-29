@@ -374,7 +374,7 @@ def evaluate_dependence_sensitivity_curve(
 ) -> dict[str, Any]:
     """Run identity resolution, 3-level REML, CR2-RVE, and rho sensitivity curve."""
     ig = build_identity_graph(studies)
-    cids = [ig["cluster_assignments"][str(s.get("study_id") or s.get("label"))] for s in studies]
+    cids = ig["cluster_ids"]
     yi = np.array([float(s["yi"]) for s in studies], dtype=float)
     vi = np.maximum(np.array([float(s["vi"]) for s in studies], dtype=float), 1e-12)
 

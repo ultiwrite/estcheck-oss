@@ -98,10 +98,10 @@ def run_external_baseline_validation() -> dict[str, Any]:
         {
             "baseline": "R_metafor_dat_bcg_REML_published",
             "metric": "I2_vtilde_pct",
-            "estcheck": round(i2_vtilde, 4),
+            "estcheck": round(float(i2_vtilde), 4),
             "reference": METAFOR_DAT_BCG_REML_REF["i2_metafor_vtilde"],
-            "abs_diff": round(abs(i2_vtilde - METAFOR_DAT_BCG_REML_REF["i2_metafor_vtilde"]), 4),
-            "ok": abs(i2_vtilde - METAFOR_DAT_BCG_REML_REF["i2_metafor_vtilde"]) < 0.05,
+            "abs_diff": round(float(abs(i2_vtilde - METAFOR_DAT_BCG_REML_REF["i2_metafor_vtilde"])), 4),
+            "ok": bool(abs(i2_vtilde - METAFOR_DAT_BCG_REML_REF["i2_metafor_vtilde"]) < 0.05),
         },
     ]
 
@@ -126,7 +126,7 @@ def run_external_baseline_validation() -> dict[str, Any]:
             ]
         )
     except Exception as exc:
-        checks.append({"baseline": "statsmodels_live", "metric": "import", "ok": False, "error": str(exc)})
+        checks.append({"baseline": "statsmodels_live", "metric": "import", "ok": False, "error": str(exc), "hint": "pip install 'estcheck[aletheia]'"})
 
     # Analytical Bell-McCaffrey CR2 identity on equal-variance singleton clusters:
     # For G equal-weight singleton clusters (v_i = 1, tau2 = 0):
@@ -152,7 +152,7 @@ def run_external_baseline_validation() -> dict[str, Any]:
         "rscript_installed": False,
         "note": "R binary is not installed in this container; R metafor comparisons use exact published Viechtbauer (2010) dat.bcg values, and examples/r_interop_metafor_bridge.R is provided for external R users.",
         "bcg_cochrans_i2_pct": round(ec_reml["i2"], 4),
-        "bcg_metafor_vtilde_i2_pct": round(i2_vtilde, 4),
+        "bcg_metafor_vtilde_i2_pct": round(float(i2_vtilde), 4),
         "checks_passed": sum(1 for c in checks if c.get("ok")),
         "checks_total": len(checks),
         "all_passed": all(c.get("ok") for c in checks),
