@@ -38,6 +38,7 @@ def main() -> int:
         "input_file": args.input_file,
         "dois_found": len(dois),
         "flagged_retracted": sum(1 for r in results if r.get("status") == "retracted" or r.get("is_retracted")),
+        "not_checked": sum(1 for r in results if r.get("status") == "not_checked"),
         "in_reconstructed_meta_analyses": sum(1 for r in results if r.get("found_in_local_reconstructions")),
         "results": results,
     }

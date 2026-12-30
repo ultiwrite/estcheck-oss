@@ -6,9 +6,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
+from estcheck.aletheia import notices
 from estcheck.aletheia.aletheia_ii.claim_lineage import classify_claim_dependence
 from estcheck.aletheia.aletheia_ii.math_frontier import compute_mers
 from estcheck.aletheia.aletheia_ii.meta_engine import StudyRecord, compare_counterfactual, pool_meta_analysis
@@ -25,7 +27,7 @@ def _load_studies_from_json(raw: dict[str, Any]) -> tuple[list[StudyRecord], str
         lbl = str(s.get("label") or sid)
         ret = str(s.get("retraction_status") or ("retracted" if s.get("retracted") else "active"))
         cid = s.get("cluster_id") or s.get("cluster") or sid
-        if s.get("retracted") and "remove_ids" not in raw:
+        if (s.get("retracted") or ret == "retracted") and "remove_ids" not in raw:
             remove_ids.add(sid)
         if all(k in s for k in ("e1", "n1", "e2", "n2")) and s["e1"] is not None:
             rec = StudyRecord.from_binary_2x2(
@@ -131,37 +133,73 @@ def temporal_diff_payload(from_date: str = "2018-12-31", to_date: str = "2026-12
     }
 
 
-def _check_doi_offline_or_live(doi: str, offline: bool = False) -> dict[str, Any]:
-    d = doi.strip().lower()
-    for pfx in ("https://doi.org/", "http://doi.org/", "doi:"):
-        if d.startswith(pfx):
-            d = d[len(pfx):]
-    out: dict[str, Any] = {"ok": True, "doi": d, "found_in_local_reconstructions": False, "status": "not_flagged_in_local_cache"}
+def _cached_doi_record(doi: str) -> dict[str, Any]:
+    """What the published v0.12.0 reconstructions say about a DOI. Present only in a source checkout."""
     p = REPO_ROOT / "site/data/aletheia_ii_reconstructions.json"
-    if p.exists():
-        doc = json.loads(p.read_text())
-        for r in doc.get("reconstructions", []):
-            if (r.get("doi") or "").lower() == d:
-                out.update({"found_in_local_reconstructions": True, "pmcid": r["pmcid"], "retracted_rows_in_table": r["retracted_rows_in_table"], "status": "reconstructed_meta_analysis"})
-                return out
-            for s in r.get("studies", []):
-                if (s.get("doi") or "").lower() == d:
-                    out.update({"found_in_local_reconstructions": True, "parent_pmcid": r["pmcid"], "retraction_status": s["retraction_status"], "status": s["retraction_status"]})
-                    return out
-    if not offline:
-        try:
-            import requests
+    if not p.exists():
+        return {}
+    for r in json.loads(p.read_text(encoding="utf-8")).get("reconstructions", []):
+        if (r.get("doi") or "").lower() == doi:
+            return {"pmcid": r["pmcid"], "retracted_rows_in_table": r["retracted_rows_in_table"]}
+        for s in r.get("studies", []):
+            if (s.get("doi") or "").lower() == doi:
+                return {"parent_pmcid": r["pmcid"], "retraction_status": s["retraction_status"]}
+    return {}
 
-            r = requests.get(f"https://api.openalex.org/works/doi:{d}", params={"mailto": "research@estcheck.com"}, timeout=15)
-            if r.status_code == 200:
-                w = r.json()
+
+def _openalex_get(doi: str) -> tuple[int, Any]:
+    import requests
+
+    r = requests.get(
+        f"https://api.openalex.org/works/doi:{urllib.parse.quote(doi, safe='/')}",
+        params={"mailto": "research@estcheck.com"}, timeout=15,
+    )
+    return r.status_code, (r.json() if r.status_code == 200 else None)
+
+
+def _check_doi_offline_or_live(doi: str, offline: bool = False) -> dict[str, Any]:
+    """Retraction status of one DOI from Crossref and OpenAlex, plus anything in the local cache.
+
+    `status` is `not_checked` (and `ok` is false) unless a live source answered or the cache already
+    records a notice. An old cached "active" is not evidence that a paper is still unretracted.
+    """
+    d = notices.normalize_doi(doi)
+    if d is None:
+        return {"ok": False, "doi": doi, "status": "invalid_doi", "checked_with": []}
+    cached = _cached_doi_record(d)
+    out: dict[str, Any] = {"doi": d, "found_in_local_reconstructions": bool(cached), **cached}
+    found: list[str] = []
+    checked: list[str] = []
+    errors: dict[str, str] = {}
+    if cached.get("retraction_status", "active") != "active":
+        found.append(notices.notice_kind(cached["retraction_status"]))
+    if not offline:
+        hits, reason = notices.crossref_notices(d)
+        if hits is None:
+            errors["crossref"] = str(reason)
+        else:
+            checked.append("crossref")
+            out["notices"] = [n.to_dict() for n in hits]
+            if hits:
+                found.append(notices.resolve_status(hits))
+        try:
+            code, w = _openalex_get(d)
+            if code == 200 and isinstance(w, dict):
+                checked.append("openalex")
                 out["openalex_id"] = (w.get("id") or "").split("/")[-1]
                 out["title"] = w.get("title")
                 out["is_retracted"] = bool(w.get("is_retracted"))
                 out["cited_by_count"] = w.get("cited_by_count")
-                out["status"] = "retracted" if w.get("is_retracted") else "active_openalex"
+                if w.get("is_retracted"):
+                    found.append(notices.RETRACTED)
+            else:
+                errors["openalex"] = f"HTTP {code}"
         except Exception as exc:
-            out["live_lookup_error"] = str(exc)
+            errors["openalex"] = type(exc).__name__
+    status = min(found, key=notices.SEVERITY.index) if found else (notices.NO_NOTICE if checked else notices.NOT_CHECKED)
+    out.update(ok=status != notices.NOT_CHECKED, status=status, checked_with=checked)
+    if errors:
+        out["lookup_errors"] = errors
     return out
 
 
@@ -177,10 +215,11 @@ def cli_dispatch(argv: list[str]) -> int:
     if cmd == "check-doi":
         ap = argparse.ArgumentParser(prog="estcheck check-doi")
         ap.add_argument("doi", help="DOI to check")
-        ap.add_argument("--offline", action="store_true")
+        ap.add_argument("--offline", action="store_true", help="Use only the records bundled with a source checkout; most DOIs will be not_checked")
         args = ap.parse_args(argv[1:])
-        print(json.dumps(_check_doi_offline_or_live(args.doi, offline=args.offline), indent=2))
-        return 0
+        res = _check_doi_offline_or_live(args.doi, offline=args.offline)
+        print(json.dumps(res, indent=2))
+        return 0 if res["ok"] else 1
     if cmd == "temporal-diff":
         ap = argparse.ArgumentParser(prog="estcheck temporal-diff")
         ap.add_argument("--from", dest="from_date", default="2018-12-31")

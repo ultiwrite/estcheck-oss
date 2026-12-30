@@ -69,6 +69,10 @@ SOURCE_STEPS: tuple[tuple[str, list[str]], ...] = (
     ("epistasis_independent_reference", [PY, "-I", "reproduce/epistasis_reference/independent_meta_ref.py"]),
     ("ananke_reproduction", [PY, "-I", "reproduce/ananke_tiers/run_ananke_reproduction.py"]),
     ("ananke_external_baselines", [*CLI, "ananke", "verify-baselines"]),
+    ("review_command_published_example", [
+        *CLI, "review", "examples/review/covid_outpatient_trials.csv", "--measure", "or",
+        "--retractions", "examples/review/notices_excerpt.csv",
+    ]),
     ("ai_rag_and_quickstart_examples", [PY, "examples/ai_rag_corroboration/rag_dependency_check.py"]),
     ("axioma_research_walkthrough", [PY, "examples/axioma_research_walkthrough.py"]),
     ("observatory_offline_integrity_monitor", [PY, "ops/maintain_observatory.py", "--offline"]),

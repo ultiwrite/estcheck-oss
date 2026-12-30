@@ -31,6 +31,14 @@ def main() -> None:
 
         raise SystemExit(ak_dispatch(sys.argv[1:]))
 
+    if len(sys.argv) >= 2 and sys.argv[1] == "review":
+        try:
+            from estcheck.aletheia.table_review import cli_dispatch as review_dispatch
+        except ModuleNotFoundError as exc:
+            raise SystemExit(f"`estcheck review` needs {exc.name}. Run: pip install \".[aletheia]\" in your checkout") from None
+
+        raise SystemExit(review_dispatch(sys.argv[1:]))
+
     import ledger
 
     ledger.main()

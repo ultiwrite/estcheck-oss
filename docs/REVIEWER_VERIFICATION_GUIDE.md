@@ -7,7 +7,7 @@ This guide enables an unaffiliated researcher, peer reviewer, or journal editor 
 ## 1. 60-Second Offline Demonstration
 
 ```bash
-pip install estcheck  # or from repo checkout: pip install -e .
+pip install ".[aletheia]"  # from a checkout; EstCheck is not on PyPI, so do not `pip install estcheck`
 estcheck demo
 ```
 
@@ -50,7 +50,9 @@ Each command must print `Verification: OK`. Browser-side WebCrypto verification 
 - **R (`metafor` + `clubSandwich`):**
   ```bash
   Rscript examples/r_interop_metafor_bridge.R site/data/ananke_case_studies.json
+  Rscript reproduce/r_parity/generate_reference.R site/data/ananke_case_studies.json r_reference.json
   ```
+  The second script recomputes the reference values that `tests/test_r_parity.py` checks on all 27 published case studies.
 
 Note on `I^2`: EstCheck's `meta_engine.py` reports Cochran's `I^2 = 100 * (Q - df) / Q` (`92.1173%` on `dat.bcg`), whereas R `metafor` reports Higgins–Thompson–Viechtbauer `I^2 = 100 * tau^2 / (tau^2 + v_tilde)` (`92.22%` on `dat.bcg`). Both are reported explicitly by `external_baselines.py`.
 
