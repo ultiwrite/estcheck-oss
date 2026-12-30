@@ -1,7 +1,7 @@
 # EstCheck
 
 > **Current `main`: `v0.14.0` — Project ANANKE (`fd534cd`, Apache-2.0)** · **Latest tagged release / live `estcheck.com`: `v0.12.0`**  
-> Open-source **scientific evidence-dependency & independent verification infrastructure** · `1,171` passing tests (`82` modules, run through [local CI](CONTRIBUTING.md#local-ci)) · `30` MCP tools · `EDX v0.3.0` (`286/286` 3-language conformance) · `10` permanently signed self-corrections (`Ledger #11`, Sectigo RFC 3161 TSA) · R `metafor` interop bridge · Zero proprietary dependencies  
+> Open-source **scientific evidence-dependency & independent verification infrastructure** · `1,202` passing tests (`84` modules, run through [local CI](CONTRIBUTING.md#local-ci)) · `30` MCP tools · `EDX v0.3.0` (`286/286` 3-language conformance) · `10` permanently signed self-corrections (`Ledger #11`, Sectigo RFC 3161 TSA) · R `metafor` interop bridge · Zero proprietary dependencies  
 > Observatory: <https://estcheck.com> · Interactive Forest Plot: <https://estcheck.com/reconstruct> · Lineage Explorer: <https://estcheck.com/lineage> · Reviewer Guide: [`docs/REVIEWER_VERIFICATION_GUIDE.md`](docs/REVIEWER_VERIFICATION_GUIDE.md)
 
 **Evidence should outlive the system that created it.**
@@ -12,7 +12,7 @@ EstCheck investigates whether apparently independent scientific evidence is actu
 
 | Team | Decision | What to inspect |
 | --- | --- | --- |
-| Systematic reviewers | Can these papers be counted separately? | Study identity matches and unresolved cohort overlaps |
+| Systematic reviewers | Can these papers be counted separately? | [`estcheck review`](docs/REVIEW_YOUR_TABLE.md) on your own table: study identity matches and unresolved cohort overlaps |
 | Editors and publishers | Which findings need a second look after a retraction? | Pooled estimates before and after removal |
 | AI research developers | Does a generated answer rely on repeated evidence? | [MCP tools](estcheck/mcp_server.py) for study matching, lineage and sensitivity analysis |
 | Funders and research libraries | Can another reviewer check the record? | [Reproduction instructions](docs/REVIEWER_VERIFICATION_GUIDE.md), signed records and corrections |
@@ -32,6 +32,14 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install ".[aletheia,mcp]"
 estcheck demo          # self-contained offline demonstration
 ```
+
+### Check your own evidence table
+
+```bash
+estcheck review my_table.csv --measure or --retractions retraction_watch.csv
+```
+
+Lists retracted and overlapping studies in your own spreadsheet and shows the pooled result before and after. Start with [`docs/REVIEW_YOUR_TABLE.md`](docs/REVIEW_YOUR_TABLE.md), which includes a real 60-row example.
 
 For the latest **tagged** release (`v0.12.0`) via hash-pinned requirements while `estcheck` remains unclaimed on public PyPI:
 
@@ -215,6 +223,7 @@ EstCheck enforces strict separation between what cryptography establishes and wh
 | Document | Purpose |
 |---|---|
 | [`docs/QUICKSTART.md`](docs/QUICKSTART.md) | Step-by-step installation, local development, and 5-minute walkthrough |
+| [`docs/REVIEW_YOUR_TABLE.md`](docs/REVIEW_YOUR_TABLE.md) | Check a meta-analysis spreadsheet for retracted and overlapping studies |
 | [`docs/PROTOCOL.md`](docs/PROTOCOL.md) | Canonical JSON, hash chain, Ed25519 v2 domains, RFC 6962 Merkle proofs, RFC 3161/OTS witnessing, receipts, and custody formats |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Module layout, trust boundaries, concurrency model, and architecture diagrams |
 | [`docs/TRUST-ARCHITECTURE.md`](docs/TRUST-ARCHITECTURE.md) | Stage-by-stage trust matrix and signed-object inventory |

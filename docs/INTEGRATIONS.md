@@ -33,7 +33,7 @@ See [`examples/notebooks/estcheck_counterfactual_reconstruction.ipynb`](../examp
 python3 examples/zotero_evidence_audit.py my_library.bib --offline
 ```
 
-Omit `--offline` to cross-check DOIs live against OpenAlex (`mailto=research@estcheck.com`).
+Omit `--offline` to look DOIs up live in Crossref and OpenAlex. With `--offline`, almost every DOI is reported as `not_checked`, because the bundled records cover only papers in the published reconstructions.
 
 ## Browser Triage & Interactive Forest Plot
 

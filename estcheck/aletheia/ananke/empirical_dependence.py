@@ -230,28 +230,24 @@ def fit_cr2_rve(
     Exact matrix form for X = 1_k, working covariance V, weights W = V^{-1}:
       B = (1^T W 1)^{-1}
       theta_hat = B * 1^T W y
-      For cluster g: P_g = I_{n_g} - 1_{n_g} B 1^T W  (residual projection restricted to g)
-      A_g = V_g^{1/2} (V_g^{1/2} (I - H_g) V_g^{1/2})^+ V_g^{1/2}   where H_g = 1_g B 1_g^T W_g
-      (For intercept-only block-diagonal V, W_g = V_g^{-1}, so A_g reduces cleanly to
-       scalar/matrix inverse square root of (I_{n_g} - B * 1_g 1_g^T V_g^{-1})!)
+      Var(e_g) = V_g - B 1_g 1_g^T  under the working model
+      A_g = D_g^T (D_g Var(e_g) D_g^T)^{+1/2} D_g   with V_g = D_g^T D_g
       v_CR2 = B^2 * sum_g (1_g^T W_g A_g e_g)^2
+    A_g is the symmetric solution of A_g Var(e_g) A_g^T = V_g and does not depend on which
+    factor D_g is used. Other, non-symmetric solutions exist and give a different standard error
+    whenever rows in one cluster have unequal variances; `clubSandwich` uses this one.
+    Checked against R in `tests/test_r_parity.py`.
       Satterthwaite df_S = (sum_g b_g)^2 / sum_g b_g^2  where b_g = (g_g^T V_g g_g)
         with g_g = B * (I - H)^T W_g^T A_g^T W_g 1_g  (Pustejovsky & Tipton 2018, eq. 6-7).
+
+    With a single cluster there is no between-cluster variation to estimate from: the result
+    then has `estimable: False` and no standard error, interval or p-value.
     """
     k = len(yi)
     uniq_clusters = list(dict.fromkeys(cluster_ids))
     G = len(uniq_clusters)
-    if k <= 1 or G <= 1:
-        se = float(math.sqrt(max(vi[0], 1e-12))) if k >= 1 else 0.0
-        th = float(np.mean(yi)) if k >= 1 else 0.0
-        z = float(stats.norm.ppf(1.0 - alpha / 2.0))
-        return {
-            "estimator": "CR2-RVE",
-            "k": k, "m_clusters": G, "theta": th, "se": se, "df_satterthwaite": 1.0,
-            "ci_lo": th - z * se, "ci_hi": th + z * se, "ci_width": 2.0 * z * se,
-            "p_value": 1.0, "significant_at_alpha": False, "working_rho": working_rho,
-            "tau2_working": 0.0, "small_sample_warning": True,
-        }
+    if k == 0:
+        raise ValueError("Cannot fit CR2-RVE to an empty study list")
 
     # Estimate working tau2 via 2-level DL if not provided
     if tau2 is None:
@@ -260,7 +256,7 @@ def fit_cr2_rve(
         th0 = float(np.sum(w0 * yi) / sw0)
         q0 = float(np.sum(w0 * (yi - th0) ** 2))
         c0 = sw0 - float(np.sum(w0 * w0)) / sw0
-        tau2 = max(0.0, (q0 - (k - 1)) / c0) if c0 > 1e-18 else 0.0
+        tau2 = max(0.0, (q0 - (k - 1)) / c0) if k > 1 and c0 > 1e-18 else 0.0
 
     V = build_empirical_working_v(
         vi, cluster_ids, rho=working_rho, tau2=tau2, shared_control_pairs=shared_control_pairs
@@ -270,6 +266,15 @@ def fit_cr2_rve(
     w_sum = float(ones @ W @ ones)
     bread = 1.0 / max(w_sum, 1e-18)
     theta_hat = float(bread * (ones @ W @ yi))
+    if G <= 1:
+        return {
+            "estimator": "CR2-RVE",
+            "k": k, "m_clusters": G, "estimable": False,
+            "theta": round(theta_hat, 8), "se": None, "df_satterthwaite": None, "t_stat": None,
+            "ci_lo": None, "ci_hi": None, "ci_width": None,
+            "p_value": None, "significant_at_alpha": None, "working_rho": round(working_rho, 4),
+            "tau2_working": round(tau2, 8), "small_sample_warning": True,
+        }
     resid = yi - theta_hat
 
     # Compute block-wise CR2 adjustment A_g and Satterthwaite exact effective df
@@ -283,37 +288,24 @@ def fit_cr2_rve(
         xg = np.ones(len(idx), dtype=float)
         eg = resid[idx]
 
-        # Symmetric square root of Vg
+        # D_g = symmetric square root of V_g; D_g Var(e_g) D_g^T, then its pseudo-inverse square root.
         evals, evecs = np.linalg.eigh(0.5 * (Vg + Vg.T))
-        evals = np.maximum(evals, 1e-12)
-        V_sqrt = (evecs * np.sqrt(evals)) @ evecs.T
-        V_inv_sqrt = (evecs / np.sqrt(evals)) @ evecs.T
-
-        # M_g = V_g^{1/2} (I - H_g) V_g^{-1/2} = I - bread * V_g^{-1/2} 1_g 1_g^T V_g^{-1/2}
-        u = V_inv_sqrt @ xg
-        M = np.eye(len(idx)) - bread * np.outer(u, u)
-        # Moore-Penrose inverse square root of M (symmetric PSD)
-        me, mv = np.linalg.eigh(0.5 * (M + M.T))
-        me_inv_sqrt = np.where(me > 1e-10, 1.0 / np.sqrt(np.maximum(me, 1e-10)), 0.0)
-        M_pinv_sqrt = (mv * me_inv_sqrt) @ mv.T
-
-        # Pustejovsky-Tipton CR2 adjustment matrix: A_g = V_g^{-1/2} M^+^{1/2} V_g^{1/2}
-        Ag = V_inv_sqrt @ M_pinv_sqrt @ V_sqrt
-        # Wait: verify Bell-McCaffrey identity A_g^T (I-H_g) V_g (I-H_g)^T A_g = V_g for single cluster weight
-        # Standard clubSandwich: Ag = (I - H_g)^+^{1/2} w.r.t V_g:
-        #   E[e_g e_g^T] = V_g - bread * xg xg^T = V_sqrt @ M @ V_sqrt
-        #   We need Ag^T (V_sqrt M V_sqrt) Ag = V_g  <=>  Ag = V_inv_sqrt @ M_pinv_sqrt @ V_sqrt
-        # For scalar cluster (n_g=1): M = 1 - h_g, Ag = 1 / sqrt(1 - h_g) -> exact Bell-McCaffrey!
-        # Contribution to estimating equation: s_g = bread * (xg^T Wg Ag^T eg)  (scalar)
+        D = (evecs * np.sqrt(np.maximum(evals, 1e-12))) @ evecs.T
+        S = D @ (Vg - bread * np.outer(xg, xg)) @ D
+        se_vals, se_vecs = np.linalg.eigh(0.5 * (S + S.T))
+        tol = 1e-10 * max(float(np.max(np.abs(se_vals))), 1e-300)
+        inv_sqrt = np.where(se_vals > tol, 1.0 / np.sqrt(np.maximum(se_vals, tol)), 0.0)
+        Ag = D @ ((se_vecs * inv_sqrt) @ se_vecs.T) @ D
+        # Contribution to estimating equation: s_g = bread * (xg^T Wg Ag eg)  (scalar)
         # Vector v_g such that s_g = v_g^T eg:
         v_g = bread * (Ag @ (Wg @ xg))
         s_g = float(v_g @ eg)
         meat += s_g * s_g
 
         # Exact Satterthwaite vector in full residual space under working covariance V:
-        # s_g = bread * (xg^T Wg Ag^T) (I - H)_g e  -> compute var-cov matrix B_S of s_g across g
+        # s_g = bread * (xg^T Wg Ag) (I - H)_g e  -> compute var-cov matrix B_S of s_g across g
         # Under working V, Var(e) = V - bread * 1 1^T, and Cov(e_g, e_h) = -bread * 1_g 1_h^T (g != h),
-        # so Cov(s_g, s_h) = bread^2 * (xg^T Wg Ag^T) [(V_g delta_gh) - bread * 1_g 1_h^T] (Ah W_h x_h)!
+        # so Cov(s_g, s_h) = bread^2 * (xg^T Wg Ag) [(V_g delta_gh) - bread * 1_g 1_h^T] (Ah W_h x_h)!
         g_vecs.append((idx, Vg, v_g))
 
     # Build G x G matrix P_sat[g, h] = Cov(s_g, s_h) = (v_g^T V_g v_g) delta_gh - bread * (v_g^T 1_g)(v_h^T 1_h)
@@ -337,6 +329,7 @@ def fit_cr2_rve(
         "estimator": "CR2-RVE",
         "k": k,
         "m_clusters": G,
+        "estimable": True,
         "theta": round(theta_hat, 8),
         "se": round(se_cr2, 8),
         "df_satterthwaite": round(df_s, 4),

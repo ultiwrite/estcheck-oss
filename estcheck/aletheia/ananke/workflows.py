@@ -112,6 +112,7 @@ def run_demo_payload() -> dict[str, Any]:
     ext = run_external_baseline_validation()
     idb = run_identity_benchmark()
     assess = ananke_assess_payload(studies_dep, rho=0.60)
+    bcg = pool_meta_analysis(recs, estimator="REML", scale="log_rr")  # the 13 real trials only
     return {
         "ok": bool(ext["all_passed"]),
         "demo": "estcheck-ananke-v0.14.0-offline-demo",
@@ -119,12 +120,13 @@ def run_demo_payload() -> dict[str, Any]:
         "external_baselines_passed": f"{ext['checks_passed']}/{ext['checks_total']}",
         "external_baselines_failed": [c for c in ext["checks"] if not c.get("ok")],
         "identity_benchmark_fmr": idb["false_merge_rate"],
-        "bcg_reml": {k: assess["reml_naive"][k] for k in ("theta", "se", "ci_lo", "ci_hi", "tau2")},
+        "bcg_reml": {k: round(bcg[k], 6) for k in ("theta", "se", "ci_lo", "ci_hi", "tau2")},
+        "reml_with_synthetic_overlap": {k: assess["reml_naive"][k] for k in ("theta", "se", "ci_lo", "ci_hi", "tau2")},
         "cr2_with_synthetic_overlap": {k: assess["cr2_rve"][k] for k in ("theta", "se", "df_satterthwaite", "ci_lo", "ci_hi")},
         "detected_clusters": assess["three_level_reml"]["m_clusters"],
         "nominal_rows": assess["three_level_reml"]["k"],
         "next_steps": [
-            "Run `estcheck ananke assess --input studies.json` on your own evidence table.",
+            "Run `estcheck review studies.csv` on your own evidence table (see docs/REVIEW_YOUR_TABLE.md).",
             "Explore interactive SVG forest plots & CR2 rho slider at https://estcheck.com/reconstruct",
             "Verify R metafor parity with examples/r_interop_metafor_bridge.R",
         ],
