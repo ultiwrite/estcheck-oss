@@ -1,7 +1,7 @@
 # EstCheck
 
 > **Current `main`: `v0.14.0` — Project ANANKE (`fd534cd`, Apache-2.0)** · **Latest tagged release / live `estcheck.com`: `v0.12.0`**  
-> Open-source **scientific evidence-dependency & independent verification infrastructure** · `1,171` passing tests (`82` modules, run through [local CI](CONTRIBUTING.md#local-ci)) · `30` MCP tools · `EDX v0.3.0` (`286/286` 3-language conformance) · `10` permanently signed self-corrections (`Ledger #11`, Sectigo RFC 3161 TSA) · R `metafor` interop bridge · Zero proprietary dependencies  
+> Open-source **scientific evidence-dependency & independent verification infrastructure** · `1,202` passing tests (`84` modules, run through [local CI](CONTRIBUTING.md#local-ci)) · `30` MCP tools · `EDX v0.3.0` (`286/286` 3-language conformance) · `10` permanently signed self-corrections (`Ledger #11`, Sectigo RFC 3161 TSA) · R `metafor` interop bridge · Zero proprietary dependencies  
 > Observatory: <https://estcheck.com> · Interactive Forest Plot: <https://estcheck.com/reconstruct> · Lineage Explorer: <https://estcheck.com/lineage> · Reviewer Guide: [`docs/REVIEWER_VERIFICATION_GUIDE.md`](docs/REVIEWER_VERIFICATION_GUIDE.md)
 
 **Evidence should outlive the system that created it.**
