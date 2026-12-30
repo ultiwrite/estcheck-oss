@@ -846,7 +846,7 @@ def _analyze_synthesis(syn: dict[str, Any]) -> dict[str, Any] | None:
 
     # Empirical dependence, 3L-REML, CR2-RVE
     cr2 = fit_cr2_rve(yi, vi, cids, working_rho=0.50)
-    cr2_ci_exp = ((cr2["ci_width"] / fits["REML"]["ci_width"]) - 1.0) if fits["REML"]["ci_width"] > 0 else 0.0
+    cr2_ci_exp = ((cr2["ci_width"] / fits["REML"]["ci_width"]) - 1.0) if fits["REML"]["ci_width"] > 0 and cr2["estimable"] else 0.0
     ml3 = fit_three_level_reml(yi, vi, cids)
     # Estimate implied empirical within-cluster rho if 3L-REML is identifiable
     rho_hat = ml3.get("implied_icc") if ml3.get("identifiable") and ml3.get("implied_icc") is not None else None
